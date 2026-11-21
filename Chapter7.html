@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; The Wave Equation – Partial Differential Equations: Theory and Applications</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./Chapter8.html" rel="next">
+<link href="./Chapter6.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Adds a small always-visible button to hide/show the left navigation panel,
+     restoring the collapse behaviour that the Jupyter Book theme had. -->
+<style>
+  #leftbar-toggle {
+    position: fixed;
+    top: 0.55rem;
+    left: 0.55rem;
+    z-index: 1100;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    background: #ffffff;
+    color: #333;
+    cursor: pointer;
+    font-size: 1.05rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+  #leftbar-toggle:hover { background: #f2f2f2; }
+
+  /* When collapsed, remove the left navigation panel. */
+  body.hide-leftbar #quarto-sidebar { display: none !important; }
+
+  /* ...and widen the central text column into the freed space, keeping the
+     right-hand "On this page" TOC intact. This reuses the theme's own grid
+     template and only enlarges the body-content track (800px -> 1100px). */
+  @media (min-width: 992px) {
+    body.hide-leftbar .page-columns {
+      grid-template-columns:
+        [screen-start] 1.5em
+        [screen-start-inset] 5fr
+        [page-start] minmax(25px, 50px)
+        [page-start-inset] minmax(50px, 150px)
+        [body-start-outset] minmax(25px, 50px)
+        [body-start] 1.5em
+        [body-content-start] minmax(500px, 1100px)
+        [body-content-end] 1.5em
+        [body-end] minmax(25px, 50px)
+        [body-end-outset] minmax(50px, 150px)
+        [page-end-inset] minmax(25px, 50px)
+        [page-end] 5fr
+        [screen-end-inset] 1.5em
+        [screen-end] !important;
+    }
+  }
+</style>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.id = 'leftbar-toggle';
+    btn.type = 'button';
+    btn.title = 'Show / hide the left panel';
+    btn.setAttribute('aria-label', 'Show or hide the left navigation panel');
+    btn.textContent = '☰'; // hamburger ☰
+    btn.addEventListener('click', function () {
+      document.body.classList.toggle('hide-leftbar');
+    });
+    document.body.appendChild(btn);
+  });
+</script>
+<!-- Thebe configuration: turns code blocks marked data-executable="true" into
+     live, editable, runnable cells backed by a Binder-hosted Jupyter kernel.
+     This reproduces the Jupyter Book `launch_buttons: thebe` behaviour. -->
+<script type="text/x-thebe-config">
+  {
+    "requestKernel": true,
+    "binderOptions": {
+      "repo": "evzmms/mths1006-binder",
+      "ref": "main",
+      "binderUrl": "https://mybinder.org"
+    },
+    "kernelOptions": {
+      "name": "python3"
+    },
+    "selector": "[data-executable=\"true\"]"
+  }
+</script>
+<script src="https://unpkg.com/thebelab@latest/lib/index.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="theorems.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./Chapter7.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Wave Equation</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Partial Differential Equations: Theory and Applications</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Partial Differential Equations: Theory and Applications - MATH3067</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations of PDEs: Modelling, Characteristics, and Type</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ODEs: Well-Posedness, Energy Methods, and Norms</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Fourier Series, Sturm–Liouville Theory, and Separation of Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Nonlinear First-Order PDEs and the Failure of Classical Solutions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Weak Derivatives, Sobolev Spaces, and Variational Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Heat Equation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter7.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Wave Equation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Laplace Equation and Potential Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 4</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./genindex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-25" id="toc-sec-25" class="nav-link active" data-scroll-target="#sec-25"><span class="header-section-number">7.1</span> d’Alembert’s Formula</a>
+  <ul class="collapse">
+  <li><a href="#signpost-from-diffusion-to-propagation" id="toc-signpost-from-diffusion-to-propagation" class="nav-link" data-scroll-target="#signpost-from-diffusion-to-propagation"><span class="header-section-number">7.1.1</span> Signpost: From Diffusion to Propagation</a></li>
+  <li><a href="#characteristic-variables-and-the-general-solution" id="toc-characteristic-variables-and-the-general-solution" class="nav-link" data-scroll-target="#characteristic-variables-and-the-general-solution"><span class="header-section-number">7.1.2</span> Characteristic Variables and the General Solution</a></li>
+  <li><a href="#dalemberts-formula" id="toc-dalemberts-formula" class="nav-link" data-scroll-target="#dalemberts-formula"><span class="header-section-number">7.1.3</span> d’Alembert’s Formula</a></li>
+  <li><a href="#domain-of-dependence-and-range-of-influence" id="toc-domain-of-dependence-and-range-of-influence" class="nav-link" data-scroll-target="#domain-of-dependence-and-range-of-influence"><span class="header-section-number">7.1.4</span> Domain of Dependence and Range of Influence</a></li>
+  <li><a href="#worked-examples" id="toc-worked-examples" class="nav-link" data-scroll-target="#worked-examples"><span class="header-section-number">7.1.5</span> Worked Examples</a></li>
+  <li><a href="#the-semi-infinite-string-reflection" id="toc-the-semi-infinite-string-reflection" class="nav-link" data-scroll-target="#the-semi-infinite-string-reflection"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</a></li>
+  <li><a href="#summary-of-section" id="toc-summary-of-section" class="nav-link" data-scroll-target="#summary-of-section"><span class="header-section-number">7.1.7</span> Summary of Section</a></li>
+  <li><a href="#exercises-for-section" id="toc-exercises-for-section" class="nav-link" data-scroll-target="#exercises-for-section"><span class="header-section-number">7.1.8</span> Exercises for Section</a></li>
+  </ul></li>
+  <li><a href="#sec-26" id="toc-sec-26" class="nav-link" data-scroll-target="#sec-26"><span class="header-section-number">7.2</span> Energy Conservation for the Wave Equation</a>
+  <ul class="collapse">
+  <li><a href="#the-energy-of-a-vibrating-string" id="toc-the-energy-of-a-vibrating-string" class="nav-link" data-scroll-target="#the-energy-of-a-vibrating-string"><span class="header-section-number">7.2.1</span> The Energy of a Vibrating String</a></li>
+  <li><a href="#energy-conservation" id="toc-energy-conservation" class="nav-link" data-scroll-target="#energy-conservation"><span class="header-section-number">7.2.2</span> Energy Conservation</a></li>
+  <li><a href="#uniqueness-and-continuous-dependence-via-energy" id="toc-uniqueness-and-continuous-dependence-via-energy" class="nav-link" data-scroll-target="#uniqueness-and-continuous-dependence-via-energy"><span class="header-section-number">7.2.3</span> Uniqueness and Continuous Dependence via Energy</a></li>
+  <li><a href="#conservation-versus-dissipation-heat-and-wave-compared" id="toc-conservation-versus-dissipation-heat-and-wave-compared" class="nav-link" data-scroll-target="#conservation-versus-dissipation-heat-and-wave-compared"><span class="header-section-number">7.2.4</span> Conservation Versus Dissipation: Heat and Wave Compared</a></li>
+  <li><a href="#the-energy-density-and-characteristics" id="toc-the-energy-density-and-characteristics" class="nav-link" data-scroll-target="#the-energy-density-and-characteristics"><span class="header-section-number">7.2.5</span> The Energy Density and Characteristics</a></li>
+  <li><a href="#summary-of-section-1" id="toc-summary-of-section-1" class="nav-link" data-scroll-target="#summary-of-section-1"><span class="header-section-number">7.2.6</span> Summary of Section</a></li>
+  <li><a href="#exercises-for-section-1" id="toc-exercises-for-section-1" class="nav-link" data-scroll-target="#exercises-for-section-1"><span class="header-section-number">7.2.7</span> Exercises for Section</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Wave Equation</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Custom LaTeX macro (\mathbfit was defined by the theme in Jupyter Book). -->
+<p><span class="math display">\[
+\newcommand{\mathbfit}[1]{\boldsymbol{#1}}
+\]</span></p>
+<p>The wave equation has been with us since <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>, where it was derived for a vibrating string, and <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> stated d’Alembert’s formula and set you to work with it in <a href="./Chapter1.html#ex-1-3-2">Exercise 1.3.2</a>. In this chapter we go back over that ground: we derive the formula and then ask what it tells us. The derivation uses the classification of <a href="Chapter1.html#sec-4" class="quarto-xref"><span>Section 1.4</span></a> directly. The wave equation is hyperbolic, and its operator factors as <span class="math inline">\(\partial_{tt}-c^2\partial_{xx} = (\partial_t+c\partial_x)(\partial_t-c\partial_x)\)</span>, which gives two families of characteristics. In coordinates along them the equation becomes <span class="math inline">\(u_{\xi\eta}=0\)</span>, which can be integrated directly, and every solution is the sum of a left-travelling and a right-travelling wave, each keeping its shape. Imposing the initial data on these two waves gives d’Alembert’s formula. The formula shows a property the heat equation does not have: the solution at a point depends on the data only on a bounded interval, and data at a point affect the solution only in a cone, so information travels at speed <span class="math inline">\(c\)</span> and no faster. For the heat equation, the heat kernel of <a href="Chapter6.html#sec-21" class="quarto-xref"><span>Section 6.1</span></a> spreads information everywhere as soon as <span class="math inline">\(t &gt; 0\)</span>. Corners in the data also persist, since nothing in the formula smooths them. The first section ends with a string fixed at one end, where the boundary condition makes the right-travelling wave the reflection of the left-travelling one, with a change of sign.</p>
+<p>In the second section we use the energy method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> once more. The multiplier that turned the oscillator into a conservation law was the rate <span class="math inline">\(\dot x\)</span>; for the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a> it was <span class="math inline">\(u\)</span> itself; here it is <span class="math inline">\(u_t\)</span>, and it gives the physical energy of the string, kinetic plus elastic, which is conserved rather than dissipated. Uniqueness then follows as it did for the oscillator and for the heat equation, from an initial energy of zero that cannot change, and continuous dependence follows too, though without the exponential decay we had for the heat equation: an error in the data neither grows nor decays. The chapter ends by splitting the energy density along the characteristics, which shows that each of the two travelling waves of the first section carries its own energy, without loss. By the end of the chapter we will have solved the wave equation on the line and shown its finite speed of propagation in two different ways.</p>
+<p>For additional reading related to this chapter, Strauss <span class="citation" data-cites="strauss2008pde">(<a href="references.html#ref-strauss2008pde" role="doc-biblioref">Strauss 2008</a>)</span> is the closest: his chapters on the wave equation cover the characteristic derivation, causality and the energy method in nearly the order used here, and his treatment of reflection covers the semi-infinite string of <a href="#sec-25" class="quarto-xref"><span>Section 7.1</span></a>. Olver <span class="citation" data-cites="olver2014pde">(<a href="references.html#ref-olver2014pde" role="doc-biblioref">Olver 2014</a>)</span> and Pinchover and Rubinstein <span class="citation" data-cites="pinchover2005pde">(<a href="references.html#ref-pinchover2005pde" role="doc-biblioref">Pinchover and Rubinstein 2005</a>)</span> both treat d’Alembert’s formula and the domains of dependence and influence carefully. For the wave equation in higher dimensions, which we do not cover, and for energy methods in general, see Evans <span class="citation" data-cites="evans2010pde">(<a href="references.html#ref-evans2010pde" role="doc-biblioref">Evans 2010</a>)</span>; the classical theory of hyperbolic equations is in Courant and Hilbert <span class="citation" data-cites="courant1962methods">(<a href="references.html#ref-courant1962methods" role="doc-biblioref">Courant and Hilbert 1962</a>)</span>.</p>
+<section id="sec-25" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-25"><span class="header-section-number">7.1</span> d’Alembert’s Formula</h2>
+<section id="signpost-from-diffusion-to-propagation" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="signpost-from-diffusion-to-propagation"><span class="header-section-number">7.1.1</span> Signpost: From Diffusion to Propagation</h3>
+<p>The heat equation <span class="math inline">\(u_t = \kappa u_{xx}\)</span> is diffusive. It instantly spreads information across the entire real line (the solution <a href="Chapter6.html#eq-21_7" class="quarto-xref"><span>6.7</span></a> at any point <span class="math inline">\((x,t)\)</span> depends on the initial data everywhere), and it smooths out all singularities immediately. The wave equation <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> is propagative. Information travels at the fixed finite speed <span class="math inline">\(c\)</span>, singularities persist, and there is no dissipation. These are qualitatively different phenomena, and on the whole line the wave equation has its own solution method, the method of characteristics, which we met in <a href="Chapter1.html#sec-2" class="quarto-xref"><span>Section 1.2</span></a> for first-order equations and which <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> has already applied to the wave equation.</p>
+<hr>
+</section>
+<section id="characteristic-variables-and-the-general-solution" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="characteristic-variables-and-the-general-solution"><span class="header-section-number">7.1.2</span> Characteristic Variables and the General Solution</h3>
+<p>Consider the wave equation on the entire real line</p>
+<p><span id="eq-25_1"><span class="math display">\[
+    u_{tt} = c^2u_{xx}, \qquad x\in\mathbb{R},\quad t&gt;0,
+\tag{7.1}\]</span></span></p>
+<p>with constant wave speed <span class="math inline">\(c&gt;0\)</span> as in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>.</p>
+<p>The wave operator <span class="math inline">\(\partial_{tt} - c^2\partial_{xx}\)</span> factors as</p>
+<p><span id="eq-25_2"><span class="math display">\[
+    \partial_{tt}-c^2\partial_{xx} = (\partial_t + c\,\partial_x)(\partial_t - c\,\partial_x).
+\tag{7.2}\]</span></span></p>
+<p><span id="idx-188"></span> <!-- index: Characteristics --></p>
+<p>This factorisation reveals the two families of <strong>characteristics</strong>. The operator <span class="math inline">\((\partial_t + c\,\partial_x)\)</span> has integral curves <span class="math inline">\(x - ct = \text{const}\)</span> (solving <span class="math inline">\(\dot t = 1\)</span>, <span class="math inline">\(\dot x = c\)</span>), and <span class="math inline">\((\partial_t - c\,\partial_x)\)</span> has integral curves <span class="math inline">\(x + ct = \text{const}\)</span>.</p>
+<p><span id="idx-189"></span> <!-- index: Characteristic variables --></p>
+<p>We change to <strong>characteristic variables</strong> defined by</p>
+<p><span id="eq-25_3"><span class="math display">\[
+    \xi = x + ct, \qquad \eta = x - ct.
+\tag{7.3}\]</span></span></p>
+<p>By the chain rule</p>
+<p><span class="math display">\[
+    \partial_t = c\,\partial_\xi - c\,\partial_\eta, \qquad \partial_x = \partial_\xi + \partial_\eta.
+\]</span></p>
+<p>A direct computation gives</p>
+<p><span id="eq-25_4"><span class="math display">\[
+    u_{tt}-c^2u_{xx} = -4c^2\,u_{\xi\eta}.
+\tag{7.4}\]</span></span></p>
+<p>(<em>Both the chain rule above and this computation are <a href="./Chapter1.html#ex-1-3-1">Exercise 1.3.1</a>, where they are worked in full.</em>)</p>
+<p>So <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a> becomes <span class="math inline">\(u_{\xi\eta}=0\)</span>, <em>i.e.</em>, the mixed second partial derivative vanishes. This integrates immediately as <span class="math inline">\(u_\xi\)</span> is independent of <span class="math inline">\(\eta\)</span>, so <span class="math inline">\(u_\xi = \phi(\xi)\)</span> for some function <span class="math inline">\(\phi\)</span>. Now integrate in <span class="math inline">\(\xi\)</span>, holding <span class="math inline">\(\eta\)</span> fixed: the constant of integration is then free to depend on <span class="math inline">\(\eta\)</span>, which is where the second function comes from,</p>
+<p><span class="math display">\[
+    u(\xi, \eta) = F(\xi) + G(\eta),
+\]</span></p>
+<p>for arbitrary differentiable functions <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span>. Reverting to <span class="math inline">\((x,t)\)</span> leads to the following proposition.</p>
+<hr>
+<div id="prp-25_1" class="proposition theorem">
+<p><span class="theorem-title"><strong>Proposition 7.1 (General solution of the wave equation)</strong></span> Every classical (<span class="math inline">\(C^2\)</span>) solution of <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a> on <span class="math inline">\(\mathbb{R}\times(0,\infty)\)</span> can be written as</p>
+<p><span id="eq-25_5"><span class="math display">\[
+    u(x,t) = F(x+ct) + G(x-ct)
+\tag{7.5}\]</span></span></p>
+<p>for some <span class="math inline">\(C^2\)</span> functions <span class="math inline">\(F,G:\mathbb{R}\to\mathbb{R}\)</span>.</p>
+</div>
+<hr>
+<p><span id="idx-190"></span> <!-- index: Travelling wave --></p>
+<p>The two terms in <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a> have a simple physical meaning:</p>
+<ul>
+<li><span class="math inline">\(G(x - ct)\)</span>: at time <span class="math inline">\(t\)</span>, this has the same value as <span class="math inline">\(G(x_0 - c\cdot0) = G(x_0)\)</span> when <span class="math inline">\(x - ct = x_0-0\)</span>, <em>i.e.</em>, when <span class="math inline">\(x=x_0 + ct\)</span>. The profile moves to the <strong>right</strong> at speed <span class="math inline">\(c\)</span>. This is a <strong>right-travelling wave</strong>.</li>
+<li><span class="math inline">\(F(x + ct)\)</span>: the profile moves to the <strong>left</strong> at speed <span class="math inline">\(c\)</span>. This is a <strong>left-travelling wave</strong>.</li>
+</ul>
+<p>Every solution of the wave equation is a superposition of a left-travelling and a right-travelling wave, each maintaining its shape and moving at constant speed <span class="math inline">\(c\)</span>. <a href="#fig-q25_1c" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, in the solution of <a href="#ex-7-1-1">Exercise 7.1.1</a>(c), shows a single peak splitting into exactly these two halves.</p>
+<hr>
+</section>
+<section id="dalemberts-formula" class="level3" data-number="7.1.3">
+<h3 data-number="7.1.3" class="anchored" data-anchor-id="dalemberts-formula"><span class="header-section-number">7.1.3</span> d’Alembert’s Formula</h3>
+<p>Given initial conditions</p>
+<p><span id="eq-25_6"><span class="math display">\[
+    u(x,0) = f(x), \qquad u_t(x,0) = g(x),
+\tag{7.6}\]</span></span></p>
+<p>we impose <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a> at <span class="math inline">\(t = 0\)</span></p>
+<p><span class="math display">\[
+    F(x) + G(x) = f(x), \tag{i}
+\]</span> <span class="math display">\[
+    cF'(x) - cG'(x) = g(x). \tag{ii}
+\]</span></p>
+<p>Differentiating (i): <span class="math inline">\(F'(x) + G'(x) = f'(x)\)</span>. Adding to (ii) divided by <span class="math inline">\(c\)</span>: <span class="math inline">\(2F'(x) = f'(x) + g(x)/c\)</span>. Subtracting: <span class="math inline">\(2G'(x) = f'(x) - g(x)/c\)</span>. Integrating (with the integration constants cancelling due to (i))</p>
+<p><span class="math display">\[
+    F(x) = \frac{f(x)}{2}+\frac{1}{2c}\int_0^x g(s)\,\mathrm{d}s, \qquad G(x) = \frac{f(x)}{2}-\frac{1}{2c}\int_0^x g(s)\,\mathrm{d}s.
+\]</span></p>
+<p>Substituting into <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> gives the following theorem.</p>
+<hr>
+<p><span id="idx-191"></span> <!-- index: d'Alembert's formula --></p>
+<div id="thm-25_2" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.1 (d’Alembert’s formula)</strong></span> The unique classical (<span class="math inline">\(C^2\)</span>) solution of the initial value problem <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a>, <a href="#eq-25_6" class="quarto-xref"><span>7.6</span></a> with <span class="math inline">\(f\in C^2(\mathbb{R})\)</span> and <span class="math inline">\(g\in C^1(\mathbb{R})\)</span> is</p>
+<p><span id="eq-25_7"><span class="math display">\[
+    u(x,t) = \frac{f(x+ct)+f(x-ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,\mathrm{d}s.
+\tag{7.7}\]</span></span></p>
+</div>
+<hr>
+<p><strong>Verification</strong>. The formula was derived on the assumption that a solution exists and, by <a href="#prp-25_1" class="quarto-xref">Proposition&nbsp;<span>7.1</span></a>, has the form <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a>, so what is left is to check that <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a> really is one. We do the initial conditions here; that the wave equation itself holds is <a href="#ex-7-1-2">Exercise 7.1.2</a>, and is the same two differentiations carried one step further.</p>
+<p>At <span class="math inline">\(t=0\)</span>: <span class="math inline">\(u(x, 0) = \frac{f(x)+f(x)}{2} + 0 = f(x)\)</span>. For <span class="math inline">\(u_t\)</span>, differentiating <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a> with respect to <span class="math inline">\(t\)</span> (using the Leibniz rule for the integral term, recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>)</p>
+<p><span class="math display">\[
+    \begin{align*}
+        u_t &amp;= \frac{c f'(x + ct) - cf'(x - ct)}{2} + \frac{1}{2c}\bigl[c\,g(x + ct) + c\,g(x - ct)\bigr] \\[1.5ex]
+            &amp;= \frac{c}{2}[f'(x + ct) - f'(x - ct)] + \frac{1}{2}[g(x + ct) + g(x - ct)].
+    \end{align*}
+\]</span></p>
+<p>At <span class="math inline">\(t = 0\)</span>, therefore, <span class="math inline">\(u_t(x, 0) = 0 + g(x)\)</span>. Notice that no factor of a half survives: the two endpoints of the integral contribute <span class="math inline">\(\tfrac12 g(x)\)</span> each, and together they give back <span class="math inline">\(g\)</span> in full. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<hr>
+</section>
+<section id="domain-of-dependence-and-range-of-influence" class="level3" data-number="7.1.4">
+<h3 data-number="7.1.4" class="anchored" data-anchor-id="domain-of-dependence-and-range-of-influence"><span class="header-section-number">7.1.4</span> Domain of Dependence and Range of Influence</h3>
+<p><span id="idx-192"></span> <!-- index: Domain of dependence --></p>
+<p><span id="idx-193"></span> <!-- index: Finite speed of propagation --></p>
+<div id="def-25_3" class="definition theorem">
+<p><span class="theorem-title"><strong>Definition 7.1 (Domain of dependence)</strong></span> Inspection of <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a> shows that <span class="math inline">\(u(x_0, t_0)\)</span> depends on <span class="math inline">\(f\)</span> only at the two points <span class="math inline">\(x_0\pm ct_0\)</span>, and on <span class="math inline">\(g\)</span> only on the interval <span class="math inline">\([x_0 - ct_0,\,x_0 + ct_0]\)</span>. The <strong>domain of dependence</strong> of the point <span class="math inline">\((x_0,t_0)\)</span> is the interval</p>
+<p><span id="eq-25_8"><span class="math display">\[
+    [x_0 - ct_0,\;x_0 + ct_0].
+\tag{7.8}\]</span></span></p>
+<p>Initial data outside this interval have <em>no effect</em> on <span class="math inline">\(u(x_0, t_0)\)</span>. This is <strong>finite speed of propagation</strong>. Information travels at speed at most <span class="math inline">\(c\)</span>.</p>
+</div>
+<hr>
+<p><span id="idx-194"></span> <!-- index: Range of influence --></p>
+<div id="def-25_4" class="definition theorem">
+<p><span class="theorem-title"><strong>Definition 7.2 (Range of influence)</strong></span> Conversely, initial data at a single point <span class="math inline">\(x = x_0\)</span> (say, a delta-function impulse) can affect <span class="math inline">\(u(x, t)\)</span> only at those points whose domain of dependence <span class="math inline">\([x - ct,\,x + ct]\)</span> contains <span class="math inline">\(x_0\)</span>, <em>i.e.</em>, where <span class="math inline">\(|x - x_0| \leqslant ct\)</span>. The <strong>range of influence</strong> of <span class="math inline">\(x_0\)</span> is the cone <span class="math inline">\(\{(x, t):t&gt;0,\;|x - x_0|\leqslant ct\}\)</span>. Geometrically the two are the same pair of characteristics read in opposite directions: traced back from <span class="math inline">\((x, t)\)</span> they cut the initial line at the ends of the domain of dependence, and traced forward from <span class="math inline">\(x_0\)</span> they bound the range of influence.</p>
+<p>The range of influence is drawn, for data supported on <span class="math inline">\((1, 2)\)</span>, in <a href="#fig-q25_3" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>. That figure belongs to the solution of <a href="#ex-7-1-3">Exercise 7.1.3</a>, so leave it until you have attempted the exercise.</p>
+</div>
+<hr>
+<p>These properties have no analogue for the heat equation. The formula <a href="Chapter6.html#eq-21_7" class="quarto-xref"><span>6.7</span></a> shows that the heat equation solution at <span class="math inline">\((x_0, t_0)\)</span> depends on the initial data at <em>every</em> point of <span class="math inline">\(\mathbb{R}\)</span>, no matter how small <span class="math inline">\(t_0&gt;0\)</span> is. Physically, heat diffuses at infinite speed (any perturbation is felt instantaneously everywhere), while waves propagate at a finite, fixed speed <span class="math inline">\(c\)</span>.</p>
+<hr>
+</section>
+<section id="worked-examples" class="level3" data-number="7.1.5">
+<h3 data-number="7.1.5" class="anchored" data-anchor-id="worked-examples"><span class="header-section-number">7.1.5</span> Worked Examples</h3>
+<div id="exm-25_5" class="example theorem">
+<p><span class="theorem-title"><strong>Example 7.1 (Two Gaussian pulses: zero initial velocity)</strong></span> Let <span class="math inline">\(f(x) = \mathrm{e}^{-x^2}\)</span> and <span class="math inline">\(g=0\)</span>. Then</p>
+<p><span class="math display">\[
+    u(x,t) = \frac{\mathrm{e}^{-(x + ct)^2} + \mathrm{e}^{-(x - ct)^2}}{2}.
+\]</span></p>
+<p>At <span class="math inline">\(t=0\)</span> this is a single Gaussian centred at <span class="math inline">\(x=0\)</span>. For <span class="math inline">\(t&gt;0\)</span> the solution comprises two half-amplitude Gaussians, one centred at <span class="math inline">\(x = -ct\)</span> (moving left) and one at <span class="math inline">\(x = +ct\)</span> (moving right), both maintaining their shape. The original pulse splits into two equal copies travelling in opposite directions.</p>
+<p>(<em>You solved this case, with general <span class="math inline">\(c\)</span>, in <a href="./Chapter1.html#ex-1-3-2">Exercise 1.3.2</a>(a).</em>) <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+<hr>
+<div id="exm-25_6" class="example theorem">
+<p><span class="theorem-title"><strong>Example 7.2 (Impulsive forcing: zero initial displacement)</strong></span> Let <span class="math inline">\(f = 0\)</span> and <span class="math inline">\(g(x) = \mathrm{e}^{-x^2}\)</span>. Then</p>
+<p><span class="math display">\[
+    u(x,t) = \frac{1}{2c}\int_{x-ct}^{x+ct}\mathrm{e}^{-s^2}\,\mathrm{d}s = \frac{\sqrt\pi}{4c}\bigl[\mathrm{erf}(x+ct)-\mathrm{erf}(x-ct)\bigr].
+\]</span></p>
+<p>For large <span class="math inline">\(t\)</span>, and for each fixed <span class="math inline">\(x\)</span>, the interval of integration <span class="math inline">\([x - ct, x + ct]\)</span> contains essentially all the mass of <span class="math inline">\(\mathrm{e}^{-s^2}\)</span>. Hence</p>
+<p><span class="math display">\[
+    u(x, t) \to \frac{\sqrt{\pi}}{2c} \quad (t \to\infty)
+\]</span></p>
+<p>pointwise in <span class="math inline">\(x\)</span> (and uniformly on every bounded interval of <span class="math inline">\(x\)</span>). <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+<hr>
+<div id="exm-25_7" class="example theorem">
+<p><span class="theorem-title"><strong>Example 7.3 (Domain of dependence in practice)</strong></span> Suppose <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are both supported on <span class="math inline">\([-1, 1]\)</span>. Recall the domain of dependence of <span class="math inline">\((x_0, t_0)\)</span> is <span class="math inline">\([x_0 - ct_0,\,x_0 + ct_0]\)</span>; the solution vanishes at <span class="math inline">\((x_0, t_0)\)</span> whenever this interval misses the support <span class="math inline">\([-1, 1]\)</span> of the data. For any point <span class="math inline">\((x_0, t_0)\)</span> with <span class="math inline">\(x_0 - ct_0 &gt; 1\)</span> (so the whole domain of dependence lies to the right of the support), <span class="math inline">\(u(x_0, t_0) = 0\)</span>; since <span class="math inline">\(x_0 &gt; 1\)</span>, the point sits to the right of the data and the wave has not yet reached it. For <span class="math inline">\(x_0 + ct_0 &lt; -1\)</span> (the whole domain of dependence lies to the left of the support), <span class="math inline">\(u(x_0, t_0) = 0\)</span>; since <span class="math inline">\(x_0 &lt; -1\)</span>, the point sits to the left of the data and again the wave has not yet reached it. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+<hr>
+</section>
+<section id="the-semi-infinite-string-reflection" class="level3" data-number="7.1.6">
+<h3 data-number="7.1.6" class="anchored" data-anchor-id="the-semi-infinite-string-reflection"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</h3>
+<p>For the semi-infinite string <span class="math inline">\(x \geqslant 0\)</span> with a fixed endpoint <span class="math inline">\(u(0, t) = 0\)</span>, the solution still has the form <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a>, but <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> are constrained by the boundary condition. Evaluating <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> at <span class="math inline">\(x = 0\)</span> gives <span class="math inline">\(u(0, t) = F(ct) + G(-ct) = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, which determines <span class="math inline">\(G\)</span> at negative arguments in terms of <span class="math inline">\(F\)</span> at positive ones. This is where the reflection comes from: for <span class="math inline">\(x \geqslant 0\)</span> the argument <span class="math inline">\(x + ct\)</span> is never negative, while <span class="math inline">\(x - ct\)</span> is negative exactly when <span class="math inline">\(t &gt; x/c\)</span>, that is, at the points a wave reflected at <span class="math inline">\(x = 0\)</span> can reach. So the right-travelling wave <span class="math inline">\(G(x - ct)\)</span> is the <em>reflection</em> of the left-travelling <span class="math inline">\(F(x + ct)\)</span> in the boundary <span class="math inline">\(x = 0\)</span>, with a sign flip since <span class="math inline">\(u = 0\)</span> there. The reflected wave travels to the right after bouncing off the boundary, with its amplitude inverted.</p>
+<hr>
+</section>
+<section id="summary-of-section" class="level3" data-number="7.1.7">
+<h3 data-number="7.1.7" class="anchored" data-anchor-id="summary-of-section"><span class="header-section-number">7.1.7</span> Summary of Section</h3>
+<ul>
+<li>The wave operator factors as <span class="math inline">\((\partial_t+c\partial_x)(\partial_t-c\partial_x)\)</span>; in characteristic variables <span class="math inline">\((\xi,\eta)=(x+ct,\,x-ct)\)</span>, the equation becomes <span class="math inline">\(u_{\xi\eta}=0\)</span>.</li>
+<li><strong>General solution</strong>: <span class="math inline">\(u=F(x+ct)+G(x-ct)\)</span>, a left-travelling plus a right-travelling wave, each maintaining its shape.</li>
+<li><strong>d’Alembert’s formula</strong> (proved, verified directly): <span class="math inline">\(u=\frac{f(x+ct)+f(x-ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,\mathrm{d}s\)</span>.</li>
+<li><strong>Finite speed of propagation</strong>: <span class="math inline">\(u(x_0,t_0)\)</span> depends only on initial data in <span class="math inline">\([x_0-ct_0,x_0+ct_0]\)</span>. The heat equation, by contrast, has infinite speed of propagation.</li>
+<li>The wave equation preserves singularities (no smoothing); the heat equation removes them instantaneously.</li>
+</ul>
+<hr>
+</section>
+<section id="exercises-for-section" class="level3" data-number="7.1.8">
+<h3 data-number="7.1.8" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">7.1.8</span> Exercises for Section</h3>
+<div id="ex-7-1-1">
+<p><strong>7.1.1</strong> Use d’Alembert’s formula to find <span class="math inline">\(u(x, t)\)</span> for <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> with</p>
+</div>
+<ol type="a">
+<li><p><span class="math inline">\(f(x) = \sin x\)</span>, <span class="math inline">\(g(x) = 0\)</span>. Simplify using the sum-product formula <span class="math inline">\(\sin A + \sin B = 2\sin\!\left(\frac{A + B}{2}\right)\cos\!\left(
+\frac{A - B}{2}\right)\)</span>.</p></li>
+<li><p><span class="math inline">\(f(x) = 0\)</span>, <span class="math inline">\(g(x) = 1/(1 + x^2)\)</span>.</p></li>
+<li><p><span class="math inline">\(f(x) = \mathrm{e}^{-|x|}\)</span>, <span class="math inline">\(g(x) = 0\)</span>.</p>
+<p>(<strong>Hint</strong>: <span class="math inline">\(\mathrm{e}^{-|x\pm ct|}\)</span> is piecewise smooth. Track carefully the cases <span class="math inline">\(x + ct &gt; 0\)</span> and <span class="math inline">\(x - ct &gt; 0\)</span>.)</p></li>
+</ol>
+<div id="ex-7-1-2">
+<p><strong>7.1.2</strong> Verify that d’Alembert’s formula satisfies <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span> by direct computation, showing all steps for general <span class="math inline">\(f\in C^2\)</span> and <span class="math inline">\(g\in C^1\)</span>. (<em>This completes the verification of <a href="#thm-25_2" class="quarto-xref">Theorem&nbsp;<span>7.1</span></a>, whose initial conditions were checked in the text.</em>)</p>
+</div>
+<div id="ex-7-1-3">
+<p><strong>7.1.3</strong> (Domain of dependence.) Suppose <span class="math inline">\(f(x) = 0\)</span> and <span class="math inline">\(g(x) = 0\)</span> for all <span class="math inline">\(x\notin(1, 2)\)</span>. Using d’Alembert’s formula, determine for which points <span class="math inline">\((x_0, t_0)\)</span> with <span class="math inline">\(t_0 &gt; 0\)</span> it is guaranteed that <span class="math inline">\(u(x_0, t_0) = 0\)</span>.</p>
+</div>
+<p><strong>7.1.4</strong> Show that if <span class="math inline">\(f\)</span> is an even function and <span class="math inline">\(g = 0\)</span>, then <span class="math inline">\(u(x, t)\)</span> is also even in <span class="math inline">\(x\)</span> for every <span class="math inline">\(t &gt; 0\)</span>. What can you say if <span class="math inline">\(f\)</span> is odd? (<em>This can be seen directly from the formula.</em>)</p>
+<p><span id="ex-7-1-5"></span><strong>7.1.5</strong> (Semi-infinite string.) For the problem <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> on <span class="math inline">\(x &gt; 0\)</span> with <span class="math inline">\(u(0, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span>, <span class="math inline">\(u_t(x, 0) = 0\)</span> (where <span class="math inline">\(f\in C^2([0,\infty))\)</span> with <span class="math inline">\(f(0) = f''(0) = 0\)</span>), show that a solution is</p>
+<p><span class="math display">\[
+    u(x,t) = \frac{f_{\mathrm{odd}}(x + ct) + f_{\mathrm{odd}}(x - ct)}{2},
+\]</span></p>
+<p>where <span class="math inline">\(f_{\mathrm{odd}}\)</span> is the odd extension of <span class="math inline">\(f\)</span> to all of <span class="math inline">\(\mathbb{R}\)</span>. Interpret this physically: why must the reflection at <span class="math inline">\(x = 0\)</span> be odd (sign-flipping)?</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solutions">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solutions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>7.1.1</strong></p>
+<ol type="a">
+<li><p>Applying d’Alembert’s formula to <span class="math inline">\(f(x) = \sin x\)</span> and <span class="math inline">\(g(x) = 0\)</span> we have</p>
+<p><span class="math display">\[
+    \begin{align*}
+        u(x, t) &amp;= \frac{f(x + ct) + f(x - ct)}{2} \\[1.5ex]
+                &amp;= \tfrac{1}{2}\left[\sin(x + ct) + \sin(x - ct)\right] \\[1.5ex]
+                &amp;= \tfrac{1}{2}\cdot2\sin\!\left(\frac{(x + ct) + (x - ct)}{2}\right)\cos\!\left(\frac{(x + ct) - (x - ct)}{2}\right) \\[1.5ex]
+                &amp;= \sin x \cos ct.
+    \end{align*}
+\]</span></p>
+<p><strong>Verify</strong>: At <span class="math inline">\(t = 0\)</span> we have <span class="math inline">\(u(x, 0) = \sin x = f(x)\)</span> and <span class="math inline">\(u_t(x, 0) = -c\sin x \sin 0 = 0 = g(x)\)</span>, so both initial conditions are satisfied. <span class="math inline">\(u_{tt} = -c^2 \sin x \cos ct = c^2 u_{xx}\)</span>, so the governing wave equation is satisfied.</p></li>
+<li><p>Applying d’Alembert’s formula to <span class="math inline">\(f(x) = 0\)</span> and <span class="math inline">\(g(x) = 1/(1 + x^2)\)</span></p>
+<p><span class="math display">\[
+    \begin{align*}
+        u(x, t) &amp;= \frac{1}{2c}\int_{x - ct}^{x + ct} \frac{\mathrm{d}s}{1 + s^2} \\[1.5ex]
+                &amp;= \frac{1}{2c}\bigl[\arctan s\bigr]_{x - ct}^{x + ct} \\[1.5ex]
+                &amp;= \frac{1}{2c}\left[\arctan(x + ct) - \arctan(x - ct)\right].
+    \end{align*}
+\]</span></p>
+<p><strong>Verify</strong>: At <span class="math inline">\(t = 0\)</span> we have <span class="math inline">\(u(x, 0) = 0 = f(x)\)</span>. Differentiating with respect to <span class="math inline">\(t\)</span></p>
+<p><span class="math display">\[
+    u_t(x, t) = \frac{1}{2}\left[\frac{1}{1 + (x + ct)^2} + \frac{1}{1 + (x - ct)^2}\right],
+\]</span></p>
+<p>so <span class="math inline">\(u_t(x, 0) = 1/(1 + x^2) = g(x)\)</span> and both initial conditions are satisfied. Differentiating once more</p>
+<p><span class="math display">\[
+    u_{tt} = -c\left[\frac{x + ct}{\bigl(1 + (x + ct)^2\bigr)^2}
+        - \frac{x - ct}{\bigl(1 + (x - ct)^2\bigr)^2}\right],
+\]</span></p>
+<p>while differentiating twice with respect to <span class="math inline">\(x\)</span> gives</p>
+<p><span class="math display">\[
+    u_{xx} = -\frac{1}{c}\left[\frac{x + ct}{\bigl(1 + (x + ct)^2\bigr)^2}
+        - \frac{x - ct}{\bigl(1 + (x - ct)^2\bigr)^2}\right],
+\]</span></p>
+<p>so <span class="math inline">\(c^2u_{xx} = u_{tt}\)</span> and the governing wave equation is satisfied.</p>
+<p><em>Aside, beyond what the question asks.</em> Unlike (a), nothing here oscillates. As <span class="math inline">\(t\to\infty\)</span> the two arctangents tend to <span class="math inline">\(\pm\pi/2\)</span>, so <span class="math inline">\(u\to\pi/(2c)\)</span> at every fixed <span class="math inline">\(x\)</span>: the impulse leaves the string displaced rather than returning it to <span class="math inline">\(u = 0\)</span>, and so does the Gaussian impulse of <a href="#exm-25_6" class="quarto-xref">Example&nbsp;<span>7.2</span></a>; in both cases the plateau is <span class="math inline">\(\frac{1}{2c}\int_{-\infty}^{\infty} g(s)\,\mathrm{d}s\)</span>.</p></li>
+<li><p>Direct substitution into d’Alembert’s formula gives</p>
+<p><span class="math display">\[
+    u(x, t) = \tfrac{1}{2}\left(\mathrm{e}^{-|x + ct|} + \mathrm{e}^{-|x - ct|}\right).
+\]</span></p>
+<p>(Since <span class="math inline">\(f\)</span> is not differentiable at <span class="math inline">\(x = 0\)</span>, this is not a classical solution: it has corners on the lines <span class="math inline">\(x = \pm ct\)</span>, and it is a weak solution in the sense of <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>. Its behaviour is not immediately obvious.) We now consider three cases:</p>
+<ul>
+<li><p><strong>Case 1</strong> (<span class="math inline">\(x \leqslant -ct\)</span>)</p>
+<p><span class="math display">\[
+      \begin{align*}
+          u(x, t) &amp;= \tfrac{1}{2}\left(\mathrm{e}^{-|x + ct|} + \mathrm{e}^{-|x - ct|}\right) \\[1.5ex]
+                  &amp;= \tfrac{1}{2}\left(\mathrm{e}^{x + ct} + \mathrm{e}^{x - ct}\right) \\[1.5ex]
+                  &amp;= \tfrac{1}{2}\mathrm{e}^x\left(\mathrm{e}^{ct} + \mathrm{e}^{-ct}\right) \\[1.5ex]
+                  &amp;= \mathrm{e}^x\cosh(ct).
+      \end{align*}
+  \]</span></p></li>
+<li><p><strong>Case 2</strong> (<span class="math inline">\(-ct &lt; x &lt; ct\)</span>)</p>
+<p><span class="math display">\[
+      \begin{align*}
+          u(x, t) &amp;= \tfrac{1}{2}\left(\mathrm{e}^{-|x + ct|} + \mathrm{e}^{-|x - ct|}\right) \\[1.5ex]
+                  &amp;= \tfrac{1}{2}\left(\mathrm{e}^{-(x + ct)} + \mathrm{e}^{x - ct}\right) \\[1.5ex]
+                  &amp;= \tfrac{1}{2}\mathrm{e}^{-ct}\left(\mathrm{e}^{-x} + \mathrm{e}^{x}\right) \\[1.5ex]
+                  &amp;= \mathrm{e}^{-ct}\cosh(x).
+      \end{align*}
+  \]</span></p></li>
+<li><p><strong>Case 3</strong> (<span class="math inline">\(x \geqslant ct\)</span>)</p>
+<p><span class="math display">\[
+      \begin{align*}
+          u(x, t) &amp;= \tfrac{1}{2}\left(\mathrm{e}^{-|x + ct|} + \mathrm{e}^{-|x - ct|}\right) \\[1.5ex]
+                  &amp;= \tfrac{1}{2}\left(\mathrm{e}^{-(x + ct)} + \mathrm{e}^{-(x - ct)}\right) \\[1.5ex]
+                  &amp;= \tfrac{1}{2}\mathrm{e}^{-x}\left(\mathrm{e}^{-ct} + \mathrm{e}^{ct}\right) \\[1.5ex]
+                  &amp;= \mathrm{e}^{-x}\cosh(ct).
+      \end{align*}
+  \]</span></p></li>
+</ul>
+<p>Hence, we may also write <span class="math inline">\(u\)</span> as</p>
+<p><span class="math display">\[
+    u(x, t) =
+    \begin{cases}  
+        \mathrm{e}^x\cosh(ct)       &amp; \phantom{-ct &lt; \,} x \leqslant -ct \\[1.5ex]
+        \mathrm{e}^{-ct}\cosh(x)    &amp; -ct &lt; x &lt; ct \\[1.5ex]
+        \mathrm{e}^{-x}\cosh(ct)    &amp; \phantom{-ct &lt; \,} x \geqslant ct.
+    \end{cases}
+\]</span></p></li>
+</ol>
+<div id="fig-q25_1c" class="figure quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-q25_1c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/q25_1c.png" class="img-fluid figure-img" width="520">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-q25_1c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.1: The initial condition <span class="math inline">\(u(x, 0) = f(x)\)</span> is shown in red. As time evolves the single peak of height 1 separates into two translating peaks, one moving to the right and one moving to the left. The corners follow the path <span class="math inline">\(\mathrm{e}^{-|x|}\cosh x\)</span>, which tends to <span class="math inline">\(\tfrac{1}{2}\)</span> as <span class="math inline">\(x\to\pm\infty\)</span>, <em>i.e.</em>, two peaks of height <span class="math inline">\(\tfrac{1}{2}\)</span>. The velocity of the corners is <span class="math inline">\(\pm c\)</span>. Drawn with <span class="math inline">\(c = 1\)</span>.
+</figcaption>
+</figure>
+</div>
+<p><strong>7.1.2</strong> We have that</p>
+<p><span class="math display">\[
+    u(x, t) = \frac{f(x + ct) + f(x - ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,\mathrm{d}s.
+\]</span></p>
+<p>Differentiating with respect to <span class="math inline">\(t\)</span></p>
+<p><span class="math display">\[
+    \begin{align*}
+        u_t(x, t) &amp;= \frac{cf'(x + ct) - cf'(x - ct)}{2}
+            + \frac{1}{2c}\left\{\left[\frac{\partial}{\partial t}(x + ct)\right]g(x + ct)
+            - \left[\frac{\partial}{\partial t}(x - ct)\right]g(x - ct) \right\} \\[1.5ex]
+                &amp;= c\frac{f'(x + ct) - f'(x - ct)}{2} + \frac{g(x + ct) + g(x - ct)}{2},
+    \end{align*}
+\]</span></p>
+<p>by Leibniz’s rule. It immediately follows from these two results that <span class="math inline">\(u(x, 0) = f(x)\)</span> and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>, so the solution satisfies the initial conditions. Differentiating again</p>
+<p><span class="math display">\[
+    u_{tt} = c^2\frac{f''(x + ct) + f''(x - ct)}{2} +   c\frac{g'(x + ct) - g'(x - ct)}{2}.
+\]</span></p>
+<p>Differentiating <span class="math inline">\(u\)</span> with respect to <span class="math inline">\(x\)</span></p>
+<p><span class="math display">\[
+    \begin{align*}
+        u_x(x, t) &amp;= \frac{f'(x + ct) + f'(x - ct)}{2}
+            + \frac{1}{2c}\left\{\left[\frac{\partial}{\partial x}(x + ct)\right]g(x + ct)
+            - \left[\frac{\partial}{\partial x}(x - ct)\right]g(x - ct) \right\} \\[1.5ex]
+                &amp;= \frac{f'(x + ct) + f'(x - ct)}{2} + \frac{g(x + ct) - g(x - ct)}{2c},
+    \end{align*}
+\]</span></p>
+<p>applying Leibniz’s rule. Differentiating with respect to <span class="math inline">\(x\)</span> again</p>
+<p><span class="math display">\[
+    u_{xx} = \frac{f''(x + ct) + f''(x - ct)}{2} + \frac{g'(x + ct) - g'(x - ct)}{2c} = \frac{u_{tt}}{c^2},
+\]</span></p>
+<p>hence <span class="math inline">\(u\)</span> satisfies <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span>. We have that <span class="math inline">\(f''\)</span> and <span class="math inline">\(g'\)</span> exist as, by assumption, <span class="math inline">\(f\in C^2\)</span> and <span class="math inline">\(g\in C^1\)</span>.</p>
+<p><strong>7.1.3</strong> D’Alembert’s formula gives</p>
+<p><span class="math display">\[
+   u(x, t) = \frac{f(x + ct) + f(x - ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,\mathrm{d}s.
+\]</span></p>
+<ul>
+<li><p><strong>Case 1</strong>: (<span class="math inline">\(x - ct \geqslant 2\)</span>) If <span class="math inline">\(x - ct \geqslant 2\)</span> then automatically <span class="math inline">\(x + ct \geqslant 2\)</span> as <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(t \geqslant 0\)</span>. It follows that <span class="math inline">\(f(x + ct) = f(x - ct) = 0\)</span> as <span class="math inline">\(f(z) = 0\)</span> for all <span class="math inline">\(z \geqslant 2\)</span>. Over the range of integration</p>
+<p><span class="math display">\[
+      \int_{x - ct}^{x + ct} g(s)\,\mathrm{d}s
+  \]</span></p>
+<p><span class="math inline">\(g(s)\)</span> is identically zero (the lower limit is always greater than or equal to 2). So we have that for <span class="math inline">\(x - ct \geqslant 2\)</span>, <span class="math inline">\(u(x, t) = 0\)</span>.</p></li>
+<li><p><strong>Case 2</strong>: (<span class="math inline">\(x + ct \leqslant 1\)</span>) If <span class="math inline">\(x + ct \leqslant 1\)</span> it follows that <span class="math inline">\(x - ct \leqslant 1\)</span> (as <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(t \geqslant 0\)</span> as in <strong>Case 1</strong>).<br>
+It follows that <span class="math inline">\(f(x + ct) = f(x - ct) = 0\)</span> as <span class="math inline">\(f(z) = 0\)</span> for all <span class="math inline">\(z \leqslant 1\)</span>. Over the range of integration</p>
+<p><span class="math display">\[
+      \int_{x - ct}^{x + ct} g(s)\,\mathrm{d}s
+  \]</span></p>
+<p><span class="math inline">\(g(s)\)</span> is identically zero (the upper limit is always less than or equal to 1). So we have that for <span class="math inline">\(x + ct \leqslant 1\)</span>, <span class="math inline">\(u(x, t) = 0\)</span>.</p></li>
+</ul>
+<p>Thus, for any <span class="math inline">\(t_0 &gt; 0\)</span> it is guaranteed that <span class="math inline">\(u(x_0, t_0) = 0\)</span> if either <span class="math inline">\(x_0 + ct_0 \leqslant 1\)</span> or <span class="math inline">\(x_0 - ct_0 \geqslant 2\)</span>. Conversely, if <span class="math inline">\(x_0 + ct_0 &gt; 1\)</span> and <span class="math inline">\(x_0 - ct_0 &lt; 2\)</span>, the interval <span class="math inline">\((x_0 - ct_0,\,x_0 + ct_0)\)</span> meets <span class="math inline">\((1, 2)\)</span>, and <span class="math inline">\(f = 0\)</span> with a bump function <span class="math inline">\(g\geqslant0\)</span> supported where they meet gives <span class="math inline">\(u(x_0, t_0) &gt; 0\)</span>. So these are exactly the points where <span class="math inline">\(u(x_0, t_0) = 0\)</span> is guaranteed.</p>
+<div id="fig-q25_3" class="figure quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-q25_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><img src="images/q25_3.png" class="img-fluid figure-img" width="559"></p>
+<ol type="a">
+<li>The range of influence (blue) is the region the initial data on <span class="math inline">\(x\in(1, 2)\)</span> (solid black) can reach, along the characteristics <span class="math inline">\(x \pm ct = \lambda\)</span>. Its edges (red) are <span class="math inline">\(x + ct = 1\)</span> and <span class="math inline">\(x - ct = 2\)</span>. Outside this region the solution <span class="math inline">\(u(x, t)\)</span> is necessarily <span class="math inline">\(0\)</span>.</li>
+<li>An example of a weak solution, for <span class="math inline">\(f(x) = -2(x-1)(x-2)\)</span> and <span class="math inline">\(g(x) = \tfrac{3}{4}\)</span> on <span class="math inline">\(x\in(1, 2)\)</span>, with <span class="math inline">\(f(x) = g(x) = 0\)</span> otherwise. The solution is zero outside the range of influence. Drawn with <span class="math inline">\(c = 1\)</span>.</li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-q25_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.2
+</figcaption>
+</figure>
+</div>
+<p><strong>7.1.4</strong> If <span class="math inline">\(g(x) = 0\)</span> then</p>
+<p><span class="math display">\[
+    u(x, t) = \frac{f(x + ct) + f(x - ct)}{2}.
+\]</span></p>
+<p>If <span class="math inline">\(f\)</span> is an even function then</p>
+<p><span class="math display">\[
+    \begin{align*}
+        u(-x, t) &amp;= \frac{f(-x + ct) + f(-x - ct)}{2} \\[1.5ex]
+            &amp;= \frac{f(-[-x + ct]) + f(-[-x - ct])}{2} \qquad (f\text{ an even function}) \\[1.5ex]
+            &amp;= \frac{f(x - ct) + f(x + ct)}{2} \\[1.5ex]
+            &amp;= u(x, t).
+    \end{align*}
+\]</span></p>
+<p>Hence, <span class="math inline">\(u(x, t)\)</span> is even in <span class="math inline">\(x\)</span> for all <span class="math inline">\(t &gt; 0\)</span>.</p>
+<p>If <span class="math inline">\(f\)</span> is an odd function then</p>
+<p><span class="math display">\[
+    \begin{align*}
+        u(-x, t) &amp;= \frac{f(-x + ct) + f(-x - ct)}{2} \\[1.5ex]
+            &amp;= \frac{-f(x - ct) - f(x + ct)}{2} \qquad (f\text{ an odd function}) \\[1.5ex]
+            &amp;= -\frac{f(x - ct) + f(x + ct)}{2} \\[1.5ex]
+            &amp;= -u(x, t).
+    \end{align*}
+\]</span></p>
+<p>Hence, <span class="math inline">\(u(x, t)\)</span> is odd in <span class="math inline">\(x\)</span> for all <span class="math inline">\(t &gt; 0\)</span>.</p>
+<p><strong>7.1.5</strong> If <span class="math inline">\(f_\mathrm{odd}\)</span> is the odd extension of <span class="math inline">\(f\)</span> over <span class="math inline">\(\mathbb{R}\)</span> then</p>
+<p><span class="math display">\[
+    u(x, t) = \frac{f_\mathrm{odd}(x + ct) + f_\mathrm{odd}(x - ct)}{2},
+\]</span></p>
+<p>satisfies <span class="math inline">\(u(x, 0) = f_\mathrm{odd}(x) = f(x)\)</span> on <span class="math inline">\(x &gt; 0\)</span> (and <span class="math inline">\(u(0, 0)=0\)</span>), the initial condition. Differentiating, <span class="math inline">\(u_t(x, t) = \tfrac{c}{2}[f_\mathrm{odd}'(x + ct) - f_\mathrm{odd}'(x - ct)]\)</span>, so <span class="math inline">\(u_t(x, 0) = 0\)</span>, the second initial condition. We also have that <span class="math inline">\(u(0, t) = (f_\mathrm{odd}(ct)
++f_\mathrm{odd}(-ct))/2 = 0\)</span> so the boundary condition at <span class="math inline">\(x = 0\)</span> is satisfied for all <span class="math inline">\(t &gt; 0\)</span>. As <span class="math inline">\(u\)</span> is of the form of d’Alembert’s formula, <span class="math inline">\(u\)</span> also satisfies <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> by the same argument as in <a href="#ex-7-1-2">Exercise 7.1.2</a>, since <span class="math inline">\(f_\mathrm{odd}\)</span> is <span class="math inline">\(C^2\)</span> when <span class="math inline">\(f(0) = f''(0) = 0\)</span>, as the question assumes.</p>
+<p>Physically we require the odd extension because the boundary condition at <span class="math inline">\(x = 0\)</span> is enforced by having a cancelling wave travelling from left to right superposing the right-to-left part of the solution in <span class="math inline">\(x &gt; 0\)</span>. The superposition is then zero. The boundary condition at <span class="math inline">\(x=0\)</span> only works if <span class="math inline">\(f_\mathrm{odd}(ct)+f_\mathrm{odd}(-ct)=0\)</span> for all <span class="math inline">\(t &gt; 0\)</span>.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="sec-26" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-26"><span class="header-section-number">7.2</span> Energy Conservation for the Wave Equation</h2>
+<section id="the-energy-of-a-vibrating-string" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="the-energy-of-a-vibrating-string"><span class="header-section-number">7.2.1</span> The Energy of a Vibrating String</h3>
+<p>In <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> we proved that the harmonic oscillator <span class="math inline">\(\ddot x + \omega^2x = 0\)</span> conserves the energy <span class="math inline">\(E = \frac12\dot x^2 + \frac12\omega^2x^2\)</span>. The wave equation has a directly analogous identity, and almost every step below repeats that calculation in a single variable.</p>
+<p><span id="idx-195"></span> <!-- index: Energy; physical --></p>
+<p>For a string of length <span class="math inline">\(L\)</span> vibrating transversally, the kinetic energy per unit length is <span class="math inline">\(\frac12\rho u_t^2\)</span> (where <span class="math inline">\(\rho\)</span> is the mass density), and the potential (elastic) energy per unit length is <span class="math inline">\(\frac12\rho c^2u_x^2\)</span>, the tension being <span class="math inline">\(\rho c^2\)</span> by the derivation of <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>. The total energy is therefore <span class="math inline">\(\frac{\rho}{2}\int_0^L(u_t^2+c^2u_x^2)\,\mathrm{d}x\)</span>. Dividing by the constant <span class="math inline">\(\rho\)</span>, which cannot affect whether the energy is conserved, leaves the (mass-normalised) <strong>energy</strong></p>
+<p><span id="eq-26_1"><span class="math display">\[
+    E(t) = \frac{1}{2} \int_0^L \left(u_t(x, t)^2 + c^2\,u_x(x, t)^2\right)\,\mathrm{d}x.
+\tag{7.9}\]</span></span></p>
+<p>This is the exact PDE analogue of <span class="math inline">\(\frac12\dot x^2 + \frac12\omega^2x^2\)</span> from <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>. The first term is kinetic, the second elastic potential. The role of the spatial integral <span class="math inline">\(\int_0^L\)</span> is to sum the energy over the length of the string.</p>
+<hr>
+</section>
+<section id="energy-conservation" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="energy-conservation"><span class="header-section-number">7.2.2</span> Energy Conservation</h3>
+<hr>
+<p><span id="idx-196"></span> <!-- index: Energy conservation --></p>
+<div id="thm-26_1" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.2 (Energy conservation)</strong></span> Let <span class="math inline">\(Q_T = (0, L)\times(0, T)\)</span> and let <span class="math inline">\(u\in C^2(\overline{Q_T})\)</span> solve <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> on <span class="math inline">\(Q_T\)</span>, with either homogeneous Dirichlet BCs <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> or homogeneous Neumann BCs <span class="math inline">\(u_x(0, t) = u_x(L, t) = 0\)</span>. Then <span class="math inline">\(E(t)\)</span>, defined by <a href="#eq-26_1" class="quarto-xref"><span>7.9</span></a>, is constant</p>
+<p><span id="eq-26_2"><span class="math display">\[
+    \dot E(t) = 0 \qquad \text{for all } t\in[0,T].
+\tag{7.10}\]</span></span></p>
+</div>
+<hr>
+<p><strong>Proof</strong>. Differentiating <a href="#eq-26_1" class="quarto-xref"><span>7.9</span></a> with respect to <span class="math inline">\(t\)</span> gives</p>
+<p><span class="math display">\[
+    \dot E = \int_0^L \left(u_t\,u_{tt} + c^2\,u_x\,u_{xt}\right)\,\mathrm{d}x.
+\]</span></p>
+<p>Now integrate the second term by parts, the same move that produced the energy identity for the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a></p>
+<p><span class="math display">\[
+    c^2\int_0^L u_x\,u_{xt}\,\mathrm{d}x = c^2\bigl[u_x u_t\bigr]_0^L - c^2\int_0^L u_{xx}\,u_t\,\mathrm{d}x.
+\]</span></p>
+<p>Substituting back</p>
+<p><span class="math display">\[
+    \dot E = \int_0^L u_t\left(u_{tt}-c^2u_{xx}\right)\,\mathrm{d}x + c^2\bigl[u_xu_t\bigr]_0^L.
+\]</span></p>
+<p>The integral vanishes because <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span> (the wave equation). The boundary term simplifies</p>
+<p><span class="math display">\[
+    c^2\bigl[u_xu_t\bigr]_0^L = c^2\bigl(u_x(L,t)u_t(L,t)-u_x(0,t)u_t(0,t)\bigr).
+\]</span></p>
+<ul>
+<li><strong>Dirichlet BCs</strong>: <span class="math inline">\(u(0,t) = u(L,t) = 0\)</span> holds for <em>every</em> <span class="math inline">\(t\)</span>, so that identity may be differentiated in <span class="math inline">\(t\)</span>, giving <span class="math inline">\(u_t(0,t) = u_t(L,t) = 0\)</span> and a boundary term of zero.</li>
+<li><strong>Neumann BCs</strong>: <span class="math inline">\(u_x(0,t) = u_x(L,t) = 0\)</span>, so the boundary term is zero.</li>
+</ul>
+<p>In both cases, <span class="math inline">\(\dot E=0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<hr>
+<blockquote class="blockquote">
+<p><strong>Remark 7.2.1 (The multiplier method again).</strong> The calculation above (multiply the PDE by <span class="math inline">\(u_t\)</span>, integrate over the spatial domain, then integrate by parts) is exactly the multiplier method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> (<a href="Chapter2.html#sec-7_5" class="quarto-xref"><span>Section 2.3.5</span></a>), applied to a PDE instead of an ODE. The multiplier is <span class="math inline">\(u_t\)</span> (the ‘rate’ variable), just as it was <span class="math inline">\(\dot x\)</span> in <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>. The boundary term <span class="math inline">\(c^2[u_xu_t]_0^L\)</span> represents the rate at which energy flows in through the endpoints. Dirichlet and Neumann conditions each make this flux vanish, ensuring the string is energetically isolated, <em>i.e.</em>, no energy enters or leaves.</p>
+</blockquote>
+<hr>
+</section>
+<section id="uniqueness-and-continuous-dependence-via-energy" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="uniqueness-and-continuous-dependence-via-energy"><span class="header-section-number">7.2.3</span> Uniqueness and Continuous Dependence via Energy</h3>
+<hr>
+<div id="thm-26_2" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 7.3 (Uniqueness)</strong></span> The IBVP <span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> on <span class="math inline">\((0, L)\times(0, T)\)</span> with Dirichlet BCs and initial conditions <span class="math inline">\(u(x, 0) = f(x)\)</span>, <span class="math inline">\(u_t(x, 0) = g(x)\)</span> has at most one <span class="math inline">\(C^2\)</span> solution.</p>
+</div>
+<hr>
+<p><strong>Proof</strong>. Suppose <span class="math inline">\(u_1, u_2\)</span> both solve the IBVP. Let <span class="math inline">\(w = u_1 - u_2\)</span>. By linearity, <span class="math inline">\(w\)</span> solves the same PDE with zero initial and boundary data, such that <span class="math inline">\(w(x, 0) = 0\)</span>, <span class="math inline">\(w_t(x, 0) = 0\)</span>, <span class="math inline">\(w(0, t) = w(L, t) = 0\)</span>.</p>
+<p>The energy of <span class="math inline">\(w\)</span> is <span class="math inline">\(\displaystyle E_w(t)=\frac12\int_0^L(w_t^2+c^2w_x^2)\,\mathrm{d}x\)</span>. At <span class="math inline">\(t=0\)</span></p>
+<p><span class="math display">\[
+    E_w(0) = \frac{1}{2}\int_0^L \left(w_t(x,0)^2+c^2w_x(x,0)^2\right)\,\mathrm{d}x = 0,
+\]</span></p>
+<p>since <span class="math inline">\(w_t(x, 0) = 0\)</span> and <span class="math inline">\(w(x, 0) = 0\)</span> (so <span class="math inline">\(w_x(x, 0) = 0\)</span> too).</p>
+<p>By energy conservation, <span class="math inline">\(E_w(t) = E_w(0) = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>. Since <span class="math inline">\(E_w(t)\)</span> is a sum of non-negative terms, each must vanish separately,</p>
+<p><span class="math display">\[
+    \frac{1}{2}\int_0^L w_t^2\,\mathrm{d}x = 0 \quad \text{and} \quad \frac{c^2}{2}\int_0^L w_x^2\,\mathrm{d}x = 0,
+\]</span></p>
+<p>and hence <span class="math inline">\(w_t = 0\)</span> and <span class="math inline">\(w_x = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>: both integrands are continuous and non-negative, and a continuous non-negative function with zero integral vanishes identically. This means <span class="math inline">\(w\)</span> is constant in both <span class="math inline">\(x\)</span> and <span class="math inline">\(t\)</span>, and since <span class="math inline">\(w(0, t) = 0\)</span>, <span class="math inline">\(w\equiv0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<hr>
+<p>We have now used this argument for the oscillator (<a href="Chapter2.html#prp-7_2" class="quarto-xref">Proposition&nbsp;<span>2.2</span></a>, and <a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a> with damping), for the heat equation (<a href="Chapter6.html#thm-23_3" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>), and here. The energy is zero initially and cannot increase (it is conserved here and for the undamped oscillator, and dissipated in the other two cases), and it is never negative, so it stays zero and <span class="math inline">\(w \equiv 0\)</span>. The argument has the same form each time, for an ODE and for a PDE alike, so it is worth remembering.</p>
+<hr>
+<p><strong>Continuous dependence</strong>. If <span class="math inline">\(u\)</span> solves the wave IBVP with initial data <span class="math inline">\((f, g)\)</span> and <span class="math inline">\(\tilde u\)</span> solves it with data <span class="math inline">\((\tilde f, \tilde g)\)</span>, then <span class="math inline">\(w = u - \tilde u\)</span> solves the IBVP with data <span class="math inline">\((f-\tilde f, g-\tilde g)\)</span>. Energy conservation gives</p>
+<p><span class="math display">\[
+    E_w(t) = E_w(0) = \frac{1}{2}\int_0^L\bigl[(g-\tilde g)^2+c^2(f'-\tilde f')^2\bigr]\,\mathrm{d}x \quad\text{for all }t\geqslant0.
+\]</span></p>
+<p>So the energy of the difference is bounded uniformly in time by the initial energy of the difference. Compare this with the exponentially decaying bound <a href="Chapter6.html#eq-23_3" class="quarto-xref"><span>6.15</span></a> for the heat equation: here there is no decay at all. The wave equation is conservative rather than dissipative, so an error in the data neither grows nor dies away.</p>
+<p>The wave IBVP is therefore well-posed in the sense of Hadamard (<a href="Chapter2.html#def-well_posedness" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>), for data smooth enough, and compatible enough with the boundary conditions, for the Fourier series of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> to be a classical solution: existence from that series, uniqueness from <a href="#thm-26_2" class="quarto-xref">Theorem&nbsp;<span>7.3</span></a>, continuous dependence from the bound above. The heat IBVP reached the same point in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>, with decay where this has conservation.</p>
+<hr>
+</section>
+<section id="conservation-versus-dissipation-heat-and-wave-compared" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="conservation-versus-dissipation-heat-and-wave-compared"><span class="header-section-number">7.2.4</span> Conservation Versus Dissipation: Heat and Wave Compared</h3>
+<p>We can now compare the two equations precisely.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Property</th>
+<th>Heat <span class="math inline">\(u_t=\kappa u_{xx}\)</span></th>
+<th>Wave <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Energy <span class="math inline">\(E(t)\)</span></td>
+<td><span class="math inline">\(\|u(\cdot,t)\|_{L^2}^2\)</span> (mathematical)</td>
+<td><span class="math inline">\(\frac12\int(u_t^2+c^2u_x^2)\,\mathrm{d}x\)</span> (physical)</td>
+</tr>
+<tr class="even">
+<td>Energy evolution</td>
+<td><span class="math inline">\(\dot E = -2\kappa\|u_x\|_{L^2}^2 \leqslant 0\)</span></td>
+<td><span class="math inline">\(\dot E = 0\)</span></td>
+</tr>
+<tr class="odd">
+<td>System type</td>
+<td>Dissipative</td>
+<td>Conservative</td>
+</tr>
+<tr class="even">
+<td>Singularities</td>
+<td>Instantly smoothed</td>
+<td>Propagated indefinitely</td>
+</tr>
+<tr class="odd">
+<td>Speed of information</td>
+<td>Infinite</td>
+<td>Finite (<span class="math inline">\(=c\)</span>)</td>
+</tr>
+<tr class="even">
+<td>ODE analogue</td>
+<td>Damped oscillator (<a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>)</td>
+<td>Undamped oscillator (<a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>)</td>
+</tr>
+</tbody>
+</table>
+<p>The heat equation is the PDE analogue of the <strong>damped</strong> oscillator (<a href="Chapter2.html#sec-7_4" class="quarto-xref"><span>Section 2.3.4</span></a>): energy decreases monotonically. The wave equation is the PDE analogue of the <strong>undamped</strong> harmonic oscillator (<a href="Chapter2.html#sec-7_1" class="quarto-xref"><span>Section 2.3.1</span></a>): energy is exactly conserved. Both halves were anticipated in <a href="Chapter2.html#sec-7_5" class="quarto-xref"><span>Section 2.3.5</span></a>, where the wave equation’s multiplier <span class="math inline">\(u_t\)</span> and the heat equation’s <span class="math inline">\(u\)</span> are named side by side.</p>
+<hr>
+<!-- There's quite a lot of bollocks in this version
+
+## The Energy Density and Characteristics
+
+The proof of energy conservation revealed the boundary flux term $c^2[u_xu_t]_0^L$. The quantity $c^2u_xu_t$ is the **energy flux**, the rate at which 
+energy crosses a point $x$. It can be decomposed using the characteristic variables
+
+$$
+    \frac{1}{2}(u_t^2+c^2u_x^2) 
+    = \frac{1}{2}(u_t+cu_x)^2\cdot\frac{1}{2}+\frac{1}{2}(u_t-cu_x)^2\cdot\frac{1}{2} + \frac{1}{2}\cdot2cu_xu_t - \frac12c^2u_x^2-\frac12u_t^2
+    +\ldots
+$$
+
+More cleanly, $u_t+cu_x = 2cF'(x+ct)$ and $u_t-cu_x = -2cG'(x-ct)$ (from -@eq-25_5), so the energy density splits into two contributions travelling in 
+opposite directions. This decomposition is the continuum analogue of resolving a vibrating system into its normal modes.
+
+-->
+<p><span id="idx-197"></span> <!-- index: Energy flux --></p>
+<p><span id="idx-198"></span> <!-- index: Energy density --></p>
+</section>
+<section id="the-energy-density-and-characteristics" class="level3" data-number="7.2.5">
+<h3 data-number="7.2.5" class="anchored" data-anchor-id="the-energy-density-and-characteristics"><span class="header-section-number">7.2.5</span> The Energy Density and Characteristics</h3>
+<p>The proof of energy conservation revealed the boundary flux term <span class="math inline">\(\displaystyle c^2\bigl[u_x\,u_t\bigr]_0^L\)</span>. The quantity</p>
+<p><span class="math display">\[
+    q = -c^2u_x\,u_t
+\]</span></p>
+<p>is the <strong>energy flux</strong>, measuring the rate at which energy passes through a point. The corresponding <strong>energy density</strong> is</p>
+<p><span class="math display">\[
+    e = \frac12\left(u_t^2 + c^2u_x^2\right).
+\]</span></p>
+<p>These are not two unrelated definitions. When we differentiate <span class="math inline">\(e\)</span> in <span class="math inline">\(t\)</span> and <span class="math inline">\(q\)</span> in <span class="math inline">\(x\)</span>, the terms in <span class="math inline">\(u_xu_{xt}\)</span> cancel, and the wave equation removes the rest, which gives the local conservation law</p>
+<p><span id="eq-26_3"><span class="math display">\[
+    e_t + q_x = 0,
+\tag{7.11}\]</span></span></p>
+<p>which is why <span class="math inline">\(q\)</span> is called the flux: energy leaves a small interval only by crossing its ends. It is the continuity equation of fluid mechanics and of electromagnetism, written in one dimension. Integrating <a href="#eq-26_3" class="quarto-xref"><span>7.11</span></a> over <span class="math inline">\((0, L)\)</span> gives <span class="math inline">\(\dot E = -\bigl[q\bigr]_0^L = c^2\bigl[u_x u_t\bigr]_0^L\)</span>, the boundary term from the proof of <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>; this is why <span class="math inline">\(q\)</span> is defined with a minus sign.</p>
+<p>Using the identity</p>
+<p><span class="math display">\[
+    (u_t+cu_x)^2+(u_t-cu_x)^2 = 2(u_t^2+c^2u_x^2),
+\]</span></p>
+<p>we may write</p>
+<p><span class="math display">\[
+    e = \frac14\Bigl[(u_t+cu_x)^2+(u_t-cu_x)^2\Bigr].
+\]</span></p>
+<p>Now recall from <a href="#sec-25" class="quarto-xref"><span>Section 7.1</span></a> that the general solution of the wave equation is</p>
+<p><span class="math display">\[
+    u(x, t) = F(x + ct) + G(x - ct),
+\]</span></p>
+<p>so that</p>
+<p><span class="math display">\[
+    u_t + cu_x = 2cF'(x+ct), \qquad u_t - cu_x = -2cG'(x - ct).
+\]</span></p>
+<p>Substituting into the expression for <span class="math inline">\(e\)</span> gives</p>
+<p><span class="math display">\[
+    e = c^2 \Bigl(F'(x + ct)^2 + G'(x - ct)^2\Bigr).
+\]</span></p>
+<p>Thus the total energy density splits into two non-negative contributions, one associated with the left-travelling wave <span class="math inline">\(F(x + ct)\)</span>, and one associated with the right-travelling wave <span class="math inline">\(G(x-ct)\)</span>. Each contribution propagates along its characteristic without changing shape.</p>
+<div id="fig-26_1" class="figure quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-26_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><img src="images/fig26_energy_split.png" class="img-fluid figure-img" width="620"></p>
+<ol type="a">
+<li>The energy density <span class="math inline">\(e = c^2\bigl(F'(x+ct)^2 + G'(x-ct)^2\bigr)\)</span> at <span class="math inline">\(t = 0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>, for <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(F'(z) = \mathrm{e}^{-z^2}\)</span> and <span class="math inline">\(G'(z) = \tfrac34\mathrm{e}^{-1.6z^2}\)</span>. The single hump at <span class="math inline">\(t = 0\)</span> separates into two, one travelling left and one right at speed <span class="math inline">\(c\)</span>, each keeping its shape. (b) The same density at <span class="math inline">\(t = 0.8\)</span>, while the two still overlap, with each contribution drawn separately: <span class="math inline">\(e\)</span> is their sum. The total <span class="math inline">\(\int e\,\mathrm{d}x = 1.8107\)</span> is the same at every time.</li>
+</ol>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-26_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7.3
+</figcaption>
+</figure>
+</div>
+<p>This gives another reading of d’Alembert’s formula: the energy travels along the characteristics exactly as the solution does. The total stays constant because energy is carried through the domain rather than created or destroyed.</p>
+<hr>
+</section>
+<section id="summary-of-section-1" class="level3" data-number="7.2.6">
+<h3 data-number="7.2.6" class="anchored" data-anchor-id="summary-of-section-1"><span class="header-section-number">7.2.6</span> Summary of Section</h3>
+<ul>
+<li><strong>Energy</strong> <span class="math inline">\(E(t)=\frac12\int_0^L(u_t^2+c^2u_x^2)\,\mathrm{d}x\)</span> (kinetic + elastic potential).</li>
+<li><strong>Energy conservation</strong> (proved): multiply by <span class="math inline">\(u_t\)</span>, integrate, integrate by parts; the boundary term vanishes for Dirichlet or Neumann BCs. The multiplier method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> applied verbatim.</li>
+<li><strong>Uniqueness</strong> (proved): same template as <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> and <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>: zero initial energy + energy that is never negative and cannot increase <span class="math inline">\(\Rightarrow\)</span> zero energy always <span class="math inline">\(\Rightarrow\)</span> difference is zero (the energy is conserved here and dissipated for the heat equation).</li>
+<li><strong>Continuous dependence</strong>: energy of the difference is conserved at its initial value, so no growth, but also no decay (unlike the heat equation).</li>
+<li><strong>Dissipation vs.&nbsp;conservation</strong>: the heat equation is the PDE analogue of the damped oscillator; the wave equation is the PDE analogue of the undamped oscillator. Both were previewed in <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>.</li>
+</ul>
+<hr>
+</section>
+<section id="exercises-for-section-1" class="level3" data-number="7.2.7">
+<h3 data-number="7.2.7" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">7.2.7</span> Exercises for Section</h3>
+<p><strong>7.2.1</strong> Let <span class="math inline">\(n\)</span> be a positive integer and <span class="math inline">\(u(x,t) = \sin(n\pi x/L)\cos(n\pi ct/L)\)</span> (a standing wave, from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>). Compute <span class="math inline">\(E(t)\)</span> explicitly using <a href="#eq-26_1" class="quarto-xref"><span>7.9</span></a>, and verify that <span class="math inline">\(\dot E = 0\)</span> directly, <em>i.e.</em>, confirm the energy is constant without using <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>.</p>
+<p><strong>7.2.2</strong> A string on <span class="math inline">\([0, L]\)</span> has initial displacement <span class="math inline">\(\displaystyle f(x)=\sin\!\left(\frac{\pi x}{L}\right)\)</span> and initial velocity <span class="math inline">\(\displaystyle g(x)=\frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right)\)</span> (homogeneous Dirichlet BCs; note <span class="math inline">\(g\)</span> is taken as a sine so that <span class="math inline">\(g(0) = g(L) = 0\)</span>, compatible with the boundary conditions). Write down the solution (from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>) and compute <span class="math inline">\(E(0)\)</span>. Then verify <span class="math inline">\(E(t) = E(0)\)</span> at time <span class="math inline">\(t = L/(2c)\)</span>.</p>
+<p><strong>7.2.3</strong> For the wave equation on <span class="math inline">\((0, L)\)</span> with homogeneous Dirichlet BCs and initial data <span class="math inline">\((f, g)\)</span>, the <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> solution is <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span>. Show directly from this series that</p>
+<p><span class="math display">\[
+    E(t) = \frac{L}{4}\sum_{n=1}^\infty\omega_n^2\left(A_n^2 + B_n^2\right),
+\]</span></p>
+<p>independent of <span class="math inline">\(t\)</span>.</p>
+<p>(<strong>Hint</strong>: compute <span class="math inline">\(\int_0^L u_t^2\,\mathrm{d}x\)</span> and <span class="math inline">\(\int_0^L u_x^2\,\mathrm{d}x\)</span> separately from the Fourier series, using orthogonality of <span class="math inline">\(\{\sin(n\pi x/L)\}\)</span> and <span class="math inline">\(\{\cos(n\pi x/L)\}\)</span> on <span class="math inline">\([0, L]\)</span>; the time-dependent cross terms cancel between the kinetic and potential parts after using <span class="math inline">\(c^2(n\pi/L)^2 = \omega_n^2\)</span>.)</p>
+<p><strong>7.2.4</strong> (Damped wave equation.) Consider <span class="math inline">\(u_{tt} + \gamma u_t = c^2 u_{xx}\)</span> (<span class="math inline">\(\gamma&gt;0\)</span>) with homogeneous Dirichlet BCs. Show</p>
+<ol type="a">
+<li><p><span class="math inline">\(\dot E = -\gamma\int_0^L u_t^2\,\mathrm{d}x \leqslant 0\)</span> (use the multiplier method of <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>).</p></li>
+<li><p>Deduce <span class="math inline">\(E(t)\leqslant E(0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, with strict inequality for <span class="math inline">\(t &gt; 0\)</span> unless <span class="math inline">\(u_t \equiv 0\)</span>.</p></li>
+<li><p>State (without full proof) what you would expect about uniqueness for this damped wave equation.</p></li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled" title="Solutions">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solutions
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>7.2.1</strong> Using the definition of the energy with <span class="math inline">\(\displaystyle u(x, t) = \sin\!\left(\frac{n\pi x}{L}\right)\cos\!\left(\frac{n\pi ct}{L}\right)\)</span></p>
+<p><span class="math display">\[
+    \begin{align*}
+        E(t) &amp;= \frac{1}{2}\int_0^L \left(u_t^2 + c^2u_x^2\right)\,\mathrm{d}x \\[1.5ex]
+            &amp;= \frac{1}{2}\int_0^L \left\{\left(\frac{n\pi c}{L}\right)^2
+                \sin^2\!\left(\frac{n\pi x}{L}\right)\sin^2\!\left(\frac{n\pi ct}{L}\right)
+                + c^2\left(\frac{n\pi}{L}\right)^2
+                \cos^2\!\left(\frac{n\pi x}{L}\right)\cos^2\!\left(\frac{n\pi ct}{L}\right)\right\}\,\mathrm{d}x \\[1.5ex]
+            &amp;= \frac{n^2\pi^2c^2}{2L^2}\left\{\sin^2\!\left(\frac{n\pi ct}{L}\right)\int_0^L \sin^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x
+            + \cos^2\!\left(\frac{n\pi ct}{L}\right)\int_0^L \cos^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x\right\}\\[1.5ex]
+            &amp;= \frac{n^2\pi^2c^2}{2L^2}\left\{\sin^2\!\left(\frac{n\pi ct}{L}\right)\frac{L}{2}
+            + \cos^2\!\left(\frac{n\pi ct}{L}\right)\frac{L}{2}\right\}\\[1.5ex]
+            &amp;= \frac{n^2\pi^2c^2}{4L}.
+    \end{align*}
+\]</span></p>
+<p>Hence, <span class="math inline">\(E\)</span> is independent of time and so <span class="math inline">\(\dot{E} = 0\)</span>.</p>
+<p><strong>7.2.2</strong> The solution is</p>
+<p><span class="math display">\[
+    u(x, t) = \sin\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right) + \cos\!\left(\frac{\pi ct}{L}\right)\right].
+\]</span></p>
+<p>Hence <span class="math inline">\(\displaystyle u(x, 0) = \sin\!\left(\frac{\pi x}{L}\right) = f(x)\)</span> and <span class="math inline">\(\displaystyle u_t(x, 0) = \frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right) = g(x)\)</span>. Differentiating,</p>
+<p><span class="math display">\[
+    u_x(x, t) = \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right) + \cos\!\left(\frac{\pi ct}{L}\right)\right]
+    \quad\Rightarrow\quad
+    u_x(x, 0) = \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right)
+\]</span></p>
+<p>and so</p>
+<p><span class="math display">\[
+    \begin{align*}
+        E(0) &amp;= \frac{1}{2}\int_0^L \left(u_t(x, 0)^2 + c^2u_x(x, 0)^2\right)\,\mathrm{d}x \\[1.5ex]
+            &amp;=   \frac{1}{2}\int_0^L \left(\frac{\pi c}{L}\right)^2\left[
+                    \sin\!\left(\frac{\pi x}{L}\right)^2 + \cos\!\left(\frac{\pi x}{L}\right)^2\right]\,\mathrm{d}x \\[1.5ex]
+            &amp;= \frac{L}{2}\left(\frac{\pi c}{L}\right)^2 = \frac{\pi^2c^2}{2L}.
+    \end{align*}
+\]</span></p>
+<ul>
+<li><p><strong>Method 1</strong>: We have that</p>
+<p><span class="math display">\[
+      \begin{align*}
+          u_x(x, t) &amp;= \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right)
+              + \cos\!\left(\frac{\pi ct}{L}\right)\right], \\[1.5ex]
+          u_t(x, t) &amp;= \frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right)\left[\cos\!\left(\frac{\pi ct}{L}\right)
+              - \sin\!\left(\frac{\pi ct}{L}\right)\right].
+      \end{align*}
+  \]</span></p>
+<p>Therefore, at <span class="math inline">\(t = L/(2c)\)</span></p>
+<p><span class="math display">\[
+      u_x = \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right), \quad
+      u_t = -\frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right).
+  \]</span></p>
+<p>Hence</p>
+<p><span class="math display">\[
+      E\left(\frac{L}{2c}\right) = \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L \left[\sin^2\!\left(\frac{\pi x}{L}\right)
+          + \cos^2\!\left(\frac{\pi x}{L}\right)\right]\,\mathrm{d}x
+      = \frac{\pi^2 c^2}{2L}.
+  \]</span></p>
+<p>Hence <span class="math inline">\(E(0) = E(L/(2c))\)</span>.</p></li>
+<li><p><strong>Method 2</strong>: More generally</p>
+<p><span class="math display">\[
+      \begin{align*}
+          E(t) &amp;= \frac{1}{2}\int_0^L \left(u_t^2 + c^2u_x^2\right)\,\mathrm{d}x \\[1.5ex]
+              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
+              \cos^2\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right)
+              + \cos\!\left(\frac{\pi ct}{L}\right)\right]^2 \right. \\[1.5ex] &amp;\left.\hspace{100pt} +
+              \sin^2\!\left(\frac{\pi x}{L}\right)\left[\cos\!\left(\frac{\pi ct}{L}\right)
+              - \sin\!\left(\frac{\pi ct}{L}\right)\right]^2\right\}\,\mathrm{d}x \\[1.5ex]
+              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
+              \cos^2\!\left(\frac{\pi x}{L}\right)\left[1 + \sin\!\left(\frac{2\pi c t}{L}\right)\right] \right. \\[1.5ex] &amp;\left.\hspace{100pt} +
+              \sin^2\!\left(\frac{\pi x}{L}\right)\left[1 - \sin\!\left(\frac{2\pi c t}{L}\right)\right]\right\}\,\mathrm{d}x \\[1.5ex]
+              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
+                  1 + \left[\cos^2\!\left(\frac{\pi x}{L}\right)
+                  - \sin^2\!\left(\frac{\pi x}{L}\right)\right]\sin\!\left(\frac{2\pi c t}{L}\right)\right\}\,\mathrm{d}x \\[1.5ex]
+              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
+                  1 + \cos\!\left(\frac{2\pi x}{L}\right)\sin\!\left(\frac{2\pi c t}{L}\right)\right\}\,\mathrm{d}x \\[1.5ex]
+              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\left\{L
+                  + \sin\!\left(\frac{2\pi c t}{L}\right)\int_0^L\cos\!\left(\frac{2\pi x}{L}\right)\,\mathrm{d}x\right\} \\[1.5ex]    
+              &amp;= \frac{\pi^2 c^2}{2L}.
+      \end{align*}
+  \]</span></p>
+<p>Hence, <span class="math inline">\(E(t) = E(0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>.</p></li>
+</ul>
+<p><strong>7.2.3</strong> Given <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span> it follows that</p>
+<p><span class="math display">\[
+    \begin{align*}
+        u_t &amp;= \sum_{n=1}^\infty(-A_n\omega_n \sin\omega_n t + B_n\omega_n\cos\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right) \\[1.5ex]
+        u_x &amp;= \sum_{n=1}^\infty(A_n\cos\omega_n t + B_n\sin\omega_n t)\left(\frac{n\pi}{L}\right)\cos\!\left(\frac{n\pi x}{L}\right).
+    \end{align*}
+\]</span></p>
+<p>Now</p>
+<p><span class="math display">\[
+    \begin{align*}
+        \int_0^L u_t^2\,\mathrm{d}x
+            &amp;= \int_0^L \left\{\sum_{n=1}^\infty(-A_n\omega_n \sin\omega_n t
+                + B_n\omega_n\cos\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\right\}^2\mathrm{d}x \\[1.5ex]
+            &amp;= \sum_{n = 1}^\infty\omega_n^2(-A_n\sin\omega_n t  + B_n\cos\omega_n t)^2 \int_0^L \sin\!\left(\frac{n\pi x}{L}\right)^2\,\mathrm{d}x,
+    \end{align*}
+\]</span></p>
+<p>by the orthogonality of <span class="math inline">\(\{\sin(n\pi x/L)\}\)</span>, assuming summation and integration may be interchanged. Hence</p>
+<p><span class="math display">\[
+    \int_0^L u_t^2\,\mathrm{d}x = \frac{L}{2}\sum_{n = 1}^\infty\omega_n^2(-A_n\sin\omega_n t  + B_n\cos\omega_n t)^2.
+\]</span></p>
+<p>Similarly</p>
+<p><span class="math display">\[
+    \begin{align*}
+        \int_0^L u_x^2\,\mathrm{d}x
+            &amp;= \int_0^L \left\{\sum_{n=1}^\infty (A_n\cos\omega_n t
+            + B_n\sin\omega_n t)\left(\frac{n\pi}{L}\right)\cos\!\left(\frac{n\pi x}{L}\right)\right\}^2\mathrm{d}x \\[1.5ex]
+            &amp;= \sum_{n = 1}^\infty\left(\frac{n\pi}{L}\right)^2(A_n\cos\omega_n t
+            + B_n\sin\omega_n t)^2 \int_0^L \cos\!\left(\frac{n\pi x}{L}\right)^2\,\mathrm{d}x,
+    \end{align*}
+\]</span></p>
+<p>by the orthogonality of <span class="math inline">\(\{\cos(n\pi x/L)\}\)</span>, assuming summation and integration may be interchanged. Hence</p>
+<p><span class="math display">\[
+    \int_0^L u_x^2\,\mathrm{d}x = \frac{L}{2}\sum_{n = 1}^\infty \left(\frac{n\pi}{L}\right)^2(A_n\cos\omega_n t
+            + B_n\sin\omega_n t)^2.
+\]</span></p>
+<p>Combining these results and using <span class="math inline">\(n^2\pi^2 c^2/L^2 = \omega_n^2\)</span>, it follows that</p>
+<p><span class="math display">\[
+    \begin{align*}
+        E(t) &amp;= \frac{1}{2}\int_0^L\left(u_t^2 + c^2u_x^2\right)\,\mathrm{d}x \\[1.5ex]
+            &amp;= \frac{1}{2}\frac{L}{2}\sum_{n = 1}^\infty\omega_n^2\left\{(-A_n\sin\omega_n t  + B_n\cos\omega_n t)^2 +
+                (A_n\cos\omega_n t + B_n\sin\omega_n t)^2\right\} \\[1.5ex]
+            &amp;= \frac{L}{4}\sum_{n = 1}^\infty \omega_n^2\left(A_n^2 + B_n^2\right),
+    \end{align*}
+\]</span></p>
+<p>as the cross terms in the summation cancel. We observe that <span class="math inline">\(E(t)\)</span> is constant.</p>
+<p><strong>7.2.4</strong></p>
+<ol type="a">
+<li><p>The damped wave equation is</p>
+<p><span class="math display">\[
+    u_{tt} + \gamma u_t = c^2 u_{xx}.
+\]</span></p>
+<p>Multiplying through by <span class="math inline">\(u_t\)</span>, rearranging and integrating with respect to <span class="math inline">\(x\)</span> over <span class="math inline">\((0, L)\)</span></p>
+<p><span class="math display">\[
+    \int_0^L u_tu_{tt}\,\mathrm{d}x - \int_0^L c^2u_t u_{xx}\,\mathrm{d}x = -\gamma\int_0^L u_t^2\,\mathrm{d}x.
+\]</span></p>
+<p>Therefore, by parts on the second integral</p>
+<p><span class="math display">\[
+    \int_0^L u_tu_{tt}\,\mathrm{d}x - c^2\bigl[u_tu_x\bigr]_0^L + \int_0^L c^2u_{tx} u_x\,\mathrm{d}x = -\gamma\int_0^L u_t^2\,\mathrm{d}x.
+\]</span></p>
+<p>The boundary term <span class="math inline">\(\bigl[u_tu_x\bigr]_0^L\)</span> vanishes because <span class="math inline">\(u(0, t) = 0\)</span> and <span class="math inline">\(u(L, t) = 0\)</span>, meaning that <span class="math inline">\(u_t(0, t) = 0\)</span> and <span class="math inline">\(u_t(L, t) = 0\)</span>. Hence</p>
+<p><span class="math display">\[
+    \begin{align*}
+        &amp;   \int_0^L \left(u_tu_{tt} + c^2u_{tx} u_x\right)\,\mathrm{d}x = -\gamma\int_0^L u_t^2\,\mathrm{d}x \\[1.5ex]
+        \Rightarrow\quad&amp;
+        \frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}\int_0^L\left(u_t^2 + c^2 u_x^2\right)\,\mathrm{d}x = -\gamma\int_0^L u_t^2\,\mathrm{d}x \\[1.5ex]
+        \Rightarrow\quad&amp;
+        \dot{E}(t) = -\gamma\int_0^L u_t^2\,\mathrm{d}x.
+    \end{align*}
+\]</span></p></li>
+<li><p>As <span class="math inline">\(\gamma &gt; 0\)</span> it follows that <span class="math inline">\(-\gamma\int_0^L u_t^2\,\mathrm{d}x \leqslant 0\)</span> and hence <span class="math inline">\(E(t) \leqslant E(0)\)</span>.</p>
+<p>If <span class="math inline">\(u_t \equiv 0\)</span> then <span class="math inline">\(\dot{E} = 0\)</span> and hence <span class="math inline">\(E(t) = E(0)\)</span>.</p>
+<p>If <span class="math inline">\(u_t \not\equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span> then</p>
+<p><span class="math display">\[
+    E(t) - E(0) = -\gamma\int_0^t \int_0^L u_t(x, s)^2\,\mathrm{d}x\,\mathrm{d}s &lt; 0,
+\]</span></p>
+<p>so <span class="math inline">\(E(t) &lt; E(0)\)</span>.</p></li>
+<li><p>From (b) we anticipate that if <span class="math inline">\(u_1\)</span> and <span class="math inline">\(u_2\)</span> are solutions then <span class="math inline">\(w\)</span> defined by <span class="math inline">\(w = u_1 - u_2\)</span> will have zero energy and hence the solutions <span class="math inline">\(u_1\)</span> and <span class="math inline">\(u_2\)</span> are identical. That is, the solution to the damped wave equation is unique.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<hr>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-courant1962methods" class="csl-entry" role="listitem">
+Courant, Richard, and David Hilbert. 1962. <em>Methods of Mathematical Physics, Volume II: Partial Differential Equations</em>. Wiley-Interscience.
+</div>
+<div id="ref-evans2010pde" class="csl-entry" role="listitem">
+Evans, Lawrence C. 2010. <em>Partial Differential Equations</em>. 2nd ed. American Mathematical Society.
+</div>
+<div id="ref-olver2014pde" class="csl-entry" role="listitem">
+Olver, Peter J. 2014. <em>Introduction to Partial Differential Equations</em>. Undergraduate Texts in Mathematics. Springer.
+</div>
+<div id="ref-pinchover2005pde" class="csl-entry" role="listitem">
+Pinchover, Yehuda, and Jacob Rubinstein. 2005. <em>An Introduction to Partial Differential Equations</em>. Cambridge University Press.
+</div>
+<div id="ref-strauss2008pde" class="csl-entry" role="listitem">
+Strauss, Walter A. 2008. <em>Partial Differential Equations: An Introduction</em>. 2nd ed. Wiley.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./Chapter6.html" class="pagination-link" aria-label="The Heat Equation">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Heat Equation</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./Chapter8.html" class="pagination-link" aria-label="The Laplace Equation and Potential Theory">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Laplace Equation and Potential Theory</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

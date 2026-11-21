@@ -1,0 +1,200 @@
+/* Right-hand "On this page" TOC: keep every level (x.x.x) permanently visible.
+   Quarto ships the sub-levels inside <ul class="collapse"> and only un-collapses
+   the section you've scrolled into, so by default only x.x shows. Force them open. */
+#TOC ul.collapse,
+nav[role="doc-toc"] ul.collapse {
+  display: block !important;
+  height: auto !important;
+  visibility: visible !important;
+}
+
+/* Bold the x.x entries (top level); leave x.x.x (nested in ul.collapse) normal. */
+#TOC a { font-weight: 700; }
+#TOC ul.collapse a { font-weight: 400; }
+
+/* Colours for Quarto theorem-style blocks, matching the Jupyter Book look.
+   Targeted by id-prefix so they work regardless of Quarto's internal classes. */
+
+div[id^="exm-"],
+div[id^="def-"],
+div[id^="thm-"] {
+  border-radius: 0 6px 6px 0;
+  padding: 0.5rem 0.85rem;
+  margin: 1.25rem 0;
+}
+
+/* Example: white background, yellow left border (Mat-approved) */
+div[id^="exm-"] {
+  background-color: #ffffff;
+  border-left: 0.35rem solid rgb(255, 193, 7);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Definition: red (as in the original style.css) */
+div[id^="def-"] {
+  background-color: rgba(207, 0, 15, 0.08);
+  border-left: 0.35rem solid rgb(207, 0, 15);
+}
+
+/* Theorem: blue (as in the original style.css) */
+div[id^="thm-"] {
+  background-color: rgba(11, 108, 199, 0.08);
+  border-left: 0.35rem solid rgb(11, 108, 199);
+}
+
+/* Equation cross-references: render "Equation (1.2)" instead of "Equation 1.2".
+   Quarto puts the number in a <span> inside the <a href="#eq-..."> link, so the
+   parentheses are added around that span and, being inside the link, inherit its
+   colour (the "blue clickable thing"). Scoped to hrefs containing "#eq-" so ONLY
+   equation references are affected; figures, examples, theorems, definitions and
+   sections are left untouched, as are the numbers on displayed equations.
+   "Contains", not "starts with": a reference into another chapter has the href
+   "Chapter3.html#eq-9_7", which href^="#eq-" missed, so it rendered as a bare 3.7. */
+a.quarto-xref[href*="#eq-"] span::before { content: "("; }
+a.quarto-xref[href*="#eq-"] span::after  { content: ")"; }
+
+/* ---------------------------------------------------------------------------------------------
+   Homework pages (hmwk1.qmd, hmwk1sol.qmd, and later sheets).  Added 2026-10-17.
+   Everything below is scoped to classes that only the homework files use, so the lecture notes
+   are not affected:
+     .hw-intro          the opening paragraph (a fenced div)
+     .hw-ch1, .hw-ch2, ...  .hw-chN on each "## Question" heading, N the chapter the question is on.
+                        With section-divs Quarto puts the class on the question's <section>, which
+                        holds the question and, on the solutions page, its "### Solution" section.
+                        The rules below match any of them through section[class*="hw-ch"].
+   Colours follow the lecture notes: theorem blue for odd chapters, a teal for even chapters (so
+   each two-chapter sheet has one of each), and the amber of the example boxes for solutions.  No
+   pink, and no red tints (they read as pink).  Generalised from .hw-ch1/.hw-ch2 on 2026-10-18.
+   --------------------------------------------------------------------------------------------- */
+
+.hw-intro {
+  background: linear-gradient(135deg, rgba(11, 108, 199, 0.10), rgba(0, 137, 123, 0.10));
+  border-left: 0.35rem solid rgb(11, 108, 199);
+  border-radius: 0 10px 10px 0;
+  padding: 0.85rem 1.1rem;
+  margin: 1rem 0 2rem;
+}
+.hw-intro p:last-child { margin-bottom: 0; }
+
+/* Each question is a card with a coloured band along the top. */
+section[class*="hw-ch"] {
+  --hw-accent: rgb(11, 108, 199);
+  --hw-tint: rgba(11, 108, 199, 0.10);
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 0.45rem solid var(--hw-accent);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+  padding: 0.5rem 1.4rem 1.1rem;
+  margin: 2.2rem 0;
+}
+section.hw-ch2,
+section.hw-ch4,
+section.hw-ch6,
+section.hw-ch8 {
+  --hw-accent: rgb(0, 128, 116);
+  --hw-tint: rgba(0, 137, 123, 0.10);
+}
+
+/* "Question 1" in the accent colour. */
+section[class*="hw-ch"] > h2 {
+  color: var(--hw-accent);
+  border-bottom: none;
+  margin-top: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+/* The topic line ("Chapter 1: the method of characteristics"), the paragraph right after the
+   heading, as a tinted pill. */
+section[class*="hw-ch"] > h2 + p {
+  display: inline-block;
+  background: var(--hw-tint);
+  color: var(--hw-accent);
+  border-radius: 999px;
+  padding: 0.15rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+section[class*="hw-ch"] > h2 + p em { font-style: normal; }
+
+/* Part labels (a), (b), ... bold, in the accent colour.  Browsers that cannot change the
+   marker's text still show "a.", "b." in that colour. */
+section[class*="hw-ch"] ol[type="a"] > li::marker {
+  content: "(" counter(list-item, lower-alpha) ")\00a0\00a0";
+  color: var(--hw-accent);
+  font-weight: 700;
+}
+
+/* Solutions: a warm amber panel, like the example boxes of the lecture notes. */
+section[class*="hw-ch"] section.level3 {
+  background: rgba(255, 193, 7, 0.09);
+  border-left: 0.35rem solid rgb(255, 193, 7);
+  border-radius: 0 8px 8px 0;
+  padding: 0.4rem 1.1rem 0.8rem;
+  margin: 1.5rem 0 0.4rem;
+}
+section[class*="hw-ch"] section.level3 > h3 {
+  color: rgb(138, 97, 0);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+section[class*="hw-ch"] section.level3 > h3::before {
+  content: "\2713\00a0\00a0";
+}
+section[class*="hw-ch"] section.level3 ol[type="a"] > li::marker {
+  color: rgb(138, 97, 0);
+}
+section[class*="hw-ch"] section.level3 strong {
+  color: rgb(138, 97, 0);
+}
+
+/* Figures in the solutions: a soft frame. */
+section[class*="hw-ch"] img {
+  border-radius: 6px;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* Marks: [6 marks]{.hw-marks} at the start of a part, shown as an outlined pill at the right of
+   the part's first line. */
+section[class*="hw-ch"] .hw-marks {
+  float: right;
+  margin: 0.15rem 0 0.25rem 0.75rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--hw-accent);
+  border-radius: 999px;
+  color: var(--hw-accent);
+  background: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+}
+
+/* Marking scheme ("### Marking scheme {.unnumbered .hw-scheme}" after each solution): a slate
+   panel, set apart from the amber solution, with a compact white table. */
+section[class*="hw-ch"] section.level3.hw-scheme {
+  background: rgba(69, 90, 100, 0.07);
+  border-left-color: rgb(84, 110, 122);
+}
+section[class*="hw-ch"] section.level3.hw-scheme > h3,
+section[class*="hw-ch"] section.level3.hw-scheme strong {
+  color: rgb(55, 71, 79);
+}
+section[class*="hw-ch"] section.level3.hw-scheme > h3::before {
+  content: "\03A3\00a0\00a0";
+}
+section.level3.hw-scheme table {
+  font-size: 0.92rem;
+  background: #ffffff;
+  margin: 0.4rem 0 0.2rem;
+}
+section.level3.hw-scheme td:first-child,
+section.level3.hw-scheme td:nth-child(2) {
+  white-space: nowrap;
+  font-weight: 600;
+}

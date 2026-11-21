@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Homework 4 – Partial Differential Equations: Theory and Applications</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./references.html" rel="next">
+<link href="./hmwk3.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-9e3e5b9121e68b3f077afb32f2c64d95.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Adds a small always-visible button to hide/show the left navigation panel,
+     restoring the collapse behaviour that the Jupyter Book theme had. -->
+<style>
+  #leftbar-toggle {
+    position: fixed;
+    top: 0.55rem;
+    left: 0.55rem;
+    z-index: 1100;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    background: #ffffff;
+    color: #333;
+    cursor: pointer;
+    font-size: 1.05rem;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  }
+  #leftbar-toggle:hover { background: #f2f2f2; }
+
+  /* When collapsed, remove the left navigation panel. */
+  body.hide-leftbar #quarto-sidebar { display: none !important; }
+
+  /* ...and widen the central text column into the freed space, keeping the
+     right-hand "On this page" TOC intact. This reuses the theme's own grid
+     template and only enlarges the body-content track (800px -> 1100px). */
+  @media (min-width: 992px) {
+    body.hide-leftbar .page-columns {
+      grid-template-columns:
+        [screen-start] 1.5em
+        [screen-start-inset] 5fr
+        [page-start] minmax(25px, 50px)
+        [page-start-inset] minmax(50px, 150px)
+        [body-start-outset] minmax(25px, 50px)
+        [body-start] 1.5em
+        [body-content-start] minmax(500px, 1100px)
+        [body-content-end] 1.5em
+        [body-end] minmax(25px, 50px)
+        [body-end-outset] minmax(50px, 150px)
+        [page-end-inset] minmax(25px, 50px)
+        [page-end] 5fr
+        [screen-end-inset] 1.5em
+        [screen-end] !important;
+    }
+  }
+</style>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var btn = document.createElement('button');
+    btn.id = 'leftbar-toggle';
+    btn.type = 'button';
+    btn.title = 'Show / hide the left panel';
+    btn.setAttribute('aria-label', 'Show or hide the left navigation panel');
+    btn.textContent = '☰'; // hamburger ☰
+    btn.addEventListener('click', function () {
+      document.body.classList.toggle('hide-leftbar');
+    });
+    document.body.appendChild(btn);
+  });
+</script>
+<!-- Thebe configuration: turns code blocks marked data-executable="true" into
+     live, editable, runnable cells backed by a Binder-hosted Jupyter kernel.
+     This reproduces the Jupyter Book `launch_buttons: thebe` behaviour. -->
+<script type="text/x-thebe-config">
+  {
+    "requestKernel": true,
+    "binderOptions": {
+      "repo": "evzmms/mths1006-binder",
+      "ref": "main",
+      "binderUrl": "https://mybinder.org"
+    },
+    "kernelOptions": {
+      "name": "python3"
+    },
+    "selector": "[data-executable=\"true\"]"
+  }
+</script>
+<script src="https://unpkg.com/thebelab@latest/lib/index.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="theorems.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./hmwk1.html">Homework</a></li><li class="breadcrumb-item"><a href="./hmwk4.html">Homework 4</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Partial Differential Equations: Theory and Applications</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Partial Differential Equations: Theory and Applications - MATH3067</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Foundations of PDEs: Modelling, Characteristics, and Type</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">ODEs: Well-Posedness, Energy Methods, and Norms</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Fourier Series, Sturm–Liouville Theory, and Separation of Variables</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Nonlinear First-Order PDEs and the Failure of Classical Solutions</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Weak Derivatives, Sobolev Spaces, and Variational Methods</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Heat Equation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Wave Equation</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./Chapter8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Laplace Equation and Potential Theory</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Homework</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 1</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Homework 3</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./hmwk4.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Homework 4</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./genindex.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Index</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#question-1" id="toc-question-1" class="nav-link active" data-scroll-target="#question-1">Question 1</a></li>
+  <li><a href="#question-2" id="toc-question-2" class="nav-link" data-scroll-target="#question-2">Question 2</a></li>
+  <li><a href="#question-3" id="toc-question-3" class="nav-link" data-scroll-target="#question-3">Question 3</a></li>
+  <li><a href="#question-4" id="toc-question-4" class="nav-link" data-scroll-target="#question-4">Question 4</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./hmwk1.html">Homework</a></li><li class="breadcrumb-item"><a href="./hmwk4.html">Homework 4</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Homework 4</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="hw-intro">
+<p>These questions cover Chapter 7 (d’Alembert’s formula, domains of dependence and energy for the wave equation) and Chapter 8 (Green’s identities, separation of variables, the mean value property and the fundamental solution). Each question carries 25 marks, 100 in all, and the marks for each part are shown on the right.</p>
+</div>
+<section id="question-1" class="level2 unnumbered hw-ch7">
+<h2 class="unnumbered hw-ch7 anchored" data-anchor-id="question-1">Question 1</h2>
+<p><em>Chapter 7: waves in a moving medium</em> · 25 marks</p>
+<p>Sound travels at speed <span class="math inline">\(2\)</span> relative to the air, and the air itself moves to the right at speed <span class="math inline">\(1\)</span>. A small disturbance <span class="math inline">\(u(x, t)\)</span> of the air then satisfies</p>
+<p><span class="math display">\[
+    u_{tt} + 2u_{xt} - 3u_{xx} = 0, \qquad x \in \mathbb{R},\ t &gt; 0.
+\]</span></p>
+<ol type="a">
+<li><p><span class="hw-marks">8 marks</span> Show that the equation is hyperbolic (<a href="Chapter1.html#sec-4" class="quarto-xref"><span>Classification of Second-Order Linear PDEs</span></a>), and that its operator factors as <span class="math inline">\((\partial_t + 3\partial_x)(\partial_t - \partial_x)\)</span>. Find the two families of characteristics, and show that in the variables <span class="math inline">\(\xi = x + t\)</span>, <span class="math inline">\(\eta = x - 3t\)</span> the equation becomes <span class="math inline">\(u_{\xi\eta} = 0\)</span>. Deduce that every <span class="math inline">\(C^2\)</span> solution has the form <span class="math inline">\(u = F(x + t) + G(x - 3t)\)</span>, and say which way each part travels, and how fast.</p></li>
+<li><p><span class="hw-marks">6 marks</span> Show that the solution with <span class="math inline">\(u(x, 0) = f(x)\)</span> and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>, where <span class="math inline">\(f \in C^2(\mathbb{R})\)</span> and <span class="math inline">\(g \in C^1(\mathbb{R})\)</span>, is</p>
+<p><span class="math display">\[
+    u(x, t) = \frac34 f(x + t) + \frac14 f(x - 3t) + \frac14\int_{x - 3t}^{x + t} g(s)\,\mathrm{d}s.
+\]</span></p></li>
+<li><p><span class="hw-marks">5 marks</span> Find the domain of dependence of a point <span class="math inline">\((x_0, t_0)\)</span> with <span class="math inline">\(t_0 &gt; 0\)</span>, and the range of influence of a point <span class="math inline">\(x_0\)</span> of the initial line, in the sense of <a href="Chapter7.html#def-25_3" class="quarto-xref">Definition&nbsp;<span>7.1</span></a> and <a href="Chapter7.html#def-25_4" class="quarto-xref">Definition&nbsp;<span>7.2</span></a>. Sketch both, and compare them with those of <span class="math inline">\(u_{tt} = 4u_{xx}\)</span>.</p></li>
+<li><p><span class="hw-marks">6 marks</span> Show that <span class="math inline">\(v(y, t) = u(y + t, t)\)</span>, the disturbance seen by an observer moving with the air, satisfies <span class="math inline">\(v_{tt} = 4v_{yy}\)</span>. Use d’Alembert’s formula for <span class="math inline">\(v\)</span> to explain why, when <span class="math inline">\(g = 0\)</span>, the initial displacement does not split into two equal halves as in <a href="Chapter7.html#exm-25_5" class="quarto-xref">Example&nbsp;<span>7.1</span></a>.</p></li>
+</ol>
+</section>
+<section id="question-2" class="level2 unnumbered hw-ch7">
+<h2 class="unnumbered hw-ch7 anchored" data-anchor-id="question-2">Question 2</h2>
+<p><em>Chapter 7: energy for a string in an elastic medium</em> · 25 marks</p>
+<p>A string <span class="math inline">\(0 \leqslant x \leqslant L\)</span> with fixed ends is embedded in an elastic medium, which pulls each point of the string back towards its rest position from either side, with a force proportional to the displacement of that point. The displacement <span class="math inline">\(u(x, t)\)</span> of the string satisfies</p>
+<p><span class="math display">\[
+    u_{tt} = c^2u_{xx} - m^2u \quad (0 &lt; x &lt; L,\ t &gt; 0), \qquad u(0, t) = u(L, t) = 0,
+\]</span></p>
+<p>with <span class="math inline">\(u(x, 0) = f(x)\)</span> and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>, where <span class="math inline">\(L &gt; 0\)</span>, <span class="math inline">\(c &gt; 0\)</span> and <span class="math inline">\(m &gt; 0\)</span> are constants. Write <span class="math inline">\(\|\cdot\|\)</span> for the norm of <span class="math inline">\(L^2(0, L)\)</span>.</p>
+<ol type="a">
+<li><p><span class="hw-marks">6 marks</span> Show that for a solution <span class="math inline">\(u \in C^2\bigl([0, L]\times[0, T]\bigr)\)</span>, where <span class="math inline">\(T &gt; 0\)</span>, the energy</p>
+<p><span class="math display">\[
+    E(t) = \frac12\int_0^L\bigl(u_t^2 + c^2u_x^2 + m^2u^2\bigr)\,\mathrm{d}x
+\]</span></p>
+<p>is constant on <span class="math inline">\([0, T]\)</span>, and explain the new term physically.</p></li>
+<li><p><span class="hw-marks">7 marks</span> Deduce that the problem has at most one <span class="math inline">\(C^2\)</span> solution. Show that two solutions <span class="math inline">\(u\)</span> and <span class="math inline">\(\tilde u\)</span>, with data <span class="math inline">\((f, g)\)</span> and <span class="math inline">\((\tilde f, \tilde g)\)</span>, satisfy <span class="math inline">\(\|u(\cdot, t) - \tilde u(\cdot, t)\|^2 \leqslant 2E_w(0)/m^2\)</span> for every <span class="math inline">\(t\)</span>, where <span class="math inline">\(E_w\)</span> is the energy of <span class="math inline">\(w = u - \tilde u\)</span>, and write <span class="math inline">\(E_w(0)\)</span> in terms of the data.</p></li>
+<li><p><span class="hw-marks">7 marks</span> Show that <span class="math inline">\(u_n(x, t) = \sin(n\pi x/L)\cos(\omega_nt)\)</span> solves the equation and the end conditions when <span class="math inline">\(\omega_n^2 = (n\pi c/L)^2 + m^2\)</span>, for each integer <span class="math inline">\(n \geqslant 1\)</span>. Write <span class="math inline">\(u_n\)</span> as the sum of two travelling waves, and show that their speed depends on <span class="math inline">\(n\)</span>, unlike for <span class="math inline">\(m = 0\)</span>.</p></li>
+<li><p><span class="hw-marks">5 marks</span> Without the medium, <span class="math inline">\(m = 0\)</span>, the energy contains no <span class="math inline">\(u^2\)</span> term. Use the Poincaré inequality (<a href="Chapter5.html#thm-18_7" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>) to show that then <span class="math inline">\(\|u(\cdot, t) - \tilde u(\cdot, t)\|^2 \leqslant 2L^2E_w(0)/(\pi^2c^2)\)</span> for every <span class="math inline">\(t\)</span>.</p></li>
+</ol>
+</section>
+<section id="question-3" class="level2 unnumbered hw-ch8">
+<h2 class="unnumbered hw-ch8 anchored" data-anchor-id="question-3">Question 3</h2>
+<p><em>Chapter 8: separation of variables with an insulated edge</em> · 25 marks</p>
+<p>Let <span class="math inline">\(\Omega = (0, \pi)\times(0, 1)\)</span> be a plate whose sides <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = \pi\)</span> are held at temperature <span class="math inline">\(0\)</span>, whose bottom edge <span class="math inline">\(y = 0\)</span> is insulated, and whose top edge <span class="math inline">\(y = 1\)</span> is held at the temperature <span class="math inline">\(f(x)\)</span>, where <span class="math inline">\(f\)</span> is continuous with <span class="math inline">\(f(0) = f(\pi) = 0\)</span>. As in <a href="Chapter8.html#thm-27_4" class="quarto-xref">Theorem&nbsp;<span>8.2</span></a>, we look for the steady temperature <span class="math inline">\(u\)</span> of the plate in <span class="math inline">\(C^2(\Omega)\cap C^1(\bar\Omega)\)</span>, and it satisfies</p>
+<p><span class="math display">\[
+    \Delta u = 0 \text{ in } \Omega, \qquad u(0, y) = u(\pi, y) = 0, \qquad u_y(x, 0) = 0, \qquad u(x, 1) = f(x).
+\]</span></p>
+<ol type="a">
+<li><p><span class="hw-marks">6 marks</span> Use Green’s first identity <a href="Chapter8.html#eq-27_2" class="quarto-xref"><span>8.2</span></a> to show that this problem has at most one solution. Which step of the proof of <a href="Chapter8.html#thm-27_4" class="quarto-xref">Theorem&nbsp;<span>8.2</span></a> changes, and why does the argument still work?</p></li>
+<li><p><span class="hw-marks">8 marks</span> Separate variables, <span class="math inline">\(u = X(x)Y(y)\)</span>, and show that</p>
+<p><span class="math display">\[
+    u(x, y) = \sum_{n=1}^\infty b_n\,\frac{\cosh(ny)}{\cosh n}\,\sin(nx), \qquad b_n = \frac{2}{\pi}\int_0^\pi f(x)\sin(nx)\,\mathrm{d}x.
+\]</span></p>
+<p>Why does <span class="math inline">\(\cosh\)</span> appear here, where the rectangle (<a href="Chapter8.html#sec-27_5" class="quarto-xref"><span>Separation of Variables in a Rectangle</span></a>) had <span class="math inline">\(\sinh\)</span>?</p></li>
+<li><p><span class="hw-marks">5 marks</span> Take <span class="math inline">\(f(x) = \sin x\)</span>. Find <span class="math inline">\(u\)</span>, check that it satisfies the equation and all four boundary conditions, and find the temperature at the middle of the insulated edge.</p></li>
+<li><p><span class="hw-marks">6 marks</span> For the <span class="math inline">\(u\)</span> of (c), compute <span class="math inline">\(\int\partial u/\partial n\,\mathrm{d}s\)</span> along each of the four edges, with <span class="math inline">\(\partial/\partial n\)</span> the outward normal derivative, and check that the four values add up to zero, as <a href="./Chapter8.html#ex-8-1-2">Exercise 8.1.2</a> says they must. Interpret the result in terms of the flow of heat.</p></li>
+</ol>
+</section>
+<section id="question-4" class="level2 unnumbered hw-ch8">
+<h2 class="unnumbered hw-ch8 anchored" data-anchor-id="question-4">Question 4</h2>
+<p><em>Chapter 8: the potential of a uniform disc</em> · 25 marks</p>
+<p>Let <span class="math inline">\(f = 1\)</span> on the unit disc <span class="math inline">\(B_1 = \{\boldsymbol{x} \in \mathbb{R}^2 : \lvert\boldsymbol{x}\rvert &lt; 1\}\)</span> and <span class="math inline">\(f = 0\)</span> outside it, and let</p>
+<p><span class="math display">\[
+    u(\boldsymbol{x}) = \int_{\mathbb{R}^2}\Phi(\boldsymbol{x} - \boldsymbol{y})\,f(\boldsymbol{y})\,\mathrm{d}\boldsymbol{y}
+    = -\frac{1}{2\pi}\int_{B_1}\log\lvert\boldsymbol{x} - \boldsymbol{y}\rvert\,\mathrm{d}\boldsymbol{y},
+\]</span></p>
+<p>with <span class="math inline">\(\Phi\)</span> the fundamental solution <a href="Chapter8.html#eq-30_4" class="quarto-xref"><span>8.15</span></a>. This is the convolution of <a href="Chapter8.html#thm-30_5" class="quarto-xref">Theorem&nbsp;<span>8.8</span></a>, the potential of a source spread uniformly over the disc, although that theorem does not apply as it stands, because <span class="math inline">\(f\)</span> is not continuous.</p>
+<ol type="a">
+<li><p><span class="hw-marks">6 marks</span> For <span class="math inline">\(\lvert\boldsymbol{x}\rvert &gt; 1\)</span>, use the disc mean value property (<a href="Chapter8.html#cor-28_2" class="quarto-xref">Corollary&nbsp;<span>8.1</span></a>) to show that <span class="math inline">\(u(\boldsymbol{x}) = -\frac12\log\lvert\boldsymbol{x}\rvert\)</span>. Interpret this in terms of the fundamental solution.</p></li>
+<li><p><span class="hw-marks">4 marks</span> Show that <span class="math inline">\(u(\boldsymbol{0}) = \frac14\)</span>.</p></li>
+<li><p><span class="hw-marks">9 marks</span> Explain why <span class="math inline">\(u\)</span> depends only on <span class="math inline">\(r = \lvert\boldsymbol{x}\rvert\)</span>. Assuming that <span class="math inline">\(u\)</span> is twice continuously differentiable in <span class="math inline">\(B_1\)</span> with <span class="math inline">\(-\Delta u = 1\)</span> there, use the polar form of the Laplacian to show that <span class="math inline">\(u = \frac14(1 - r^2)\)</span> for <span class="math inline">\(r &lt; 1\)</span>. Check that <span class="math inline">\(u\)</span> and <span class="math inline">\(\partial u/\partial r\)</span> are continuous across the circle <span class="math inline">\(r = 1\)</span>.</p></li>
+<li><p><span class="hw-marks">6 marks</span> Compute the flux <span class="math inline">\(-\oint_{\lvert\boldsymbol{x}\rvert = \rho}\partial u/\partial n\,\mathrm{d}s\)</span> for <span class="math inline">\(0 &lt; \rho &lt; 1\)</span> and for <span class="math inline">\(\rho &gt; 1\)</span>, and explain each answer in terms of the source <span class="math inline">\(f\)</span>.</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./hmwk3.html" class="pagination-link" aria-label="Homework 3">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Homework 3</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
