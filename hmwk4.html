@@ -405,13 +405,13 @@ window.Quarto = {
 <section id="question-3" class="level2 unnumbered hw-ch8">
 <h2 class="unnumbered hw-ch8 anchored" data-anchor-id="question-3">Question 3</h2>
 <p><em>Chapter 8: separation of variables with an insulated edge</em> · 25 marks</p>
-<p>Let <span class="math inline">\(\Omega = (0, \pi)\times(0, 1)\)</span> be a plate whose sides <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = \pi\)</span> are held at temperature <span class="math inline">\(0\)</span>, whose bottom edge <span class="math inline">\(y = 0\)</span> is insulated, and whose top edge <span class="math inline">\(y = 1\)</span> is held at the temperature <span class="math inline">\(f(x)\)</span>, where <span class="math inline">\(f\)</span> is continuous with <span class="math inline">\(f(0) = f(\pi) = 0\)</span>. As in <a href="Chapter8.html#thm-27_4" class="quarto-xref">Theorem&nbsp;<span>8.2</span></a>, we look for the steady temperature <span class="math inline">\(u\)</span> of the plate in <span class="math inline">\(C^2(\Omega)\cap C^1(\bar\Omega)\)</span>, and it satisfies</p>
+<p>Let <span class="math inline">\(\Omega = (0, \pi)\times(0, 1)\)</span> be a plate whose sides <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = \pi\)</span> are held at temperature <span class="math inline">\(0\)</span>, whose bottom edge <span class="math inline">\(y = 0\)</span> is insulated, and whose top edge <span class="math inline">\(y = 1\)</span> is held at the temperature <span class="math inline">\(f(x)\)</span>, where <span class="math inline">\(f\)</span> is continuous with <span class="math inline">\(f(0) = f(\pi) = 0\)</span>. The steady temperature <span class="math inline">\(u\)</span> satisfies the boundary value problem</p>
 <p><span class="math display">\[
     \Delta u = 0 \text{ in } \Omega, \qquad u(0, y) = u(\pi, y) = 0, \qquad u_y(x, 0) = 0, \qquad u(x, 1) = f(x).
 \]</span></p>
 <ol type="a">
-<li><p><span class="hw-marks">6 marks</span> Use Green’s first identity <a href="Chapter8.html#eq-27_2" class="quarto-xref"><span>8.2</span></a> to show that this problem has at most one solution. Which step of the proof of <a href="Chapter8.html#thm-27_4" class="quarto-xref">Theorem&nbsp;<span>8.2</span></a> changes, and why does the argument still work?</p></li>
-<li><p><span class="hw-marks">8 marks</span> Separate variables, <span class="math inline">\(u = X(x)Y(y)\)</span>, and show that</p>
+<li><p><span class="hw-marks">6 marks</span> Use Green’s first identity <a href="Chapter8.html#eq-27_2" class="quarto-xref"><span>8.2</span></a> to show that this problem has at most one solution in <span class="math inline">\(C^2(\Omega)\cap C^1(\bar\Omega)\)</span>. Which step of the proof of <a href="Chapter8.html#thm-27_4" class="quarto-xref">Theorem&nbsp;<span>8.2</span></a> changes, and why does the argument still work?</p></li>
+<li><p><span class="hw-marks">8 marks</span> Use separation of variables, <span class="math inline">\(u = X(x)Y(y)\)</span>, to derive the formal series</p>
 <p><span class="math display">\[
     u(x, y) = \sum_{n=1}^\infty b_n\,\frac{\cosh(ny)}{\cosh n}\,\sin(nx), \qquad b_n = \frac{2}{\pi}\int_0^\pi f(x)\sin(nx)\,\mathrm{d}x.
 \]</span></p>

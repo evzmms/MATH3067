@@ -425,7 +425,7 @@ window.Quarto = {
 <p><span class="math display">\[
 \newcommand{\mathbfit}[1]{\boldsymbol{#1}}
 \]</span></p>
-<p>In this chapter we return to the sine series which <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> used on trust and put it on a proper footing. There we separated the variables in the heat equation, obtained a family of product solutions, and then assumed that the initial data could be written as a sine series, so that the coefficients could be read off one by one. You have already computed such coefficients in <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a>, and the eigenvalue problem <span class="math inline">\(-y''=\lambda y\)</span> is familiar to you from your study of ODEs, so the routine calculations of this chapter will not be new; what is new is the reason why they do what they are supposed to do. That reason comes from the <span class="math inline">\(L^2\)</span> inner product of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a> and it has two halves: the sines are orthogonal with respect to this inner product, and there are enough of them. We begin with orthogonality. Fourier coefficients are projections, exactly as in <span class="math inline">\(\mathbb{R}^n\)</span>, and one short computation then shows that they are the coefficients which minimise the <span class="math inline">\(L^2\)</span> error of a finite sum, and gives Bessel’s inequality as a by-product. We then ask in what sense a Fourier series converges to the function it was built from, and it matters a great deal which of the three notions (pointwise, uniform, <span class="math inline">\(L^2\)</span>) is meant. We prove Dirichlet’s theorem for pointwise convergence, examine the Gibbs phenomenon, which shows that at a jump the convergence is not uniform, and state the completeness of the trigonometric system, from which Parseval’s identity follows. As applications we obtain the classical sums <span class="math inline">\(\sum 1/n^2 = \pi^2/6\)</span> and <span class="math inline">\(\sum 1/n^4 = \pi^4/90\)</span>, and we also see how the smoothness of a function’s periodic extension controls the rate at which its Fourier coefficients decay. Next we consider a rod whose conductivity varies with position, or a string whose density is not constant, where separation of variables no longer produces sines and cosines. Sturm–Liouville theory covers this general case: a single property of the differential operator, self-adjointness, gives real eigenvalues and orthogonal eigenfunctions in a few lines, and the spectral theorem, which we state without proof, gives completeness. Finally, we do separation of variables again, now with the theory in place. The boundary conditions determine the eigenvalue problem, the eigenfunctions of that problem form a complete orthogonal family, the initial data are projected onto that family, and each mode then evolves in time independently of the others. We work through the heat equation with Dirichlet and with Neumann boundary conditions, the wave equation, and the reduction of non-homogeneous boundary conditions to homogeneous ones by subtracting a steady state. By the end of the chapter we will have both the standard method for solving initial-boundary value problems on a bounded interval and the justification for using it.</p>
+<p>In this chapter we return to the sine series which <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> used on trust and put it on a proper footing. There we separated the variables in the heat equation, obtained a family of product solutions, and then assumed that the initial data could be written as a sine series, so that the coefficients could be read off one by one. You have already computed such coefficients in <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a>, and the eigenvalue problem <span class="math inline">\(-y''=\lambda y\)</span> is familiar to you from your study of ODEs, so the routine calculations of this chapter will not be new; what is new is the reason why they do what they are supposed to do. That reason comes from the <span class="math inline">\(L^2\)</span> inner product of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a> and it has two halves: the sines are orthogonal with respect to this inner product, and there are enough of them. We begin with orthogonality. Fourier coefficients are projections, exactly as in <span class="math inline">\(\mathbb{R}^n\)</span>, and one short computation then shows that they are the coefficients which minimise the <span class="math inline">\(L^2\)</span> error of a finite sum, and gives Bessel’s inequality as a by-product. We then ask in what sense a Fourier series converges to the function it was built from, and it matters a great deal which of the three notions (pointwise, uniform, <span class="math inline">\(L^2\)</span>) is meant. We use Dirichlet’s theorem to find the pointwise limit of a Fourier series, including its value at a jump. The proof is non-examinable. We examine the Gibbs phenomenon, which shows that at a jump the convergence is not uniform, and state the completeness of the trigonometric system, from which Parseval’s identity follows. As applications we obtain the classical sums <span class="math inline">\(\sum 1/n^2 = \pi^2/6\)</span> and <span class="math inline">\(\sum 1/n^4 = \pi^4/90\)</span>, and we also see how the smoothness of a function’s periodic extension controls the rate at which its Fourier coefficients decay. Next we consider a rod whose conductivity varies with position, or a string whose density is not constant, where separation of variables no longer produces sines and cosines. Sturm–Liouville theory covers this general case: a single property of the differential operator, self-adjointness, gives real eigenvalues and orthogonal eigenfunctions in a few lines, and the spectral theorem, which we state without proof, gives completeness. Finally, we do separation of variables again, now with the theory in place. The boundary conditions determine the eigenvalue problem, the eigenfunctions of that problem form a complete orthogonal family, the initial data are projected onto that family, and each mode then evolves in time independently of the others. We work through the heat equation with Dirichlet and with Neumann boundary conditions, the wave equation, and the reduction of non-homogeneous boundary conditions to homogeneous ones by subtracting a steady state. By the end of the chapter we will have both the standard method for solving initial-boundary value problems on a bounded interval and the justification for using it.</p>
 <p>For additional reading on this chapter, you can use the textbook by Haberman <span class="citation" data-cites="haberman2013applied">(<a href="references.html#ref-haberman2013applied" role="doc-biblioref">Haberman 2013</a>)</span>, which covers Fourier series, Sturm–Liouville problems and separation of variables in detail and with many worked examples, or the shorter and more informal book by Farlow <span class="citation" data-cites="farlow1993pde">(<a href="references.html#ref-farlow1993pde" role="doc-biblioref">Farlow 1993</a>)</span>. Among the introductory texts recommended in Chapter 1, Strauss <span class="citation" data-cites="strauss2008pde">(<a href="references.html#ref-strauss2008pde" role="doc-biblioref">Strauss 2008</a>)</span> and Olver <span class="citation" data-cites="olver2014pde">(<a href="references.html#ref-olver2014pde" role="doc-biblioref">Olver 2014</a>)</span> cover the material of Sections <a href="#sec-9" class="quarto-xref"><span>3.1</span></a> to <a href="#sec-12" class="quarto-xref"><span>3.4</span></a>, and Pinchover and Rubinstein <span class="citation" data-cites="pinchover2005pde">(<a href="references.html#ref-pinchover2005pde" role="doc-biblioref">Pinchover and Rubinstein 2005</a>)</span> give a careful treatment of Sturm–Liouville problems and eigenfunction expansions. For the convergence theory of <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a> from the functional analysis side (orthonormal bases, projections and completeness in a Hilbert space), see Kreyszig <span class="citation" data-cites="kreyszig1978functional">(<a href="references.html#ref-kreyszig1978functional" role="doc-biblioref">Kreyszig 1978</a>)</span>, and for the ODE theory behind the spectral theorem of <a href="#sec-11" class="quarto-xref"><span>Section 3.3</span></a>, see Coddington and Levinson <span class="citation" data-cites="coddington1955ode">(<a href="references.html#ref-coddington1955ode" role="doc-biblioref">Coddington and Levinson 1955</a>)</span>. To revise the mechanics of computing Fourier coefficients, see, <em>e.g.</em>, Riley, Hobson &amp; Bence <span class="citation" data-cites="riley2006methods">(<a href="references.html#ref-riley2006methods" role="doc-biblioref">Riley et al. 2006</a>, ch.&nbsp;12)</span> or Boas <span class="citation" data-cites="boas2006methods">(<a href="references.html#ref-boas2006methods" role="doc-biblioref">Boas 2006</a>, ch.&nbsp;7)</span>.</p>
 <hr>
 <section id="sec-9" class="level2" data-number="3.1">
@@ -918,7 +918,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>We met this distinction in <a href="Chapter2.html#sec-5" class="quarto-xref"><span>Section 2.1</span></a>, in Step 2 of the proof of <a href="Chapter2.html#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a>, and the self-study box there gives the full picture. In brief: <span class="math inline">\(f_n \to f\)</span> <em>pointwise</em> if, for each fixed <span class="math inline">\(x\)</span>, the numbers <span class="math inline">\(f_n(x)\)</span> tend to <span class="math inline">\(f(x)\)</span>, and how many terms you need may depend on <span class="math inline">\(x\)</span>. Convergence is <em>uniform</em> if a single choice of <span class="math inline">\(N\)</span> works for every <span class="math inline">\(x\)</span> at once, so that from stage <span class="math inline">\(N\)</span> onwards the whole graph of <span class="math inline">\(f_n\)</span> lies inside a tube of vertical width <span class="math inline">\(2\varepsilon\)</span> about the graph of <span class="math inline">\(f\)</span>.</p>
+<p>This distinction also appears in the non-examinable existence proof of <a href="Chapter2.html#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> in <a href="Chapter2.html#sec-5" class="quarto-xref"><span>Section 2.1</span></a>. A sequence <span class="math inline">\(f_n\)</span> converges to <span class="math inline">\(f\)</span> <em>pointwise</em> if, for each fixed <span class="math inline">\(x\)</span>, the numbers <span class="math inline">\(f_n(x)\)</span> tend to <span class="math inline">\(f(x)\)</span>, and how many terms you need may depend on <span class="math inline">\(x\)</span>. Convergence is <em>uniform</em> if a single choice of <span class="math inline">\(N\)</span> works for every <span class="math inline">\(x\)</span> at once, so that from stage <span class="math inline">\(N\)</span> onwards the whole graph of <span class="math inline">\(f_n\)</span> lies inside a tube of vertical width <span class="math inline">\(2\varepsilon\)</span> about the graph of <span class="math inline">\(f\)</span>.</p>
 <p>The Gibbs phenomenon below is precisely a failure of the second while the first still holds: near a jump, <span class="math inline">\(S_Nf(x) \to f(x)\)</span> at every individual <span class="math inline">\(x\)</span> other than the jump itself, yet the overshoot never shrinks to zero, so no tube of half-width smaller than its limit, about <span class="math inline">\(9\%\)</span> of the jump, ever contains all the later partial sums.</p>
 </div>
 </div>
@@ -942,6 +942,18 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p>In particular, at every point of continuity of <span class="math inline">\(f\)</span>, the Fourier series converges to <span class="math inline">\(f(x)\)</span>.</p>
 </div>
 <hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of Dirichlet’s theorem on Fourier convergence">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Non-examinable proof of Dirichlet’s theorem on Fourier convergence
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>Proof sketch.</strong> The <span class="math inline">\(N\)</span>-th partial sum can be written as a convolution with the Dirichlet kernel</p>
 <p><span id="eq-10_1"><span class="math display">\[
     \begin{align*}
@@ -1097,6 +1109,9 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </div>
 </div>
 </div>
+</div>
+</div>
+</div>
 <hr>
 <p><span id="idx-85"></span> <!-- index: Riemann–Lebesgue lemma --></p>
 <div id="lem-10_3" class="lemma theorem">
@@ -1104,7 +1119,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </div>
 <p><span id="idx-86"></span> <!-- index: $L^1$ norm --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder ($L^1$ and step functions)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1113,7 +1128,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>This is the first time we have needed <span class="math inline">\(L^1\)</span> rather than <span class="math inline">\(L^2\)</span>. The <span class="math inline">\(L^1\)</span> norm is built like the <span class="math inline">\(L^2\)</span> norm of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>: a function <span class="math inline">\(g\)</span> on <span class="math inline">\([a,b]\)</span> belongs to <span class="math inline">\(L^1[a,b]\)</span> if <span class="math inline">\(\|g\|_{L^1} = \int_a^b|g(x)|\,\mathrm{d}x\)</span> is finite, just as it belongs to <span class="math inline">\(L^2[a,b]\)</span> if <span class="math inline">\(\|g\|_{L^2} = \left(\int_a^b g^2\,\mathrm{d}x\right)^{1/2}\)</span> is finite. So the <span class="math inline">\(L^1\)</span> norm measures total area under <span class="math inline">\(|g|\)</span>, whereas the <span class="math inline">\(L^2\)</span> norm measures total energy.</p>
 <p>On a bounded interval <span class="math inline">\(L^1\)</span> is the weaker requirement: by Cauchy–Schwarz (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>, whose proof applies unchanged to functions in <span class="math inline">\(L^2[a,b]\)</span>, for which <span class="math inline">\(\langle f,h\rangle\)</span> is finite because <span class="math inline">\(\lvert fh\rvert \leqslant \tfrac12(f^2+h^2)\)</span>) applied to <span class="math inline">\(|g|\)</span> and the constant function <span class="math inline">\(1\)</span>, <span class="math inline">\(\|g\|_{L^1} \leqslant \sqrt{b-a}\,\|g\|_{L^2}\)</span>, so every <span class="math inline">\(L^2\)</span> function on <span class="math inline">\([a,b]\)</span> is automatically <span class="math inline">\(L^1\)</span>. This is why stating the lemma for <span class="math inline">\(L^1\)</span> makes it apply to more functions, not fewer, and in particular to every function whose Fourier coefficients we have computed so far.</p>
@@ -1122,8 +1137,23 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </div>
 </div>
 <hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of the Riemann–Lebesgue lemma">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Non-examinable proof of the Riemann–Lebesgue lemma
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>Proof.</strong> For a single block <span class="math inline">\(g = c\cdot\mathbf{1}_{[p,q]}\)</span>, the integral is <span class="math inline">\(c\int_p^q\sin(\lambda t)\,\mathrm{d}t = \frac{c}{\lambda}(\cos(\lambda p)-\cos(\lambda q))\)</span>, which is bounded by <span class="math inline">\(2|c|/\lambda\to 0\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>. A step function is a finite sum of such blocks, so the same conclusion holds for any step function by linearity of the integral. The general <span class="math inline">\(L^1\)</span> result follows by approximating <span class="math inline">\(g\)</span> by step functions in <span class="math inline">\(L^1\)</span> norm (for any <span class="math inline">\(\varepsilon&gt;0\)</span> choose a step function <span class="math inline">\(s\)</span> with <span class="math inline">\(\|g-s\|_{L^1}&lt;\varepsilon\)</span>, then <span class="math inline">\(|\int g\sin\lambda t\,\mathrm{d}t| \leqslant |\int(g-s)\sin\lambda t\,\mathrm{d}t| + |\int s\sin\lambda t\,\mathrm{d}t| \leqslant
 \varepsilon + C/\lambda \to \varepsilon\)</span>, and <span class="math inline">\(\varepsilon\)</span> is arbitrary). <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+</div>
+</div>
 <p>The Riemann–Lebesgue lemma confirms that Fourier coefficients tend to zero: <span class="math inline">\(a_n\to 0\)</span> and <span class="math inline">\(b_n\to 0\)</span> as <span class="math inline">\(n\to\infty\)</span> for any <span class="math inline">\(f\in L^1[-L,L]\)</span>. This is consistent with Bessel’s inequality, which gives the stronger conclusion <span class="math inline">\(\sum a_n^2 &lt; \infty\)</span>, and hence <span class="math inline">\(a_n\to0\)</span>, a convergent series of non-negative terms having terms that tend to zero. But Bessel’s inequality assumes <span class="math inline">\(f\in L^2\)</span>, whereas the lemma asks only for <span class="math inline">\(f\in L^1\)</span>, which on a bounded interval is the larger class.</p>
 <hr>
 <p><span id="idx-87"></span> <!-- index: Gibbs phenomenon --></p>
@@ -1240,7 +1270,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
       + \frac{1}{n\pi}\int_{-L}^L f'(x)\cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x.
 \tag{3.15}\]</span></span></p>
 <p>Each integration by parts pulls out a factor <span class="math inline">\(1/n\)</span>, <em>provided the boundary term vanishes</em>. The bracket in <a href="#eq-10_6" class="quarto-xref"><span>3.15</span></a> equals <span class="math inline">\(-\frac{(-1)^n}{n\pi}\left(f(L)-f(-L)\right)\)</span>, which vanishes exactly when <span class="math inline">\(f(L) = f(-L)\)</span>, and that is precisely the statement that the <span class="math inline">\(2L\)</span>-periodic extension of <span class="math inline">\(f\)</span> is continuous. So it is the smoothness of the <strong>extension</strong>, not of <span class="math inline">\(f\)</span> on <span class="math inline">\([-L,L]\)</span>, that controls the decay, which is what <a href="#fig-9_1" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> was preparing you for. Repeating the argument gives the rule of thumb: if the periodic extension is <span class="math inline">\(r\)</span> times continuously differentiable (<span class="math inline">\(r = 0\)</span> meaning continuous) and its <span class="math inline">\((r+1)\)</span>-th derivative is piecewise smooth, the coefficients decay at least as fast as <span class="math inline">\(1/n^{r+2}\)</span>. If the extension itself jumps, they decay like <span class="math inline">\(1/n\)</span>.</p>
-<p>The examples of this chapter, with <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.13</span></a> of <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> for the last row, bear it out:</p>
+<p>The examples of this chapter, with <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.12</span></a> of <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> for the last row, bear it out:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1279,7 +1309,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <h3 data-number="3.2.8" class="anchored" data-anchor-id="summary-of-section-1"><span class="header-section-number">3.2.8</span> Summary of Section</h3>
 <ul>
 <li>Three notions of Fourier convergence: <strong>pointwise</strong> (at each <span class="math inline">\(x\)</span>), <strong>uniform</strong> (in sup norm), <strong><span class="math inline">\(L^2\)</span></strong> (in energy norm). For PDE applications, <span class="math inline">\(L^2\)</span> convergence is the most natural and holds under the weakest conditions.</li>
-<li><strong>Dirichlet’s theorem</strong> (proved via Dirichlet kernel and Riemann–Lebesgue lemma): piecewise smooth <span class="math inline">\(2L\)</span>-periodic <span class="math inline">\(f\)</span> has pointwise convergent Fourier series, converging to <span class="math inline">\(\frac{1}{2}(f(x^+)+f(x^-))\)</span> at every point.</li>
+<li><strong>Dirichlet’s theorem</strong> (proof non-examinable): piecewise smooth <span class="math inline">\(2L\)</span>-periodic <span class="math inline">\(f\)</span> has pointwise convergent Fourier series, converging to <span class="math inline">\(\frac{1}{2}(f(x^+)+f(x^-))\)</span> at every point.</li>
 <li><strong>Gibbs phenomenon</strong>: at a jump discontinuity, partial sums overshoot by <span class="math inline">\(\approx 9\%\)</span> of the jump, persistently. The overshoot concentrates but never disappears.</li>
 <li><strong><span class="math inline">\(L^2\)</span> completeness</strong> (stated without proof): <span class="math inline">\(\|f-S_Nf\|_{L^2}\to 0\)</span> for all <span class="math inline">\(f\in L^2\)</span>.</li>
 <li><strong>Parseval’s identity</strong> (proved from completeness): <span class="math inline">\(\frac{1}{L}\int_{-L}^L|f|^2 = \frac{a_0^2}{2}+\sum(a_n^2+b_n^2)\)</span>. Applications: <span class="math inline">\(\sum 1/n^2 = \pi^2/6\)</span> and <span class="math inline">\(\sum 1/n^4 = \pi^4/90\)</span>.</li>
@@ -1302,7 +1332,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <p>(<em>Hint</em>: compute <span class="math inline">\(\|1\|_{L^2[0,L]}\)</span> and <span class="math inline">\(\|\cos\!\left(\frac{n\pi x}{L}\right)\|_{L^2[0,L]}\)</span> for <span class="math inline">\(n\geqslant 1\)</span>: they are not equal. Specifically, <span class="math inline">\(\|1\|_{L^2[0,L]} = \sqrt{L}\)</span> while <span class="math inline">\(\|\cos\!\left(\frac{n\pi x}{L}\right)\|_{L^2[0,L]} = \sqrt{L/2}\)</span> for <span class="math inline">\(n\geqslant 1\)</span>; this asymmetry is the reason the <span class="math inline">\(A_0\)</span> term appears as <span class="math inline">\(A_0/2\)</span> in the series rather than <span class="math inline">\(A_0\)</span>. The identity you should arrive at is <span class="math inline">\(\tfrac{1}{2}A_0^2 + \sum_{n=1}^\infty A_n^2 = \frac{2}{L}\int_0^L f^2\,\mathrm{d}x\)</span>.)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1311,7 +1341,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>3.2.1</strong> <span class="math inline">\(f(x) = x\)</span> is odd on <span class="math inline">\([-\pi, \pi]\)</span> so we need only calculate</p>
 <p><span class="math display">\[
@@ -1544,7 +1574,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p>In both cases, the contribution at <span class="math inline">\(x=a\)</span> vanishes. The same argument at <span class="math inline">\(x=b\)</span> (using the <span class="math inline">\(\beta_1,\beta_2\)</span> BC) gives zero. So <span class="math inline">\([p(fg'-f'g)]_a^b = 0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (symmetric matrices and the spectral theorem)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1553,7 +1583,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The self-study box of <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> recalled what an eigenvector is, and observed that here the ‘matrix’ is the operation ‘differentiate twice and change the sign’. This box says what else that analogy gives us, because the main results of this section are theorems you already know, moved to a new space. (We write the matrix as <span class="math inline">\(M\)</span> rather than <span class="math inline">\(A\)</span> only because <span class="math inline">\(A\)</span> is doing duty as a constant of integration throughout this section.)</p>
 <p>Recall from linear algebra that a real <span class="math inline">\(n\times n\)</span> matrix <span class="math inline">\(M\)</span> is <strong>symmetric</strong> if <span class="math inline">\(M^{\mathsf{T}} = M\)</span>, which is the same as saying</p>
@@ -1749,7 +1779,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <li><p>Show there is at most one negative eigenvalue, and find it (or show none exists) by analysing <span class="math inline">\(\tanh(\sqrt{-\lambda}) = -\sqrt{-\lambda}\)</span>.</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1758,7 +1788,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>3.3.1</strong></p>
 <ol type="a">
@@ -2338,7 +2368,7 @@ Figure&nbsp;3.10: The example with <span class="math inline">\(L = 1\)</span>, <
 <p><strong>3.4.1</strong> Solve the heat IBVP <span class="math inline">\(u_t = u_{xx}\)</span> on <span class="math inline">\((0,\pi)\)</span>, <span class="math inline">\(u(0,t)=u(\pi,t)=0\)</span>, for each initial condition:</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = 3\sin(2x) - \sin(4x)\)</span></p></li>
-<li><p><span class="math inline">\(u(x,0) = x(\pi-x)\)</span> (<em>Hint: the Fourier sine coefficients of <span class="math inline">\(x(\pi-x)\)</span> were computed in <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.13</span></a> in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</em>)</p></li>
+<li><p><span class="math inline">\(u(x,0) = x(\pi-x)\)</span> (<em>Hint: the Fourier sine coefficients of <span class="math inline">\(x(\pi-x)\)</span> were computed in <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.12</span></a> in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</em>)</p></li>
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi/2 \\ 0 &amp; \pi/2 &lt; x &lt; \pi \end{cases}\)</span></p></li>
 </ol>
 <p><strong>3.4.2</strong> Solve the wave IBVP <span class="math inline">\(u_{tt} = 4u_{xx}\)</span> on <span class="math inline">\((0,\pi)\)</span>, <span class="math inline">\(u(0,t)=u(\pi,t)=0\)</span>, for each pair of initial conditions</p>
@@ -2364,7 +2394,7 @@ Figure&nbsp;3.10: The example with <span class="math inline">\(L = 1\)</span>, <
 <li><p>Show that the total heat <span class="math inline">\(\int_0^L u\,\mathrm{d}x\)</span> is <strong>not</strong> conserved. Explain physically why.</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2373,7 +2403,7 @@ Figure&nbsp;3.10: The example with <span class="math inline">\(L = 1\)</span>, <
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>3.4.1</strong></p>
 <ol type="a">
@@ -2433,7 +2463,7 @@ Figure&nbsp;3.10: The example with <span class="math inline">\(L = 1\)</span>, <
 <p><span class="math display">\[
     u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right).
 \]</span></p>
-<p>In this case <span class="math inline">\(\displaystyle u(x, 0) = x\left(\pi - x\right)\)</span>. Using <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.13</span></a> we have that</p>
+<p>In this case <span class="math inline">\(\displaystyle u(x, 0) = x\left(\pi - x\right)\)</span>. Using <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.12</span></a> we have that</p>
 <p><span class="math display">\[
     b_n = \frac{4\left(1 - (-1)^n\right)}{\pi n^3},
 \]</span></p>

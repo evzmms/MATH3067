@@ -391,10 +391,9 @@ window.Quarto = {
   <li><a href="#the-principle-formal-statement" id="toc-the-principle-formal-statement" class="nav-link" data-scroll-target="#the-principle-formal-statement"><span class="header-section-number">6.4.2</span> The Principle: Formal Statement</a></li>
   <li><a href="#eigenfunction-expansion-form" id="toc-eigenfunction-expansion-form" class="nav-link" data-scroll-target="#eigenfunction-expansion-form"><span class="header-section-number">6.4.3</span> Eigenfunction Expansion Form</a></li>
   <li><a href="#complete-solution-initial-data-plus-forcing" id="toc-complete-solution-initial-data-plus-forcing" class="nav-link" data-scroll-target="#complete-solution-initial-data-plus-forcing"><span class="header-section-number">6.4.4</span> Complete Solution: Initial Data Plus Forcing</a></li>
-  <li><a href="#constant-forcing-in-a-single-mode" id="toc-constant-forcing-in-a-single-mode" class="nav-link" data-scroll-target="#constant-forcing-in-a-single-mode"><span class="header-section-number">6.4.5</span> Constant Forcing in a Single Mode</a></li>
-  <li><a href="#the-connection-between-parabolic-and-elliptic-problems" id="toc-the-connection-between-parabolic-and-elliptic-problems" class="nav-link" data-scroll-target="#the-connection-between-parabolic-and-elliptic-problems"><span class="header-section-number">6.4.6</span> The Connection Between Parabolic and Elliptic Problems</a></li>
-  <li><a href="#summary-of-section-3" id="toc-summary-of-section-3" class="nav-link" data-scroll-target="#summary-of-section-3"><span class="header-section-number">6.4.7</span> Summary of Section</a></li>
-  <li><a href="#exercises-for-section-3" id="toc-exercises-for-section-3" class="nav-link" data-scroll-target="#exercises-for-section-3"><span class="header-section-number">6.4.8</span> Exercises for Section</a></li>
+  <li><a href="#the-connection-between-parabolic-and-elliptic-problems" id="toc-the-connection-between-parabolic-and-elliptic-problems" class="nav-link" data-scroll-target="#the-connection-between-parabolic-and-elliptic-problems"><span class="header-section-number">6.4.5</span> The Connection Between Parabolic and Elliptic Problems</a></li>
+  <li><a href="#summary-of-section-3" id="toc-summary-of-section-3" class="nav-link" data-scroll-target="#summary-of-section-3"><span class="header-section-number">6.4.6</span> Summary of Section</a></li>
+  <li><a href="#exercises-for-section-3" id="toc-exercises-for-section-3" class="nav-link" data-scroll-target="#exercises-for-section-3"><span class="header-section-number">6.4.7</span> Exercises for Section</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -961,7 +960,7 @@ Figure&nbsp;6.1
 </section>
 <section id="consequences" class="level3" data-number="6.2.3">
 <h3 data-number="6.2.3" class="anchored" data-anchor-id="consequences"><span class="header-section-number">6.2.3</span> Consequences</h3>
-<p><strong>Uniqueness</strong>. Suppose <span class="math inline">\(u_1, u_2\)</span> both solve <span class="math inline">\(u_t = \kappa u_{xx}\)</span> in <span class="math inline">\(Q_T\)</span> with the same boundary data (<em>i.e.</em>, the same values on <span class="math inline">\(\Gamma_T\)</span>). Then <span class="math inline">\(w = u_1 - u_2\)</span> satisfies the heat equation and <span class="math inline">\(w = 0\)</span> on <span class="math inline">\(\Gamma_T\)</span>. By <a href="#eq-22_4" class="quarto-xref"><span>6.12</span></a>: <span class="math inline">\(0 = \min_{\Gamma_T}w \leqslant w(x,t) \leqslant \max_{\Gamma_T}w = 0\)</span>, so <span class="math inline">\(w \equiv 0\)</span>, <em>i.e.</em>, <span class="math inline">\(u_1 \equiv u_2\)</span>. This proves uniqueness for the heat equation. <a href="#sec-23" class="quarto-xref"><span>Section 6.3</span></a> gives a second proof, by the energy method.</p>
+<p><strong>Uniqueness</strong>. Suppose <span class="math inline">\(u_1, u_2\)</span> both solve <span class="math inline">\(u_t = \kappa u_{xx}\)</span> in <span class="math inline">\(Q_T\)</span> with the same boundary data (<em>i.e.</em>, the same values on <span class="math inline">\(\Gamma_T\)</span>). Then <span class="math inline">\(w = u_1 - u_2\)</span> satisfies the heat equation and <span class="math inline">\(w = 0\)</span> on <span class="math inline">\(\Gamma_T\)</span>. By <a href="#eq-22_4" class="quarto-xref"><span>6.12</span></a>: <span class="math inline">\(0 = \min_{\Gamma_T}w \leqslant w(x,t) \leqslant \max_{\Gamma_T}w = 0\)</span>, so <span class="math inline">\(w \equiv 0\)</span>, <em>i.e.</em>, <span class="math inline">\(u_1 \equiv u_2\)</span>. This proves uniqueness for the heat equation. In <a href="#sec-23" class="quarto-xref"><span>Section 6.3</span></a> we use the energy method to prove uniqueness for solutions with spatial derivatives continuous up to the walls at positive times.</p>
 <p><span id="idx-181"></span> <!-- index: Comparison principle --></p>
 <p><strong>Comparison principle</strong>. If <span class="math inline">\(u_t = \kappa u_{xx}\)</span> and <span class="math inline">\(v_t = \kappa v_{xx}\)</span> with <span class="math inline">\(u \leqslant v\)</span> on <span class="math inline">\(\Gamma_T\)</span>, then <span class="math inline">\(u \leqslant v\)</span> throughout <span class="math inline">\(Q_T\)</span> (apply the minimum principle, <a href="#cor-22_2" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>, to <span class="math inline">\(v - u\)</span>; <a href="#ex-6-2-3">Exercise 6.2.3</a> asks you to carry this out when <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> agree on the two walls).</p>
 <p><strong>Positivity preservation</strong>. If <span class="math inline">\(u(x,0)\geqslant0\)</span> on <span class="math inline">\((0,L)\)</span> and the values on the two walls are non-negative, then <span class="math inline">\(u\geqslant0\)</span> throughout: the temperature stays non-negative if it starts non-negative and the ends are kept at non-negative temperatures.</p>
@@ -1248,18 +1247,23 @@ Figure&nbsp;6.3
 <h3 data-number="6.3.2" class="anchored" data-anchor-id="uniqueness"><span class="header-section-number">6.3.2</span> Uniqueness</h3>
 <hr>
 <div id="thm-23_3" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6.6 (Uniqueness via energy)</strong></span> The initial-boundary value problem <a href="#eq-23_1" class="quarto-xref"><span>6.13</span></a> with <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> and <span class="math inline">\(u(x, 0) = f(x)\)</span> has at most one solution in <span class="math inline">\(C^2(Q_T)\cap C(\overline{Q_T})\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 6.6 (Uniqueness via energy)</strong></span> The initial-boundary value problem <a href="#eq-23_1" class="quarto-xref"><span>6.13</span></a> with <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> and <span class="math inline">\(u(x, 0) = f(x)\)</span> has at most one solution in <span class="math inline">\(C^2([0,L]\times(0,T])\cap C(\overline{Q_T})\)</span>.</p>
 </div>
 <hr>
-<p><strong>Proof</strong>. We follow the energy uniqueness proofs of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> (<a href="Chapter2.html#prp-7_2" class="quarto-xref">Proposition&nbsp;<span>2.2</span></a> and <a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a>). If <span class="math inline">\(u_1\)</span> and <span class="math inline">\(u_2\)</span> both solve the IBVP, the difference <span class="math inline">\(w = u_1 - u_2\)</span> satisfies the heat equation with zero boundary conditions and zero initial data: <span class="math inline">\(w(x,0)=0\)</span>.</p>
-<p>The energy identity <a href="#eq-23_2" class="quarto-xref"><span>6.14</span></a> applied to <span class="math inline">\(w\)</span> gives <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\|w\|_{L^2}^2 = -2\kappa\|w_x\|_{L^2}^2 \leqslant 0\)</span>. Since <span class="math inline">\(\|w(\cdot,0)\|_{L^2}^2 = \int_0^L 0^2\,\mathrm{d}x = 0\)</span> and the energy is non-increasing, <span class="math inline">\(\|w(\cdot,t)\|_{L^2}^2 \leqslant 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>. Since <span class="math inline">\(\|w\|_{L^2}^2 \geqslant 0\)</span> always, <span class="math inline">\(\|w(\cdot,t)\|_{L^2}^2 = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>. For continuous <span class="math inline">\(w\)</span>, this forces <span class="math inline">\(w(x, t) = 0\)</span> for all <span class="math inline">\((x, t)\)</span>, <em>i.e.</em>, <span class="math inline">\(u_1 \equiv u_2\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p><strong>Proof</strong>. Let <span class="math inline">\(w=u_1-u_2\)</span> be the difference of two solutions. It solves the heat equation with zero initial and boundary data. For <span class="math inline">\(0&lt;s&lt;t\leqslant T\)</span>, integrate the energy identity <a href="#eq-23_2" class="quarto-xref"><span>6.14</span></a> from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span>. The boundary term vanishes because <span class="math inline">\(w=0\)</span> at both walls and <span class="math inline">\(w_x\)</span> is continuous up to them. Hence</p>
+<p><span class="math display">\[
+    0\leqslant \|w(\cdot,t)\|_{L^2}^2
+    = \|w(\cdot,s)\|_{L^2}^2 - 2\kappa\int_s^t \|w_x(\cdot,\tau)\|_{L^2}^2\,\mathrm{d}\tau
+    \leqslant \|w(\cdot,s)\|_{L^2}^2.
+\]</span></p>
+<p>Continuity on the compact cylinder <span class="math inline">\(\overline{Q_T}\)</span> and <span class="math inline">\(w(\cdot,0)=0\)</span> give <span class="math inline">\(w(\cdot,s)\to0\)</span> uniformly as <span class="math inline">\(s\to0^+\)</span>. The right-hand side therefore tends to zero. For each <span class="math inline">\(t&gt;0\)</span>, <span class="math inline">\(w(\cdot,t)\)</span> is continuous with zero <span class="math inline">\(L^2\)</span> norm, so it vanishes everywhere. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p>This is the PDE version of <a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a>, the uniqueness proof for the damped oscillator in <a href="Chapter2.html#sec-7_4" class="quarto-xref"><span>Section 2.3.4</span></a>. In both the ODE and the PDE setting, the argument is</p>
 <p><span class="math display">\[
     \underbrace{E_w(0) = 0}_{\text{zero data}} + \underbrace{\dot E_w \leqslant 0}_{\text{dissipation}} \implies E_w(t) = 0 \;\forall t\geqslant0
     \quad\Rightarrow\quad w \equiv 0.
 \]</span></p>
-<p>The class <span class="math inline">\(C^2(Q_T)\cap C(\overline{Q_T})\)</span> contains no solution when <span class="math inline">\(f\)</span> is discontinuous or nonzero at an end, as for the constant data of <a href="Chapter3.html#exm-12_2" class="quarto-xref">Example&nbsp;<span>3.7</span></a>. The same argument still gives uniqueness for any <span class="math inline">\(f\in L^2(0,L)\)</span> if we take a solution to be twice continuously differentiable on <span class="math inline">\([0,L]\times(0,T]\)</span>, to satisfy the boundary conditions and to have <span class="math inline">\(\|u(\cdot,t)-f\|_{L^2}\to0\)</span> as <span class="math inline">\(t\to0^+\)</span>. The Fourier-series solution of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> is one: that section shows that it is infinitely differentiable for <span class="math inline">\(t&gt;0\)</span>, and <a href="#rmk-6-3-3">Remark 6.3.3</a> with <span class="math inline">\(t_1=0\)</span> gives the limit. For the difference <span class="math inline">\(w\)</span> of two such solutions, <span class="math inline">\(\|w(\cdot,t)\|_{L^2}^2\)</span> is non-increasing for <span class="math inline">\(t&gt;0\)</span> by <a href="#eq-23_2" class="quarto-xref"><span>6.14</span></a>, and it tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(t\to0^+\)</span> since both solutions tend to <span class="math inline">\(f\)</span>. So it is zero for every <span class="math inline">\(t&gt;0\)</span>, and <span class="math inline">\(w\equiv0\)</span> as in the proof.</p>
+<p>Continuity on <span class="math inline">\(\overline{Q_T}\)</span> rules out initial data that are discontinuous or nonzero at an end, as for the constant data of <a href="Chapter3.html#exm-12_2" class="quarto-xref">Example&nbsp;<span>3.7</span></a>. The same argument still gives uniqueness for any <span class="math inline">\(f\in L^2(0,L)\)</span> if we take a solution to be twice continuously differentiable on <span class="math inline">\([0,L]\times(0,T]\)</span>, to satisfy the boundary conditions and to have <span class="math inline">\(\|u(\cdot,t)-f\|_{L^2}\to0\)</span> as <span class="math inline">\(t\to0^+\)</span>. The Fourier-series solution of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> is one: that section shows that it is infinitely differentiable for <span class="math inline">\(t&gt;0\)</span>, and <a href="#rmk-6-3-3">Remark 6.3.3</a> with <span class="math inline">\(t_1=0\)</span> gives the limit. For the difference <span class="math inline">\(w\)</span> of two such solutions, <span class="math inline">\(\|w(\cdot,t)\|_{L^2}^2\)</span> is non-increasing for <span class="math inline">\(t&gt;0\)</span> by <a href="#eq-23_2" class="quarto-xref"><span>6.14</span></a>, and it tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(t\to0^+\)</span> since both solutions tend to <span class="math inline">\(f\)</span>. So it is zero for every <span class="math inline">\(t&gt;0\)</span>, and <span class="math inline">\(w\equiv0\)</span> as in the proof.</p>
 <hr>
 </section>
 <section id="exponential-decay" class="level3" data-number="6.3.3">
@@ -1595,7 +1599,7 @@ Figure&nbsp;6.3
 <p><span class="math display">\[
     u_t - \kappa u_{xx} = g(x,t) + \int_0^t v_t(x, t;\,s)\,\mathrm{d}s - \int_0^t v_t(x, t;\,s)\,\mathrm{d}s = g(x, t).
 \]</span></p>
-<p>Uniqueness follows from <a href="#thm-23_3" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> applied to the difference of two solutions, which solves <a href="#eq-23_1" class="quarto-xref"><span>6.13</span></a> with homogeneous Dirichlet BCs and zero initial data. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>The difference of two classical solutions solves the homogeneous heat equation with zero initial and boundary values. The maximum and minimum bounds <a href="#eq-22_4" class="quarto-xref"><span>6.12</span></a> therefore give uniqueness. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <blockquote class="blockquote">
 <p><strong>Remark 6.4.1 (Physical interpretation).</strong> The formula <a href="#eq-24_3" class="quarto-xref"><span>6.20</span></a> says the forcing <span class="math inline">\(g(x, s)\,\mathrm{d}s\)</span> contributed at time <span class="math inline">\(s\)</span> evolves under the homogeneous heat equation for time <span class="math inline">\(t - s\)</span>, reaching the spatial profile <span class="math inline">\(v(x, t;\,s)\,\mathrm{d}s\)</span> by time <span class="math inline">\(t\)</span>. The total temperature is the accumulated effect of all deposits from <span class="math inline">\(s = 0\)</span> to <span class="math inline">\(s = t\)</span>. The proof of <a href="#thm-24_1" class="quarto-xref">Theorem&nbsp;<span>6.9</span></a> makes this precise: each <span class="math inline">\(v(\cdot,\cdot;\,s)\)</span> solves the homogeneous equation, and the source enters only through the moving upper limit of the integral, as the term <span class="math inline">\(v(x,t;\,t)=g(x,t)\)</span>.</p>
@@ -1651,58 +1655,9 @@ Figure&nbsp;6.3
 <p>where <span class="math inline">\(\displaystyle B_n = \frac{2}{L}\int_0^L f(x)\,\sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x\)</span> and <span class="math inline">\(c_n(t)\)</span> is given by <a href="#eq-24_7" class="quarto-xref"><span>6.24</span></a>.</p>
 <hr>
 </section>
-<section id="constant-forcing-in-a-single-mode" class="level3" data-number="6.4.5">
-<h3 data-number="6.4.5" class="anchored" data-anchor-id="constant-forcing-in-a-single-mode"><span class="header-section-number">6.4.5</span> Constant Forcing in a Single Mode</h3>
-<div id="exm-24_5" class="example theorem">
-<p><span class="theorem-title"><strong>Example 6.2</strong></span> Solve the forced heat equation <span class="math inline">\(u_t - \kappa u_{xx} = \sin(\pi x/L)\)</span> on <span class="math inline">\((0,L)\)</span>, with homogeneous Dirichlet boundary conditions <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span>, and zero initial condition <span class="math inline">\(u(x, 0) = 0\)</span>.</p>
-<p>The forcing <span class="math inline">\(g(x, t) = \sin(\pi x/L)\)</span> is constant in time and purely in the first Fourier mode. Its Fourier sine coefficients are <span class="math inline">\(g_1(t) = 1\)</span> (for all <span class="math inline">\(t\)</span>) and <span class="math inline">\(g_n(t) = 0\)</span> for <span class="math inline">\(n \geqslant 2\)</span>.</p>
-<p>By <a href="#eq-24_7" class="quarto-xref"><span>6.24</span></a> with <span class="math inline">\(n = 1\)</span>, <span class="math inline">\(\lambda_1 = \pi^2/L^2\)</span>, <span class="math inline">\(g_1 = 1\)</span></p>
-<p><span class="math display">\[
-    \begin{align*}    
-        c_1(t) &amp;= \int_0^t 1\cdot \mathrm{e}^{-\kappa(\pi^2/L^2)(t-s)}\,\mathrm{d}s
-        = \left[\frac{\mathrm{e}^{-\kappa\pi^2(t-s)/L^2}}{\ \kappa\pi^2/L^2}\right]_{s=0}^{s=t} \\[1.5ex]
-        &amp;= \frac{1-\mathrm{e}^{-\kappa\pi^2t/L^2}}{\kappa\pi^2/L^2}
-        = \frac{L^2}{\kappa\pi^2}\!\left(1-\mathrm{e}^{-\kappa\pi^2t/L^2}\right).
-    \end{align*}
-\]</span></p>
-<p>The solution is</p>
-<p><span id="eq-24_9"><span class="math display">\[
-    u(x,t) = \frac{L^2}{\kappa\pi^2}\!\left(1-\mathrm{e}^{-\kappa\pi^2 t/L^2}\right)\sin\!\frac{\pi x}{L}.
-\tag{6.26}\]</span></span></p>
-<p><strong>Direct verification</strong>. Compute:</p>
-<p><span class="math display">\[
-    u_t = \frac{L^2}{\kappa\pi^2}\cdot\frac{\kappa\pi^2}{L^2}\mathrm{e}^{-\kappa\pi^2t/L^2}\sin\!\left(\frac{\pi x}{L}\right)
-    = \mathrm{e}^{-\kappa\pi^2t/L^2}\sin\!\left(\frac{\pi x}{L}\right).
-\]</span></p>
-<p><span class="math display">\[
-    \kappa u_{xx} = \frac{L^2}{\kappa\pi^2}\!\left(1-\mathrm{e}^{-\kappa\pi^2t/L^2}\right)\cdot\left(-\frac{\pi^2}{L^2}\right)\kappa
-    \sin\!\left(\frac{\pi x}{L}\right) = -\left(1-\mathrm{e}^{-\kappa\pi^2t/L^2}\right)\sin\!\left(\frac{\pi x}{L}\right).
-\]</span></p>
-<p><span class="math display">\[
-    u_t - \kappa u_{xx} = \mathrm{e}^{-\kappa\pi^2t/L^2}\sin\!\left(\frac{\pi x}{L}\right)
-    + \left(1-\mathrm{e}^{-\kappa\pi^2t/L^2}\right)\sin\!\left(\frac{\pi x}{L}\right) = \sin\!\left(\frac{\pi x}{L}\right) = g(x,t).
-\]</span></p>
-<p><strong>Long-time behaviour</strong>. As <span class="math inline">\(t\to\infty\)</span>, <span class="math inline">\(\mathrm{e}^{-\kappa\pi^2t/L^2} \to 0\)</span> and</p>
-<p><span id="eq-24_10"><span class="math display">\[
-    u(x,t) \to u_\infty(x) = \frac{L^2}{\kappa\pi^2}\sin\!\left(\frac{\pi x}{L}\right).
-\tag{6.27}\]</span></span></p>
-<p>This steady state <span class="math inline">\(u_\infty\)</span> satisfies <span class="math inline">\(-\kappa u_\infty'' = \sin(\pi x/L)\)</span> with zero BCs, which is the elliptic problem solved in <a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> (specifically, the Fourier formula <a href="Chapter5.html#eq-20_2" class="quarto-xref"><span>5.12</span></a>, in the notation of <a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a>, for the equation divided by <span class="math inline">\(\kappa\)</span>, with <span class="math inline">\(f_1 = 1/\kappa\)</span> and <span class="math inline">\(\lambda_1 = \pi^2/L^2\)</span>, giving <span class="math inline">\(B_1 = f_1/\lambda_1 = L^2/(\kappa\pi^2)\)</span>). This might be anticipated. As <span class="math inline">\(t\to\infty\)</span>, the solution of the parabolic (time-dependent) problem approaches the solution of the corresponding elliptic (steady-state) problem.</p>
-<div id="fig-24_1" class="figure quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-24_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ex24_5.png" class="img-fluid figure-img" width="440">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-24_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.4: The solution with <span class="math inline">\(\kappa = 1\)</span> and <span class="math inline">\(L = \pi\)</span> for <span class="math inline">\(t \in [0, 5]\)</span>.
-</figcaption>
-</figure>
-</div>
-</div>
-<hr>
-</section>
-<section id="the-connection-between-parabolic-and-elliptic-problems" class="level3" data-number="6.4.6">
-<h3 data-number="6.4.6" class="anchored" data-anchor-id="the-connection-between-parabolic-and-elliptic-problems"><span class="header-section-number">6.4.6</span> The Connection Between Parabolic and Elliptic Problems</h3>
-<p>The long-time limit <span class="math inline">\(u_\infty = \lim_{t\to\infty}u(\cdot,t)\)</span> in <a href="#exm-24_5" class="quarto-xref">Example&nbsp;<span>6.2</span></a> illustrates a general principle. For the forced heat equation <span class="math inline">\(u_t-\kappa u_{xx}=g(x)\)</span> with time-independent <span class="math inline">\(g\)</span> and homogeneous Dirichlet BCs, the solution <span class="math inline">\(u(x,t)\)</span> converges to the <strong>steady state</strong> <span class="math inline">\(u_\infty\)</span> satisfying <span class="math inline">\(-\kappa u_\infty'' = g\)</span>, <span class="math inline">\(u_\infty(0)=u_\infty(L)=0\)</span> which is the elliptic problem of <a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a>.</p>
+<section id="the-connection-between-parabolic-and-elliptic-problems" class="level3" data-number="6.4.5">
+<h3 data-number="6.4.5" class="anchored" data-anchor-id="the-connection-between-parabolic-and-elliptic-problems"><span class="header-section-number">6.4.5</span> The Connection Between Parabolic and Elliptic Problems</h3>
+<p>For the forced heat equation <span class="math inline">\(u_t-\kappa u_{xx}=g(x)\)</span> with time-independent <span class="math inline">\(g\)</span> and homogeneous Dirichlet BCs, the solution <span class="math inline">\(u(x,t)\)</span> converges to the <strong>steady state</strong> <span class="math inline">\(u_\infty\)</span> satisfying <span class="math inline">\(-\kappa u_\infty'' = g\)</span>, <span class="math inline">\(u_\infty(0)=u_\infty(L)=0\)</span> which is the elliptic problem of <a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a>.</p>
 <p>Quantitatively, by <a href="#eq-24_7" class="quarto-xref"><span>6.24</span></a> with zero initial data and constant forcing <span class="math inline">\(g_n\)</span> (independent of <span class="math inline">\(t\)</span>)</p>
 <p><span class="math display">\[
     c_n(t) = \frac{g_n}{\kappa\lambda_n}(1-\mathrm{e}^{-\kappa\lambda_n t}) \xrightarrow{t\to\infty} \frac{g_n}{\kappa\lambda_n} = B_n^{(\infty)},
@@ -1710,19 +1665,18 @@ Figure&nbsp;6.4: The solution with <span class="math inline">\(\kappa = 1\)</spa
 <p>where <span class="math inline">\(B_n^{(\infty)} = g_n/(\kappa\lambda_n)\)</span> are the Fourier sine coefficients of <span class="math inline">\(u_\infty\)</span> (from <a href="Chapter5.html#thm-20_4" class="quarto-xref">Theorem&nbsp;<span>5.7</span></a> applied with <span class="math inline">\(f = g/\kappa\)</span>). The approach to the steady state is at least as fast as <span class="math inline">\(\mathrm{e}^{-\kappa\lambda_1 t} = \mathrm{e}^{-\kappa\pi^2t/L^2}\)</span>, the decay rate of the first (slowest) eigenmode, and exactly this fast when <span class="math inline">\(g_1\neq0\)</span>. This is the same rate as in <a href="#thm-23_4" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>.</p>
 <hr>
 </section>
-<section id="summary-of-section-3" class="level3" data-number="6.4.7">
-<h3 data-number="6.4.7" class="anchored" data-anchor-id="summary-of-section-3"><span class="header-section-number">6.4.7</span> Summary of Section</h3>
+<section id="summary-of-section-3" class="level3" data-number="6.4.6">
+<h3 data-number="6.4.6" class="anchored" data-anchor-id="summary-of-section-3"><span class="header-section-number">6.4.6</span> Summary of Section</h3>
 <ul>
 <li><p><strong>Duhamel’s principle</strong> (<a href="#thm-24_1" class="quarto-xref">Theorem&nbsp;<span>6.9</span></a>, proved by Leibniz differentiation): for smooth <span class="math inline">\(g\)</span>, the solution of <span class="math inline">\(u_t-\kappa u_{xx}=g\)</span> with homogeneous Dirichlet BCs and <span class="math inline">\(u(x,0)=0\)</span> is <span class="math inline">\(u(x,t)=\int_0^t v(x,t;\,s)\,\mathrm{d}s\)</span>, where <span class="math inline">\(v(\cdot,t;\,s)\)</span> solves the homogeneous equation with the same BCs and initial data <span class="math inline">\(g(\cdot,s)\)</span> at time <span class="math inline">\(s\)</span>.</p></li>
 <li><p><strong>Eigenfunction expansion</strong> (<a href="#prp-24_3" class="quarto-xref">Proposition&nbsp;<span>6.3</span></a>): each Fourier mode coefficient <span class="math inline">\(c_n(t)\)</span> satisfies <span class="math inline">\(c_n'+\kappa\lambda_nc_n=g_n\)</span>, <span class="math inline">\(c_n(0)=0\)</span>, the linear ODE solved by the integrating-factor formula of <a href="Chapter2.html#thm-5_6" class="quarto-xref">Theorem&nbsp;<span>2.2</span></a> (<a href="Chapter2.html#sec-5" class="quarto-xref"><span>Section 2.1</span></a>). Duhamel’s principle is, at each mode, the variation-of-parameters formula.</p></li>
 <li><p><strong>Complete solution</strong> <a href="#eq-24_8" class="quarto-xref"><span>6.25</span></a>: superpose the homogeneous solution (initial data) and the Duhamel solution (forcing).</p></li>
-<li><p><strong>Worked example</strong> (<a href="#eq-24_9" class="quarto-xref"><span>6.26</span></a>, verified directly): with zero initial and boundary data, <span class="math inline">\(u_t-\kappa u_{xx}=\sin(\pi x/L)\)</span> gives <span class="math inline">\(u=\frac{L^2}{\kappa\pi^2}(1-\mathrm{e}^{-\kappa\pi^2t/L^2})\sin(\pi x/L)\)</span>.</p></li>
 <li><p><strong>Long-time limit</strong>: for a source <span class="math inline">\(g(x)\)</span> that does not depend on <span class="math inline">\(t\)</span>, the parabolic solution converges to the elliptic steady state at least as fast as <span class="math inline">\(\mathrm{e}^{-\kappa\pi^2t/L^2}\)</span>, the rate established by the energy method (<a href="#thm-23_4" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a>).</p></li>
 </ul>
 <hr>
 </section>
-<section id="exercises-for-section-3" class="level3" data-number="6.4.8">
-<h3 data-number="6.4.8" class="anchored" data-anchor-id="exercises-for-section-3"><span class="header-section-number">6.4.8</span> Exercises for Section</h3>
+<section id="exercises-for-section-3" class="level3" data-number="6.4.7">
+<h3 data-number="6.4.7" class="anchored" data-anchor-id="exercises-for-section-3"><span class="header-section-number">6.4.7</span> Exercises for Section</h3>
 <p><strong>6.4.1</strong> Use Duhamel’s principle to write down the formula for <span class="math inline">\(u(x,t)\)</span> solving <span class="math inline">\(u_t-\kappa u_{xx}=g(x,t)\)</span> on <span class="math inline">\((0,L)\)</span> with <span class="math inline">\(u(0,t)=u(L,t)=0\)</span> and <span class="math inline">\(u(x,0)=f(x)\)</span> (<em>i.e.</em>, combine the homogeneous solution from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> with the Duhamel integral in Fourier-mode form). (<em>This is equation <a href="#eq-24_8" class="quarto-xref"><span>6.25</span></a>; the task is to write it out explicitly with all the definitions.</em>)</p>
 <p><strong>6.4.2</strong> Find the Duhamel solution for each forcing, with <span class="math inline">\(u(x,0) = 0\)</span> and homogeneous Dirichlet BCs on <span class="math inline">\((0, \pi)\)</span> with <span class="math inline">\(\kappa = 1\)</span>:</p>
 <ol type="a">
@@ -1856,7 +1810,7 @@ of @thm-5_6.) --></li>
 <img src="images/q24_3.png" class="img-fluid figure-img" width="440">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-q24_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.5: The solution with <span class="math inline">\(\kappa = 1\)</span> and <span class="math inline">\(L = \pi\)</span> for <span class="math inline">\(t \in [0, 5]\)</span>. The initial condition is <span class="math inline">\(u(x, 0) = f(x)\)</span> and as <span class="math inline">\(t\to\infty\)</span> we see <span class="math inline">\(u \to u_\infty\)</span>.
+Figure&nbsp;6.4: The solution with <span class="math inline">\(\kappa = 1\)</span> and <span class="math inline">\(L = \pi\)</span> for <span class="math inline">\(t \in [0, 5]\)</span>. The initial condition is <span class="math inline">\(u(x, 0) = f(x)\)</span> and as <span class="math inline">\(t\to\infty\)</span> we see <span class="math inline">\(u \to u_\infty\)</span>.
 </figcaption>
 </figure>
 </div>

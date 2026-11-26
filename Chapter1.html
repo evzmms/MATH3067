@@ -406,10 +406,9 @@ window.Quarto = {
   <li><a href="#general-linear-first-order-pdes" id="toc-general-linear-first-order-pdes" class="nav-link" data-scroll-target="#general-linear-first-order-pdes"><span class="header-section-number">1.2.3</span> General Linear First-Order PDEs</a></li>
   <li><a href="#summary-at-this-point" id="toc-summary-at-this-point" class="nav-link" data-scroll-target="#summary-at-this-point"><span class="header-section-number">1.2.4</span> Summary at this point</a></li>
   <li><a href="#the-cauchy-problem-and-transversality" id="toc-the-cauchy-problem-and-transversality" class="nav-link" data-scroll-target="#the-cauchy-problem-and-transversality"><span class="header-section-number">1.2.5</span> The Cauchy Problem and Transversality</a></li>
-  <li><a href="#a-worked-example-with-source-term" id="toc-a-worked-example-with-source-term" class="nav-link" data-scroll-target="#a-worked-example-with-source-term"><span class="header-section-number">1.2.6</span> A Worked Example with Source Term</a></li>
-  <li><a href="#domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations" id="toc-domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations" class="nav-link" data-scroll-target="#domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations"><span class="header-section-number">1.2.7</span> Domains of Definition and Breakdown and Preview of Nonlinear Equations</a></li>
-  <li><a href="#summary-of-section-1" id="toc-summary-of-section-1" class="nav-link" data-scroll-target="#summary-of-section-1"><span class="header-section-number">1.2.8</span> Summary of Section</a></li>
-  <li><a href="#exercises-for-section-1" id="toc-exercises-for-section-1" class="nav-link" data-scroll-target="#exercises-for-section-1"><span class="header-section-number">1.2.9</span> Exercises for Section</a></li>
+  <li><a href="#domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations" id="toc-domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations" class="nav-link" data-scroll-target="#domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations"><span class="header-section-number">1.2.6</span> Domains of Definition and Breakdown and Preview of Nonlinear Equations</a></li>
+  <li><a href="#summary-of-section-1" id="toc-summary-of-section-1" class="nav-link" data-scroll-target="#summary-of-section-1"><span class="header-section-number">1.2.7</span> Summary of Section</a></li>
+  <li><a href="#exercises-for-section-1" id="toc-exercises-for-section-1" class="nav-link" data-scroll-target="#exercises-for-section-1"><span class="header-section-number">1.2.8</span> Exercises for Section</a></li>
   </ul></li>
   <li><a href="#sec-3" id="toc-sec-3" class="nav-link" data-scroll-target="#sec-3"><span class="header-section-number">1.3</span> Three Equations, Three Worlds</a>
   <ul class="collapse">
@@ -474,7 +473,7 @@ window.Quarto = {
 <p>This module develops (at a very introductory level) PDE theory from first principles. Where possible, we prove results rather than merely state them, and we ask not only how to solve a PDE (and it is very rare that a PDE has a closed-form solution) but (more importantly) whether a solution exists, whether it is unique, and whether it depends stably on the data. These three questions (existence, uniqueness, continuous dependence) collectively define what it means for a problem to be <strong>well-posed</strong>, and we will come back to them again and again in all chapters. If a problem is not well-posed, it is usually not a good model to describe reality.</p>
 <p>As you might know from other modules, PDEs arising in applications are typically very complex and cannot be solved analytically (this is even true for ODEs!) and hence numerical methods such as finite elements and finite differences are used (you might have studied such numerical methods in other modules or will study in future). Reliable use of numerical methods (error estimates) relies on well-posedness and regularity of PDE solutions. Without knowing those properties (which are the main topic of this module), PDE simulations are “a walk in the dark”. In this module we will attempt to put some light into it.</p>
 <p>PDEs also have an intrinsic connection with stochastic differential equations (SDEs) and the PDE theory enriches stochastic analysis (see, <em>e.g.</em>, <span class="citation" data-cites="FRE85">(<a href="references.html#ref-FRE85" role="doc-biblioref">Freidlin 1985</a>)</span>).</p>
-<p>Though PDE theory has a long history, which started in the mid-18th century when scientists sought to model vibrating strings and fluid mechanics, it is a very much live area of modern research in pure and applied mathematics. There is even a 1 million dollar prize for solving a well-posedness problem for the three-dimensional Navier–Stokes equations <span class="citation" data-cites="ClayNS">(<a href="references.html#ref-ClayNS" role="doc-biblioref">Clay Mathematics Institute 2025</a>)</span>. In September 2026 OpenAI announced a proof, found by a system of AI agents and checked by computer, that a smooth solution of these equations driven by a smooth external force can blow up (stop being smooth) in finite time. This is one of the outcomes for which the prize is offered, but OpenAI has said that it will not claim the prize <span class="citation" data-cites="OpenAINS2026">(<a href="references.html#ref-OpenAINS2026" role="doc-biblioref">OpenAI 2026</a>)</span>. The Clay Mathematics Institute has said that the problem has ‘apparently been settled’ and that its evaluation will be ‘deliberately unhurried’ <span class="citation" data-cites="ClayNS2026">(<a href="references.html#ref-ClayNS2026" role="doc-biblioref">Clay Mathematics Institute 2026</a>)</span>. Whether a solution can blow up without an external force is still open.</p>
+<p>Though PDE theory has a long history, which started in the mid-18th century when scientists sought to model vibrating strings and fluid mechanics, it is a very much live area of modern research in pure and applied mathematics. There is even a 1 million dollar prize for solving a well-posedness problem for the three-dimensional Navier–Stokes equations <span class="citation" data-cites="ClayNS">(<a href="references.html#ref-ClayNS" role="doc-biblioref">Clay Mathematics Institute 2025</a>)</span>. In September 2026 OpenAI announced a proof, found by a system of AI agents and checked by computer, that a smooth solution of these equations driven by a smooth external force can blow up (stop being smooth) in finite time. This is one of the outcomes for which the prize is offered, but OpenAI has said that it will not claim the prize <span class="citation" data-cites="OpenAINS2026">(<a href="references.html#ref-OpenAINS2026" role="doc-biblioref">OpenAI 2026</a>)</span>. The Clay Mathematics Institute has said that the problem has ‘apparently been settled’ and that its evaluation will be ‘deliberately unhurried’ <span class="citation" data-cites="ClayNS2026">(<a href="references.html#ref-ClayNS2026" role="doc-biblioref">Clay Mathematics Institute 2026</a>)</span>. On 20 November 2026, Alpöge and Buckmaster released a manuscript claiming that smooth initial data can lead to finite-time blow-up even without an external force. The authors say that their release omits the computational certificate used to check the inequalities in their argument <span class="citation" data-cites="AlpogeBuckmaster2026">(<a href="references.html#ref-AlpogeBuckmaster2026" role="doc-biblioref">Alpöge and Buckmaster 2026</a>)</span>.</p>
 <p>To conclude this discussion, PDEs are rich and very important objects, and hence a mathematics graduate must have some background in them.</p>
 <hr>
 </section>
@@ -1694,80 +1693,8 @@ Figure&nbsp;1.11: The grey lines are the rays of characteristics satisfying <a h
 </div>
 <hr>
 </section>
-<section id="a-worked-example-with-source-term" class="level3" data-number="1.2.6">
-<h3 data-number="1.2.6" class="anchored" data-anchor-id="a-worked-example-with-source-term"><span class="header-section-number">1.2.6</span> A Worked Example with Source Term</h3>
-<div id="exm-a9" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.12</strong></span> Solve <span class="math inline">\(u_t + (x+t)u_x = u\)</span>, <span class="math inline">\(x \in \mathbb{R}\)</span>, <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(u(x,0) = x\)</span>.</p>
-<p>The characteristic equations are:</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}t}{\mathrm{d}s} = 1, \qquad \frac{\mathrm{d}x}{\mathrm{d}s} = x + t, \qquad
-    \frac{\mathrm{d}u}{\mathrm{d}s} = u.
-\]</span></p>
-<p><strong>Solving for <span class="math inline">\(t\)</span></strong>: From <span class="math inline">\(\mathrm{d}t/\mathrm{d}s = 1\)</span> with chosen boundary condition <span class="math inline">\(t(0) = 0\)</span> we see that <span class="math inline">\(t(s) = s\)</span>.</p>
-<p><strong>Solving for <span class="math inline">\(x\)</span></strong>: We substitute <span class="math inline">\(t = s\)</span> into <span class="math inline">\(\mathrm{d}x/\mathrm{d}s = x + t\)</span> to find</p>
-<p><span id="eq-star"><span class="math display">\[
-    \frac{\mathrm{d}x}{\mathrm{d}s} - x = s.
-\tag{1.18}\]</span></span></p>
-<p>This is a linear first-order ODE for <span class="math inline">\(x(s)\)</span>. The integrating factor is <span class="math inline">\(\mathrm{e}^{-s}\)</span> and so</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}}{\mathrm{d}s}(\mathrm{e}^{-s}x) = s\mathrm{e}^{-s}.
-\]</span></p>
-<p>Integrating by parts (<span class="math inline">\(\int s\mathrm{e}^{-s}\,\mathrm{d}s = -s\mathrm{e}^{-s} - \mathrm{e}^{-s} + A\)</span>), we get</p>
-<p><span class="math display">\[
-    \mathrm{e}^{-s}x = -s\mathrm{e}^{-s} - \mathrm{e}^{-s} + A,
-\]</span></p>
-<p>for an arbitrary constant <span class="math inline">\(A\)</span>. We choose our boundary condition such that <span class="math inline">\(x(0) = x_0\)</span>. Hence <span class="math inline">\(x_0 = -0 - 1 + A\)</span>, giving <span class="math inline">\(A = x_0 + 1\)</span>. Multiplying through by <span class="math inline">\(\mathrm{e}^s\)</span>, we find that</p>
-<p><span id="eq-ex2-6-x-char"><span class="math display">\[
-    x(s) = (x_0 + 1)\mathrm{e}^s - (1 + s).
-\tag{1.19}\]</span></span></p>
-<div id="fig-ex2-6-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex2-6-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ex2_6_characteristics.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex2-6-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.12: The boundary data propagate along the characteristics from the boundary curve, <span class="math inline">\(\varGamma\)</span>, where the data are prescribed. An arbitrary point <span class="math inline">\((x, t)\in\mathbb{R}\times\mathbb{R}_{&gt;0}\)</span> is connected to a unique point on the boundary <span class="math inline">\((x_0, 0)\)</span>.
-</figcaption>
-</figure>
-</div>
-<p><strong>Solving for <span class="math inline">\(u\)</span></strong>: From the governing PDE we have that</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}u}{\mathrm{d}s} = u \quad\text{with}\quad u(0) = x_0
-    \quad\Rightarrow\quad
-    u(s) = x_0 \mathrm{e}^s.
-\]</span></p>
-<p><strong>Inverting</strong>: Given an arbitrary point <span class="math inline">\((x, t)\)</span> in the upper half-plane we need to determine the connected boundary point <span class="math inline">\((x_0, 0)\)</span> by inverting our expressions for <span class="math inline">\(x(s)\)</span> and <span class="math inline">\(t(s)\)</span>. Since <span class="math inline">\(s = t\)</span> we have from <a href="#eq-ex2-6-x-char" class="quarto-xref"><span>1.19</span></a> that</p>
-<p><span class="math display">\[\begin{align*}
-    &amp; x = (x_0 + 1)\mathrm{e}^t - (1 + t) \\[1.5ex]
-    \quad\Rightarrow\quad &amp;
-    x_0 + 1 = (1 + x + t)\mathrm{e}^{-t} \\[1.5ex]
-    \quad\Rightarrow\quad &amp;
-    x_0 = (1 + x + t)\mathrm{e}^{-t} - 1.
-\end{align*}\]</span></p>
-<p>Therefore:</p>
-<p><span class="math display">\[
-    u(x,t) = x_0\,\mathrm{e}^t = \left[(1 + x + t)\mathrm{e}^{-t} - 1\right]\mathrm{e}^t = 1 + x + t - \mathrm{e}^t.
-\]</span></p>
-<p><strong>Verify</strong>: Taking <span class="math inline">\(u = 1 + x + t - \mathrm{e}^t\)</span> we have that <span class="math inline">\(u_t = 1 - \mathrm{e}^t\)</span> and <span class="math inline">\(u_x = 1\)</span>, hence</p>
-<p><span class="math display">\[
-    u_t + (x + t)u_x = (1 - \mathrm{e}^t) + (x + t) = u.
-\]</span></p>
-<p>At <span class="math inline">\(t=0\)</span> we have <span class="math inline">\(u(x, 0) = 1 + x + 0 - 1 = x\)</span>, satisfying the boundary condition. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
-<div id="fig-ex2-6-solution" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-ex2-6-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/ex2_6_solution.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex2-6-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.13: The solution <span class="math inline">\(u(x, t) = 1 + x + t - \mathrm{e}^t\)</span>. The boundary condition <span class="math inline">\(u(x, 0) = x\)</span> is the solid red line.
-</figcaption>
-</figure>
-</div>
-</div>
-<hr>
-</section>
-<section id="domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations" class="level3" data-number="1.2.7">
-<h3 data-number="1.2.7" class="anchored" data-anchor-id="domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations"><span class="header-section-number">1.2.7</span> Domains of Definition and Breakdown and Preview of Nonlinear Equations</h3>
+<section id="domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations" class="level3" data-number="1.2.6">
+<h3 data-number="1.2.6" class="anchored" data-anchor-id="domains-of-definition-and-breakdown-and-preview-of-nonlinear-equations"><span class="header-section-number">1.2.6</span> Domains of Definition and Breakdown and Preview of Nonlinear Equations</h3>
 <p>The method of characteristics gives a solution in the region swept out by characteristics from the initial curve. This region may not cover the whole plane, and the solution may break down inside it:</p>
 <ul>
 <li>If a characteristic meets the initial curve more than once, the data it carries may conflict and the inversion in Step 3 fails. (Two different characteristics of <a href="#eq-2-2" class="quarto-xref"><span>1.10</span></a> never cross where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are smooth, by uniqueness for ODEs. The rays of <a href="#exm-ex-char-rays" class="quarto-xref">Example&nbsp;<span>1.9</span></a>, for example, approach the origin, where <span class="math inline">\(a = b = 0\)</span>, only as <span class="math inline">\(s \to -\infty\)</span>. Crossing is a nonlinear effect, described below.)</li>
@@ -1780,8 +1707,8 @@ Figure&nbsp;1.13: The solution <span class="math inline">\(u(x, t) = 1 + x + t -
 <p>All three equations are coupled and must be solved simultaneously. The characteristic directions depend on <span class="math inline">\(u\)</span> and cannot be computed in advance. One consequence is that characteristics can intersect in finite time, even for smooth initial data, producing multi-valued ‘solutions’, the precursor to <strong>shock waves</strong>. We return to this in <a href="Chapter4.html#sec-13" class="quarto-xref"><span>Section 4.1</span></a> and <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>.</p>
 <hr>
 </section>
-<section id="summary-of-section-1" class="level3" data-number="1.2.8">
-<h3 data-number="1.2.8" class="anchored" data-anchor-id="summary-of-section-1"><span class="header-section-number">1.2.8</span> Summary of Section</h3>
+<section id="summary-of-section-1" class="level3" data-number="1.2.7">
+<h3 data-number="1.2.7" class="anchored" data-anchor-id="summary-of-section-1"><span class="header-section-number">1.2.7</span> Summary of Section</h3>
 <ul>
 <li>Transport equation: solution <span class="math inline">\(u(x,t) = f(x-ct)\)</span>, the initial profile moves rigidly.</li>
 <li><strong>Characteristics</strong> are curves along which the PDE reduces to an ODE; <span class="math inline">\(u\)</span> is constant along characteristics of <span class="math inline">\(u_t + cu_x = 0\)</span>.</li>
@@ -1791,8 +1718,8 @@ Figure&nbsp;1.13: The solution <span class="math inline">\(u(x, t) = 1 + x + t -
 </ul>
 <hr>
 </section>
-<section id="exercises-for-section-1" class="level3" data-number="1.2.9">
-<h3 data-number="1.2.9" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">1.2.9</span> Exercises for Section</h3>
+<section id="exercises-for-section-1" class="level3" data-number="1.2.8">
+<h3 data-number="1.2.8" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">1.2.8</span> Exercises for Section</h3>
 <p><strong>1.2.1</strong> Solve each of the following by the method of characteristics. Verify your answer.</p>
 <ol type="a">
 <li><p><span class="math inline">\(u_t + 3u_x = 0\)</span>, <span class="math inline">\(u(x,0) = \cos x\)</span></p></li>
@@ -1805,7 +1732,7 @@ Figure&nbsp;1.13: The solution <span class="math inline">\(u(x, t) = 1 + x + t -
 <li><p>Find the characteristic curves (hint: consider <span class="math inline">\(x^2+y^2 = \text{const}\)</span>).</p></li>
 <li><p>Show <span class="math inline">\(u = f(x^2+y^2)\)</span> is a solution for any differentiable <span class="math inline">\(f\)</span>.</p></li>
 <li><p>Prescribe <span class="math inline">\(u(x,0) = x^2\)</span> for <span class="math inline">\(x &gt; 0\)</span>. Find the solution and state its domain.</p></li>
-<li><p>Prescribe <span class="math inline">\(u(x,0) = x\)</span> for <span class="math inline">\(x &gt; 0\)</span>. Show this Cauchy problem has a unique solution. Find it.</p></li>
+<li><p>Prescribe <span class="math inline">\(u(x,0) = x\)</span> for <span class="math inline">\(x &gt; 0\)</span>. Find the unique classical solution on its maximal domain.</p></li>
 </ol>
 <p><strong>1.2.3</strong> Consider <span class="math inline">\(u_t + xu_x = 0\)</span>, <span class="math inline">\(u(x,0) = f(x)\)</span>.</p>
 <ol type="a">
@@ -2141,7 +2068,7 @@ u_t = \kappa u_{xx},
 </ul>
 <hr>
 <div id="exm-l31" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.13 (Explicit solution)</strong></span> Take <span class="math inline">\(L = \pi\)</span>, <span class="math inline">\(\kappa = 1\)</span>, and initial temperature <span class="math inline">\(f(x) = x(\pi-x)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.12 (Explicit solution)</strong></span> Take <span class="math inline">\(L = \pi\)</span>, <span class="math inline">\(\kappa = 1\)</span>, and initial temperature <span class="math inline">\(f(x) = x(\pi-x)\)</span>.</p>
 <p>Each eigenmode <span class="math inline">\(u_n(x,t) = \sin(nx)\,\mathrm{e}^{-n^2 t}\)</span> already solves the heat equation and vanishes at <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = \pi\)</span>. Since the equation is linear, any superposition</p>
 <p><span class="math display">\[
     u(x,t) = \sum_{n=1}^\infty a_n \sin(nx)\,\mathrm{e}^{-n^2 t}
@@ -2215,7 +2142,7 @@ u_t = \kappa u_{xx},
 <img src="images/ex3_1_solution.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex3-1-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.14: Initially <span class="math inline">\(u(x, 0) = f(x) = x(\pi - x)\)</span>. As time evolves <span class="math inline">\(u\)</span> decays. At late times the solution is well approximated by a single mode <span class="math inline">\(u \approx \tfrac{8}{\pi}\sin(x)\,\mathrm{e}^{-t}\)</span>.
+Figure&nbsp;1.12: Initially <span class="math inline">\(u(x, 0) = f(x) = x(\pi - x)\)</span>. As time evolves <span class="math inline">\(u\)</span> decays. At late times the solution is well approximated by a single mode <span class="math inline">\(u \approx \tfrac{8}{\pi}\sin(x)\,\mathrm{e}^{-t}\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -2300,7 +2227,7 @@ u_{tt} - c^2u_{xx} = 0
 <p>The wave equation becomes <span class="math inline">\(u_{\xi\eta} = 0\)</span>. Integrating with respect to <span class="math inline">\(\eta\)</span> we have <span class="math inline">\(u_\xi = \phi(\xi)\)</span> for some function <span class="math inline">\(\phi\)</span>. Now, integrating with respect to <span class="math inline">\(\xi\)</span> we have <span class="math inline">\(u = F(\xi) + G(\eta)\)</span> for arbitrary twice continuously differentiable functions <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span>. Returning to <span class="math inline">\((x,t)\)</span> space we see that</p>
 <p><span id="eq-3-2"><span class="math display">\[
    \boxed{u(x,t) = F(x + ct) + G(x - ct),}
-\tag{1.20}\]</span></span></p>
+\tag{1.18}\]</span></span></p>
 <p>where <span class="math inline">\(F(x + ct)\)</span> is a waveform moving <em>left</em> at speed <span class="math inline">\(c\)</span> and <span class="math inline">\(G(x - ct)\)</span> is a waveform moving <em>right</em> at speed <span class="math inline">\(c\)</span>. Both waveforms travel without changing shape. This is in complete contrast to the heat equation, where every feature of the solution changes continuously.</p>
 <hr>
 <div id="thm-dalembert" class="theorem">
@@ -2311,12 +2238,12 @@ u_{tt} - c^2u_{xx} = 0
 <p>is</p>
 <p><span id="eq-3-3"><span class="math display">\[
     u(x,t) = \frac{f(x + ct) + f(x - ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct} g(y) \,\mathrm{d}y.
-\tag{1.21}\]</span></span></p>
+\tag{1.19}\]</span></span></p>
 </div>
-<p>We will derive the formula in <a href="Chapter7.html#sec-25" class="quarto-xref"><span>Section 7.1</span></a> by imposing the two initial conditions on the general solution <a href="#eq-3-2" class="quarto-xref"><span>1.20</span></a>.</p>
+<p>We will derive the formula in <a href="Chapter7.html#sec-25" class="quarto-xref"><span>Section 7.1</span></a> by imposing the two initial conditions on the general solution <a href="#eq-3-2" class="quarto-xref"><span>1.18</span></a>.</p>
 <hr>
 <blockquote class="blockquote">
-<p><span id="rmk-1-3-1"></span><strong>Remark 1.3.1.</strong> The smoothness assumptions <span class="math inline">\(f \in C^2\)</span>, <span class="math inline">\(g \in C^1\)</span> are what make <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a> a <em>classical</em> solution, differentiable twice in the ordinary sense. The right-hand side of <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a> still makes perfect sense for much rougher <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, and the function it defines is what one calls a <strong>weak</strong> solution. We use it in exactly this way in <a href="#exm-l32" class="quarto-xref">Example&nbsp;<span>1.14</span></a>, where <span class="math inline">\(f\)</span> is a tent function with a corner and so is not <span class="math inline">\(C^2\)</span>, and again when we discuss discontinuous data below.</p>
+<p><span id="rmk-1-3-1"></span><strong>Remark 1.3.1.</strong> The smoothness assumptions <span class="math inline">\(f \in C^2\)</span>, <span class="math inline">\(g \in C^1\)</span> are what make <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a> a <em>classical</em> solution, differentiable twice in the ordinary sense. The right-hand side of <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a> still makes perfect sense for much rougher <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, and the function it defines is what one calls a <strong>weak</strong> solution. We use it in exactly this way in <a href="#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>, where <span class="math inline">\(f\)</span> is a tent function with a corner and so is not <span class="math inline">\(C^2\)</span>, and again when we discuss discontinuous data below.</p>
 </blockquote>
 <hr>
 </section>
@@ -2324,16 +2251,16 @@ u_{tt} - c^2u_{xx} = 0
 <h4 data-number="1.3.3.2" class="anchored" data-anchor-id="what-dalemberts-formula-tells-us"><span class="header-section-number">1.3.3.2</span> What d’Alembert’s formula tells us</h4>
 <ul>
 <li><p><strong>Finite speed of propagation</strong>. The value <span class="math inline">\(u(x_0, t_0)\)</span> depends only on initial data in the interval <span class="math inline">\([x_0 - ct_0,\, x_0 + ct_0]\)</span>. This is the <strong>domain of dependence</strong> of <span class="math inline">\((x_0, t_0)\)</span>. Only initial conditions within distance <span class="math inline">\(ct_0\)</span> of <span class="math inline">\(x_0\)</span> can have reached the point <span class="math inline">\((x_0, t_0)\)</span> by time <span class="math inline">\(t_0\)</span>. No signal travels faster than <span class="math inline">\(c\)</span>.</p>
-<p>This is the fundamental difference from the heat equation, where every perturbation is instantly felt everywhere. In the wave equation, causality is respected. Events at <span class="math inline">\((x_0, 0)\)</span> can only influence the region <span class="math inline">\(|x - x_0| \leqslant ct\)</span> at time <span class="math inline">\(t\)</span>, the <strong>range of influence</strong> of <span class="math inline">\(x_0\)</span>.</p></li>
-<li><p><strong>Time reversibility</strong>. The equation involves <span class="math inline">\(t\)</span> only through <span class="math inline">\(u_{tt}\)</span>, which is unchanged by <span class="math inline">\(t \to -t\)</span>, so if <span class="math inline">\(u(x,t)\)</span> is a solution then so is <span class="math inline">\(u(x,-t)\)</span>: the wave equation is <strong>time-reversible</strong>. Reading this off <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a>, replacing <span class="math inline">\(t\)</span> by <span class="math inline">\(-t\)</span> merely exchanges <span class="math inline">\(f(x+ct)\)</span> and <span class="math inline">\(f(x-ct)\)</span>, but it reverses the limits of the integral and so flips the sign of the <span class="math inline">\(g\)</span> term. Thus <span class="math inline">\(u(x,-t)\)</span> is the solution with data <span class="math inline">\((f, -g)\)</span>: running the film backwards gives another genuine motion of the string, with the initial velocity reversed. Contrast the heat equation, where running time backwards is catastrophically ill-posed (<a href="#exm-a6" class="quarto-xref">Example&nbsp;<span>1.6</span></a>).</p></li>
-<li><p><strong>No smoothing</strong>. From <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a>, <span class="math inline">\(u(\cdot,t)\)</span> is in general no smoother than <span class="math inline">\(f\)</span>, and only one derivative smoother than <span class="math inline">\(g\)</span>, which enters through an integral. If <span class="math inline">\(f\)</span> has a jump discontinuity at <span class="math inline">\(x_0\)</span> and is continuous elsewhere, then <span class="math inline">\(u\)</span> has jumps along the characteristics <span class="math inline">\(x = x_0 \pm ct\)</span> for all time <span class="math inline">\(t &gt; 0\)</span>. Discontinuities travel but are never healed.</p></li>
+<p>This is the fundamental difference from the heat equation: every non-negative, non-zero continuous perturbation is felt everywhere at every positive time. In the wave equation, causality is respected. Events at <span class="math inline">\((x_0, 0)\)</span> can only influence the region <span class="math inline">\(|x - x_0| \leqslant ct\)</span> at time <span class="math inline">\(t\)</span>, the <strong>range of influence</strong> of <span class="math inline">\(x_0\)</span>.</p></li>
+<li><p><strong>Time reversibility</strong>. The equation involves <span class="math inline">\(t\)</span> only through <span class="math inline">\(u_{tt}\)</span>, which is unchanged by <span class="math inline">\(t \to -t\)</span>, so if <span class="math inline">\(u(x,t)\)</span> is a solution then so is <span class="math inline">\(u(x,-t)\)</span>: the wave equation is <strong>time-reversible</strong>. Reading this off <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a>, replacing <span class="math inline">\(t\)</span> by <span class="math inline">\(-t\)</span> merely exchanges <span class="math inline">\(f(x+ct)\)</span> and <span class="math inline">\(f(x-ct)\)</span>, but it reverses the limits of the integral and so flips the sign of the <span class="math inline">\(g\)</span> term. Thus <span class="math inline">\(u(x,-t)\)</span> is the solution with data <span class="math inline">\((f, -g)\)</span>: running the film backwards gives another genuine motion of the string, with the initial velocity reversed. Contrast the heat equation, where running time backwards is catastrophically ill-posed (<a href="#exm-a6" class="quarto-xref">Example&nbsp;<span>1.6</span></a>).</p></li>
+<li><p><strong>No smoothing</strong>. From <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a>, <span class="math inline">\(u(\cdot,t)\)</span> is in general no smoother than <span class="math inline">\(f\)</span>, and only one derivative smoother than <span class="math inline">\(g\)</span>, which enters through an integral. If <span class="math inline">\(f\)</span> has a jump discontinuity at <span class="math inline">\(x_0\)</span> and is continuous elsewhere, then <span class="math inline">\(u\)</span> has jumps along the characteristics <span class="math inline">\(x = x_0 \pm ct\)</span> for all time <span class="math inline">\(t &gt; 0\)</span>. Discontinuities travel but are never healed.</p></li>
 </ul>
 <hr>
 <div id="exm-l32" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.14 (Propagation of a Corner Singularity)</strong></span> Take <span class="math inline">\(c = 1\)</span>, initial velocity <span class="math inline">\(g = 0\)</span>, and initial displacement</p>
+<p><span class="theorem-title"><strong>Example 1.13 (Propagation of a Corner Singularity)</strong></span> Take <span class="math inline">\(c = 1\)</span>, initial velocity <span class="math inline">\(g = 0\)</span>, and initial displacement</p>
 <p><span id="eq-tent"><span class="math display">\[
     f(x) = \begin{cases} 1 + x &amp; -1 \leqslant x \leqslant 0 \\ 1 - x &amp; 0 \leqslant x \leqslant 1 \\ 0 &amp; |x| &gt; 1\end{cases}
-\tag{1.22}\]</span></span></p>
+\tag{1.20}\]</span></span></p>
 <p>(a tent function with a corner at <span class="math inline">\(x = 0\)</span>). By d’Alembert’s formula with <span class="math inline">\(g = 0\)</span>:</p>
 <p><span class="math display">\[
     u(x,t) = \frac{f(x + t) + f(x - t)}{2}.
@@ -2355,7 +2282,7 @@ u_{tt} - c^2u_{xx} = 0
 <img src="images/blank.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wave-eq-tents-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.15: The initial profile is the tent function <a href="#eq-tent" class="quarto-xref"><span>1.22</span></a> (dashed red line). As time evolves the solution, <span class="math inline">\(u(x, t)\)</span> (blue solid line), separates into two half-height tent functions travelling in opposite directions. The corner at <span class="math inline">\(x = 0\)</span>, <span class="math inline">\(t = 0\)</span> propagates along the characteristics <span class="math inline">\(x = \pm t\)</span> without being smoothed out.
+Figure&nbsp;1.13: The initial profile is the tent function <a href="#eq-tent" class="quarto-xref"><span>1.20</span></a> (dashed red line). As time evolves the solution, <span class="math inline">\(u(x, t)\)</span> (blue solid line), separates into two half-height tent functions travelling in opposite directions. The corner at <span class="math inline">\(x = 0\)</span>, <span class="math inline">\(t = 0\)</span> propagates along the characteristics <span class="math inline">\(x = \pm t\)</span> without being smoothed out.
 </figcaption>
 </figure>
 </div>
@@ -2479,7 +2406,7 @@ R = c_1r^n + c_2r^{-n}.
 <p>Notice that these are purely spatial, with no time dependence.</p>
 <hr>
 <div id="exm-l33" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.15</strong></span> Find the harmonic function on <span class="math inline">\(\{r &lt; 1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with <span class="math inline">\(u(1,\theta) = \cos\theta + 3\sin(2\theta)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.14</strong></span> Find the harmonic function on <span class="math inline">\(\{r &lt; 1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with <span class="math inline">\(u(1,\theta) = \cos\theta + 3\sin(2\theta)\)</span>.</p>
 <p>The boundary data at <span class="math inline">\(r = 1\)</span> require - A <span class="math inline">\(\cos\theta\)</span> term. The separated solution <span class="math inline">\(r^1\cos\theta\)</span> gives <span class="math inline">\(\cos\theta\)</span> at <span class="math inline">\(r = 1\)</span>. - A <span class="math inline">\(3\sin(2\theta)\)</span> term. The separated solution <span class="math inline">\(3r^2\sin(2\theta)\)</span> gives <span class="math inline">\(3\sin(2\theta)\)</span> at <span class="math inline">\(r=1\)</span>.</p>
 <p>As Laplace’s equation is linear, these two solutions can be combined to satisfy Laplace’s equation in the domain and the boundary conditions on <span class="math inline">\(r = 1\)</span>. Hence</p>
 <p><span class="math display">\[
@@ -2489,7 +2416,7 @@ R = c_1r^n + c_2r^{-n}.
 </div>
 <hr>
 <div id="exm-l34" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.16 (Fundamental solution in 2D)</strong></span> The function <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 1.15 (Fundamental solution in 2D)</strong></span> The function <span class="math display">\[
 u = \log r = \log\sqrt{x^2+y^2}
 \]</span> is harmonic for <span class="math inline">\((x,y) \neq (0,0)\)</span>:</p>
 <p><span class="math display">\[
@@ -2698,19 +2625,19 @@ u = \log r = \log\sqrt{x^2+y^2}
 \]</span></p>
 <p><strong>1.3.2</strong></p>
 <ol type="a">
-<li><p>Here <span class="math inline">\(g = 0\)</span>, so d’Alembert’s formula <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a> reduces to <span class="math inline">\(u = \tfrac{1}{2}[f(x+ct) + f(x-ct)]\)</span>. With <span class="math inline">\(f(x) = \mathrm{e}^{-x^2}\)</span>,</p>
+<li><p>Here <span class="math inline">\(g = 0\)</span>, so d’Alembert’s formula <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a> reduces to <span class="math inline">\(u = \tfrac{1}{2}[f(x+ct) + f(x-ct)]\)</span>. With <span class="math inline">\(f(x) = \mathrm{e}^{-x^2}\)</span>,</p>
 <p><span class="math display">\[
     u(x, t) = \tfrac{1}{2}\left\{\mathrm{e}^{-(x + ct)^2} + \mathrm{e}^{-(x - ct)^2}\right\}.
 \]</span></p>
 <p>At <span class="math inline">\(t = 0\)</span> this equals <span class="math inline">\(\mathrm{e}^{-x^2}\)</span> and, by symmetry, has zero time-derivative, as required. The initial Gaussian splits into two half-height copies moving left and right at speed <span class="math inline">\(c\)</span>.</p></li>
-<li><p>Now <span class="math inline">\(f = 0\)</span>, so only the integral term of <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a> survives:</p>
+<li><p>Now <span class="math inline">\(f = 0\)</span>, so only the integral term of <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a> survives:</p>
 <p><span class="math display">\[
     u(x, t) = \frac{1}{2c}\int_{x - ct}^{x + ct}\sin y\,\mathrm{d}y
     = \frac{1}{2c}\big[-\cos y\big]_{x - ct}^{x + ct}
     = -\frac{1}{2c}\left[\cos(x + ct) - \cos(x - ct)\right].
 \]</span></p>
 <p>As a check, <span class="math inline">\(u(x, 0) = 0\)</span> and <span class="math inline">\(u_t = \tfrac{1}{2}\left[\sin(x + ct) + \sin(x - ct)\right]\)</span>, so <span class="math inline">\(u_t(x, 0) = \sin x\)</span>, matching the data.</p></li>
-<li><p>Here both terms of <a href="#eq-3-3" class="quarto-xref"><span>1.21</span></a> contribute, with <span class="math inline">\(f(x) = \cos x\)</span> and <span class="math inline">\(g(x) = c\sin x\)</span>:</p>
+<li><p>Here both terms of <a href="#eq-3-3" class="quarto-xref"><span>1.19</span></a> contribute, with <span class="math inline">\(f(x) = \cos x\)</span> and <span class="math inline">\(g(x) = c\sin x\)</span>:</p>
 <p><span class="math display">\[
     u(x, t) = \frac{\cos(x + ct) + \cos(x - ct)}{2}
     + \frac{1}{2c}\int_{x - ct}^{x + ct} c\sin y\,\mathrm{d}y.
@@ -2731,14 +2658,14 @@ u = \log r = \log\sqrt{x^2+y^2}
 <p>(With the convention above the two expressions differ only at the single point <span class="math inline">\(x = -1\)</span>, which does not affect the solution.)</p>
 <p>Hence</p>
 <p><span class="math inline">\(u(x, t) = \tfrac{1}{2}\left\{H(x + ct + 1) - H(x + ct - 1) + H(x - ct + 1) - H(x - ct - 1)\right\}\)</span>.</p>
-<p>At each time this is the sum of two half-height rectangular pulses of width <span class="math inline">\(2\)</span>, one centred at <span class="math inline">\(x = -ct\)</span> (moving left) and one at <span class="math inline">\(x = ct\)</span> (moving right). For <span class="math inline">\(ct \geqslant 1\)</span> they no longer overlap; <a href="#fig-dalembert-pulse" class="quarto-xref">Figure&nbsp;<span>1.16</span></a> shows this splitting at <span class="math inline">\(t = \tfrac{1}{2}, 1, \tfrac{3}{2}\)</span> (with <span class="math inline">\(c = 1\)</span>). Since the initial displacement <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span> is not continuous, let alone <span class="math inline">\(C^2\)</span>, this is a weak solution in the sense of <a href="#rmk-1-3-1">Remark 1.3.1</a>. The solution jumps across the four lines <span class="math inline">\(x = \pm 1 \pm ct\)</span> and is not differentiable there. Away from these lines it is locally constant, so it satisfies the wave equation there, and <span class="math inline">\(u_t(x, 0) = 0\)</span> for <span class="math inline">\(|x| \neq 1\)</span>. At <span class="math inline">\(t = 0\)</span> the formula gives back <span class="math inline">\(H(x + 1) - H(x - 1)\)</span>.</p>
+<p>At each time this is the sum of two half-height rectangular pulses of width <span class="math inline">\(2\)</span>, one centred at <span class="math inline">\(x = -ct\)</span> (moving left) and one at <span class="math inline">\(x = ct\)</span> (moving right). For <span class="math inline">\(ct \geqslant 1\)</span> they no longer overlap; <a href="#fig-dalembert-pulse" class="quarto-xref">Figure&nbsp;<span>1.14</span></a> shows this splitting at <span class="math inline">\(t = \tfrac{1}{2}, 1, \tfrac{3}{2}\)</span> (with <span class="math inline">\(c = 1\)</span>). Since the initial displacement <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span> is not continuous, let alone <span class="math inline">\(C^2\)</span>, this is a weak solution in the sense of <a href="#rmk-1-3-1">Remark 1.3.1</a>. The solution jumps across the four lines <span class="math inline">\(x = \pm 1 \pm ct\)</span> and is not differentiable there. Away from these lines it is locally constant, so it satisfies the wave equation there, and <span class="math inline">\(u_t(x, 0) = 0\)</span> for <span class="math inline">\(|x| \neq 1\)</span>. At <span class="math inline">\(t = 0\)</span> the formula gives back <span class="math inline">\(H(x + 1) - H(x - 1)\)</span>.</p>
 <div id="fig-dalembert-pulse" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/ex3_2d_pulses.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.16: Exercise 1.3.2(d) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
+Figure&nbsp;1.14: Exercise 1.3.2(d) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
 </figcaption>
 </figure>
 </div></li>
@@ -2752,7 +2679,7 @@ Figure&nbsp;1.16: Exercise 1.3.2(d) with <span class="math inline">\(c = 1\)</sp
 <img src="wave_animation.gif" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dalembert-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c = 1\)</span>. With zero initial velocity, d’Alembert’s formula splits the initial profile <span class="math inline">\(u(x, 0) = \mathrm{e}^{-x^2}\)</span> into two copies of half the height, <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x + ct)^2}\)</span> travelling left and <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x - ct)^2}\)</span> travelling right, each at speed <span class="math inline">\(c\)</span>.
+Figure&nbsp;1.15: Exercise 1.3.2(a) animated with <span class="math inline">\(c = 1\)</span>. With zero initial velocity, d’Alembert’s formula splits the initial profile <span class="math inline">\(u(x, 0) = \mathrm{e}^{-x^2}\)</span> into two copies of half the height, <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x + ct)^2}\)</span> travelling left and <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x - ct)^2}\)</span> travelling right, each at speed <span class="math inline">\(c\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -2955,28 +2882,28 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p>Consider the general second-order linear PDE in two independent variables</p>
 <p><span id="eq-4-1"><span class="math display">\[
     Au_{xx} + Bu_{xy} + Cu_{yy} + Du_x + Eu_y + Fu = G,
-\tag{1.23}\]</span></span></p>
+\tag{1.21}\]</span></span></p>
 <p>where <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span>, <span class="math inline">\(D\)</span>, <span class="math inline">\(E\)</span>, <span class="math inline">\(F\)</span>, <span class="math inline">\(G\)</span> are given functions of <span class="math inline">\((x,y)\)</span> (or <span class="math inline">\((x,t)\)</span>, if one variable is time). We require that not all of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> are identically zero.</p>
 <div id="def-principal-part" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1.7 (The principal part)</strong></span> The terms <span class="math inline">\(Au_{xx} + Bu_{xy} + Cu_{yy}\)</span> are the <strong>principal part</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.23</span></a>.</p>
+<p><span class="theorem-title"><strong>Definition 1.7 (The principal part)</strong></span> The terms <span class="math inline">\(Au_{xx} + Bu_{xy} + Cu_{yy}\)</span> are the <strong>principal part</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.21</span></a>.</p>
 </div>
 <p>We see that the terms <span class="math inline">\(Au_{xx} + Bu_{xy} + Cu_{yy}\)</span> contain the highest-order derivatives and dominate the local behaviour of solutions. The lower-order terms <span class="math inline">\(Du_x + Eu_y + Fu\)</span> and the right-hand side <span class="math inline">\(G\)</span> affect the global structure of solutions but do not change the qualitative type.</p>
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```hirvvil Discriminant
+```mkvudqj Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.23</span></a> is</p>
+<p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.21</span></a> is</p>
 <p><span class="math display">\[
     \mathbf{A} = \begin{pmatrix} A &amp; B/2 \\ B/2 &amp; C \end{pmatrix}.
 \]</span></p>
-<p>The <strong>discriminant</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.23</span></a> is <span class="math inline">\(\mathcal{D} = B^2 - 4AC = -4\det\mathbf{A}\)</span>.</p>
+<p>The <strong>discriminant</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.21</span></a> is <span class="math inline">\(\mathcal{D} = B^2 - 4AC = -4\det\mathbf{A}\)</span>.</p>
 </div>
 <p>The factor <span class="math inline">\(1/2\)</span> in <span class="math inline">\(\mathbf{A}\)</span> is chosen so that the principal part can be written as <span class="math inline">\(\mathbfit{v}^\mathsf{T}\mathbf{A}\mathbfit{v}\)</span> with <span class="math inline">\(\mathbfit{v} = (\partial_x, \partial_y)^\mathsf{T}\)</span> acting on <span class="math inline">\(u\)</span>, a quadratic form in the differentiation operators.</p>
 <hr>
 <div id="def-classification" class="theorem definition">
-<p><span class="theorem-title"><strong>Definition 1.9 (Classification)</strong></span> At a point <span class="math inline">\((x_0, y_0)\)</span> where <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are not all zero, the PDE <a href="#eq-4-1" class="quarto-xref"><span>1.23</span></a> is:</p>
+<p><span class="theorem-title"><strong>Definition 1.9 (Classification)</strong></span> At a point <span class="math inline">\((x_0, y_0)\)</span> where <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are not all zero, the PDE <a href="#eq-4-1" class="quarto-xref"><span>1.21</span></a> is:</p>
 <ul>
 <li><strong>Elliptic</strong> if <span class="math inline">\(\mathcal{D} = B^2 - 4AC &lt; 0\)</span> (<span class="math inline">\(\mathbf{A}\)</span> has eigenvalues of the same sign).</li>
 <li><strong>Parabolic</strong> if <span class="math inline">\(\mathcal{D} = B^2 - 4AC = 0\)</span> (<span class="math inline">\(\mathbf{A}\)</span> has a zero eigenvalue; <span class="math inline">\(\det\mathbf{A} = 0\)</span>).</li>
@@ -2992,15 +2919,15 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 </ul>
 <hr>
 <div id="exm-41" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.17</strong></span> Classify <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.16</strong></span> Classify <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span>.</p>
 <p>Here <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=4\)</span>, <span class="math inline">\(C=3\)</span>. Hence <span class="math inline">\(\mathcal{D} = 16 - 12 = 4 &gt; 0\)</span> and we classify the PDE as hyperbolic.</p>
 </div>
 <div id="exm-42" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.18</strong></span> Classify <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.17</strong></span> Classify <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span>.</p>
 <p>In this case <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=2\)</span>, <span class="math inline">\(C=1\)</span> giving <span class="math inline">\(\mathcal{D} = 4-4 = 0\)</span> and so we classify the PDE as parabolic.</p>
 </div>
 <div id="exm-43" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.19 (Variable-coefficient)</strong></span> Classify <span class="math inline">\(y\,u_{xx} + u_{yy} = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.18 (Variable-coefficient)</strong></span> Classify <span class="math inline">\(y\,u_{xx} + u_{yy} = 0\)</span>.</p>
 <p>For this PDE we have that <span class="math inline">\(A = y\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 1\)</span>, therefore <span class="math inline">\(\mathcal{D} = -4y\)</span>. That is, the discriminant depends on our position in the domain. For</p>
 <ul>
 <li><span class="math inline">\(y &gt; 0\)</span>: <span class="math inline">\(\mathcal{D} &lt; 0\)</span>, and the PDE is elliptic in this region.</li>
@@ -3019,10 +2946,10 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p>Before we start, let us be clear about why the effort is worthwhile, because at first sight we seem only to be re-deriving something we already know. There are two payoffs. First, we will see that the discriminant <span class="math inline">\(\mathcal{D}\)</span> is not an arbitrary expression at all: it is exactly the quantity that governs how many real characteristic curves an equation possesses, and it is the number of these curves (two, one, or none) that distinguishes the three types. Secondly, and this is what we shall rely on repeatedly in what follows, the characteristics are the coordinates in which an equation simplifies. Once we know them, changing to coordinates that run along the characteristics reduces any second-order linear PDE, near each point of a region where its type does not change, to one of three standard ‘canonical’ forms, and every such reduction we carry out below (together with the exercises that accompany it) begins from the characteristic equation we are about to derive. So the material here is not a repetition of the classification: it is the tool that makes the classification do some work.</p>
 <p>With this motivation in mind, let us find the characteristics. For second-order equations they are the curves along which the PDE cannot uniquely determine the second-order derivatives of <span class="math inline">\(u\)</span> from the data prescribed on the curve.</p>
 <p><strong>Derivation.</strong> Suppose <span class="math inline">\(u\)</span> and <span class="math inline">\(u_x\)</span>, <span class="math inline">\(u_y\)</span> are known on a curve <span class="math inline">\(\varGamma\)</span> parametrised by <span class="math inline">\(y = y(x)\)</span> or equivalently <span class="math inline">\(\phi(x,y) = \mathrm{const}.\)</span> with <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = -\phi_x/\phi_y\)</span>. We wish to determine <span class="math inline">\(u_{xx}\)</span>, <span class="math inline">\(u_{xy}\)</span>, <span class="math inline">\(u_{yy}\)</span> from the PDE and the data on <span class="math inline">\(\varGamma\)</span>.</p>
-<p>The PDE <a href="#eq-4-1" class="quarto-xref"><span>1.23</span></a> gives us one equation for the second-order derivatives on <span class="math inline">\(\varGamma\)</span></p>
+<p>The PDE <a href="#eq-4-1" class="quarto-xref"><span>1.21</span></a> gives us one equation for the second-order derivatives on <span class="math inline">\(\varGamma\)</span></p>
 <p><span id="eq-4-char1"><span class="math display">\[
     A u_{xx} + B u_{xy} + C u_{yy} = -D u_x - E u_y - F u + G,
-\tag{1.24}\]</span></span></p>
+\tag{1.22}\]</span></span></p>
 <p>where the right-hand side is known on <span class="math inline">\(\varGamma\)</span> because we know <span class="math inline">\(u\)</span>, <span class="math inline">\(u_x\)</span>, and <span class="math inline">\(u_y\)</span> on <span class="math inline">\(y = y(x)\)</span>.</p>
 <p>Since we know <span class="math inline">\(u\)</span> on <span class="math inline">\(y = y(x)\)</span>, we can differentiate <span class="math inline">\(u\)</span> along <span class="math inline">\(\varGamma\)</span></p>
 <p><span class="math display">\[
@@ -3040,15 +2967,15 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p>Rearranging</p>
 <p><span id="eq-4-char2"><span class="math display">\[
     u_{xx} + 2 y' u_{xy} + (y')^2 u_{yy} = -y'' u_y + u(x, y(x))'',
-\tag{1.25}\]</span></span></p>
+\tag{1.23}\]</span></span></p>
 <p>where the coefficients on the left-hand side, <span class="math inline">\(2y'\)</span> and <span class="math inline">\(y'^2\)</span>, and the right-hand side are all known on <span class="math inline">\(\varGamma\)</span>.</p>
 <p>Similarly, as <span class="math inline">\(u_x\)</span> is known on <span class="math inline">\(\varGamma\)</span> we may also differentiate with respect to <span class="math inline">\(x\)</span> to find</p>
 <p><span id="eq-4-char3"><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}x}u_x(x, y(x)) = \frac{\partial u_x}{\partial x}(x, y(x)) + \frac{\partial u_x}{\partial y}\frac{\mathrm{d}y}{\mathrm{d}x}
     \quad\Rightarrow\quad
     u_{xx} + y' u_{xy} = u_x(x, y(x))'.
-\tag{1.26}\]</span></span></p>
-<p>Combining <a href="#eq-4-char1" class="quarto-xref"><span>1.24</span></a>, <a href="#eq-4-char2" class="quarto-xref"><span>1.25</span></a>, and <a href="#eq-4-char3" class="quarto-xref"><span>1.26</span></a>, we have that on <span class="math inline">\(\varGamma\)</span></p>
+\tag{1.24}\]</span></span></p>
+<p>Combining <a href="#eq-4-char1" class="quarto-xref"><span>1.22</span></a>, <a href="#eq-4-char2" class="quarto-xref"><span>1.23</span></a>, and <a href="#eq-4-char3" class="quarto-xref"><span>1.24</span></a>, we have that on <span class="math inline">\(\varGamma\)</span></p>
 <p><span class="math display">\[
     \left(\begin{array}{ccc} A &amp; B &amp; C \\ 1 &amp; 2y' &amp; y'^2 \\ 1 &amp; y' &amp; 0 \end{array}\right)
     \left(\begin{array}{c} u_{xx} \\ u_{xy} \\ u_{yy} \end{array}\right) =
@@ -3063,13 +2990,13 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p>Setting that factor aside, the second-order derivatives cannot be determined when the <strong>characteristic equation</strong></p>
 <p><span id="eq-4-2"><span class="math display">\[
     A\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - B\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + C = 0
-\tag{1.27}\]</span></span></p>
+\tag{1.25}\]</span></span></p>
 <p>is satisfied.</p>
 <p>The solutions (real or complex) are the slopes <span class="math inline">\(\mathrm{d}y/\mathrm{d}x\)</span> of the characteristic curves. Assuming <span class="math inline">\(A \neq 0\)</span>, the quadratic formula gives</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{B \pm \sqrt{B^2 - 4AC}}{2A} = \frac{B \pm \sqrt{\mathcal{D}}}{2A}.
 \]</span></p>
-<p>(If <span class="math inline">\(A = 0\)</span> the characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a> is no longer quadratic in <span class="math inline">\(\mathrm{d}y/\mathrm{d}x\)</span>. It then has at most one finite root, <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = C/B\)</span> when <span class="math inline">\(B \neq 0\)</span>, and the remaining characteristic family is the vertical one, <span class="math inline">\(x = \mathrm{const}\)</span>, which no slope <span class="math inline">\(\mathrm{d}y/\mathrm{d}x\)</span> can represent. Note that <span class="math inline">\(A = 0\)</span> forces <span class="math inline">\(\mathcal{D} = B^2 \geqslant 0\)</span>, so this case is never elliptic.)</p>
+<p>(If <span class="math inline">\(A = 0\)</span> the characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a> is no longer quadratic in <span class="math inline">\(\mathrm{d}y/\mathrm{d}x\)</span>. It then has at most one finite root, <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = C/B\)</span> when <span class="math inline">\(B \neq 0\)</span>, and the remaining characteristic family is the vertical one, <span class="math inline">\(x = \mathrm{const}\)</span>, which no slope <span class="math inline">\(\mathrm{d}y/\mathrm{d}x\)</span> can represent. Note that <span class="math inline">\(A = 0\)</span> forces <span class="math inline">\(\mathcal{D} = B^2 \geqslant 0\)</span>, so this case is never elliptic.)</p>
 <p>The nature of the solutions is determined by <span class="math inline">\(\mathcal{D}\)</span>.</p>
 <ul>
 <li><strong>Hyperbolic</strong> (<span class="math inline">\(\mathcal{D} &gt; 0\)</span>): two distinct real characteristic directions. Two families of real curves along which information propagates. The wave equation has characteristics <span class="math inline">\(x \pm ct = \mathrm{const}\)</span>.</li>
@@ -3088,15 +3015,15 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p>By a suitable change of coordinates, any second-order linear PDE can be reduced, near each point of a region where its type does not change, to a standard form that makes its type transparent. The change of coordinates uses the characteristic equation.</p>
 <section id="hyperbolic-case-principal-part-u_xieta" class="level4" data-number="1.4.4.1">
 <h4 data-number="1.4.4.1" class="anchored" data-anchor-id="hyperbolic-case-principal-part-u_xieta"><span class="header-section-number">1.4.4.1</span> Hyperbolic case: principal part <span class="math inline">\(u_{\xi\eta}\)</span></h4>
-<p>If <span class="math inline">\(\mathcal{D} &gt; 0\)</span>, solve <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a> to find two real characteristic directions <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_1\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_2\)</span>. Let <span class="math inline">\(\xi(x,y)\)</span> be constant along the first family and <span class="math inline">\(\eta(x,y)\)</span> along the second. In the new coordinates, the principal part becomes <span class="math inline">\(u_{\xi\eta}\)</span> (up to a scalar), giving:</p>
+<p>If <span class="math inline">\(\mathcal{D} &gt; 0\)</span>, solve <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a> to find two real characteristic directions <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_1\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_2\)</span>. Let <span class="math inline">\(\xi(x,y)\)</span> be constant along the first family and <span class="math inline">\(\eta(x,y)\)</span> along the second. In the new coordinates, the principal part becomes <span class="math inline">\(u_{\xi\eta}\)</span> (up to a scalar), giving:</p>
 <p><span class="math display">\[
     u_{\xi\eta} = \text{lower-order terms}.
 \]</span></p>
 <hr>
 <div id="exm-44" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.20 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span> to canonical form.</p>
+<p><span class="theorem-title"><strong>Example 1.19 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span> to canonical form.</p>
 <p>We have that <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=4\)</span>, <span class="math inline">\(C=3\)</span> and therefore <span class="math inline">\(\mathcal{D} = 4 &gt; 0\)</span>, so our PDE is hyperbolic.</p>
-<p>The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a> is</p>
+<p>The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a> is</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - 4\frac{\mathrm{d}y}{\mathrm{d}x} + 3 = 0
     \quad\Rightarrow\quad
@@ -3142,8 +3069,8 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 \]</span></p>
 <hr>
 <div id="exm-45" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.21 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span> to canonical form.</p>
-<p>For the given PDE we have that <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=2\)</span>, <span class="math inline">\(C=1\)</span>. This gives <span class="math inline">\(\mathcal{D}=0\)</span> and shows that the governing PDE is parabolic. We have a single solution to the characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a></p>
+<p><span class="theorem-title"><strong>Example 1.20 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span> to canonical form.</p>
+<p>For the given PDE we have that <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=2\)</span>, <span class="math inline">\(C=1\)</span>. This gives <span class="math inline">\(\mathcal{D}=0\)</span> and shows that the governing PDE is parabolic. We have a single solution to the characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a></p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - 2\frac{\mathrm{d}y}{\mathrm{d}x} + 1 = 0
     \quad\Rightarrow\quad
@@ -3187,12 +3114,12 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p><span class="math display">\[
     u_{\xi\xi} + u_{\eta\eta} = \text{lower-order terms}.
 \]</span></p>
-<p>This is Laplace’s equation plus lower-order terms. The real coordinates <span class="math inline">\(\xi = \alpha\)</span> and <span class="math inline">\(\eta = \beta\)</span> are what diagonalise the principal part into <span class="math inline">\(u_{\xi\xi} + u_{\eta\eta}\)</span>; <a href="#exm-46" class="quarto-xref">Example&nbsp;<span>1.22</span></a> below carries out this reduction explicitly for a concrete equation, and it is worth reading alongside the general statement here.</p>
+<p>This is Laplace’s equation plus lower-order terms. The real coordinates <span class="math inline">\(\xi = \alpha\)</span> and <span class="math inline">\(\eta = \beta\)</span> are what diagonalise the principal part into <span class="math inline">\(u_{\xi\xi} + u_{\eta\eta}\)</span>; <a href="#exm-46" class="quarto-xref">Example&nbsp;<span>1.21</span></a> below carries out this reduction explicitly for a concrete equation, and it is worth reading alongside the general statement here.</p>
 <hr>
 <div id="exm-46" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.22 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + u_{xy} + u_{yy} = 0\)</span> to canonical form.</p>
+<p><span class="theorem-title"><strong>Example 1.21 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + u_{xy} + u_{yy} = 0\)</span> to canonical form.</p>
 <p>The governing PDE gives <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=1\)</span>, <span class="math inline">\(C=1\)</span>. Hence we find <span class="math inline">\(\mathcal{D} = -3 &lt; 0\)</span> and thus the PDE is elliptic.</p>
-<p>The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a> is</p>
+<p>The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a> is</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - \frac{\mathrm{d}y}{\mathrm{d}x} + 1 = 0
     \quad\Rightarrow\quad
@@ -3269,7 +3196,7 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <h4 data-number="1.4.6.2" class="anchored" data-anchor-id="parabolic-diffusion-irreversibility-dissipation"><span class="header-section-number">1.4.6.2</span> Parabolic: diffusion, irreversibility, dissipation</h4>
 <p>Parabolic equations have one (degenerate) characteristic family and describe <strong>diffusion and irreversible processes</strong>.</p>
 <ul>
-<li><em>Infinite propagation speed</em> (but exponentially small amplitude far from the source): a perturbation is felt everywhere immediately, but with magnitude decaying like <span class="math inline">\(\mathrm{e}^{-x^2/(4\kappa t)}\)</span>.</li>
+<li><em>Infinite propagation speed</em>. On the whole line, a non-negative, non-zero continuous perturbation is felt everywhere at every positive time. The heat kernel of <a href="Chapter6.html#sec-21" class="quarto-xref"><span>Section 6.1</span></a> gives a Gaussian weight <span class="math inline">\(\mathrm{e}^{-(x-y)^2/(4\kappa t)}\)</span> to the contribution from a source point <span class="math inline">\(y\)</span>.</li>
 <li><em>Irreversibility</em>: the equation is not symmetric under <span class="math inline">\(t \to -t\)</span>. Running it backwards causes catastrophic instability (<a href="#exm-a6" class="quarto-xref">Example&nbsp;<span>1.6</span></a>).</li>
 <li><em>Instant smoothing</em>: rough initial data become instantly smoother for <span class="math inline">\(t&gt;0\)</span>.</li>
 <li><em>Energy dissipation</em>: the natural energy norm <span class="math inline">\(\|u\|_{L^2}\)</span> decreases monotonically.</li>
@@ -3291,7 +3218,7 @@ Figure&nbsp;1.17: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p><em>Appropriate formulation</em>: prescribe boundary conditions only (BVP, no initial conditions). No variable plays the role of time.</p>
 <hr>
 <div id="exm-black-scholes" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.23 (Black–Scholes)</strong></span> The Black–Scholes equation of mathematical finance is</p>
+<p><span class="theorem-title"><strong>Example 1.22 (Black–Scholes)</strong></span> The Black–Scholes equation of mathematical finance is</p>
 <p><span class="math display">\[
     V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} + rSV_S - rV = 0,
 \]</span></p>
@@ -3443,7 +3370,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 </ol>
 <p><strong>1.4.2</strong></p>
 <ol type="a">
-<li><p>From <strong>1.4.1</strong>(a) we have that <span class="math inline">\(\mathcal{D} = 0\)</span> and the PDE is parabolic. The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a></p>
+<li><p>From <strong>1.4.1</strong>(a) we have that <span class="math inline">\(\mathcal{D} = 0\)</span> and the PDE is parabolic. The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a></p>
 <p><span class="math display">\[
     A\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - B\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + C = 0.
 \]</span></p>
@@ -3514,7 +3441,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><strong>1.4.3</strong></p>
 <ol type="a">
 <li><p><span class="math inline">\(\mathcal{D} = (-4)^2 - 4\times4 = 0\)</span>, so the PDE is parabolic and there is one characteristic family.</p></li>
-<li><p>The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a> and so</p>
+<li><p>The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a> and so</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} + 4\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + 4 = 0
     \quad\Rightarrow\quad
@@ -3556,7 +3483,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p>As in <strong>1.4.2</strong>, the repeated characteristic, with no lower-order terms present, reduces the PDE to <span class="math inline">\(u_{\eta\eta}=0\)</span>, so the solution is linear (affine) in the non-characteristic (transverse) variable and depends on two arbitrary functions of the characteristic variable.</p></li>
 </ol>
 <p><strong>1.4.4</strong> For the given PDE <span class="math inline">\(\mathcal{D} = 2^2 - 4\times5 = -16 &lt; 0\)</span>. The PDE is elliptic and we anticipate the canonical form being equivalent to Laplace’s equation.</p>
-<p>The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.27</span></a>, hence</p>
+<p>The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.25</span></a>, hence</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - 2\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + 5 = 0
     \quad\Rightarrow\quad
@@ -3643,7 +3570,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 \]</span></p>
 <p>For this PDE we have that <span class="math inline">\(\mathcal{D} = 4c^2&gt;0\)</span>, which is hyperbolic, the same as for the original given form of the Telegrapher’s equation.</p>
 <p>When <span class="math inline">\(a = b\)</span> the PDE for <span class="math inline">\(v\)</span> is exactly the wave equation with general solution <span class="math inline">\(v(x, t) = f_1(x + ct) + f_2(x - ct)\)</span>, for suitable <span class="math inline">\(f_1\)</span>, <span class="math inline">\(f_2\)</span>. Hence, for this special case, the solution <span class="math inline">\(u\)</span> looks like a solution of the wave equation, with wavespeed <span class="math inline">\(c\)</span>, that decays exponentially in time.</p>
-<p>More generally, the substitution shows that the Telegrapher’s equation may be viewed as a damped wave equation. Solutions consist of damped propagating modes together with exponentially decaying non-propagating modes. In all cases the damping causes the amplitude to decay as <span class="math inline">\(t\to\infty\)</span>. For <span class="math inline">\(a \neq b\)</span> this needs a check, since <span class="math inline">\(v\)</span> itself can grow. A mode <span class="math inline">\(\mathrm{e}^{\mathrm{i}kx + st}\)</span> of the equation for <span class="math inline">\(v\)</span> has <span class="math inline">\(s^2 = \tfrac{1}{4}(a - b)^2 - c^2k^2\)</span>, so its growth rate is at most <span class="math inline">\(\tfrac{1}{2}|a - b|\)</span>, which is less than <span class="math inline">\(\tfrac{1}{2}(a + b)\)</span>. So every mode of <span class="math inline">\(u\)</span> decays, at least like <span class="math inline">\(\mathrm{e}^{-\min(a,b)t}\)</span>.</p>
+<p>More generally, the substitution shows that the Telegrapher’s equation may be viewed as a damped wave equation. Solutions consist of damped propagating modes together with exponentially decaying non-propagating modes. In all cases the damping causes the amplitude to decay as <span class="math inline">\(t\to\infty\)</span>. For <span class="math inline">\(a \neq b\)</span> this needs a check, since <span class="math inline">\(v\)</span> itself can grow. A mode <span class="math inline">\(\mathrm{e}^{\mathrm{i}kx + st}\)</span> of the equation for <span class="math inline">\(v\)</span> has <span class="math inline">\(s^2 = \tfrac{1}{4}(a - b)^2 - c^2k^2\)</span>, so its growth rate is at most <span class="math inline">\(\tfrac{1}{2}|a - b|\)</span>, which is less than <span class="math inline">\(\tfrac{1}{2}(a + b)\)</span>. When the characteristic roots are distinct, each mode decays exponentially, at a rate no slower than <span class="math inline">\(\min(a,b)\)</span>. If a root is repeated, a factor of <span class="math inline">\(t\)</span> may multiply the exponential, as for the spatially constant solution <span class="math inline">\(u(x,t)=t\,\mathrm{e}^{-at}\)</span> when <span class="math inline">\(a=b\)</span>. The modes still decay to zero.</p>
 </div>
 </div>
 </div>
@@ -3651,6 +3578,9 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-AlpogeBuckmaster2026" class="csl-entry" role="listitem">
+Alpöge, Levent, and Tristan Buckmaster. 2026. <span>“Finite-Time Blow-up for the <span>Navier–Stokes</span> Equations.”</span> November 20. <a href="https://github.com/tristanbuckmaster/navier-stokes">https://github.com/tristanbuckmaster/navier-stokes</a>.
+</div>
 <div id="ref-boas2006methods" class="csl-entry" role="listitem">
 Boas, Mary L. 2006. <em>Mathematical Methods in the Physical Sciences</em>. 3rd ed. Wiley.
 </div>

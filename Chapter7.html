@@ -518,7 +518,7 @@ window.Quarto = {
 <p>The range of influence is drawn, for data supported on <span class="math inline">\((1, 2)\)</span>, in <a href="#fig-q25_3" class="quarto-xref">Figure&nbsp;<span>7.2</span></a>. That figure belongs to the solution of <a href="#ex-7-1-3">Exercise 7.1.3</a>, so leave it until you have attempted the exercise.</p>
 </div>
 <hr>
-<p>These properties have no analogue for the heat equation. The formula <a href="Chapter6.html#eq-21_7" class="quarto-xref"><span>6.7</span></a> shows that the heat equation solution at <span class="math inline">\((x_0, t_0)\)</span> depends on the initial data at <em>every</em> point of <span class="math inline">\(\mathbb{R}\)</span>, no matter how small <span class="math inline">\(t_0&gt;0\)</span> is. Physically, heat diffuses at infinite speed (any perturbation is felt instantaneously everywhere), while waves propagate at a finite, fixed speed <span class="math inline">\(c\)</span>.</p>
+<p>These properties have no analogue for the heat equation. The formula <a href="Chapter6.html#eq-21_7" class="quarto-xref"><span>6.7</span></a> shows that the heat equation solution at <span class="math inline">\((x_0, t_0)\)</span> depends on the initial data over the whole line, no matter how small <span class="math inline">\(t_0&gt;0\)</span> is. A non-negative, non-zero continuous perturbation of those data raises the temperature everywhere at every positive time. Waves propagate at a finite, fixed speed <span class="math inline">\(c\)</span>.</p>
 <hr>
 </section>
 <section id="worked-examples" class="level3" data-number="7.1.5">
@@ -922,23 +922,6 @@ Figure&nbsp;7.2
 </table>
 <p>The heat equation is the PDE analogue of the <strong>damped</strong> oscillator (<a href="Chapter2.html#sec-7_4" class="quarto-xref"><span>Section 2.3.4</span></a>): energy decreases monotonically. The wave equation is the PDE analogue of the <strong>undamped</strong> harmonic oscillator (<a href="Chapter2.html#sec-7_1" class="quarto-xref"><span>Section 2.3.1</span></a>): energy is exactly conserved. Both halves were anticipated in <a href="Chapter2.html#sec-7_5" class="quarto-xref"><span>Section 2.3.5</span></a>, where the wave equation’s multiplier <span class="math inline">\(u_t\)</span> and the heat equation’s <span class="math inline">\(u\)</span> are named side by side.</p>
 <hr>
-<!-- There's quite a lot of bollocks in this version
-
-## The Energy Density and Characteristics
-
-The proof of energy conservation revealed the boundary flux term $c^2[u_xu_t]_0^L$. The quantity $c^2u_xu_t$ is the **energy flux**, the rate at which 
-energy crosses a point $x$. It can be decomposed using the characteristic variables
-
-$$
-    \frac{1}{2}(u_t^2+c^2u_x^2) 
-    = \frac{1}{2}(u_t+cu_x)^2\cdot\frac{1}{2}+\frac{1}{2}(u_t-cu_x)^2\cdot\frac{1}{2} + \frac{1}{2}\cdot2cu_xu_t - \frac12c^2u_x^2-\frac12u_t^2
-    +\ldots
-$$
-
-More cleanly, $u_t+cu_x = 2cF'(x+ct)$ and $u_t-cu_x = -2cG'(x-ct)$ (from -@eq-25_5), so the energy density splits into two contributions travelling in 
-opposite directions. This decomposition is the continuum analogue of resolving a vibrating system into its normal modes.
-
--->
 <p><span id="idx-197"></span> <!-- index: Energy flux --></p>
 <p><span id="idx-198"></span> <!-- index: Energy density --></p>
 </section>
