@@ -674,13 +674,13 @@ window.Quarto = {
 <p><span id="idx-10"></span> <!-- index: Conservation law in differential form --></p>
 <p>This is the <strong>conservation law in differential form</strong>.</p>
 <hr>
-<div class="callout callout-style-default callout-tip callout-titled" title="Self-study box (what does *density* really mean?)">
+<div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (what does *density* really mean?)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Self-study box (what does <em>density</em> really mean?)
+<span class="screen-reader-only">Tip</span>Self-study reminder (what does <em>density</em> really mean?)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -825,13 +825,13 @@ Figure&nbsp;1.1: The initial profile is carried downstream at speed <span class=
 \tag{1.4}\]</span></span></p>
 <p>where <span class="math inline">\(k &gt; 0\)</span>, also assumed constant, is the <strong>thermal conductivity</strong> of the material times the cross-sectional area of the rod. The negative sign encodes the physical direction: if temperature increases to the right (<span class="math inline">\(u_x &gt; 0\)</span>), heat flows to the <em>left</em> (<span class="math inline">\(J &lt; 0\)</span>).</p>
 <p><em>Why is Fourier’s law plausible?</em> On a microscopic level, heat is transported by molecular collisions. Where the temperature gradient is large, the molecules arriving from the hot side carry noticeably more energy than those arriving from the cool side, so collisions transfer energy down the gradient. Fourier’s law linearises this effect and is experimentally well-supported for small gradients.</p>
-<div id="fourier-history" class="callout callout-style-default callout-tip callout-titled" title="History of Fourier's law">
+<div id="fourier-history" class="callout callout-style-default callout-tip callout-titled" title="Non-examinable: history of Fourier's law">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>History of Fourier’s law
+<span class="screen-reader-only">Tip</span>Non-examinable: history of Fourier’s law
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1221,7 +1221,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <li><p>Electrostatic potential inside the unit square <span class="math inline">\([0,1]^2\)</span>, assuming the region contains no free charge, with potential zero on three sides and <span class="math inline">\(V_0\sin(\pi x)\)</span> on the top.</p></li>
 </ol>
 <p><strong>1.1.5</strong> Compute the diffusion time scale <span class="math inline">\(t_{\text{diff}} = L^2/\kappa\)</span> for: (a) a 1 cm copper rod (<span class="math inline">\(\kappa \approx 1.2\times10^{-4}\)</span> m<span class="math inline">\(^2\)</span>/s); (b) the Earth’s crust of thickness <span class="math inline">\(\sim 30\)</span> km (<span class="math inline">\(\kappa \approx 10^{-6}\)</span> m<span class="math inline">\(^2\)</span>/s). What does your answer to (b) tell you about the thermal memory of the Earth?</p>
-<p><strong>1.1.6</strong> ★ The <strong>eikonal equation</strong> <span class="math inline">\(|\nabla u|^2 = 1\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span> is a first-order nonlinear PDE. Show that <span class="math inline">\(u(x,y) = \sqrt{x^2+y^2}\)</span> is a solution away from the origin. Show also that <span class="math inline">\(u(x,y) = x\cos\theta + y\sin\theta\)</span> is a solution for any fixed <span class="math inline">\(\theta\)</span>. Why does this mean the eikonal equation has many solutions, and what additional condition would be needed to pick one?</p>
+<p><strong>1.1.6</strong> (<em>This exercise is harder than the others.</em>) The <strong>eikonal equation</strong> <span class="math inline">\(|\nabla u|^2 = 1\)</span> in <span class="math inline">\(\mathbb{R}^2\)</span> is a first-order nonlinear PDE. Show that <span class="math inline">\(u(x,y) = \sqrt{x^2+y^2}\)</span> is a solution away from the origin. Show also that <span class="math inline">\(u(x,y) = x\cos\theta + y\sin\theta\)</span> is a solution for any fixed <span class="math inline">\(\theta\)</span>. Why does this mean the eikonal equation has many solutions, and what additional condition would be needed to pick one?</p>
 <hr>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
@@ -1283,7 +1283,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <li><span class="math inline">\(t_{\text{diff}} = \frac{L^2}{\kappa} = \frac{\left(30\times10^{3}\right)^2}{10^{-6}} \approx 9.0\times10^{14}\,\mathrm{s}\)</span>.</li>
 </ol>
 <p>The solution to (b) tells us that Earth’s temperature evolves extremely slowly (<span class="math inline">\(9.0\times10^{14}\,\)</span>s is approximately 29 million years) and therefore has a very high thermal inertia.</p>
-<p><strong>1.1.6</strong> ★</p>
+<p><strong>1.1.6</strong></p>
 <p><span class="math display">\[
        u(x, y) = \sqrt{x^2 + y^2}
        \quad\Rightarrow\quad
@@ -2081,13 +2081,13 @@ u_t = \kappa u_{xx},
 <p><span class="math display">\[
     a_n = \frac{2}{\pi}\int_0^\pi f(x)\sin(nx)\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi x(\pi-x)\sin(nx)\,\mathrm{d}x.
 \]</span></p>
-<div id="fourier-series" class="callout callout-style-default callout-tip callout-titled" title="Self-study (Fourier series)">
+<div id="fourier-series" class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (Fourier series)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-21-contents" aria-controls="callout-21" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Self-study (Fourier series)
+<span class="screen-reader-only">Tip</span>Self-study reminder (Fourier series)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -2361,13 +2361,13 @@ T'' = -c^2\lambda T ,
     u(\boldsymbol{x}_0) = \frac{1}{|\partial B(\boldsymbol{x}_0,r)|}\oint_{\partial B(\boldsymbol{x}_0,r)}u\,\mathrm{d}S
 \]</span> for every closed ball <span class="math inline">\(\overline{B(\boldsymbol{x}_0,r)} \subset \Omega\)</span>. The value at the centre equals the average on the sphere. This is the spatial analogue of the physical interpretation of the Laplacian that says a harmonic function is in perfect balance with its surroundings at every point.</p>
 </div>
-<div class="callout callout-style-default callout-tip callout-titled" title="Self-study (the ∮ symbol)">
+<div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (the ∮ symbol)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Self-study (the ∮ symbol)
+<span class="screen-reader-only">Tip</span>Self-study reminder (the ∮ symbol)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -2891,7 +2891,7 @@ Figure&nbsp;1.15: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```mkvudqj Discriminant
+```ffropjh Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.21</span></a> is</p>

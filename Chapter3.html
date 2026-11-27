@@ -906,6 +906,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </ol>
 <p>These three are different, as the Gibbs phenomenon below illustrates. For PDE applications, <span class="math inline">\(L^2\)</span> convergence is usually what is needed, and it holds under the weakest assumptions.</p>
 <p>Note that the two norms doing the work here, <span class="math inline">\(\|\cdot\|_\infty\)</span> and <span class="math inline">\(\|\cdot\|_{L^2}\)</span>, are exactly the two built in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>, and that <a href="Chapter2.html#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a> already tells us one of the two implications above: since <span class="math inline">\(\|f-S_Nf\|_{L^2} \leqslant \sqrt{2L}\,\|f-S_Nf\|_\infty\)</span>, uniform convergence forces <span class="math inline">\(L^2\)</span> convergence. The converse fails, which is what <a href="Chapter2.html#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a> showed with its thin spike.</p>
+<p><span id="idx-230"></span> <!-- index: Uniform convergence --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (pointwise versus uniform convergence)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -942,6 +943,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p>In particular, at every point of continuity of <span class="math inline">\(f\)</span>, the Fourier series converges to <span class="math inline">\(f(x)\)</span>.</p>
 </div>
 <hr>
+<p><span id="idx-84"></span> <!-- index: Dirichlet kernel --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of Dirichlet’s theorem on Fourier convergence">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1003,7 +1005,6 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     S_Nf(x) = \frac{1}{L}\int_{-L}^L f(t) \left\{\frac{1}{2} + \sum_{n = 1}^N \cos\!\left(n\pi\frac{x - t}{L}\right)\right\}\,\mathrm{d}t.
 \]</span></p>
-<p><span id="idx-84"></span> <!-- index: Dirichlet kernel --></p>
 <p>We define the <em>Dirichlet kernel</em></p>
 <p><span class="math display">\[
     D_N(\theta) = \frac{1}{2} + \sum_{n = 1}^N\cos(n\theta),

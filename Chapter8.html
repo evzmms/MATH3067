@@ -1299,7 +1299,7 @@ Figure&nbsp;8.6: The solution <span class="math inline">\(u(x, y)\)</span>. Diri
 </section>
 <section id="the-dirac-delta" class="level3" data-number="8.3.2">
 <h3 data-number="8.3.2" class="anchored" data-anchor-id="the-dirac-delta"><span class="header-section-number">8.3.2</span> The Dirac Delta</h3>
-<p>You met the Dirac delta informally in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>, in the equation <span class="math inline">\(-\Delta\Phi = \delta_0\)</span> that this section proves, then in <a href="Chapter4.html#sec-15" class="quarto-xref"><span>Section 4.3</span></a>, as <span class="math inline">\(|x|'' = 2\delta_0\)</span> in <a href="./Chapter4.html#ex-4-3-4">Exercise 4.3.4</a>, and in <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a> as the ‘derivative’ of the Heaviside function, the object that has no representation as an ordinary function. We therefore define <span class="math inline">\(\delta_0\)</span> only through the number it assigns to each test function <span class="math inline">\(\phi\)</span>, namely <span class="math inline">\(\phi(\boldsymbol{0})\)</span>, the value that the informal integral <span class="math inline">\(\int\delta_0\phi = \phi(0)\)</span> of <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a> was meant to produce. Think of <span class="math inline">\(\delta_0\)</span> as a unit mass concentrated at the origin.</p>
+<p>You met the Dirac delta informally in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>, in the equation <span class="math inline">\(-\Delta\Phi = \delta_0\)</span> that this section proves (the proof is non-examinable), then in <a href="Chapter4.html#sec-15" class="quarto-xref"><span>Section 4.3</span></a>, as <span class="math inline">\(|x|'' = 2\delta_0\)</span> in <a href="./Chapter4.html#ex-4-3-4">Exercise 4.3.4</a>, and in <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a> as the ‘derivative’ of the Heaviside function, the object that has no representation as an ordinary function. We therefore define <span class="math inline">\(\delta_0\)</span> only through the number it assigns to each test function <span class="math inline">\(\phi\)</span>, namely <span class="math inline">\(\phi(\boldsymbol{0})\)</span>, the value that the informal integral <span class="math inline">\(\int\delta_0\phi = \phi(0)\)</span> of <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a> was meant to produce. Think of <span class="math inline">\(\delta_0\)</span> as a unit mass concentrated at the origin.</p>
 <hr>
 <p><span id="idx-209"></span> <!-- index: Dirac delta function --></p>
 <div id="def-30_1" class="definition theorem">
@@ -1342,6 +1342,18 @@ Figure&nbsp;8.6: The solution <span class="math inline">\(u(x, y)\)</span>. Diri
 <p>(<span class="math inline">\(\boldsymbol{x}\neq\boldsymbol{0}\)</span>; the value at the single point <span class="math inline">\(\boldsymbol{0}\)</span> affects no integral) is a fundamental solution of <span class="math inline">\(-\Delta\)</span> on <span class="math inline">\(\mathbb{R}^2\)</span>. It is locally integrable, harmonic away from the origin, and satisfies <span class="math inline">\(-\Delta\Phi = \delta_0\)</span> distributionally.</p>
 </div>
 <hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of the fundamental solution in 2D">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Non-examinable proof of the fundamental solution in 2D
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>Proof</strong>. Local integrability near <span class="math inline">\(\boldsymbol{0}\)</span> holds because <span class="math inline">\(\int_{B_1}\left|\log|\boldsymbol{x}|\right|\,\mathrm{d}\boldsymbol{x}
 = 2\pi \int_0^1|\log r|\,r\,\mathrm{d}r = \frac{\pi}{2} &lt; \infty\)</span> (the logarithmic singularity is integrable in 2D). Away from the origin, <span class="math inline">\(\Delta\Phi = 0\)</span> was verified in <a href="#sec-27_2" class="quarto-xref"><span>Section 8.1.2</span></a>.</p>
 <p>For the distributional identity, we must show <span class="math inline">\(-\int_{\mathbb{R}^2}\Phi\,\Delta\phi\,\mathrm{d}\boldsymbol{x} = \phi(\boldsymbol{0})\)</span> for every test function <span class="math inline">\(\phi\)</span>. Green’s identity cannot be used on a region containing the origin, where <span class="math inline">\(\Phi\)</span> is singular, so we cut out a small disc <span class="math inline">\(B_\varepsilon\)</span>. This does not matter in the limit, because <span class="math inline">\(\bigl|\int_{B_\varepsilon}\Phi\,\Delta\phi\,\mathrm{d}\boldsymbol{x}\bigr|\leqslant\max|\Delta\phi|\int_{B_\varepsilon}|\Phi|\,\mathrm{d}\boldsymbol{x}\to0\)</span>, which is where local integrability is used. So</p>
@@ -1390,10 +1402,13 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
 <p>since the average of the continuous function <span class="math inline">\(\phi\)</span> over the shrinking circle <span class="math inline">\(\partial B_\varepsilon\)</span> tends to <span class="math inline">\(\phi(\boldsymbol{0})\)</span>, in the same way as <span class="math inline">\(A(r)\to u(0, 0)\)</span> at the end of the proof of <a href="#thm-28_1" class="quarto-xref">Theorem&nbsp;<span>8.3</span></a>.</p></li>
 </ul>
 <p>Combining, <span class="math inline">\(\displaystyle \int_{\mathbb{R}^2}\Phi\,\Delta\phi\,\mathrm{d}\boldsymbol{x} = 0 - \phi(\boldsymbol{0}) = -\phi(\boldsymbol{0})\)</span>, so <span class="math inline">\(\displaystyle -\int_{\mathbb{R}^2}\Phi\,\Delta\phi\,\mathrm{d}\boldsymbol{x} = \phi(\boldsymbol{0})\)</span>, <em>i.e.</em>, <span class="math inline">\(-\Delta\Phi = \delta_0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+</div>
+</div>
 <hr>
 <p><span id="idx-213"></span> <!-- index: Newtonian potential --></p>
 <blockquote class="blockquote">
-<p><span id="rmk-8-3-1"></span><strong>Remark 8.3.1 (Other dimensions).</strong> The same argument in <span class="math inline">\(n\)</span> dimensions (Green’s identities hold in <span class="math inline">\(\mathbb{R}^n\)</span>, with the same proof from the divergence theorem, recalled for <span class="math inline">\(\mathbb{R}^3\)</span> in a self-study reminder in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>) gives the fundamental solution <span class="math display">\[
+<p><span id="rmk-8-3-1"></span><strong>Remark 8.3.1 (Other dimensions).</strong> The same non-examinable argument in <span class="math inline">\(n\)</span> dimensions (Green’s identities hold in <span class="math inline">\(\mathbb{R}^n\)</span>, with the same proof from the divergence theorem, recalled for <span class="math inline">\(\mathbb{R}^3\)</span> in a self-study reminder in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>) gives the fundamental solution <span class="math display">\[
     \Phi(\boldsymbol{x}) = \begin{cases}
         -\dfrac{1}{2\pi}\log|\boldsymbol{x}| &amp; n = 2, \\[1.5ex]
         \dfrac{1}{n(n-2)\alpha_n}\,\dfrac{1}{|\boldsymbol{x}|^{n-2}} &amp; n \geqslant 3,
@@ -1417,7 +1432,22 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
 <p>is twice continuously differentiable and satisfies <span class="math inline">\(-\Delta u = f\)</span> on <span class="math inline">\(\mathbb{R}^n\)</span>. In two dimensions this reads <span class="math inline">\(u(\boldsymbol{x}_0) = -\frac{1}{2\pi}\int_{\mathbb{R}^2}\log|\boldsymbol{x} - \boldsymbol{x}_0|\,f(\boldsymbol{x})\,\mathrm{d}\boldsymbol{x}\)</span>. Since <span class="math inline">\(\Phi\)</span> depends only on <span class="math inline">\(|\boldsymbol{x}|\)</span>, <span class="math inline">\(\Phi(\boldsymbol{x} - \boldsymbol{x}_0) = \Phi(\boldsymbol{x}_0 - \boldsymbol{x})\)</span>, so this is the convolution of <a href="Chapter6.html#sec-21" class="quarto-xref"><span>Section 6.1</span></a>, now in <span class="math inline">\(n\)</span> variables, evaluated at <span class="math inline">\(\boldsymbol{x}_0\in\mathbb{R}^n\)</span>.</p>
 </div>
 <hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of the convolution solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Non-examinable proof of the convolution solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>Proof sketch</strong>. Formally, <span class="math inline">\(-\Delta u = -\Delta(\Phi*f) = (-\Delta\Phi)*f = \delta_0 * f = f\)</span>, using that convolution commutes with differentiation and that <span class="math inline">\(\delta_0\)</span> is the identity for convolution (<span class="math inline">\((\delta_0 * f)(\boldsymbol{x}_0) = \langle\delta_0, f(\boldsymbol{x}_0 - \cdot)\rangle = f(\boldsymbol{x}_0)\)</span>). To make this rigorous, write <span class="math inline">\(u(\boldsymbol{x}_0) = \int_{\mathbb{R}^n}\Phi(\boldsymbol{y})f(\boldsymbol{x}_0 + \boldsymbol{y})\,\mathrm{d}\boldsymbol{y}\)</span> (substituting <span class="math inline">\(\boldsymbol{x} = \boldsymbol{x}_0 + \boldsymbol{y}\)</span>) and differentiate under the integral. The derivatives fall on <span class="math inline">\(f\)</span>, which is allowed because <span class="math inline">\(f\in C_c^2\)</span> and gives continuous second derivatives of <span class="math inline">\(u\)</span>, and <span class="math inline">\(-\Delta u(\boldsymbol{x}_0) = -\int_{\mathbb{R}^n}\Phi(\boldsymbol{y})\,\Delta f(\boldsymbol{x}_0 + \boldsymbol{y})\,\mathrm{d}\boldsymbol{y} = f(\boldsymbol{x}_0)\)</span> by the argument of <a href="#thm-30_3" class="quarto-xref">Theorem&nbsp;<span>8.7</span></a>, in <span class="math inline">\(n\)</span> dimensions as in <a href="#rmk-8-3-1">Remark 8.3.1</a>, applied to <span class="math inline">\(\psi(\boldsymbol{y}) = f(\boldsymbol{x}_0 + \boldsymbol{y})\)</span> in place of <span class="math inline">\(\phi\)</span> (so <span class="math inline">\(\psi(\boldsymbol{0}) = f(\boldsymbol{x}_0)\)</span>), which uses only that <span class="math inline">\(\psi\)</span> has two continuous derivatives and vanishes outside a bounded set. (Differentiating <span class="math inline">\(\Phi\)</span> instead, point by point, would give <span class="math inline">\(0\)</span>, because <span class="math inline">\(\Delta\Phi = 0\)</span> away from the origin: the delta comes only from the singularity of <span class="math inline">\(\Phi\)</span> at the origin.) So convolution with <span class="math inline">\(\Phi\)</span> inverts <span class="math inline">\(-\Delta\)</span> on twice continuously differentiable functions that vanish outside a bounded set. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+</div>
+</div>
 <hr>
 <blockquote class="blockquote">
 <p><strong>Remark 8.3.2 (The analogy with Duhamel and Green’s functions).</strong> Equation <a href="#eq-30_5" class="quarto-xref"><span>8.16</span></a> is the elliptic analogue of Duhamel’s principle (<a href="Chapter6.html#thm-24_1" class="quarto-xref">Theorem&nbsp;<span>6.9</span></a>). Both express a solution of an inhomogeneous equation as a superposition (integral) of responses to the source taken one small piece at a time (pieces of space in <a href="#eq-30_5" class="quarto-xref"><span>8.16</span></a>, pieces of time in Duhamel’s formula): the weighted response <span class="math inline">\(\Phi(\boldsymbol{x} - \boldsymbol{x}_0)f(\boldsymbol{x})\,\mathrm{d}\boldsymbol{x}\)</span> plays the role of <span class="math inline">\(v(x, t; s)\,\mathrm{d}s\)</span> in Duhamel’s formula <a href="Chapter6.html#eq-24_3" class="quarto-xref"><span>6.20</span></a> (the observation point is <span class="math inline">\(\boldsymbol{x}_0\)</span> in the first and <span class="math inline">\((x, t)\)</span> in the second). In <a href="#sec-31" class="quarto-xref"><span>Section 8.4</span></a> we adapt <span class="math inline">\(\Phi\)</span> to the Dirichlet problem on domains with a boundary, obtaining the Green’s function.</p>
@@ -1443,7 +1473,7 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
 <h3 data-number="8.3.6" class="anchored" data-anchor-id="summary-of-section-2"><span class="header-section-number">8.3.6</span> Summary of Section</h3>
 <ul>
 <li><p>The <strong>Dirac delta</strong> <span class="math inline">\(\delta_0\)</span> is a distribution: <span class="math inline">\(\langle\delta_0, \phi\rangle = \phi(\boldsymbol{0})\)</span>. It is not a function, but distributions generalise functions and are infinitely differentiable (via <span class="math inline">\(\langle\partial_i T, \phi\rangle = -\langle T, \partial_i\phi\rangle\)</span>).</p></li>
-<li><p>A <strong>fundamental solution</strong> <span class="math inline">\(\Phi\)</span> of <span class="math inline">\(-\Delta\)</span> satisfies <span class="math inline">\(-\Delta\Phi=\delta_0\)</span>; it is not unique, since adding a function harmonic on all of <span class="math inline">\(\mathbb{R}^n\)</span> gives another. The one we use is <span class="math inline">\(\Phi(\boldsymbol{x}) = -\frac{1}{2\pi}\log|\boldsymbol{x}|\)</span> in 2D (proved via Green’s second identity on an annulus and the shrinking-circle limit) and <span class="math inline">\(\Phi(\boldsymbol{x}) = \frac{1}{4\pi|\boldsymbol{x}|}\)</span> in 3D (<a href="#rmk-8-3-1">Remark 8.3.1</a> gives every <span class="math inline">\(n\geqslant3\)</span>).</p></li>
+<li><p>A <strong>fundamental solution</strong> <span class="math inline">\(\Phi\)</span> of <span class="math inline">\(-\Delta\)</span> satisfies <span class="math inline">\(-\Delta\Phi=\delta_0\)</span>; it is not unique, since adding a function harmonic on all of <span class="math inline">\(\mathbb{R}^n\)</span> gives another. The one we use is <span class="math inline">\(\Phi(\boldsymbol{x}) = -\frac{1}{2\pi}\log|\boldsymbol{x}|\)</span> in 2D (by Green’s second identity on an annulus and the shrinking-circle limit, in a proof that is non-examinable) and <span class="math inline">\(\Phi(\boldsymbol{x}) = \frac{1}{4\pi|\boldsymbol{x}|}\)</span> in 3D (<a href="#rmk-8-3-1">Remark 8.3.1</a> gives every <span class="math inline">\(n\geqslant3\)</span>).</p></li>
 <li><p><strong>Poisson’s equation</strong> <span class="math inline">\(-\Delta u = f\)</span> on <span class="math inline">\(\mathbb{R}^n\)</span>, <span class="math inline">\(n\geqslant2\)</span>, is solved, for <span class="math inline">\(f\in C_c^2(\mathbb{R}^n)\)</span>, by convolution <span class="math inline">\(u = \Phi*f\)</span>, the superposition of point-source responses (the elliptic analogue of Duhamel’s principle).</p></li>
 <li><p><strong>Nascent delta functions</strong> <span class="math inline">\(\rho_\varepsilon(\boldsymbol{x}) = \varepsilon^{-n}\rho(\boldsymbol{x}/\varepsilon)\)</span> (with <span class="math inline">\(\rho\geqslant0\)</span> continuous and <span class="math inline">\(\int\rho = 1\)</span>) converge to <span class="math inline">\(\delta_0\)</span> distributionally as <span class="math inline">\(\varepsilon\to0^+\)</span>; the heat kernel, the Poisson kernel for the upper half-plane and mollifiers are all examples.</p></li>
 </ul>
@@ -1461,7 +1491,7 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
 <p><strong>8.3.4</strong> Let <span class="math inline">\(\rho_\varepsilon(x) = \frac{1}{\varepsilon\sqrt{\pi}}\mathrm{e}^{-x^2/\varepsilon^2}\)</span> on <span class="math inline">\(\mathbb{R}\)</span>. Verify <span class="math inline">\(\int_{-\infty}^\infty\rho_\varepsilon\,\mathrm{d}x = 1\)</span> for all <span class="math inline">\(\varepsilon &gt; 0\)</span>, and conclude by <a href="#prp-30_7" class="quarto-xref">Proposition&nbsp;<span>8.1</span></a> that <span class="math inline">\(\rho_\varepsilon\to\delta_0\)</span> distributionally as <span class="math inline">\(\varepsilon\to0^+\)</span>. Relate this to the heat kernel of <a href="Chapter6.html#sec-21" class="quarto-xref"><span>Section 6.1</span></a>.</p>
 <p><strong>8.3.5</strong> Using the convolution solution <a href="#eq-30_5" class="quarto-xref"><span>8.16</span></a>, write down (as an integral) the solution <span class="math inline">\(u = \Phi*f\)</span> of <span class="math inline">\(-\Delta u = f\)</span> on <span class="math inline">\(\mathbb{R}^3\)</span> for a source <span class="math inline">\(f\in C_c^2(\mathbb{R}^3)\)</span>, and show that it tends to <span class="math inline">\(0\)</span> at infinity. This is the Newtonian potential of <span class="math inline">\(f\)</span>; interpret it physically for <span class="math inline">\(f\)</span> a mass density.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1470,7 +1500,7 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>8.3.1</strong> Writing <span class="math inline">\(\boldsymbol{x} = (x, y)\)</span> and converting from Cartesians to polars, we have that <span class="math inline">\(|\boldsymbol{x}| = \sqrt{x^2 + y^2} = r\)</span>, hence <span class="math inline">\(\Phi(\boldsymbol{x})
 =-\frac{1}{2\pi}\log|\boldsymbol{x}| = -\frac{1}{2\pi}\log r\)</span> and, using the polar form of the Laplacian from <a href="./Chapter1.html#ex-1-3-6">Exercise 1.3.6</a>,</p>
@@ -1578,6 +1608,18 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
 \tag{8.20}\]</span></span></p>
 </div>
 <hr>
+<div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of Green’s representation formula">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Non-examinable proof of Green’s representation formula
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p><strong>Proof.</strong> Apply Green’s second identity <a href="#eq-27_3" class="quarto-xref"><span>8.3</span></a> to <span class="math inline">\(u(\boldsymbol{x})\)</span> and <span class="math inline">\(G(\boldsymbol{x},\boldsymbol{x}_0)\)</span> on <span class="math inline">\(\Omega\)</span> <!-- (in the variable $x$, with $y$ fixed): --></p>
 <p><span class="math display">\[
     \int_\Omega\bigl(u\,\Delta G - G\,\Delta u\bigr)\,\mathrm{d}\boldsymbol{x} = \oint_{\partial\Omega}\left(u\,\frac{\partial G}{\partial n}
@@ -1593,6 +1635,9 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
     -u(\boldsymbol{x}_0) + \int_\Omega G\,f\,\mathrm{d}\boldsymbol{x} = \oint_{\partial\Omega}g\,\frac{\partial G}{\partial n}\,\mathrm{d}s.
 \]</span></p>
 <p>Rearranging gives <a href="#eq-31_4" class="quarto-xref"><span>8.20</span></a>. The substitution of <span class="math inline">\(\Delta G = -\delta_{\boldsymbol{x}_0}\)</span> was formal, since Green’s second identity needs <span class="math inline">\(C^2\)</span> functions and <span class="math inline">\(G\)</span> is singular at <span class="math inline">\(\boldsymbol{x}_0\)</span>. To make this rigorous, we apply the identity on <span class="math inline">\(\Omega\)</span> with a small disc <span class="math inline">\(B_\varepsilon(\boldsymbol{x}_0)\)</span> removed and let <span class="math inline">\(\varepsilon\to0\)</span>, as in the proof of <a href="#thm-30_3" class="quarto-xref">Theorem&nbsp;<span>8.7</span></a>, and the integral over the small circle then tends to <span class="math inline">\(u(\boldsymbol{x}_0)\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
+</div>
+</div>
 <hr>
 <p><span id="idx-221"></span> <!-- index: Poisson kernel --></p>
 <p>By <a href="#eq-31_4" class="quarto-xref"><span>8.20</span></a>, a solution of the Dirichlet problem is determined by the data <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, so there is at most one. The first term is the response to the interior source <span class="math inline">\(f\)</span>, and the second is the response to the boundary data <span class="math inline">\(g\)</span>. The kernel <span class="math inline">\(-\partial G/\partial n\)</span> appearing in the boundary integral is called the <strong>Poisson kernel</strong> for the domain (we compute it below for the half-plane).</p>
@@ -1646,7 +1691,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
 <div id="exm-31_3" class="example theorem">
 <p><span class="theorem-title"><strong>Example 8.2</strong></span> Find the bounded solution of <span class="math inline">\(\Delta u=0\)</span> in the upper half-plane with <span class="math inline">\(u(x,0) = \begin{cases}1 &amp; |x|&lt;1\\0 &amp; |x|&gt;1\end{cases}\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1655,7 +1700,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>By <a href="#eq-31_6" class="quarto-xref"><span>8.22</span></a></p>
 <p><span class="math display">\[
@@ -1701,7 +1746,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
 <h3 data-number="8.4.5" class="anchored" data-anchor-id="summary-of-section-3"><span class="header-section-number">8.4.5</span> Summary of Section</h3>
 <ul>
 <li><p>The <strong>Green’s function</strong> <span class="math inline">\(G(\boldsymbol{x}, \boldsymbol{x}_0)\)</span> solves <span class="math inline">\(-\Delta G = \delta_{\boldsymbol{x}_0}\)</span> in <span class="math inline">\(\Omega\)</span> with <span class="math inline">\(G = 0\)</span> on <span class="math inline">\(\partial\Omega\)</span>; it equals the fundamental solution minus a harmonic corrector: <span class="math inline">\(G = \Phi(\boldsymbol{x} - \boldsymbol{x}_0) - h(\boldsymbol{x}, \boldsymbol{x}_0)\)</span>.</p></li>
-<li><p><strong>Representation formula</strong> (proved via Green’s second identity): <span class="math inline">\(u(\boldsymbol{x}_0) = \int_\Omega G f\,\mathrm{d}\boldsymbol{x} -
+<li><p><strong>Representation formula</strong> (proof by Green’s second identity, non-examinable): <span class="math inline">\(u(\boldsymbol{x}_0) = \int_\Omega G f\,\mathrm{d}\boldsymbol{x} -
 \oint_{\partial\Omega}g\,\partial_n G\,\mathrm{d}s\)</span>, an interior source plus boundary data, with <span class="math inline">\(-\partial_n G\)</span> the Poisson kernel.</p></li>
 <li><p><strong>Method of images</strong>: for the half-plane, an opposite-sign image at the reflected point gives <span class="math inline">\(G\)</span> explicitly and the half-plane Poisson kernel <span class="math inline">\(\frac{y}{\pi[(x-t)^2+y^2]}\)</span>. Integrating the boundary data against this kernel gives the Poisson integral formula <a href="#eq-31_6" class="quarto-xref"><span>8.22</span></a>.</p></li>
 <li><p><strong>Eigenfunction expansion</strong> <span class="math inline">\(G(\boldsymbol{x}, \boldsymbol{x}_0) = \sum\phi_n(\boldsymbol{x})\phi_n(\boldsymbol{x}_0)/\lambda_n\)</span>: the Green’s function inverts <span class="math inline">\(-\Delta\)</span> mode by mode (divide by <span class="math inline">\(\lambda_n\)</span>), tying Green’s functions to the Sturm–Liouville theory of <a href="Chapter3.html#sec-11" class="quarto-xref"><span>Section 3.3</span></a>.</p></li>
@@ -1716,7 +1761,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
 <p><strong>8.4.3</strong> Use the method of images to find the Green’s function, tending to <span class="math inline">\(0\)</span> at infinity, for the Dirichlet problem on the <strong>quarter-plane</strong> <span class="math inline">\(\{(x, y): x &gt; 0, y &gt; 0\}\)</span>.</p>
 <p>(<strong>Hint</strong>: three image sources are needed to reflect across each axis and across the corner. Track the signs.)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1725,7 +1770,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>8.4.1</strong> Using <a href="#eq-31_6" class="quarto-xref"><span>8.22</span></a></p>
 <p><span class="math display">\[
