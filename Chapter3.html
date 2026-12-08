@@ -1133,7 +1133,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <div class="callout-body-container callout-body">
 <p>This is the first time we have needed <span class="math inline">\(L^1\)</span> rather than <span class="math inline">\(L^2\)</span>. The <span class="math inline">\(L^1\)</span> norm is built like the <span class="math inline">\(L^2\)</span> norm of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>: a function <span class="math inline">\(g\)</span> on <span class="math inline">\([a,b]\)</span> belongs to <span class="math inline">\(L^1[a,b]\)</span> if <span class="math inline">\(\|g\|_{L^1} = \int_a^b|g(x)|\,\mathrm{d}x\)</span> is finite, just as it belongs to <span class="math inline">\(L^2[a,b]\)</span> if <span class="math inline">\(\|g\|_{L^2} = \left(\int_a^b g^2\,\mathrm{d}x\right)^{1/2}\)</span> is finite. So the <span class="math inline">\(L^1\)</span> norm measures total area under <span class="math inline">\(|g|\)</span>, whereas the <span class="math inline">\(L^2\)</span> norm measures total energy.</p>
 <p>On a bounded interval <span class="math inline">\(L^1\)</span> is the weaker requirement: by Cauchy–Schwarz (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>, whose proof applies unchanged to functions in <span class="math inline">\(L^2[a,b]\)</span>, for which <span class="math inline">\(\langle f,h\rangle\)</span> is finite because <span class="math inline">\(\lvert fh\rvert \leqslant \tfrac12(f^2+h^2)\)</span>) applied to <span class="math inline">\(|g|\)</span> and the constant function <span class="math inline">\(1\)</span>, <span class="math inline">\(\|g\|_{L^1} \leqslant \sqrt{b-a}\,\|g\|_{L^2}\)</span>, so every <span class="math inline">\(L^2\)</span> function on <span class="math inline">\([a,b]\)</span> is automatically <span class="math inline">\(L^1\)</span>. This is why stating the lemma for <span class="math inline">\(L^1\)</span> makes it apply to more functions, not fewer, and in particular to every function whose Fourier coefficients we have computed so far.</p>
-<p>The proof below approximates <span class="math inline">\(g\)</span> by a <strong>step function</strong>, one that is piecewise constant on finitely many subintervals. That such an approximation exists with <span class="math inline">\(\|g - s\|_{L^1}\)</span> as small as we please is the one fact taken on trust here; it is the <span class="math inline">\(L^1\)</span> analogue of approximating an area by rectangles, and is proved in any measure theory course. To read further, see Kreyszig <span class="citation" data-cites="kreyszig1978functional">(<a href="references.html#ref-kreyszig1978functional" role="doc-biblioref">Kreyszig 1978</a>)</span>.</p>
+<p>The proof below approximates <span class="math inline">\(g\)</span> by a <strong>step function</strong>, one that is piecewise constant on finitely many subintervals. That such an approximation exists with <span class="math inline">\(\|g - s\|_{L^1}\)</span> as small as we please is the one fact taken on trust here; it is the <span class="math inline">\(L^1\)</span> analogue of approximating an area by rectangles, and is proved in any measure theory course. See, <em>e.g.</em>, Royden and Fitzpatrick <span class="citation" data-cites="royden2010real">(<a href="references.html#ref-royden2010real" role="doc-biblioref">Royden and Fitzpatrick 2010, sec. 7.4</a>)</span>.</p>
 </div>
 </div>
 </div>
@@ -1198,7 +1198,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 \tag{3.11}\]</span></span></p>
 </div>
 <hr>
-<p>This theorem is deeper than Dirichlet’s theorem: it asserts that every <span class="math inline">\(L^2\)</span> function, with no smoothness assumed, can be approximated arbitrarily well in <span class="math inline">\(L^2\)</span> by its Fourier partial sums. The proof requires real analysis (specifically, the density of continuous functions in <span class="math inline">\(L^2\)</span> and the Weierstrass approximation theorem) and is beyond this course; a proof may be found in Kreyszig <span class="citation" data-cites="kreyszig1978functional">(<a href="references.html#ref-kreyszig1978functional" role="doc-biblioref">Kreyszig 1978</a>)</span>. We state it without proof.</p>
+<p>This theorem is deeper than Dirichlet’s theorem: it asserts that every <span class="math inline">\(L^2\)</span> function, with no smoothness assumed, can be approximated arbitrarily well in <span class="math inline">\(L^2\)</span> by its Fourier partial sums. The proof requires real analysis (for instance, the density of continuous functions in <span class="math inline">\(L^2\)</span> and the Weierstrass approximation theorem) and is beyond this course. A proof may be found in Taylor <span class="citation" data-cites="taylor1996pde">(<a href="references.html#ref-taylor1996pde" role="doc-biblioref">Taylor 1996</a>, ch.&nbsp;3, §1)</span>. We state it without proof.</p>
 <hr>
 </section>
 <section id="parsevals-identity" class="level3" data-number="3.2.5">
@@ -2813,8 +2813,14 @@ Pinchover, Yehuda, and Jacob Rubinstein. 2005. <em>An Introduction to Partial Di
 <div id="ref-riley2006methods" class="csl-entry" role="listitem">
 Riley, K. F., M. P. Hobson, and S. J. Bence. 2006. <em>Mathematical Methods for Physics and Engineering</em>. 3rd ed. Cambridge University Press.
 </div>
+<div id="ref-royden2010real" class="csl-entry" role="listitem">
+Royden, H. L., and P. M. Fitzpatrick. 2010. <em>Real Analysis</em>. 4th ed. Prentice Hall.
+</div>
 <div id="ref-strauss2008pde" class="csl-entry" role="listitem">
 Strauss, Walter A. 2008. <em>Partial Differential Equations: An Introduction</em>. 2nd ed. Wiley.
+</div>
+<div id="ref-taylor1996pde" class="csl-entry" role="listitem">
+Taylor, Michael E. 1996. <em>Partial Differential Equations i: Basic Theory</em>. Springer.
 </div>
 </div>
 </section>
