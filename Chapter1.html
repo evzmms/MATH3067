@@ -1629,8 +1629,6 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
 <h3 data-number="1.2.8" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">1.2.8</span> Exercises for Section</h3>
 <p><strong>1.2.1</strong> Solve each of the following by the method of characteristics. Verify your answer.</p>
 <ol type="a">
-<li><p><span class="math inline">\(u_t + 3u_x = 0\)</span>, <span class="math inline">\(u(x,0) = \cos x\)</span></p></li>
-<li><p><span class="math inline">\(u_t - u_x = 1\)</span>, <span class="math inline">\(u(x,0) = x^2\)</span></p></li>
 <li><p><span class="math inline">\(2u_x + 3u_y = 1\)</span>, <span class="math inline">\(u(x,0) = \mathrm{e}^x\)</span></p></li>
 <li><p><span class="math inline">\(u_x - u_y = u\)</span>, <span class="math inline">\(u(0,y) = y\)</span></p></li>
 </ol>
@@ -1662,55 +1660,13 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
 <div class="callout-body-container callout-body">
 <p><strong>1.2.1</strong></p>
 <ol type="a">
-<li><p>We have that</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}t}{\mathrm{d}s} = 1 \quad\Rightarrow\quad
-    t(s) = s,
-\]</span></p>
-<p>and</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}x}{\mathrm{d}s} = 3 \quad\Rightarrow\quad
-    x(s) = 3s + x_0,
-\]</span></p>
-<p>where the two constants of integration have been chosen to be <span class="math inline">\(0\)</span> and <span class="math inline">\(x_0\)</span> such that when <span class="math inline">\(s=0\)</span> the characteristic <span class="math inline">\((x(s), t(s))\)</span> lies on the boundary curve at <span class="math inline">\((x_0, 0)\)</span>. Thus, along a characteristic</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}u}{\mathrm{d}s} = 0 \quad\Rightarrow\quad
-    u(s) = \mathrm{const.} = \cos(x_0).
-\]</span></p>
-<p>We have that</p>
-<p><span class="math display">\[
-    x_0 = x - 3s = x - 3t \quad\Rightarrow\quad
-    \boxed{u(x, t) = \cos(x - 3t).}
-\]</span></p>
-<p>We can verify our answer by substituting back into our original governing equation and by also verifying that the boundary conditions are satisfied.</p>
-<p><span class="math display">\[
-    u_t + 3u_x = 3\sin(x - 3t) - 3\sin(x - 3t) = 0,
-    \qquad
-    u(x, 0) = \cos x.
-\]</span></p></li>
-<li><p>The characteristics are given by</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}t}{\mathrm{d}s} = 1, \quad
-    \frac{\mathrm{d}x}{\mathrm{d}s} = -1, \quad\Rightarrow\quad
-    (x(s), t(s)) = (x_0 - s, s)
-\]</span></p>
-<p>Hence</p>
+<li><p>The characteristics are <span class="math inline">\(x(s) = 2s + x_0\)</span> and <span class="math inline">\(y(s) = 3s\)</span>, where the constants of integration have been chosen so that the characteristic meets the data curve <span class="math inline">\(y = 0\)</span> at <span class="math inline">\((x_0, 0)\)</span> when <span class="math inline">\(s = 0\)</span>.</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = 1 \quad\Rightarrow\quad
-    u(s) = s + x_0^2
+    u(s) = s + \mathrm{const}. = s + \mathrm{e}^{x_0}.
 \]</span></p>
-<p>along a characteristic. Therefore, rearranging <span class="math inline">\(x(s) = x_0 - s\)</span> and <span class="math inline">\(t(s) = s\)</span> we have that</p>
+<p>Inverting the parametrisation, <span class="math inline">\(s = y/3\)</span> and <span class="math inline">\(x_0 = x - 2y/3\)</span>, so</p>
 <p><span class="math display">\[
-    \boxed{u(x, t) = t + (x + t)^2.}
-\]</span></p>
-<p>Again, we verify that <span class="math inline">\(u(x, 0) = x^2\)</span> and</p>
-<p><span class="math display">\[
-    u_t - u_x = 1 + 2(x + t) - 2(x + t) = 1.
-\]</span></p></li>
-<li><p>The characteristics are <span class="math inline">\(x(s) = 2s + x_0\)</span> and <span class="math inline">\(y(s) = 3s\)</span>.</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}u}{\mathrm{d}s} = 1 \quad\Rightarrow\quad
-    u(s) = s + \mathrm{const}. = s + \mathrm{e}^{x_0} \quad\Rightarrow\quad
     \boxed{u(x, y) = \frac{y}{3} + \mathrm{e}^{x - 2y/3}.}
 \]</span></p>
 <p>Verify: <span class="math inline">\(u(x, 0) = \mathrm{e}^x\)</span> and <span class="math inline">\(2u_x + 3u_y = 2\mathrm{e}^{x - 2y/3} + 3\left(\tfrac{1}{3} - \tfrac{2}{3}\mathrm{e}^{x - 2y/3}\right) = 1\)</span>.</p></li>
@@ -2798,7 +2754,7 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```ncdzmug Discriminant
+```jfuddzw Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
