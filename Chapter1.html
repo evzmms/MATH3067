@@ -2083,11 +2083,61 @@ u_{tt} - c^2u_{xx} = 0
 </div>
 </div>
 </div>
-<p>It follows from the method of characteristics considered in <a href="#sec-2" class="quarto-xref"><span>Section 1.2</span></a> that the two factors correspond to the two characteristic families <span class="math inline">\(x \pm ct = \mathrm{const}.\)</span> Setting <span class="math inline">\(\xi = x + ct\)</span> and <span class="math inline">\(\eta = x - ct\)</span>, the chain rule gives (see <a href="#ex-1-3-1">Exercise 1.3.1</a> below):</p>
+<p>It follows from the method of characteristics considered in <a href="#sec-2" class="quarto-xref"><span>Section 1.2</span></a> that the two factors correspond to the two characteristic families <span class="math inline">\(x \pm ct = \mathrm{const}\)</span>. This suggests using the new variables</p>
 <p><span class="math display">\[
-    u_{tt} - c^2 u_{xx} = -4c^2\,u_{\xi\eta}.
+    \xi = x + ct, \qquad \eta = x - ct,
 \]</span></p>
-<p>The wave equation becomes <span class="math inline">\(u_{\xi\eta} = 0\)</span>. Integrating with respect to <span class="math inline">\(\eta\)</span> we have <span class="math inline">\(u_\xi = \phi(\xi)\)</span> for some function <span class="math inline">\(\phi\)</span>. Now, integrating with respect to <span class="math inline">\(\xi\)</span> we have <span class="math inline">\(u = F(\xi) + G(\eta)\)</span> for arbitrary twice continuously differentiable functions <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span>. Returning to <span class="math inline">\((x,t)\)</span> space we see that</p>
+<p>which are constant along these two families. We write the solution in terms of them as <span class="math inline">\(u(x,t) = U(\xi,\eta)\)</span>, so that <span class="math inline">\(U\)</span> is the same function <span class="math inline">\(u\)</span> expressed in the new variables. The following example shows what the wave equation becomes in these variables.</p>
+<div id="exm-wave-char" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1.12 (The wave equation in characteristic variables)</strong></span> Let <span class="math inline">\(\xi = x + ct\)</span>, <span class="math inline">\(\eta = x - ct\)</span> and <span class="math inline">\(u(x,t) = U(\xi,\eta)\)</span>. Show that</p>
+<p><span class="math display">\[
+    u_{tt} - c^2 u_{xx} = -4c^2\,U_{\xi\eta}.
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled" title="Solution">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Solution
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Here <span class="math inline">\(u(x,t) = U\big(\xi(x,t),\, \eta(x,t)\big)\)</span>, where</p>
+<p><span class="math display">\[
+    \frac{\partial \xi}{\partial x} = 1, \qquad \frac{\partial \eta}{\partial x} = 1, \qquad \frac{\partial \xi}{\partial t} = c, \qquad \frac{\partial \eta}{\partial t} = -c.
+\]</span></p>
+<p><strong>First derivatives.</strong> By the chain rule,</p>
+<p><span class="math display">\[\begin{align*}
+    u_x &amp;= U_\xi\,\frac{\partial \xi}{\partial x} + U_\eta\,\frac{\partial \eta}{\partial x} = U_\xi + U_\eta, \\[1ex]
+    u_t &amp;= U_\xi\,\frac{\partial \xi}{\partial t} + U_\eta\,\frac{\partial \eta}{\partial t} = c\,U_\xi - c\,U_\eta .
+\end{align*}\]</span></p>
+<p><strong>Second derivatives.</strong> The partial derivatives <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> are themselves functions of <span class="math inline">\(\xi\)</span> and <span class="math inline">\(\eta\)</span>, so we differentiate them with the same chain rule:</p>
+<p><span class="math display">\[\begin{align*}
+    \frac{\partial}{\partial x}\big(U_\xi\big) &amp;= U_{\xi\xi} + U_{\xi\eta}, &amp;
+    \frac{\partial}{\partial x}\big(U_\eta\big) &amp;= U_{\eta\xi} + U_{\eta\eta}, \\[1ex]
+    \frac{\partial}{\partial t}\big(U_\xi\big) &amp;= c\,U_{\xi\xi} - c\,U_{\xi\eta}, &amp;
+    \frac{\partial}{\partial t}\big(U_\eta\big) &amp;= c\,U_{\eta\xi} - c\,U_{\eta\eta}.
+\end{align*}\]</span></p>
+<p>Differentiating <span class="math inline">\(u_x = U_\xi + U_\eta\)</span> with respect to <span class="math inline">\(x\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span> (equality of mixed partial derivatives),</p>
+<p><span class="math display">\[
+    u_{xx} = \left(U_{\xi\xi} + U_{\xi\eta}\right) + \left(U_{\xi\eta} + U_{\eta\eta}\right) = U_{\xi\xi} + 2U_{\xi\eta} + U_{\eta\eta}.
+\]</span></p>
+<p>Differentiating <span class="math inline">\(u_t = c\,U_\xi - c\,U_\eta\)</span> with respect to <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+    u_{tt} = c\left(c\,U_{\xi\xi} - c\,U_{\xi\eta}\right) - c\left(c\,U_{\xi\eta} - c\,U_{\eta\eta}\right) = c^2\left(U_{\xi\xi} - 2U_{\xi\eta} + U_{\eta\eta}\right).
+\]</span></p>
+<p>Therefore</p>
+<p><span class="math display">\[
+    u_{tt} - c^2u_{xx} = c^2\left(U_{\xi\xi} - 2U_{\xi\eta} + U_{\eta\eta}\right) - c^2\left(U_{\xi\xi} + 2U_{\xi\eta} + U_{\eta\eta}\right) = -4c^2\,U_{\xi\eta}.
+\]</span></p>
+</div>
+</div>
+</div>
+</div>
+<p>The wave equation therefore becomes <span class="math inline">\(U_{\xi\eta} = 0\)</span>. (Many books use the same letter for both functions and write this as <span class="math inline">\(u_{\xi\eta} = 0\)</span>.) Integrating with respect to <span class="math inline">\(\eta\)</span> we have <span class="math inline">\(U_\xi = \phi(\xi)\)</span> for some function <span class="math inline">\(\phi\)</span>. Now, integrating with respect to <span class="math inline">\(\xi\)</span> we have <span class="math inline">\(U = F(\xi) + G(\eta)\)</span> for arbitrary twice continuously differentiable functions <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span>. Returning to <span class="math inline">\((x,t)\)</span> space, <span class="math inline">\(u(x,t) = U(x + ct,\, x - ct)\)</span>, and we see that</p>
 <p><span id="eq-3-2"><span class="math display">\[
    \boxed{u(x,t) = F(x + ct) + G(x - ct),}
 \tag{1.17}\]</span></span></p>
@@ -2106,7 +2156,7 @@ u_{tt} - c^2u_{xx} = 0
 <p>We will derive the formula in <a href="Chapter7.html#sec-25" class="quarto-xref"><span>Section 7.1</span></a> by imposing the two initial conditions on the general solution <a href="#eq-3-2" class="quarto-xref"><span>1.17</span></a>.</p>
 <hr>
 <blockquote class="blockquote">
-<p><span id="rmk-1-3-1"></span><strong>Remark 1.3.1.</strong> The smoothness assumptions <span class="math inline">\(f \in C^2\)</span>, <span class="math inline">\(g \in C^1\)</span> are what make <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> a <em>classical</em> solution, differentiable twice in the ordinary sense. The right-hand side of <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> still makes perfect sense for much rougher <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, and the function it defines is what one calls a <strong>weak</strong> solution. We use it in exactly this way in <a href="#exm-l32" class="quarto-xref">Example&nbsp;<span>1.12</span></a>, where <span class="math inline">\(f\)</span> is a tent function with a corner and so is not <span class="math inline">\(C^2\)</span>, and again when we discuss discontinuous data below.</p>
+<p><span id="rmk-1-3-1"></span><strong>Remark 1.3.1.</strong> The smoothness assumptions <span class="math inline">\(f \in C^2\)</span>, <span class="math inline">\(g \in C^1\)</span> are what make <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> a <em>classical</em> solution, differentiable twice in the ordinary sense. The right-hand side of <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> still makes perfect sense for much rougher <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>, and the function it defines is what one calls a <strong>weak</strong> solution. We use it in exactly this way in <a href="#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>, where <span class="math inline">\(f\)</span> is a tent function with a corner and so is not <span class="math inline">\(C^2\)</span>, and again when we discuss discontinuous data below.</p>
 </blockquote>
 <hr>
 </section>
@@ -2120,7 +2170,7 @@ u_{tt} - c^2u_{xx} = 0
 </ul>
 <hr>
 <div id="exm-l32" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.12 (Propagation of a Corner Singularity)</strong></span> Take <span class="math inline">\(c = 1\)</span>, initial velocity <span class="math inline">\(g = 0\)</span>, and initial displacement</p>
+<p><span class="theorem-title"><strong>Example 1.13 (Propagation of a Corner Singularity)</strong></span> Take <span class="math inline">\(c = 1\)</span>, initial velocity <span class="math inline">\(g = 0\)</span>, and initial displacement</p>
 <p><span id="eq-tent"><span class="math display">\[
     f(x) = \begin{cases} 1 + x &amp; -1 \leqslant x \leqslant 0 \\ 1 - x &amp; 0 \leqslant x \leqslant 1 \\ 0 &amp; |x| &gt; 1\end{cases}
 \tag{1.19}\]</span></span></p>
@@ -2225,7 +2275,7 @@ T'' = -c^2\lambda T ,
 \]</span> for every closed ball <span class="math inline">\(\overline{B(\boldsymbol{x}_0,r)} \subset \Omega\)</span>. The value at the centre equals the average on the sphere. This is the spatial analogue of the physical interpretation of the Laplacian that says a harmonic function is in perfect balance with its surroundings at every point.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (the ∮ symbol)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-22-contents" aria-controls="callout-22" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2234,7 +2284,7 @@ T'' = -c^2\lambda T ,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-22" class="callout-22-contents callout-collapse collapse">
+<div id="callout-23" class="callout-23-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The circle on the integral sign, <span class="math inline">\(\oint\)</span>, only emphasises that we integrate over a <strong>closed</strong> curve or surface which loops back on itself with no endpoints. It is an ordinary integral; the circle is just a visual reminder of the shape of the region.</p>
 <p>Here that region is the sphere <span class="math inline">\(\partial B(\boldsymbol{x}_0, r)\)</span> or, in other words, the surface of the ball of radius <span class="math inline">\(r\)</span> centred at <span class="math inline">\(\boldsymbol{x}_0\)</span> (in two dimensions, the circle of radius <span class="math inline">\(r\)</span>), and <span class="math inline">\(\mathrm{d}S\)</span> is the surface-area element (arc length in 2D). So <span class="math inline">\(\oint_{\partial B} u\,\mathrm{d}S\)</span> adds up the values of <span class="math inline">\(u\)</span> all over the sphere, and dividing by the total area <span class="math inline">\(|\partial B(\boldsymbol{x}_0, r)|\)</span> turns that total into the <strong>average</strong> of <span class="math inline">\(u\)</span> over the sphere. The mean value property therefore says: the value at the centre equals the average over the surrounding sphere.</p>
@@ -2249,7 +2299,7 @@ T'' = -c^2\lambda T ,
 <p><span class="math display">\[
     \Delta u = u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta} = 0.
 \]</span></p>
-<p>The above formula for <span class="math inline">\(\Delta\)</span> is derived in <a href="#ex-1-3-6">Exercise 1.3.6</a> below. The product ansatz <span class="math inline">\(u = R(r)\Theta(\theta)\)</span> gives</p>
+<p>The above formula for <span class="math inline">\(\Delta\)</span> is derived in <a href="#ex-1-3-5">Exercise 1.3.5</a> below. The product ansatz <span class="math inline">\(u = R(r)\Theta(\theta)\)</span> gives</p>
 <p><span class="math display">\[
     \frac{r^2R'' + rR'}{R} = -\frac{\Theta''}{\Theta} = \lambda,
 \]</span> for a separation constant <span class="math inline">\(\lambda\)</span>. The angular factor obeys <span class="math inline">\(\Theta'' + \lambda\,\Theta = 0\)</span> and must be <span class="math inline">\(2\pi\)</span>-periodic, since <span class="math inline">\(\theta\)</span> and <span class="math inline">\(\theta + 2\pi\)</span> label the same point of the disc. As with the heat equation above, take the three signs in turn. If <span class="math inline">\(\lambda &lt; 0\)</span>, write <span class="math inline">\(\lambda = -\sigma^2\)</span> with <span class="math inline">\(\sigma &gt; 0\)</span>; the solutions <span class="math inline">\(A\cosh(\sigma\theta) + B\sinh(\sigma\theta)\)</span> are unbounded and so cannot be periodic unless <span class="math inline">\(A = B = 0\)</span>. If <span class="math inline">\(\lambda = 0\)</span> then <span class="math inline">\(\Theta = A + B\theta\)</span>, and periodicity forces <span class="math inline">\(B = 0\)</span>, leaving a constant. If <span class="math inline">\(\lambda = \sigma^2 &gt; 0\)</span> then <span class="math inline">\(\Theta = A\cos(\sigma\theta) + B\sin(\sigma\theta)\)</span>, which has period <span class="math inline">\(2\pi/\sigma\)</span> and is therefore <span class="math inline">\(2\pi\)</span>-periodic exactly when <span class="math inline">\(\sigma\)</span> is a positive integer. Writing <span class="math inline">\(\lambda = n^2\)</span>, the surviving cases are <span class="math inline">\(n = 0, 1, 2, \ldots\)</span>, giving</p>
@@ -2269,7 +2319,7 @@ R = c_1r^n + c_2r^{-n}.
 <p>Notice that these are purely spatial, with no time dependence.</p>
 <hr>
 <div id="exm-l33" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.13</strong></span> Find the harmonic function on <span class="math inline">\(\{r &lt; 1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with <span class="math inline">\(u(1,\theta) = \cos\theta + 3\sin(2\theta)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.14</strong></span> Find the harmonic function on <span class="math inline">\(\{r &lt; 1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with <span class="math inline">\(u(1,\theta) = \cos\theta + 3\sin(2\theta)\)</span>.</p>
 <p>The boundary data at <span class="math inline">\(r = 1\)</span> require - A <span class="math inline">\(\cos\theta\)</span> term. The separated solution <span class="math inline">\(r^1\cos\theta\)</span> gives <span class="math inline">\(\cos\theta\)</span> at <span class="math inline">\(r = 1\)</span>. - A <span class="math inline">\(3\sin(2\theta)\)</span> term. The separated solution <span class="math inline">\(3r^2\sin(2\theta)\)</span> gives <span class="math inline">\(3\sin(2\theta)\)</span> at <span class="math inline">\(r=1\)</span>.</p>
 <p>As Laplace’s equation is linear, these two solutions can be combined to satisfy Laplace’s equation in the domain and the boundary conditions on <span class="math inline">\(r = 1\)</span>. Hence</p>
 <p><span class="math display">\[
@@ -2279,7 +2329,7 @@ R = c_1r^n + c_2r^{-n}.
 </div>
 <hr>
 <div id="exm-l34" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.14 (Fundamental solution in 2D)</strong></span> The function <span class="math display">\[
+<p><span class="theorem-title"><strong>Example 1.15 (Fundamental solution in 2D)</strong></span> The function <span class="math display">\[
 u = \log r = \log\sqrt{x^2+y^2}
 \]</span> is harmonic for <span class="math inline">\((x,y) \neq (0,0)\)</span>:</p>
 <p><span class="math display">\[
@@ -2400,34 +2450,33 @@ u = \log r = \log\sqrt{x^2+y^2}
 </section>
 <section id="exercises-for-section-2" class="level3" data-number="1.3.8">
 <h3 data-number="1.3.8" class="anchored" data-anchor-id="exercises-for-section-2"><span class="header-section-number">1.3.8</span> Exercises for Section</h3>
-<p><span id="ex-1-3-1"></span><strong>1.3.1</strong> Let <span class="math inline">\(\xi = x+ct\)</span>, <span class="math inline">\(\eta = x-ct\)</span>. Show <span class="math inline">\(u_{tt} - c^2u_{xx} = -4c^2u_{\xi\eta}\)</span> using the chain rule.</p>
-<p><span id="ex-1-3-2"></span><strong>1.3.2</strong> Solve each Cauchy problem for <span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> via d’Alembert’s formula. Verify your answer.</p>
+<p><span id="ex-1-3-1"></span><strong>1.3.1</strong> Solve each Cauchy problem for <span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> via d’Alembert’s formula. Verify your answer.</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = \mathrm{e}^{-x^2}\)</span>, <span class="math inline">\(u_t(x,0) = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(u(x,0) = 0\)</span>, <span class="math inline">\(u_t(x,0) = \sin x\)</span>.</p></li>
 <li><p><span class="math inline">\(u(x,0) = \cos x\)</span>, <span class="math inline">\(u_t(x,0) = c\sin x\)</span>.</p></li>
 <li><p><span class="math inline">\(u(x,0) = \mathbf{1}_{|x|&lt;1}\)</span>, <span class="math inline">\(u_t(x,0) = 0\)</span>, <span class="math inline">\(c = 1\)</span>. Draw the solution at <span class="math inline">\(t = \tfrac{1}{2}\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(\tfrac{3}{2}\)</span>.</p></li>
 </ol>
-<p><strong>1.3.3</strong> Let <span class="math inline">\(u(x,t) = \sin(3x)\mathrm{e}^{-9t}\)</span>.</p>
+<p><strong>1.3.2</strong> Let <span class="math inline">\(u(x,t) = \sin(3x)\mathrm{e}^{-9t}\)</span>.</p>
 <ol type="a">
 <li><p>Verify <span class="math inline">\(u\)</span> satisfies <span class="math inline">\(u_t = u_{xx}\)</span>.</p></li>
 <li><p>Compute the decay rate. How long until the amplitude is <span class="math inline">\(1\%\)</span> of its initial value?</p></li>
 <li><p>Compare with <span class="math inline">\(v = \sin(10x)\mathrm{e}^{-100t}\)</span>. What does this say about the smoothing effect of the heat equation?</p></li>
 </ol>
-<p><strong>1.3.4</strong> Verify the following are harmonic functions.</p>
+<p><strong>1.3.3</strong> Verify the following are harmonic functions.</p>
 <ol type="a">
 <li><p><span class="math inline">\(u = x^3 - 3xy^2\)</span></p></li>
 <li><p><span class="math inline">\(u = \mathrm{e}^x\cos y\)</span></p></li>
 <li><p><span class="math inline">\(u = \log(x^2 + y^2)\)</span> for <span class="math inline">\((x,y)\neq(0,0)\)</span></p></li>
 <li><p><span class="math inline">\(u = \tan^{-1}(y/x)\)</span> for <span class="math inline">\(x &gt; 0\)</span></p></li>
 </ol>
-<p><strong>1.3.5</strong> Find the harmonic function on <span class="math inline">\(\{r&lt;1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with boundary condition <span class="math inline">\(u(1,\theta) = f(\theta)\)</span>:</p>
+<p><strong>1.3.4</strong> Find the harmonic function on <span class="math inline">\(\{r&lt;1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with boundary condition <span class="math inline">\(u(1,\theta) = f(\theta)\)</span>:</p>
 <ol type="a">
 <li><p><span class="math inline">\(f(\theta) = 2\cos\theta - \sin(3\theta)\)</span></p></li>
 <li><p><span class="math inline">\(f(\theta) = 4\)</span></p></li>
 <li><p><span class="math inline">\(f(\theta) = \cos^2\theta\)</span> (<em>Hint:</em> <span class="math inline">\(\cos^2\theta = \frac12(1+\cos 2\theta)\)</span>.)</p></li>
 </ol>
-<p><span id="ex-1-3-6"></span><strong>1.3.6</strong> Starting from the Cartesian Laplacian <span class="math inline">\(\Delta u = u_{xx} + u_{yy}\)</span> and the change of variables <span class="math inline">\(x = r\cos\theta\)</span>, <span class="math inline">\(y = r\sin\theta\)</span>, use the chain rule to derive the polar form</p>
+<p><span id="ex-1-3-5"></span><strong>1.3.5</strong> Starting from the Cartesian Laplacian <span class="math inline">\(\Delta u = u_{xx} + u_{yy}\)</span> and the change of variables <span class="math inline">\(x = r\cos\theta\)</span>, <span class="math inline">\(y = r\sin\theta\)</span>, use the chain rule to derive the polar form</p>
 <p><span class="math display">\[
     \Delta u = u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta}.
 \]</span></p>
@@ -2447,46 +2496,19 @@ u = \log r = \log\sqrt{x^2+y^2}
     thebelab.bootstrap();
   });
 </script>
-<div class="callout callout-style-default callout-note callout-titled" title="Solutions 1.3.1–1.3.2">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-23-contents" aria-controls="callout-23" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-note callout-titled" title="Solution 1.3.1">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Solutions 1.3.1–1.3.2
+<span class="screen-reader-only">Note</span>Solution 1.3.1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-23" class="callout-23-contents callout-collapse collapse">
+<div id="callout-24" class="callout-24-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>1.3.1</strong> By the chain rule</p>
-<p><span class="math display">\[\begin{align*}
-    \frac{\partial}{\partial t} &amp;= \frac{\partial \xi}{\partial t}\frac{\partial}{\partial \xi}
-    + \frac{\partial \eta}{\partial t}\frac{\partial}{\partial \eta}
-    = c\frac{\partial}{\partial \xi} - c\frac{\partial}{\partial \eta} \\[1.5ex]
-    \frac{\partial}{\partial x} &amp;= \frac{\partial \xi}{\partial x}\frac{\partial}{\partial \xi}
-    + \frac{\partial \eta}{\partial x}\frac{\partial}{\partial \eta}
-    = \frac{\partial}{\partial \xi} +\frac{\partial}{\partial \eta}
-\end{align*}\]</span></p>
-<p>Hence</p>
-<p><span class="math display">\[\begin{align*}
-    u_t &amp;= c\left(\frac{\partial}{\partial \xi} - \frac{\partial}{\partial\eta}\right) u = c(u_\xi - u_\eta) \\
-    \quad\Rightarrow\quad
-    u_{tt} &amp; = c\left(\frac{\partial}{\partial \xi} - \frac{\partial}{\partial\eta}\right)\left[c\left(u_\xi - u_\eta\right)\right]
-    = c^2\left(u_{\xi\xi} - 2u_{\xi\eta} + u_{\eta\eta}\right),
-\end{align*}\]</span></p>
-<p>and</p>
-<p><span class="math display">\[\begin{align*}
-    u_x &amp;= \left(\frac{\partial}{\partial \xi} + \frac{\partial}{\partial\eta}\right) u = u_\xi + u_\eta \\
-    \quad\Rightarrow\quad
-    u_{xx} &amp; = \left(\frac{\partial}{\partial \xi} + \frac{\partial}{\partial\eta}\right)\left[u_\xi + u_\eta\right]
-    = u_{\xi\xi} + 2u_{\xi\eta} + u_{\eta\eta}.
-\end{align*}\]</span></p>
-<p>Therefore, subtracting</p>
-<p><span class="math display">\[
-    u_{tt} - c^2u_{xx} = c^2\left(u_{\xi\xi} - 2u_{\xi\eta} + u_{\eta\eta}\right) - c^2\left(u_{\xi\xi} + 2u_{\xi\eta} + u_{\eta\eta}\right) = -4c^2u_{\xi\eta}.
-\]</span></p>
-<p><strong>1.3.2</strong></p>
+<p><strong>1.3.1</strong></p>
 <ol type="a">
 <li><p>Here <span class="math inline">\(g = 0\)</span>, so d’Alembert’s formula <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> reduces to <span class="math inline">\(u = \tfrac{1}{2}[f(x+ct) + f(x-ct)]\)</span>. With <span class="math inline">\(f(x) = \mathrm{e}^{-x^2}\)</span>,</p>
 <p><span class="math display">\[
@@ -2528,7 +2550,7 @@ u = \log r = \log\sqrt{x^2+y^2}
 <img src="images/ex3_2d_pulses.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.12: Exercise 1.3.2(d) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
+Figure&nbsp;1.12: Exercise 1.3.1(d) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
 </figcaption>
 </figure>
 </div></li>
@@ -2542,12 +2564,12 @@ Figure&nbsp;1.12: Exercise 1.3.2(d) with <span class="math inline">\(c = 1\)</sp
 <img src="wave_animation.gif" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dalembert-gaussian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c = 1\)</span>. With zero initial velocity, d’Alembert’s formula splits the initial profile <span class="math inline">\(u(x, 0) = \mathrm{e}^{-x^2}\)</span> into two copies of half the height, <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x + ct)^2}\)</span> travelling left and <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x - ct)^2}\)</span> travelling right, each at speed <span class="math inline">\(c\)</span>.
+Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c = 1\)</span>. With zero initial velocity, d’Alembert’s formula splits the initial profile <span class="math inline">\(u(x, 0) = \mathrm{e}^{-x^2}\)</span> into two copies of half the height, <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x + ct)^2}\)</span> travelling left and <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-(x - ct)^2}\)</span> travelling right, each at speed <span class="math inline">\(c\)</span>.
 </figcaption>
 </figure>
 </div>
 <div class="callout callout-style-default callout-note callout-titled" title="Interactive code: d'Alembert solution (Activate above, then Run)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-24-contents" aria-controls="callout-24" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2556,7 +2578,7 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-24" class="callout-24-contents callout-collapse collapse">
+<div id="callout-25" class="callout-25-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-executable="true" data-language="python"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib.animation <span class="im">import</span> FuncAnimation</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> HTML</span>
@@ -2584,19 +2606,19 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 </div>
 </div>
 </div>
-<div class="callout callout-style-default callout-note callout-titled" title="Solutions 1.3.3–1.3.5">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-25-contents" aria-controls="callout-25" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-note callout-titled" title="Solutions 1.3.2–1.3.4">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Solutions 1.3.3–1.3.5
+<span class="screen-reader-only">Note</span>Solutions 1.3.2–1.3.4
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-25" class="callout-25-contents callout-collapse collapse">
+<div id="callout-26" class="callout-26-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>1.3.3</strong></p>
+<p><strong>1.3.2</strong></p>
 <ol type="a">
 <li><p><span class="math inline">\(u_t = -9\sin(3x)\mathrm{e}^{-9t}\)</span>, <span class="math inline">\(u_{xx} = -9\sin(3x)\mathrm{e}^{-9t}\)</span>. Therefore <span class="math inline">\(u_t = u_{xx}\)</span>.</p></li>
 <li><p>The decay rate of <span class="math inline">\(u(x, t)\)</span> is 9 (with units of dimension <span class="math inline">\([T]^{-1}\)</span>). Let <span class="math inline">\(\tau\)</span> be the time at which <span class="math inline">\(u\)</span> is <span class="math inline">\(1\%\)</span> of its initial value. Then</p>
@@ -2614,14 +2636,14 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 \]</span></p></li>
 <li><p><span class="math inline">\(v\)</span> also satisfies <span class="math inline">\(u_t = u_{xx}\)</span> but has decay rate 100. The decay rate goes with the square of the perturbation wavenumber. High wavenumber perturbations decay much more rapidly than low wavenumber perturbations. (The wavenumber <span class="math inline">\(k\)</span> of a perturbation is <span class="math inline">\(2\pi\)</span> divided by its wavelength, and so has dimensions <span class="math inline">\([L]^{-1}\)</span>.)</p></li>
 </ol>
-<p><strong>1.3.4</strong></p>
+<p><strong>1.3.3</strong></p>
 <ol type="a">
 <li><p><span class="math inline">\(u_{xx} = 6x\)</span>, <span class="math inline">\(u_{yy} = -6x\)</span> hence <span class="math inline">\(\Delta u = u_{xx} + u_{yy} = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(u_{xx} = \mathrm{e}^{x}\cos y\)</span>, <span class="math inline">\(u_{yy} = -\mathrm{e}^x\cos y\)</span> and so we have <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(\displaystyle u_{xx} = 2\frac{\left(y^2 - x^2\right)}{\left(x^2 + y^2\right)^2}\)</span> and (<em>e.g.</em>, by symmetry) <span class="math inline">\(\displaystyle u_{yy} = 2\frac{\left(x^2 - y^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Combining we see that for <span class="math inline">\((x,y)\neq(0,0)\)</span> we have <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(\displaystyle u_{xx} = \frac{2xy}{\left(x^2 + y^2\right)^2}\)</span> and <span class="math inline">\(\displaystyle u_{yy} = \frac{-2xy}{\left(x^2 + y^2\right)^2}\)</span>. Therefore, for <span class="math inline">\(x &gt; 0\)</span>, <span class="math inline">\(u\)</span> is harmonic as <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
 </ol>
-<p><strong>1.3.5</strong></p>
+<p><strong>1.3.4</strong></p>
 <ol type="a">
 <li><p>Consider a separable function <span class="math inline">\(u(r, \theta) = R(r)\Theta(\theta)\)</span>. Substituting into the Laplacian in polar coordinates</p>
 <p><span class="math display">\[\begin{align*}
@@ -2680,17 +2702,17 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 </div>
 </div>
 <hr>
-<div class="callout callout-style-default callout-note callout-titled" title="Solution 1.3.6">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-26-contents" aria-controls="callout-26" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout callout-style-default callout-note callout-titled" title="Solution 1.3.5">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Solution 1.3.6
+<span class="screen-reader-only">Note</span>Solution 1.3.5
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-26" class="callout-26-contents callout-collapse collapse">
+<div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The change of variables <span class="math inline">\(x = r\cos\theta\)</span>, <span class="math inline">\(y = r\sin\theta\)</span> has</p>
 <p><span class="math display">\[
@@ -2754,7 +2776,7 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```rktcmmq Discriminant
+```xnysavq Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -2782,15 +2804,15 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 </ul>
 <hr>
 <div id="exm-41" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.15</strong></span> Classify <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.16</strong></span> Classify <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span>.</p>
 <p>Here <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=4\)</span>, <span class="math inline">\(C=3\)</span>. Hence <span class="math inline">\(\mathcal{D} = 16 - 12 = 4 &gt; 0\)</span> and we classify the PDE as hyperbolic.</p>
 </div>
 <div id="exm-42" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.16</strong></span> Classify <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.17</strong></span> Classify <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span>.</p>
 <p>In this case <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=2\)</span>, <span class="math inline">\(C=1\)</span> giving <span class="math inline">\(\mathcal{D} = 4-4 = 0\)</span> and so we classify the PDE as parabolic.</p>
 </div>
 <div id="exm-43" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.17 (Variable-coefficient)</strong></span> Classify <span class="math inline">\(y\,u_{xx} + u_{yy} = 0\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 1.18 (Variable-coefficient)</strong></span> Classify <span class="math inline">\(y\,u_{xx} + u_{yy} = 0\)</span>.</p>
 <p>For this PDE we have that <span class="math inline">\(A = y\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 1\)</span>, therefore <span class="math inline">\(\mathcal{D} = -4y\)</span>. That is, the discriminant depends on our position in the domain. For</p>
 <ul>
 <li><span class="math inline">\(y &gt; 0\)</span>: <span class="math inline">\(\mathcal{D} &lt; 0\)</span>, and the PDE is elliptic in this region.</li>
@@ -2875,16 +2897,16 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 </section>
 <section id="reduction-to-canonical-form" class="level3" data-number="1.4.4">
 <h3 data-number="1.4.4" class="anchored" data-anchor-id="reduction-to-canonical-form"><span class="header-section-number">1.4.4</span> Reduction to Canonical Form</h3>
-<p>By a suitable change of coordinates, any second-order linear PDE can be reduced, near each point of a region where its type does not change, to a standard form that makes its type transparent. The change of coordinates uses the characteristic equation.</p>
+<p>By a suitable change of coordinates, any second-order linear PDE can be reduced, near each point of a region where its type does not change, to a standard form that makes its type transparent. The change of coordinates uses the characteristic equation. As in <a href="#exm-wave-char" class="quarto-xref">Example&nbsp;<span>1.12</span></a>, we write the solution in the new coordinates <span class="math inline">\((\xi,\eta)\)</span> as <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>.</p>
 <section id="hyperbolic-case-principal-part-u_xieta" class="level4" data-number="1.4.4.1">
-<h4 data-number="1.4.4.1" class="anchored" data-anchor-id="hyperbolic-case-principal-part-u_xieta"><span class="header-section-number">1.4.4.1</span> Hyperbolic case: principal part <span class="math inline">\(u_{\xi\eta}\)</span></h4>
-<p>If <span class="math inline">\(\mathcal{D} &gt; 0\)</span>, solve <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a> to find two real characteristic directions <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_1\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_2\)</span>. Let <span class="math inline">\(\xi(x,y)\)</span> be constant along the first family and <span class="math inline">\(\eta(x,y)\)</span> along the second. In the new coordinates, the principal part becomes <span class="math inline">\(u_{\xi\eta}\)</span> (up to a scalar), giving:</p>
+<h4 data-number="1.4.4.1" class="anchored" data-anchor-id="hyperbolic-case-principal-part-u_xieta"><span class="header-section-number">1.4.4.1</span> Hyperbolic case: principal part <span class="math inline">\(U_{\xi\eta}\)</span></h4>
+<p>If <span class="math inline">\(\mathcal{D} &gt; 0\)</span>, solve <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a> to find two real characteristic directions <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_1\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = \lambda_2\)</span>. Let <span class="math inline">\(\xi(x,y)\)</span> be constant along the first family and <span class="math inline">\(\eta(x,y)\)</span> along the second. In the new coordinates, the principal part becomes <span class="math inline">\(U_{\xi\eta}\)</span> (up to a scalar), giving:</p>
 <p><span class="math display">\[
-    u_{\xi\eta} = \text{lower-order terms}.
+    U_{\xi\eta} = \text{lower-order terms}.
 \]</span></p>
 <hr>
 <div id="exm-44" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.18 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span> to canonical form.</p>
+<p><span class="theorem-title"><strong>Example 1.19 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 4u_{xy} + 3u_{yy} = 0\)</span> to canonical form.</p>
 <p>We have that <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=4\)</span>, <span class="math inline">\(C=3\)</span> and therefore <span class="math inline">\(\mathcal{D} = 4 &gt; 0\)</span>, so our PDE is hyperbolic.</p>
 <p>The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a> is</p>
 <p><span class="math display">\[
@@ -2894,45 +2916,45 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 \]</span></p>
 <p>Hence, the two roots of the characteristic equation are <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = 3\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = 1\)</span>.</p>
 <p>Set <span class="math inline">\(\xi = y - 3x\)</span> (constant on the <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = 3\)</span> characteristics) and <span class="math inline">\(\eta = y - x\)</span> (constant on the <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = 1\)</span> characteristics).</p>
-<p>The chain rule gives</p>
+<p>Write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here</p>
 <p><span class="math display">\[
-    \frac{\partial}{\partial x} = \frac{\partial \xi}{\partial x}\frac{\partial}{\partial \xi} +
-     \frac{\partial \eta}{\partial x}\frac{\partial}{\partial \eta}
-     = -3\frac{\partial}{\partial \xi} - \frac{\partial}{\partial \eta},
-\]</span> <span class="math display">\[
-    \frac{\partial}{\partial y} = \frac{\partial \xi}{\partial y}\frac{\partial}{\partial \xi} +
-     \frac{\partial \eta}{\partial y}\frac{\partial}{\partial \eta}
-     = \frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta},
+    \frac{\partial \xi}{\partial x} = -3, \qquad \frac{\partial \eta}{\partial x} = -1, \qquad \frac{\partial \xi}{\partial y} = 1, \qquad \frac{\partial \eta}{\partial y} = 1,
 \]</span></p>
-<p>Hence, we have that</p>
-<p><span class="math display">\[
-    u_x = -3u_\xi - u_\eta, \qquad u_y = u_\xi + u_\eta.
-\]</span></p>
-<p>Differentiating again</p>
-<p><span class="math display">\[
-    u_{xx} = 9u_{\xi\xi} + 6u_{\xi\eta} + u_{\eta\eta},
-    \quad
-    u_{xy} = -3u_{\xi\xi} - 4u_{\xi\eta} - u_{\eta\eta},
-    \quad
-    u_{yy} = u_{\xi\xi} + 2u_{\xi\eta} + u_{\eta\eta}.
-\]</span></p>
+<p>so the chain rule gives</p>
+<p><span class="math display">\[\begin{align*}
+    u_x &amp;= U_\xi\,\frac{\partial \xi}{\partial x} + U_\eta\,\frac{\partial \eta}{\partial x} = -3U_\xi - U_\eta, \\[1ex]
+    u_y &amp;= U_\xi\,\frac{\partial \xi}{\partial y} + U_\eta\,\frac{\partial \eta}{\partial y} = U_\xi + U_\eta.
+\end{align*}\]</span></p>
+<p>The partial derivatives <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> are themselves functions of <span class="math inline">\(\xi\)</span> and <span class="math inline">\(\eta\)</span>, so the same chain rule gives</p>
+<p><span class="math display">\[\begin{align*}
+    \frac{\partial}{\partial x}\big(U_\xi\big) &amp;= -3U_{\xi\xi} - U_{\xi\eta}, &amp;
+    \frac{\partial}{\partial x}\big(U_\eta\big) &amp;= -3U_{\xi\eta} - U_{\eta\eta}, \\[1ex]
+    \frac{\partial}{\partial y}\big(U_\xi\big) &amp;= U_{\xi\xi} + U_{\xi\eta}, &amp;
+    \frac{\partial}{\partial y}\big(U_\eta\big) &amp;= U_{\xi\eta} + U_{\eta\eta},
+\end{align*}\]</span></p>
+<p>where we have used <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>. Differentiating <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(y\)</span>,</p>
+<p><span class="math display">\[\begin{align*}
+    u_{xx} &amp;= -3\left(-3U_{\xi\xi} - U_{\xi\eta}\right) - \left(-3U_{\xi\eta} - U_{\eta\eta}\right) = 9U_{\xi\xi} + 6U_{\xi\eta} + U_{\eta\eta}, \\[1ex]
+    u_{xy} &amp;= -3\left(U_{\xi\xi} + U_{\xi\eta}\right) - \left(U_{\xi\eta} + U_{\eta\eta}\right) = -3U_{\xi\xi} - 4U_{\xi\eta} - U_{\eta\eta}, \\[1ex]
+    u_{yy} &amp;= \left(U_{\xi\xi} + U_{\xi\eta}\right) + \left(U_{\xi\eta} + U_{\eta\eta}\right) = U_{\xi\xi} + 2U_{\xi\eta} + U_{\eta\eta}.
+\end{align*}\]</span></p>
 <p>Substituting into the left-hand side of the governing PDE we have</p>
 <p><span class="math display">\[
-    u_{xx} + 4u_{xy} + 3u_{yy} = (9-12+3)u_{\xi\xi} + (6-16+6)u_{\xi\eta} + (1-4+3)u_{\eta\eta} = -4u_{\xi\eta}.
+    u_{xx} + 4u_{xy} + 3u_{yy} = (9-12+3)U_{\xi\xi} + (6-16+6)U_{\xi\eta} + (1-4+3)U_{\eta\eta} = -4U_{\xi\eta}.
 \]</span></p>
-<p>The PDE becomes <span class="math inline">\(u_{\xi\eta} = 0\)</span>, giving general solution <span class="math inline">\(u = f(\xi) + g(\eta) = f(y - 3x) + g(y - x)\)</span> for arbitrary <span class="math inline">\(C^2\)</span> functions <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>The PDE becomes <span class="math inline">\(U_{\xi\eta} = 0\)</span>, giving <span class="math inline">\(U = f(\xi) + g(\eta)\)</span> and hence the general solution <span class="math inline">\(u = f(y - 3x) + g(y - x)\)</span> for arbitrary <span class="math inline">\(C^2\)</span> functions <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
 </section>
 <section id="parabolic-case-principal-part-u_etaeta" class="level4" data-number="1.4.4.2">
-<h4 data-number="1.4.4.2" class="anchored" data-anchor-id="parabolic-case-principal-part-u_etaeta"><span class="header-section-number">1.4.4.2</span> Parabolic case: principal part <span class="math inline">\(u_{\eta\eta}\)</span></h4>
+<h4 data-number="1.4.4.2" class="anchored" data-anchor-id="parabolic-case-principal-part-u_etaeta"><span class="header-section-number">1.4.4.2</span> Parabolic case: principal part <span class="math inline">\(U_{\eta\eta}\)</span></h4>
 <p>If <span class="math inline">\(\mathcal{D} = 0\)</span> and <span class="math inline">\(A \neq 0\)</span>, there is one repeated characteristic direction <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = B/(2A)\)</span> (if <span class="math inline">\(A = 0\)</span>, the characteristics are the lines <span class="math inline">\(x = \mathrm{const}\)</span>). Let <span class="math inline">\(\xi\)</span> be constant along these characteristics and <span class="math inline">\(\eta\)</span> be any function with <span class="math inline">\(\xi_x\eta_y - \xi_y\eta_x \neq 0\)</span>. The canonical form is</p>
 <p><span class="math display">\[
-    u_{\eta\eta} = \text{lower-order terms.}
+    U_{\eta\eta} = \text{lower-order terms.}
 \]</span></p>
 <hr>
 <div id="exm-45" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.19 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span> to canonical form.</p>
+<p><span class="theorem-title"><strong>Example 1.20 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + 2u_{xy} + u_{yy} + u_x = 0\)</span> to canonical form.</p>
 <p>For the given PDE we have that <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=2\)</span>, <span class="math inline">\(C=1\)</span>. This gives <span class="math inline">\(\mathcal{D}=0\)</span> and shows that the governing PDE is parabolic. We have a single solution to the characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a></p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - 2\frac{\mathrm{d}y}{\mathrm{d}x} + 1 = 0
@@ -2940,47 +2962,51 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
     \left(\frac{\mathrm{d}y}{\mathrm{d}x} - 1\right)^{\!2} = 0.
 \]</span></p>
 <p>Hence <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = 1\)</span>, and the characteristics are the family of curves <span class="math inline">\(y - x = \mathrm{const}\)</span>.</p>
-<p>We set <span class="math inline">\(\xi = y - x\)</span>, which is constant along characteristics, and choose <span class="math inline">\(\eta = x\)</span> as a complementary coordinate. The chain rule gives</p>
+<p>We set <span class="math inline">\(\xi = y - x\)</span>, which is constant along characteristics, and choose <span class="math inline">\(\eta = x\)</span> as a complementary coordinate, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here</p>
+<p><span class="math display">\[
+    \frac{\partial \xi}{\partial x} = -1, \qquad \frac{\partial \eta}{\partial x} = 1, \qquad \frac{\partial \xi}{\partial y} = 1, \qquad \frac{\partial \eta}{\partial y} = 0,
+\]</span></p>
+<p>so the chain rule gives</p>
 <p><span class="math display">\[\begin{align*}
-    \partial_x &amp;= \xi_x \partial_\xi + \eta_x \partial_\eta = -\partial_\xi + \partial_\eta, \\[1.5ex]
-    \partial_y &amp;= \xi_y \partial_\xi + \eta_y \partial_\eta = \phantom{-}\partial_\xi.
+    u_x &amp;= U_\xi\,\frac{\partial \xi}{\partial x} + U_\eta\,\frac{\partial \eta}{\partial x} = -U_\xi + U_\eta, \\[1ex]
+    u_y &amp;= U_\xi\,\frac{\partial \xi}{\partial y} + U_\eta\,\frac{\partial \eta}{\partial y} = U_\xi.
 \end{align*}\]</span></p>
-<p>Therefore</p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
-    u_x = -u_\xi + u_\eta, \qquad u_y = u_\xi,
+    \frac{\partial}{\partial x}\big(U_\xi\big) = -U_{\xi\xi} + U_{\xi\eta}, \qquad
+    \frac{\partial}{\partial x}\big(U_\eta\big) = -U_{\xi\eta} + U_{\eta\eta}, \qquad
+    \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
-<p>and, differentiating again</p>
-<p><span class="math display">\[
-    u_{xx} = u_{\xi\xi} - 2u_{\xi\eta} + u_{\eta\eta},
-    \quad
-    u_{xy} = -u_{\xi\xi} + u_{\xi\eta},
-    \quad
-    u_{yy} = u_{\xi\xi}.
-\]</span></p>
+<p>Hence, differentiating <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>,</p>
+<p><span class="math display">\[\begin{align*}
+    u_{xx} &amp;= -\left(-U_{\xi\xi} + U_{\xi\eta}\right) + \left(-U_{\xi\eta} + U_{\eta\eta}\right) = U_{\xi\xi} - 2U_{\xi\eta} + U_{\eta\eta}, \\[1ex]
+    u_{xy} &amp;= -U_{\xi\xi} + U_{\xi\eta}, \\[1ex]
+    u_{yy} &amp;= U_{\xi\xi}.
+\end{align*}\]</span></p>
 <p>Substituting</p>
 <p><span class="math display">\[
-    u_{xx} + 2u_{xy} + u_{yy} = u_{\eta\eta}
+    u_{xx} + 2u_{xy} + u_{yy} = U_{\eta\eta}
     \quad\text{and}\quad
-    u_x = -u_\xi + u_\eta.
+    u_x = -U_\xi + U_\eta.
 \]</span></p>
 <p>Hence, the governing PDE transforms to</p>
 <p><span class="math display">\[
-    u_{\eta\eta} + u_\eta = u_\xi.
+    U_{\eta\eta} + U_\eta = U_\xi.
 \]</span></p>
-<p>This resembles a heat equation in <span class="math inline">\(\eta\)</span> with <span class="math inline">\(\xi\)</span> playing the role of time, modified by a first-order term <span class="math inline">\(u_\eta\)</span> (which can be removed by the substitution <span class="math inline">\(u = \mathrm{e}^{-\eta/2}v\)</span>, after which <span class="math inline">\(v_\xi = v_{\eta\eta} - \tfrac{1}{4}v\)</span>, and <span class="math inline">\(v = \mathrm{e}^{-\xi/4}w\)</span> then gives the heat equation <span class="math inline">\(w_\xi = w_{\eta\eta}\)</span>). <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>This resembles a heat equation in <span class="math inline">\(\eta\)</span> with <span class="math inline">\(\xi\)</span> playing the role of time, modified by a first-order term <span class="math inline">\(U_\eta\)</span> (which can be removed by the substitution <span class="math inline">\(U = \mathrm{e}^{-\eta/2}v\)</span>, after which <span class="math inline">\(v_\xi = v_{\eta\eta} - \tfrac{1}{4}v\)</span>, and <span class="math inline">\(v = \mathrm{e}^{-\xi/4}w\)</span> then gives the heat equation <span class="math inline">\(w_\xi = w_{\eta\eta}\)</span>). <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
 </section>
 <section id="elliptic-case-principal-part-u_xixi-u_etaeta" class="level4" data-number="1.4.4.3">
-<h4 data-number="1.4.4.3" class="anchored" data-anchor-id="elliptic-case-principal-part-u_xixi-u_etaeta"><span class="header-section-number">1.4.4.3</span> Elliptic case: principal part <span class="math inline">\(u_{\xi\xi} + u_{\eta\eta}\)</span></h4>
+<h4 data-number="1.4.4.3" class="anchored" data-anchor-id="elliptic-case-principal-part-u_xixi-u_etaeta"><span class="header-section-number">1.4.4.3</span> Elliptic case: principal part <span class="math inline">\(U_{\xi\xi} + U_{\eta\eta}\)</span></h4>
 <p>If <span class="math inline">\(\mathcal{D} &lt; 0\)</span>, the characteristic equation has two complex-conjugate roots, so there are no real characteristic curves to change to. We cannot literally follow complex curves in the real plane, but the roots still tell us which real coordinates to use: writing the complex characteristics as level sets of <span class="math inline">\(\zeta = \alpha(x,y) + \mathrm{i}\beta(x,y)\)</span>, then setting <span class="math inline">\(\xi = \alpha\)</span> and <span class="math inline">\(\eta = \beta\)</span> (real and imaginary parts) transforms the PDE to</p>
 <p><span class="math display">\[
-    u_{\xi\xi} + u_{\eta\eta} = \text{lower-order terms}.
+    U_{\xi\xi} + U_{\eta\eta} = \text{lower-order terms}.
 \]</span></p>
-<p>This is Laplace’s equation plus lower-order terms. The real coordinates <span class="math inline">\(\xi = \alpha\)</span> and <span class="math inline">\(\eta = \beta\)</span> are what diagonalise the principal part into <span class="math inline">\(u_{\xi\xi} + u_{\eta\eta}\)</span>; <a href="#exm-46" class="quarto-xref">Example&nbsp;<span>1.20</span></a> below carries out this reduction explicitly for a concrete equation, and it is worth reading alongside the general statement here.</p>
+<p>This is Laplace’s equation plus lower-order terms. The real coordinates <span class="math inline">\(\xi = \alpha\)</span> and <span class="math inline">\(\eta = \beta\)</span> are what diagonalise the principal part into <span class="math inline">\(U_{\xi\xi} + U_{\eta\eta}\)</span>; <a href="#exm-46" class="quarto-xref">Example&nbsp;<span>1.21</span></a> below carries out this reduction explicitly for a concrete equation, and it is worth reading alongside the general statement here.</p>
 <hr>
 <div id="exm-46" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.20 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + u_{xy} + u_{yy} = 0\)</span> to canonical form.</p>
+<p><span class="theorem-title"><strong>Example 1.21 (Reduction to canonical form)</strong></span> Reduce <span class="math inline">\(u_{xx} + u_{xy} + u_{yy} = 0\)</span> to canonical form.</p>
 <p>The governing PDE gives <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=1\)</span>, <span class="math inline">\(C=1\)</span>. Hence we find <span class="math inline">\(\mathcal{D} = -3 &lt; 0\)</span> and thus the PDE is elliptic.</p>
 <p>The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a> is</p>
 <p><span class="math display">\[
@@ -2988,41 +3014,49 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
     \quad\Rightarrow\quad
     \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{1 \pm \mathrm{i}\sqrt{3}}{2}.
 \]</span></p>
-<p>Take <span class="math inline">\(\lambda = \tfrac{1}{2}(1 - \mathrm{i}\sqrt{3})\)</span>. (Either root serves: the other simply replaces <span class="math inline">\(\eta\)</span> by <span class="math inline">\(-\eta\)</span>, which leaves <span class="math inline">\(u_{\eta\eta}\)</span>, and hence the canonical form, unchanged.) The complex characteristic level functions are <span class="math inline">\(y - \lambda x = \mathrm{const.}\)</span>, giving</p>
+<p>Take <span class="math inline">\(\lambda = \tfrac{1}{2}(1 - \mathrm{i}\sqrt{3})\)</span>. (Either root serves: the other simply replaces <span class="math inline">\(\eta\)</span> by <span class="math inline">\(-\eta\)</span>, which leaves <span class="math inline">\(U_{\eta\eta}\)</span>, and hence the canonical form, unchanged.) The complex characteristic level functions are <span class="math inline">\(y - \lambda x = \mathrm{const.}\)</span>, giving</p>
 <p><span class="math display">\[
     \xi = \text{Re}(y - \lambda x) = y - \frac{x}{2},
     \qquad
     \eta = \text{Im}(y - \lambda x) = \frac{\sqrt{3}}{2}x.
 \]</span></p>
-<p>Using the chain rule we have</p>
+<p>Write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here</p>
+<p><span class="math display">\[
+    \frac{\partial \xi}{\partial x} = -\frac{1}{2}, \qquad \frac{\partial \eta}{\partial x} = \frac{\sqrt{3}}{2}, \qquad \frac{\partial \xi}{\partial y} = 1, \qquad \frac{\partial \eta}{\partial y} = 0,
+\]</span></p>
+<p>so the chain rule gives</p>
 <p><span class="math display">\[\begin{align*}
-    \partial_x &amp;= \xi_x \partial_\xi + \eta_x \partial_\eta = -\tfrac{1}{2}\partial_\xi + \tfrac{\sqrt{3}}{2}\partial_\eta,
-    \\[1.5ex]
-    \partial_y &amp;= \xi_y \partial_\xi + \eta_y \partial_\eta = \partial_\xi.
+    u_x &amp;= U_\xi\,\frac{\partial \xi}{\partial x} + U_\eta\,\frac{\partial \eta}{\partial x} = -\tfrac{1}{2}U_\xi + \tfrac{\sqrt{3}}{2}U_\eta, \\[1ex]
+    u_y &amp;= U_\xi\,\frac{\partial \xi}{\partial y} + U_\eta\,\frac{\partial \eta}{\partial y} = U_\xi.
 \end{align*}\]</span></p>
-<p>Differentiating again</p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
+<p><span class="math display">\[
+    \frac{\partial}{\partial x}\big(U_\xi\big) = -\tfrac{1}{2}U_{\xi\xi} + \tfrac{\sqrt{3}}{2}U_{\xi\eta}, \qquad
+    \frac{\partial}{\partial x}\big(U_\eta\big) = -\tfrac{1}{2}U_{\xi\eta} + \tfrac{\sqrt{3}}{2}U_{\eta\eta}, \qquad
+    \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
+\]</span></p>
+<p>Hence, differentiating <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>,</p>
 <p><span class="math display">\[\begin{align*}
-    \partial_{xx} &amp;= \tfrac{1}{4}\partial_{\xi\xi} - \tfrac{\sqrt{3}}{2}\partial_{\xi\eta} + \tfrac{3}{4}\partial_{\eta\eta},
-    \\[1.5ex]
-    \partial_{xy} &amp;= -\tfrac{1}{2}\partial_{\xi\xi} + \tfrac{\sqrt{3}}{2}\partial_{\xi\eta},
-    \\[1.5ex]
-    \partial_{yy} &amp;= \partial_{\xi\xi}.
+    u_{xx} &amp;= -\tfrac{1}{2}\left(-\tfrac{1}{2}U_{\xi\xi} + \tfrac{\sqrt{3}}{2}U_{\xi\eta}\right) + \tfrac{\sqrt{3}}{2}\left(-\tfrac{1}{2}U_{\xi\eta} + \tfrac{\sqrt{3}}{2}U_{\eta\eta}\right)
+    = \tfrac{1}{4}U_{\xi\xi} - \tfrac{\sqrt{3}}{2}U_{\xi\eta} + \tfrac{3}{4}U_{\eta\eta}, \\[1ex]
+    u_{xy} &amp;= -\tfrac{1}{2}U_{\xi\xi} + \tfrac{\sqrt{3}}{2}U_{\xi\eta}, \\[1ex]
+    u_{yy} &amp;= U_{\xi\xi}.
 \end{align*}\]</span></p>
 <p>Substituting into the governing PDE</p>
 <p><span class="math display">\[
-    \left(\tfrac{1}{4}u_{\xi\xi} - \tfrac{\sqrt{3}}{2}u_{\xi\eta} + \tfrac{3}{4}u_{\eta\eta}\right)
-    +\left(-\tfrac{1}{2}u_{\xi\xi} + \tfrac{\sqrt{3}}{2}u_{\xi\eta}\right)
-    + u_{\xi\xi} = 0.
+    \left(\tfrac{1}{4}U_{\xi\xi} - \tfrac{\sqrt{3}}{2}U_{\xi\eta} + \tfrac{3}{4}U_{\eta\eta}\right)
+    +\left(-\tfrac{1}{2}U_{\xi\xi} + \tfrac{\sqrt{3}}{2}U_{\xi\eta}\right)
+    + U_{\xi\xi} = 0.
 \]</span></p>
 <p>Collecting terms</p>
 <p><span class="math display">\[
-    \left(\tfrac{1}{4} - \tfrac{1}{2} + 1\right)u_{\xi\xi}
-    +\left(-\tfrac{\sqrt{3}}{2} + \tfrac{\sqrt{3}}{2}\right)u_{\xi\eta}
-    + \tfrac{3}{4}u_{\eta\eta} = 0
+    \left(\tfrac{1}{4} - \tfrac{1}{2} + 1\right)U_{\xi\xi}
+    +\left(-\tfrac{\sqrt{3}}{2} + \tfrac{\sqrt{3}}{2}\right)U_{\xi\eta}
+    + \tfrac{3}{4}U_{\eta\eta} = 0
     \quad\Rightarrow
-    \tfrac{3}{4}\left(u_{\xi\xi} + u_{\eta\eta}\right) = 0.
+    \tfrac{3}{4}\left(U_{\xi\xi} + U_{\eta\eta}\right) = 0.
 \]</span></p>
-<p>The PDE becomes <span class="math inline">\(u_{\xi\xi} + u_{\eta\eta} = 0\)</span> which is Laplace’s equation in the transformed coordinates. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>The PDE becomes <span class="math inline">\(U_{\xi\xi} + U_{\eta\eta} = 0\)</span> which is Laplace’s equation in the transformed coordinates. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
 </section>
@@ -3081,7 +3115,7 @@ Figure&nbsp;1.13: Exercise 1.3.2(a) animated with <span class="math inline">\(c 
 <p><em>Appropriate formulation</em>: prescribe boundary conditions only (BVP, no initial conditions). No variable plays the role of time.</p>
 <hr>
 <div id="exm-black-scholes" class="theorem example">
-<p><span class="theorem-title"><strong>Example 1.21 (Black–Scholes)</strong></span> The Black–Scholes equation of mathematical finance is</p>
+<p><span class="theorem-title"><strong>Example 1.22 (Black–Scholes)</strong></span> The Black–Scholes equation of mathematical finance is</p>
 <p><span class="math display">\[
     V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} + rSV_S - rV = 0,
 \]</span></p>
@@ -3124,9 +3158,9 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 </tr>
 <tr class="odd">
 <td>Canonical form</td>
-<td><span class="math inline">\(u_{\xi\xi}+u_{\eta\eta} = \ldots\)</span></td>
-<td><span class="math inline">\(u_{\eta\eta} = \ldots\)</span></td>
-<td><span class="math inline">\(u_{\xi\eta} = \ldots\)</span></td>
+<td><span class="math inline">\(U_{\xi\xi}+U_{\eta\eta} = \ldots\)</span></td>
+<td><span class="math inline">\(U_{\eta\eta} = \ldots\)</span></td>
+<td><span class="math inline">\(U_{\xi\eta} = \ldots\)</span></td>
 </tr>
 <tr class="even">
 <td>Prototype</td>
@@ -3212,7 +3246,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <!-- ```{index} Tricomi equation
 ``` -->
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-27-contents" aria-controls="callout-27" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-28-contents" aria-controls="callout-28" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -3221,7 +3255,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-27" class="callout-27-contents callout-collapse collapse">
+<div id="callout-28" class="callout-28-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>1.4.1</strong></p>
 <ol type="a">
@@ -3248,52 +3282,43 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \frac{\mathrm{d}y}{\mathrm{d}x} + 3 = 0 \quad\Rightarrow\quad y + 3x = \mathrm{const}.
 \]</span></p>
 <p>So the characteristic curves are <span class="math inline">\(y + 3x = \mathrm{const}.\)</span></p></li>
-<li><p>Let <span class="math inline">\(\xi(x, y) = y + 3x\)</span> and <span class="math inline">\(\eta(x, y) = x\)</span>. Then</p>
+<li><p>Let <span class="math inline">\(\xi(x, y) = y + 3x\)</span> and <span class="math inline">\(\eta(x, y) = x\)</span>, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = 3\)</span>, <span class="math inline">\(\eta_x = 1\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
 <p><span class="math display">\[
-    \frac{\partial}{\partial x} = \frac{\partial \xi}{\partial x}\frac{\partial}{\partial \xi} +
-    \frac{\partial \eta}{\partial x}\frac{\partial}{\partial \eta},
+    u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = 3U_\xi + U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
-<p>by the chain rule. Hence</p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
-    \frac{\partial}{\partial x} = 3\frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta}.
-\]</span></p>
-<p>Similarly</p>
-<p><span class="math display">\[
-    \frac{\partial}{\partial y} = \frac{\partial \xi}{\partial y}\frac{\partial}{\partial \xi} +
-    \frac{\partial \eta}{\partial y}\frac{\partial}{\partial \eta} = \frac{\partial}{\partial \xi}.
+    \frac{\partial}{\partial x}\big(U_\xi\big) = 3U_{\xi\xi} + U_{\xi\eta}, \qquad
+    \frac{\partial}{\partial x}\big(U_\eta\big) = 3U_{\xi\eta} + U_{\eta\eta}, \qquad
+    \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
 <p>Differentiating again</p>
 <p><span class="math display">\[
-    \frac{\partial^2}{\partial x^2} = \left(3\frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta}\right)\left(3\frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta}\right)
-    = 9\frac{\partial^2}{\partial \xi^2} + 6\frac{\partial^2}{\partial\xi\partial\eta} + \frac{\partial^2}{\partial \eta^2},
+    u_{xx} = 3\left(3U_{\xi\xi} + U_{\xi\eta}\right) + \left(3U_{\xi\eta} + U_{\eta\eta}\right) = 9U_{\xi\xi} + 6U_{\xi\eta} + U_{\eta\eta},
 \]</span></p>
 <p><span class="math display">\[
-    \frac{\partial^2}{\partial x \partial y} = \left(3\frac{\partial}{\partial \xi} + \frac{\partial}{\partial \eta}\right)\frac{\partial}{\partial \xi}
-    = 3\frac{\partial^2}{\partial \xi^2} + \frac{\partial^2}{\partial\xi\partial\eta},
-\]</span></p>
-<p><span class="math display">\[
-    \frac{\partial^2}{\partial y^2} = \left(\frac{\partial}{\partial \xi}\right)\frac{\partial}{\partial \xi}
-    = \frac{\partial^2}{\partial \xi^2}.
+    u_{xy} = \frac{\partial}{\partial x}\big(U_\xi\big) = 3U_{\xi\xi} + U_{\xi\eta}, \qquad
+    u_{yy} = \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
 <p>Hence, changing variables</p>
 <p><span class="math display">\[\begin{align*}
     &amp; u_{xx} - 6u_{xy} + 9u_{yy} = 0 \\[1.5ex]
     \quad\Rightarrow\quad &amp;
-    \left(9u_{\xi\xi} + 6u_{\xi\eta} + u_{\eta\eta}\right) - 6\left(3u_{\xi\xi} + u_{\xi\eta}\right) + 9u_{\xi\xi} = 0 \\[1.5ex]
+    \left(9U_{\xi\xi} + 6U_{\xi\eta} + U_{\eta\eta}\right) - 6\left(3U_{\xi\xi} + U_{\xi\eta}\right) + 9U_{\xi\xi} = 0 \\[1.5ex]
     \quad\Rightarrow\quad &amp;
-    \left(9 - 18 + 9\right)u_{\xi\xi} + \left(6 - 6\right)u_{\xi\eta} + u_{\eta\eta} = 0.
+    \left(9 - 18 + 9\right)U_{\xi\xi} + \left(6 - 6\right)U_{\xi\eta} + U_{\eta\eta} = 0.
 \end{align*}\]</span></p>
 <p>Hence, the canonical form of the PDE is</p>
 <p><span class="math display">\[
-    \frac{\partial^2u}{\partial \eta^2} = 0.
+    U_{\eta\eta} = 0.
 \]</span></p></li>
 <li><p>Integrating with respect to <span class="math inline">\(\eta\)</span></p>
 <p><span class="math display">\[
-    \frac{\partial u}{\partial \eta} = f_1(\xi),
+    U_\eta = f_1(\xi),
 \]</span></p>
 <p>for some arbitrary function <span class="math inline">\(f_1\)</span>. Integrating again</p>
 <p><span class="math display">\[
-    u(\xi, \eta) = f_2(\xi) + \eta f_1(\xi),
+    U(\xi, \eta) = f_2(\xi) + \eta f_1(\xi),
 \]</span></p>
 <p>for some arbitrary function <span class="math inline">\(f_2\)</span>. Hence the general solution to the PDE is</p>
 <p><span class="math display">\[
@@ -3311,39 +3336,38 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \left(\frac{\mathrm{d}y}{\mathrm{d}x} + 2\right)^2 = 0.
 \]</span></p>
 <p>Hence the family of characteristics is <span class="math inline">\(y + 2x = \mathrm{const}.\)</span></p>
-<p>We set <span class="math inline">\(\xi(x, y) = y + 2x\)</span> and <span class="math inline">\(\eta = x\)</span> and by the chain rule</p>
+<p>We set <span class="math inline">\(\xi(x, y) = y + 2x\)</span> and <span class="math inline">\(\eta = x\)</span>, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = 2\)</span>, <span class="math inline">\(\eta_x = 1\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
 <p><span class="math display">\[
-    \partial_x = \xi_x \partial_\xi + \eta_x \partial_\eta = 2\partial_\xi + \partial_\eta,
+    u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = 2U_\xi + U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
-    \partial_y = \xi_y \partial_\xi + \eta_y \partial_\eta = \partial_\xi.
+    \frac{\partial}{\partial x}\big(U_\xi\big) = 2U_{\xi\xi} + U_{\xi\eta}, \qquad
+    \frac{\partial}{\partial x}\big(U_\eta\big) = 2U_{\xi\eta} + U_{\eta\eta}, \qquad
+    \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
 <p>Hence, differentiating again</p>
 <p><span class="math display">\[
-    \partial_{xx} = \left(2\partial_\xi + \partial_\eta\right)\left(2\partial_\xi + \partial_\eta\right)
-    = 4\partial_{\xi\xi} + 4\partial_{\xi\eta} + \partial_{\eta\eta},
+    u_{xx} = 2\left(2U_{\xi\xi} + U_{\xi\eta}\right) + \left(2U_{\xi\eta} + U_{\eta\eta}\right) = 4U_{\xi\xi} + 4U_{\xi\eta} + U_{\eta\eta},
 \]</span></p>
 <p><span class="math display">\[
-    \partial_{xy} = \left(2\partial_\xi + \partial_\eta\right)\partial_\xi
-    = 2\partial_{\xi\xi} + \partial_{\xi\eta},
-\]</span></p>
-<p><span class="math display">\[
-    \partial_{yy} = \left(\partial_\xi\right)\partial_\xi = \partial_{\xi\xi}.
+    u_{xy} = \frac{\partial}{\partial x}\big(U_\xi\big) = 2U_{\xi\xi} + U_{\xi\eta}, \qquad
+    u_{yy} = \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
 <p>Substituting in</p>
 <p><span class="math display">\[\begin{align*}
     &amp; u_{xx} - 4u_{xy} + 4u_{yy} = 0 \\[1.5ex]
     \quad\Rightarrow\quad &amp;
-    \left(4u_{\xi\xi} + 4u_{\xi\eta} + u_{\eta\eta}\right) - 4\left(2u_{\xi\xi} + u_{\xi\eta}\right) + 4u_{\xi\xi} = 0 \\[1.5ex]
+    \left(4U_{\xi\xi} + 4U_{\xi\eta} + U_{\eta\eta}\right) - 4\left(2U_{\xi\xi} + U_{\xi\eta}\right) + 4U_{\xi\xi} = 0 \\[1.5ex]
     \quad\Rightarrow\quad &amp;
-    \left(4 - 8 + 4\right)u_{\xi\xi} + \left(4 - 4\right)u_{\xi\eta} + u_{\eta\eta} = 0.
+    \left(4 - 8 + 4\right)U_{\xi\xi} + \left(4 - 4\right)U_{\xi\eta} + U_{\eta\eta} = 0.
 \end{align*}\]</span></p>
-<p>The canonical form of the PDE is <span class="math inline">\(u_{\eta\eta} = 0\)</span> and hence the general solution is</p>
+<p>The canonical form of the PDE is <span class="math inline">\(U_{\eta\eta} = 0\)</span> and hence <span class="math inline">\(U = f_2(\xi) + \eta f_1(\xi)\)</span>, so the general solution is</p>
 <p><span class="math display">\[
-    u = f_2(\xi) + \eta f_1(\xi) = f_2(y + 2x) + x f_1(y + 2x),
+    u = f_2(y + 2x) + x f_1(y + 2x),
 \]</span></p>
 <p>where <span class="math inline">\(f_1\)</span> and <span class="math inline">\(f_2\)</span> are arbitrary <span class="math inline">\(C^2\)</span> functions on <span class="math inline">\(\mathbb{R}\)</span>.</p>
-<p>As in <strong>1.4.2</strong>, the repeated characteristic, with no lower-order terms present, reduces the PDE to <span class="math inline">\(u_{\eta\eta}=0\)</span>, so the solution is linear (affine) in the non-characteristic (transverse) variable and depends on two arbitrary functions of the characteristic variable.</p></li>
+<p>As in <strong>1.4.2</strong>, the repeated characteristic, with no lower-order terms present, reduces the PDE to <span class="math inline">\(U_{\eta\eta}=0\)</span>, so the solution is linear (affine) in the non-characteristic (transverse) variable and depends on two arbitrary functions of the characteristic variable.</p></li>
 </ol>
 <p><strong>1.4.4</strong> For the given PDE <span class="math inline">\(\mathcal{D} = 2^2 - 4\times5 = -16 &lt; 0\)</span>. The PDE is elliptic and we anticipate the canonical form being equivalent to Laplace’s equation.</p>
 <p>The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a>, hence</p>
@@ -3358,36 +3382,35 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \quad\Rightarrow\quad
     \left(y - x\right) \mp 2\mathrm{i}x = \mathrm{const}.
 \]</span></p>
-<p>Separating the real and imaginary parts, we set <span class="math inline">\(\xi(x, y) = y - x\)</span> and <span class="math inline">\(\eta(x, y) = 2x\)</span>. Now</p>
+<p>Separating the real and imaginary parts, we set <span class="math inline">\(\xi(x, y) = y - x\)</span> and <span class="math inline">\(\eta(x, y) = 2x\)</span>, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = -1\)</span>, <span class="math inline">\(\eta_x = 2\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
 <p><span class="math display">\[
-    \partial_x = \xi_x \partial_\xi + \eta_x \partial_\eta = -\partial_\xi + 2\partial_\eta,
+    u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = -U_\xi + 2U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
-    \partial_y = \xi_y \partial_\xi + \eta_y \partial_\eta = \partial_\xi.
+    \frac{\partial}{\partial x}\big(U_\xi\big) = -U_{\xi\xi} + 2U_{\xi\eta}, \qquad
+    \frac{\partial}{\partial x}\big(U_\eta\big) = -U_{\xi\eta} + 2U_{\eta\eta}, \qquad
+    \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
 <p>Thus</p>
 <p><span class="math display">\[
-    \partial_{xx} = \left(-\partial_\xi + 2\partial_\eta\right)\left(-\partial_\xi + 2\partial_\eta\right)
-    = \partial_{\xi\xi} - 4\partial_{\xi\eta} + 4\partial_{\eta\eta},
+    u_{xx} = -\left(-U_{\xi\xi} + 2U_{\xi\eta}\right) + 2\left(-U_{\xi\eta} + 2U_{\eta\eta}\right) = U_{\xi\xi} - 4U_{\xi\eta} + 4U_{\eta\eta},
 \]</span></p>
 <p><span class="math display">\[
-    \partial_{xy} = \left(-\partial_\xi + 2\partial_\eta\right)\partial_\xi
-    = -\partial_{\xi\xi} + 2\partial_{\xi\eta},
-\]</span></p>
-<p><span class="math display">\[
-    \partial_{yy} = \left(\partial_\xi\right)\partial_\xi = \partial_{\xi\xi}.
+    u_{xy} = \frac{\partial}{\partial x}\big(U_\xi\big) = -U_{\xi\xi} + 2U_{\xi\eta}, \qquad
+    u_{yy} = \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
 <p>Substituting in</p>
 <p><span class="math display">\[\begin{align*}
    &amp; u_{xx} + 2u_{xy} + 5u_{yy} = 0 \\[1.5ex]
    \quad\Rightarrow\quad &amp;
-   \left(u_{\xi\xi} - 4u_{\xi\eta} + 4u_{\eta\eta}\right) + 2\left(-u_{\xi\xi} + 2u_{\xi\eta}\right) + 5u_{\xi\xi} = 0 \\[1.5ex]
+   \left(U_{\xi\xi} - 4U_{\xi\eta} + 4U_{\eta\eta}\right) + 2\left(-U_{\xi\xi} + 2U_{\xi\eta}\right) + 5U_{\xi\xi} = 0 \\[1.5ex]
    \quad\Rightarrow\quad &amp;
-   \left(1 - 2 + 5\right)u_{\xi\xi} + \left(-4 + 4\right)u_{\xi\eta} + 4u_{\eta\eta} = 0.
+   \left(1 - 2 + 5\right)U_{\xi\xi} + \left(-4 + 4\right)U_{\xi\eta} + 4U_{\eta\eta} = 0.
 \end{align*}\]</span></p>
 <p>Hence, after dividing through by <span class="math inline">\(4\)</span>, the canonical form of the equation is</p>
 <p><span class="math display">\[
-    u_{\xi\xi} + u_{\eta\eta} = 0,
+    U_{\xi\xi} + U_{\eta\eta} = 0,
 \]</span></p>
 <p>which is Laplace’s equation in the transformed coordinates <span class="math inline">\((\xi, \eta)\)</span>.</p>
 <p><strong>1.4.5</strong> Rewriting the Telegrapher’s equation as</p>
