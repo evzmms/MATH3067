@@ -1278,7 +1278,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <p><strong>1.1.4</strong></p>
 <ol type="a">
 <li><p><span class="math inline">\(u_t = \kappa u_{xx}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(x \in(0, L)\)</span>, subject to <span class="math inline">\(u_x(0, t) = 0\)</span>, <span class="math inline">\(u_x(L, t) = 0\)</span>, and <span class="math inline">\(u(x, 0) = T_0\sin(\pi x/L)\)</span>.</p></li>
-<li><p><span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> for $ t &gt; 0$, <span class="math inline">\(x \in (0, L)\)</span>, subject to <span class="math inline">\(u(0, t) = 0\)</span>, <span class="math inline">\(u(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span>, and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>.</p></li>
+<li><p><span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(x \in (0, L)\)</span>, subject to <span class="math inline">\(u(0, t) = 0\)</span>, <span class="math inline">\(u(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span>, and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>.</p></li>
 </ol>
 <p><strong>1.1.5</strong> (a) <span class="math inline">\(t_{\text{diff}} = \frac{L^2}{\kappa} = \frac{\left(10^{-2}\right)^2}{1.2\times10^{-4}} \approx 0.83\,\mathrm{s}\)</span>;</p>
 <ol start="2" type="a">
@@ -2340,7 +2340,6 @@ R = c_1r^n + c_2r^{-n}.
 <p><span id="ex-1-3-1"></span><strong>1.3.1</strong> Solve each Cauchy problem for <span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> via d’Alembert’s formula. Verify your answer.</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = \mathrm{e}^{-x^2}\)</span>, <span class="math inline">\(u_t(x,0) = 0\)</span>.</p></li>
-<li><p><span class="math inline">\(u(x,0) = 0\)</span>, <span class="math inline">\(u_t(x,0) = \sin x\)</span>.</p></li>
 <li><p><span class="math inline">\(u(x,0) = \cos x\)</span>, <span class="math inline">\(u_t(x,0) = c\sin x\)</span>.</p></li>
 <li><p><span class="math inline">\(u(x,0) = \mathbf{1}_{|x|&lt;1}\)</span> (equal to <span class="math inline">\(1\)</span> for <span class="math inline">\(-1&lt;x&lt;1\)</span> and <span class="math inline">\(0\)</span> otherwise), <span class="math inline">\(u_t(x,0) = 0\)</span>, <span class="math inline">\(c = 1\)</span>. Draw the solution at <span class="math inline">\(t = \tfrac{1}{2}\)</span>, <span class="math inline">\(1\)</span>, <span class="math inline">\(\tfrac{3}{2}\)</span>.</p></li>
 </ol>
@@ -2352,10 +2351,8 @@ R = c_1r^n + c_2r^{-n}.
 </ol>
 <p><strong>1.3.3</strong> Verify the following are harmonic functions.</p>
 <ol type="a">
-<li><p><span class="math inline">\(u = x^3 - 3xy^2\)</span></p></li>
 <li><p><span class="math inline">\(u = \mathrm{e}^x\cos y\)</span></p></li>
 <li><p><span class="math inline">\(u = \log(x^2 + y^2)\)</span> for <span class="math inline">\((x,y)\neq(0,0)\)</span></p></li>
-<li><p><span class="math inline">\(u = \tan^{-1}(y/x)\)</span> for <span class="math inline">\(x &gt; 0\)</span></p></li>
 </ol>
 <p><strong>1.3.4</strong> Find the harmonic function on <span class="math inline">\(\{r&lt;1\}\)</span>, continuous on <span class="math inline">\(\{r \leqslant 1\}\)</span>, with boundary condition <span class="math inline">\(u(1,\theta) = f(\theta)\)</span>:</p>
 <ol type="a">
@@ -2402,19 +2399,18 @@ R = c_1r^n + c_2r^{-n}.
     u(x, t) = \tfrac{1}{2}\left\{\mathrm{e}^{-(x + ct)^2} + \mathrm{e}^{-(x - ct)^2}\right\}.
 \]</span></p>
 <p>At <span class="math inline">\(t = 0\)</span> this equals <span class="math inline">\(\mathrm{e}^{-x^2}\)</span> and, by symmetry, has zero time-derivative, as required. The initial Gaussian splits into two half-height copies moving left and right at speed <span class="math inline">\(c\)</span>.</p></li>
-<li><p>Now <span class="math inline">\(f = 0\)</span>, so only the integral term of <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> remains:</p>
-<p><span class="math display">\[
-    u(x, t) = \frac{1}{2c}\int_{x - ct}^{x + ct}\sin y\,\mathrm{d}y
-    = \frac{1}{2c}\big[-\cos y\big]_{x - ct}^{x + ct}
-    = -\frac{1}{2c}\left[\cos(x + ct) - \cos(x - ct)\right].
-\]</span></p>
-<p>As a check, <span class="math inline">\(u(x, 0) = 0\)</span> and <span class="math inline">\(u_t = \tfrac{1}{2}\left[\sin(x + ct) + \sin(x - ct)\right]\)</span>, so <span class="math inline">\(u_t(x, 0) = \sin x\)</span>, matching the data.</p></li>
 <li><p>Here both terms of <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> contribute, with <span class="math inline">\(f(x) = \cos x\)</span> and <span class="math inline">\(g(x) = c\sin x\)</span>:</p>
 <p><span class="math display">\[
     u(x, t) = \frac{\cos(x + ct) + \cos(x - ct)}{2}
     + \frac{1}{2c}\int_{x - ct}^{x + ct} c\sin y\,\mathrm{d}y.
 \]</span></p>
-<p>The integral equals <span class="math inline">\(\tfrac{1}{2}\left[\cos(x - ct) - \cos(x + ct)\right]\)</span>, so the <span class="math inline">\(\cos(x + ct)\)</span> terms cancel and the <span class="math inline">\(\cos(x - ct)\)</span> terms add:</p>
+<p>The integral term equals</p>
+<p><span class="math display">\[
+    \frac{1}{2c}\int_{x - ct}^{x + ct} c\sin y\,\mathrm{d}y
+    = \tfrac{1}{2}\big[-\cos y\big]_{x - ct}^{x + ct}
+    = \tfrac{1}{2}\left[\cos(x - ct) - \cos(x + ct)\right],
+\]</span></p>
+<p>so the <span class="math inline">\(\cos(x + ct)\)</span> terms cancel and the <span class="math inline">\(\cos(x - ct)\)</span> terms add:</p>
 <p><span class="math display">\[
     u(x, t) = \frac{\cos(x + ct) + \cos(x - ct)}{2} + \frac{\cos(x - ct) - \cos(x + ct)}{2} = \cos(x - ct).
 \]</span></p>
@@ -2437,7 +2433,7 @@ R = c_1r^n + c_2r^{-n}.
 <img src="images/ex3_2d_pulses.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.12: Exercise 1.3.1(d) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
+Figure&nbsp;1.12: Exercise 1.3.1(c) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
 </figcaption>
 </figure>
 </div></li>
@@ -2477,19 +2473,18 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">4</span>))</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>line, <span class="op">=</span> ax.plot([], [])</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">1.05</span>, <span class="fl">1.05</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"x"</span>)   <span class="co"># range covers all three cases below</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>ax.set_xlim(<span class="op">-</span><span class="dv">5</span>, <span class="dv">5</span>)<span class="op">;</span> ax.set_ylim(<span class="op">-</span><span class="fl">1.05</span>, <span class="fl">1.05</span>)<span class="op">;</span> ax.set_xlabel(<span class="st">"x"</span>)   <span class="co"># range covers both cases below</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> update(i):</span>
 <span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    t <span class="op">=</span> i <span class="op">/</span> <span class="dv">32</span></span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    u <span class="op">=</span> <span class="fl">0.5</span><span class="op">*</span>(np.exp(<span class="op">-</span>(x <span class="op">+</span> c<span class="op">*</span>t)<span class="op">**</span><span class="dv">2</span>) <span class="op">+</span> np.exp(<span class="op">-</span>(x <span class="op">-</span> c<span class="op">*</span>t)<span class="op">**</span><span class="dv">2</span>))   <span class="co"># (a)</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># u = -0.5/c*(np.cos(x + c*t) - np.cos(x - c*t))          # (b)</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># u = np.cos(x - c*t)                                     # (c)</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    line.set_data(x, u)<span class="op">;</span> ax.set_title(<span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> line,</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>anim <span class="op">=</span> FuncAnimation(fig, update, frames<span class="op">=</span><span class="dv">128</span>, interval<span class="op">=</span><span class="dv">50</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>HTML(anim.to_jshtml())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># u = np.cos(x - c*t)                                     # (b)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    line.set_data(x, u)<span class="op">;</span> ax.set_title(<span class="ss">f"t = </span><span class="sc">{</span>t<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> line,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>anim <span class="op">=</span> FuncAnimation(fig, update, frames<span class="op">=</span><span class="dv">128</span>, interval<span class="op">=</span><span class="dv">50</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>HTML(anim.to_jshtml())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -2525,10 +2520,8 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 </ol>
 <p><strong>1.3.3</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(u_{xx} = 6x\)</span>, <span class="math inline">\(u_{yy} = -6x\)</span> hence <span class="math inline">\(\Delta u = u_{xx} + u_{yy} = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(u_{xx} = \mathrm{e}^{x}\cos y\)</span>, <span class="math inline">\(u_{yy} = -\mathrm{e}^x\cos y\)</span> and so we have <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
 <li><p><span class="math inline">\(\displaystyle u_{xx} = 2\frac{\left(y^2 - x^2\right)}{\left(x^2 + y^2\right)^2}\)</span> and (<em>e.g.</em>, by symmetry) <span class="math inline">\(\displaystyle u_{yy} = 2\frac{\left(x^2 - y^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Combining we see that for <span class="math inline">\((x,y)\neq(0,0)\)</span> we have <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\displaystyle u_{xx} = \frac{2xy}{\left(x^2 + y^2\right)^2}\)</span> and <span class="math inline">\(\displaystyle u_{yy} = \frac{-2xy}{\left(x^2 + y^2\right)^2}\)</span>. Therefore, for <span class="math inline">\(x &gt; 0\)</span>, <span class="math inline">\(u\)</span> is harmonic as <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
 </ol>
 <p><strong>1.3.4</strong></p>
 <ol type="a">
@@ -2663,7 +2656,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```rqhnira Discriminant
+```uesujlo Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
