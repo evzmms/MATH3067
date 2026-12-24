@@ -2653,7 +2653,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```uabaiox Discriminant
+```ryiocsp Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -3019,11 +3019,9 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <h3 data-number="1.4.6" class="anchored" data-anchor-id="exercises-for-section-3"><span class="header-section-number">1.4.6</span> Exercises for Section</h3>
 <p><strong>1.4.1</strong> Classify each PDE at every point (or describe how the classification depends on position).</p>
 <ol type="a">
-<li><p><span class="math inline">\(u_{xx} - 6u_{xy} + 9u_{yy} = 0\)</span></p></li>
 <li><p><span class="math inline">\(u_{xx} + 4u_{yy} + u = 0\)</span></p></li>
 <li><p><span class="math inline">\(x^2 u_{xx} - y^2 u_{yy} = 0\)</span></p></li>
 <li><p><span class="math inline">\(u_{xx} + 2\sin(x)\,u_{xy} - \cos^2(x)\,u_{yy} = 0\)</span></p></li>
-<li><p><span class="math inline">\(u_{tt} + u_{xt} - 2u_{xx} = 0\)</span></p></li>
 </ol>
 <p><span id="ex-1-4-2"></span><strong>1.4.2</strong> For <span class="math inline">\(u_{xx} - 6u_{xy} + 9u_{yy} = 0\)</span></p>
 <ol type="a">
@@ -3056,19 +3054,17 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <div class="callout-body-container callout-body">
 <p><strong>1.4.1</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = -6\)</span> and <span class="math inline">\(C = 9\)</span>, so <span class="math inline">\(\mathcal{D} = (-6)^2 - 4\times1\times9 = 0\)</span>: parabolic at every point.</p></li>
 <li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 4\)</span> and <span class="math inline">\(\mathcal{D} = 0^2 - 4\times1\times4 = -16\)</span>: elliptic at every point. The term <span class="math inline">\(u\)</span> does not affect the type.</p></li>
 <li><p><span class="math inline">\(A = x^2\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = -y^2\)</span> and <span class="math inline">\(\mathcal{D} = 4x^2y^2\)</span>: hyperbolic for <span class="math inline">\(xy \ne 0\)</span> and parabolic on the axes <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, apart from the origin. At the origin <span class="math inline">\(A = B = C = 0\)</span> and the classification does not apply.</p></li>
 <li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 2\sin x\)</span>, <span class="math inline">\(C = -\cos^2 x\)</span> and <span class="math inline">\(\mathcal{D} = 4\sin^2 x + 4\cos^2 x = 4 &gt; 0\)</span>: hyperbolic for all <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span>.</p></li>
-<li><p>With <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>, <span class="math inline">\(A = -2\)</span>, <span class="math inline">\(B = 1\)</span>, <span class="math inline">\(C = 1\)</span> and <span class="math inline">\(\mathcal{D} = 1^2 - 4\times(-2)\times1 = 9\)</span>: hyperbolic at every point.</p></li>
 </ol>
 <p><strong>1.4.2</strong></p>
 <ol type="a">
-<li><p>From <strong>1.4.1</strong>(a) we have that <span class="math inline">\(\mathcal{D} = 0\)</span> and the PDE is parabolic. The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.23</span></a></p>
+<li><p>Here <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = -6\)</span> and <span class="math inline">\(C = 9\)</span>, so <span class="math inline">\(\mathcal{D} = (-6)^2 - 4\times1\times9 = 0\)</span> and the PDE is parabolic. The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.23</span></a></p>
 <p><span class="math display">\[
     A\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - B\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + C = 0.
 \]</span></p>
-<p>With <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = -6\)</span> and <span class="math inline">\(C = 9\)</span> this is</p>
+<p>With these values of <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> this is</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 + 6\frac{\mathrm{d}y}{\mathrm{d}x} + 9 = 0,
     \quad\Rightarrow\quad
