@@ -1168,7 +1168,7 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>2.2.1</strong> The assumptions of <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> all hold: <span class="math inline">\(u\)</span> and <span class="math inline">\(\beta\)</span> are continuous and non-negative on <span class="math inline">\([0,T]\)</span>, and the constant <span class="math inline">\(\alpha = 0\)</span> is non-negative. As <span class="math inline">\(u(t) \leqslant \int_0^t \beta(s)u(s)\,\mathrm{d}s\)</span> for all <span class="math inline">\(t \in [0,T]\)</span> we can apply <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> with <span class="math inline">\(\alpha = 0\)</span> and have that <span class="math inline">\(u(t)
+<p><strong>2.2.1</strong> The assumptions of <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> all hold: <span class="math inline">\(u\)</span> and <span class="math inline">\(\beta\)</span> are continuous and non-negative on <span class="math inline">\([0,T]\)</span>, and the constant <span class="math inline">\(\alpha = 0\)</span> is non-negative. As <span class="math inline">\(u(t) \leqslant \int_0^t \beta(s)u(s)\,\mathrm{d}s\)</span> for all <span class="math inline">\(t \in [0,T]\)</span>, we can apply <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> with <span class="math inline">\(\alpha = 0\)</span> and have that <span class="math inline">\(u(t)
 \leqslant 0\)</span> for all <span class="math inline">\(t\in[0,T]\)</span>. Since <span class="math inline">\(u(t) \geqslant 0\)</span> for all <span class="math inline">\(t\in[0, T]\)</span> and <span class="math inline">\(u(t) \leqslant 0\)</span> for all <span class="math inline">\(t\in[0,T]\)</span> it follows that <span class="math inline">\(u(t)\equiv0\)</span> for all <span class="math inline">\(t \in [0, T]\)</span>.</p>
 <p><strong>2.2.2</strong> For <span class="math inline">\(f(x, y) = -y\)</span> we have that</p>
 <p><span class="math display">\[
@@ -1224,7 +1224,7 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
 \]</span></p>
 <p>which is sharp at <span class="math inline">\(x = 0\)</span>. Since <span class="math inline">\(\sin x \leqslant |x|\)</span>, the exact difference does lie inside the bound, but the estimate is very conservative: <span class="math inline">\(\mathrm{e}^{\sin x}\)</span> is bounded, but <span class="math inline">\(\mathrm{e}^{|x|}\)</span> grows without bound.</p></li>
 </ol>
-<p><strong>2.2.4</strong> We are given that <span class="math inline">\(u'(t) \leqslant \beta(t)u(t)\)</span> for all <span class="math inline">\(t\)</span> and that <span class="math inline">\(u(0) = \alpha\)</span>, with <span class="math inline">\(u\)</span>, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\alpha\)</span> all non-negative, so that <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> will be available at the end. Therefore</p>
+<p><strong>2.2.4</strong> We are given that <span class="math inline">\(u'(t) \leqslant \beta(t)u(t)\)</span> for all <span class="math inline">\(t\)</span> and that <span class="math inline">\(u(0) = \alpha\)</span>, with <span class="math inline">\(u\)</span>, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\alpha\)</span> all non-negative, so that <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> will be available at the end. Integrating the inequality for <span class="math inline">\(u'\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> gives</p>
 <p><span class="math display">\[
     \int_0^t u'(s)\,\mathrm{d}s \leqslant \int_0^t \beta(s)u(s)\,\mathrm{d}s,
 \]</span></p>
@@ -1234,7 +1234,7 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
     \quad\Rightarrow\quad
     u(t) \leqslant \alpha + \int_0^t \beta(s)u(s)\,\mathrm{d}s.  
 \]</span></p>
-<p>Hence by <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> it follows that</p>
+<p>Hence, by <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a>,</p>
 <p><span class="math display">\[
     u(t) \leqslant \alpha \exp\left\{\int_0^t \beta(s)\,\mathrm{d}s\right\}.
 \]</span></p>
@@ -1983,7 +1983,7 @@ Figure&nbsp;2.10: The height of <span class="math inline">\(g_n\)</span> scales 
     0 \leqslant \|f_n\|_{L^2} \leqslant \sqrt{b - a}\|f_n\|_\infty.
 \]</span></p>
 <p>Hence, if <span class="math inline">\(\|f_n\|_\infty\to0\)</span> as <span class="math inline">\(n\to\infty\)</span> then <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p>
-<p>Therefore, <span class="math inline">\(\|f_n\|_\infty\to0\)</span> is a stronger statement about convergence than <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span>.</p>
+<p>By <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a> the converse is false. Therefore, <span class="math inline">\(\|f_n\|_\infty\to0\)</span> is a stronger statement about convergence than <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span>.</p>
 <p><strong>2.4.6</strong> <span class="math inline">\(f(x) = x\left(\pi - x\right)\)</span> on <span class="math inline">\([0, \pi]\)</span>. Hence</p>
 <p><span class="math display">\[
     \begin{align*}

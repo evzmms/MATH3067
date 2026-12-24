@@ -692,7 +692,7 @@ Figure&nbsp;4.3
 <p><span class="math display">\[
     u(x, t) = \frac{-1 + \sqrt{1+4xt}}{2t}
 \]</span></p>
-<p>is valid globally in time for <span class="math inline">\(x \geqslant 0\)</span>. As <span class="math inline">\(t \to 0\)</span> we have that <span class="math inline">\(\sqrt{1 + 4xt}= 1 + 2xt + O(t^2)\)</span> and hence <span class="math inline">\(u(x, t) \to x\)</span>, the initial condition. <a href="#fig-13_4" class="quarto-xref">Figure&nbsp;<span>4.4</span></a> shows why nothing goes wrong here: the characteristics spread rather than converge.</p>
+<p>is valid globally in time for <span class="math inline">\(x \geqslant 0\)</span>. As <span class="math inline">\(t \to 0\)</span>, we have that <span class="math inline">\(\sqrt{1 + 4xt}= 1 + 2xt + O(t^2)\)</span> and hence <span class="math inline">\(u(x, t) \to x\)</span>, the initial condition. <a href="#fig-13_4" class="quarto-xref">Figure&nbsp;<span>4.4</span></a> shows why nothing goes wrong here: the characteristics spread rather than converge.</p>
 <div id="fig-13_4" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-13_4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -791,7 +791,7 @@ Figure&nbsp;4.4
     \qquad
     \frac{\mathrm{d}u}{\mathrm{d}s} = 0.
 \]</span></p>
-<p>We wish to apply initial conditions on <span class="math inline">\(t = 0\)</span> so we solve <span class="math inline">\(\dot{t} = 1\)</span> taking the constant of integration to be zero such that <span class="math inline">\(t = s\)</span>. Hence <span class="math inline">\(\dot{u} = 0\)</span> implies that <span class="math inline">\(u(x(t), t) = u_0\)</span> is constant along a characteristic. Finally <span class="math inline">\(\dot{x} = u = u_0\)</span> gives <span class="math inline">\(x = x_0 + u_0 t\)</span> for <span class="math inline">\(x_0 \in \mathbb{R}\)</span>. As <span class="math inline">\(u_0 = f(x_0)\)</span> and <span class="math inline">\(f(x) = \mathrm{e}^{-x}\)</span>, the characteristics are therefore</p>
+<p>We wish to apply initial conditions on <span class="math inline">\(t = 0\)</span> so we solve <span class="math inline">\(\dot{t} = 1\)</span> taking the constant of integration to be zero such that <span class="math inline">\(t = s\)</span>. Next, <span class="math inline">\(\dot{u} = 0\)</span> implies that <span class="math inline">\(u(x(t), t) = u_0\)</span> is constant along a characteristic. Finally <span class="math inline">\(\dot{x} = u = u_0\)</span> gives <span class="math inline">\(x = x_0 + u_0 t\)</span> for <span class="math inline">\(x_0 \in \mathbb{R}\)</span>. As <span class="math inline">\(u_0 = f(x_0)\)</span> and <span class="math inline">\(f(x) = \mathrm{e}^{-x}\)</span>, the characteristics are therefore</p>
 <p><span class="math display">\[
     (x(t), t) = \left(x_0 + t\mathrm{e}^{-x_0}, t\right).
 \]</span></p>
@@ -803,13 +803,13 @@ Figure&nbsp;4.4
 <p><span class="math display">\[
     u = \mathrm{e}^{-x + ut}.
 \]</span></p>
-<p>However, <span class="math inline">\(f'(x_0) = -\mathrm{e}^{-x_0} &lt; 0\)</span> for all <span class="math inline">\(x_0 \in \mathbb{R}\)</span>. Along the characteristic from <span class="math inline">\(x_0\)</span> the denominator <span class="math inline">\(1 + tf'(x_0)\)</span> vanishes at <span class="math inline">\(t = \tfrac{1}{\mathrm{e}^{-x_0}} = \mathrm{e}^{x_0}\)</span>, which tends to zero as <span class="math inline">\(x_0\to-\infty\)</span>, so <span class="math inline">\(t^\star = 0\)</span>. Hence, at <span class="math inline">\(t=0\)</span> the solution is smooth, since <span class="math inline">\(\mathrm{e}^{-x}\in C^1(\mathbb{R})\)</span>, but for any <span class="math inline">\(t&gt;0\)</span> there is a region where characteristics cross, so the implicit equation no longer defines a single-valued solution.</p></li>
+<p>However, <span class="math inline">\(f'(x_0) = -\mathrm{e}^{-x_0} &lt; 0\)</span> for all <span class="math inline">\(x_0 \in \mathbb{R}\)</span>. Along the characteristic from <span class="math inline">\(x_0\)</span> the denominator <span class="math inline">\(1 + tf'(x_0)\)</span> vanishes at <span class="math inline">\(t = \tfrac{1}{\mathrm{e}^{-x_0}} = \mathrm{e}^{x_0}\)</span>, which tends to zero as <span class="math inline">\(x_0\to-\infty\)</span>, so <span class="math inline">\(t^\star = 0\)</span>. At <span class="math inline">\(t=0\)</span> the solution is smooth, since <span class="math inline">\(\mathrm{e}^{-x}\in C^1(\mathbb{R})\)</span>, but for any <span class="math inline">\(t&gt;0\)</span> there is a region where characteristics cross, so the implicit equation no longer defines a single-valued solution.</p></li>
 <li><p>(cf. <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>) The characteristic equations are as in part (a) but here the initial condition <span class="math inline">\(u(x, 0) = f(x)\)</span> is defined by</p>
 <p><span class="math display">\[
     f(x) = \begin{cases} 2 &amp; x &lt; 0 \\ 2 - x &amp; 0 \leqslant x \leqslant 2 \\ 0 &amp; x &gt; 2 \end{cases}
 \]</span></p>
 <p>The implicit solution is again <span class="math inline">\(u = f(x - ut)\)</span>, now with this <span class="math inline">\(f\)</span>, and it is easiest to invert it region by region.</p>
-<p>Hence, the characteristics <span class="math inline">\(x(t) = x_0 + f(x_0)t\)</span> are split into three regions.</p>
+<p>As <span class="math inline">\(f\)</span> is given by three formulas, the characteristics <span class="math inline">\(x(t) = x_0 + f(x_0)t\)</span> are split into three regions.</p>
 <ul>
 <li><p><strong>Left region (<span class="math inline">\(x_0 &lt; 0\)</span>)</strong>: <span class="math inline">\(f(x_0) = 2\)</span>, characteristic <span class="math inline">\(x = x_0 + 2t\)</span>. These are lines of slope <span class="math inline">\(\mathrm{d}t/\mathrm{d}x = \tfrac{1}{2}\)</span> filling <span class="math inline">\(\{x &lt; 2t\}\)</span>.</p></li>
 <li><p><strong>Ramp region (<span class="math inline">\(0 \leqslant x_0 \leqslant 2\)</span>)</strong>: <span class="math inline">\(f(x_0) = 2 - x_0 \in [0, 2]\)</span>, characteristic <span class="math inline">\(x = x_0 + (2 - x_0)t = x_0(1 - t) + 2t\)</span>. Inverting: <span class="math inline">\(x_0 = (x - 2t)/(1 - t)\)</span>, so <span class="math inline">\(u = 2 - x_0 = (2 - x)/(1 - t)\)</span>.</p></li>
@@ -856,7 +856,7 @@ Figure&nbsp;4.5
     \qquad
     \frac{\mathrm{d}u}{\mathrm{d}s} = u^2.
 \]</span></p>
-<p>The equations are de-coupled and can be solved independently. <span class="math inline">\(\dot{y} = y\)</span> implies that <span class="math inline">\(y = \mathrm{e}^s\)</span> where the constant of integration has been chosen such that the initial data curve <span class="math inline">\(\varGamma: y = 1\)</span> coincides with <span class="math inline">\(s = 0\)</span>. It follows that <span class="math inline">\(\dot{x} = x\)</span> implies <span class="math inline">\(x = x_0\mathrm{e}^s\)</span>.</p>
+<p>The equations are de-coupled and can be solved independently. <span class="math inline">\(\dot{y} = y\)</span> implies that <span class="math inline">\(y = \mathrm{e}^s\)</span> where the constant of integration has been chosen such that the initial data curve <span class="math inline">\(\varGamma: y = 1\)</span> coincides with <span class="math inline">\(s = 0\)</span>. Similarly, <span class="math inline">\(\dot{x} = x\)</span> implies <span class="math inline">\(x = x_0\mathrm{e}^s\)</span>, where <span class="math inline">\(x_0\)</span> is the value of <span class="math inline">\(x\)</span> at <span class="math inline">\(s = 0\)</span>.</p>
 <p>The characteristics are given by <span class="math inline">\(y = \frac{x}{x_0}\)</span>, a fan of rays from the origin that do not cross in the region <span class="math inline">\((x, y) \in (0, \infty)^2\)</span>.</p>
 <p>Finally,</p>
 <p><span class="math display">\[
@@ -1531,7 +1531,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <img src="images/q15_1.png" class="img-fluid" width="608">
 </center>
 <p>The picture is drawn for the middle of the three cases below, with <span class="math inline">\(ct\)</span> inside <span class="math inline">\([a,b]\)</span>.</p>
-<p>It follows that</p>
+<p>Integrating <span class="math inline">\(u\)</span> over <span class="math inline">\([a, b]\)</span> gives</p>
 <p><span class="math display">\[
     \int_a^b u \, \mathrm{d}x = \begin{cases} b - a &amp; ct &lt; a \\ b - ct &amp; a &lt; ct &lt; b \\ 0 &amp; ct &gt; b \end{cases}
 \]</span></p>
@@ -1682,7 +1682,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
     \|\sin(n\pi x)\|_{L^2} = \left\{\int_0^1 \sin^2\!\left(n\pi x\right)\,\mathrm{d}x\right\}^{1/2}
     = \left\{\int_0^1\tfrac{1}{2}\left[1 - \cos\!\left(2n\pi x\right)\right]\,\mathrm{d}x\right\}^{1/2} = \frac{1}{\sqrt{2}}.
 \]</span></p>
-<p>Since <span class="math inline">\(\|\sin(n\pi x)\|_{L^2} \ne 0\)</span> and does not tend to zero as <span class="math inline">\(n\to \infty\)</span> we have that <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> does not converge to zero in <span class="math inline">\(L^2[0, 1]\)</span>.</p></li>
+<p>Since <span class="math inline">\(\|\sin(n\pi x)\|_{L^2} \ne 0\)</span> and does not tend to zero as <span class="math inline">\(n\to \infty\)</span>, we have that <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> does not converge to zero in <span class="math inline">\(L^2[0, 1]\)</span>.</p></li>
 <li><p>Given <span class="math inline">\(g \in L^2[0, 1]\)</span> we can consider the odd extension, <span class="math inline">\(G\)</span>, over <span class="math inline">\([-1, 1]\)</span> defined by</p>
 <p><span class="math display">\[
     G(x) = \begin{cases} -g(-x) &amp; -1 \leqslant x &lt; 0 \\ g(x) &amp; 0 &lt; x \leqslant 1 \end{cases}
@@ -1769,7 +1769,7 @@ table td, table th {
 <li><p>For <span class="math inline">\(x_0\in[0,1)\)</span> and any <span class="math inline">\(m\in\mathbb{N}\)</span>, let <span class="math inline">\(k = \lfloor m x_0\rfloor\)</span>. It follows that for every <span class="math inline">\(m\in\mathbb{N}\)</span> there exists a <span class="math inline">\(k\)</span> such that <span class="math inline">\(x_0\in[k/m,(k+1)/m]\)</span>. Hence, for any <span class="math inline">\(x_0 \in [0, 1)\)</span> there are infinitely many <span class="math inline">\(n\)</span> that satisfy <span class="math inline">\(g_n(x_0) = 1\)</span>.<br>
 However, <span class="math inline">\(x_0\)</span> lies in at most two of the <span class="math inline">\(m\)</span> intervals, so for every <span class="math inline">\(m \geqslant 3\)</span> there is at least one interval that does not contain it, and therefore <span class="math inline">\(g_n(x_0) = 0\)</span> for infinitely many <span class="math inline">\(n\)</span> as well. Taking the two together, <span class="math inline">\(g_n(x_0)\)</span> does not converge.</p>
 <p>If <span class="math inline">\(x_0 = 1\)</span>, then <span class="math inline">\(1\in[(m-1)/m,1]\)</span> for every <span class="math inline">\(m\)</span>, so again <span class="math inline">\(g_n(1)=1\)</span> for infinitely many <span class="math inline">\(n\)</span>, while <span class="math inline">\(g_n(1) = 0\)</span> for every bump with <span class="math inline">\(k &lt; m-1\)</span>.</p></li>
-<li><p>Therefore, since <span class="math inline">\(\|g_n - 0\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span> we have that <span class="math inline">\(g_n\)</span> converges strongly to 0 in <span class="math inline">\(L^2[0,1]\)</span>, but by (b), <span class="math inline">\(g_n\)</span> does not converge pointwise for <em>any</em> <span class="math inline">\(x\in[0, 1]\)</span>.</p></li>
+<li><p>By (a), <span class="math inline">\(\|g_n - 0\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>, so <span class="math inline">\(g_n\)</span> converges strongly to 0 in <span class="math inline">\(L^2[0,1]\)</span>, but by (b), <span class="math inline">\(g_n\)</span> does not converge pointwise for <em>any</em> <span class="math inline">\(x\in[0, 1]\)</span>.</p></li>
 </ol>
 <p><strong>4.3.8</strong></p>
 <ol type="a">
@@ -1809,7 +1809,7 @@ However, <span class="math inline">\(x_0\)</span> lies in at most two of the <sp
             &amp;= \frac{(m - n)^3}{3m^3n} + \frac{(m-n)^2}{3m^3} = \frac{(m - n)^2}{3m^2n} &lt; \frac{m^2}{3m^2n} = \frac{1}{3n}.
     \end{align*}  
 \]</span></p>
-<p>Since <span class="math inline">\(\|f_m - f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(m, n \to\infty\)</span> we have that <span class="math inline">\(f_n\)</span> is a Cauchy sequence.</p></li>
+<p>Since <span class="math inline">\(\|f_m - f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(m, n \to\infty\)</span>, we have that <span class="math inline">\(f_n\)</span> is a Cauchy sequence.</p></li>
 <li><p>Let <span class="math inline">\(g(x) = H(x - \tfrac12)\)</span>. Then</p>
 <p><span class="math display">\[
     \begin{align*}
