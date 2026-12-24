@@ -471,7 +471,7 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>A function <span class="math inline">\(g\)</span> defined on an interval <span class="math inline">\(J\)</span> is <strong>Lipschitz continuous</strong> if there is a constant <span class="math inline">\(L\)</span> with <span class="math inline">\(|g(y_1)-g(y_2)| \leqslant L|y_1-y_2|\)</span> for all <span class="math inline">\(y_1, y_2 \in J\)</span>. Geometrically, every chord of its graph has slope at most <span class="math inline">\(L\)</span> in absolute value. The two-variable <span class="math inline">\(f(x,y)\)</span> of <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> is <em>Lipschitz continuous in <span class="math inline">\(y\)</span></em> when each slice <span class="math inline">\(g = f(x,\cdot)\)</span> is Lipschitz with a constant <span class="math inline">\(L\)</span> that does not depend on <span class="math inline">\(x\)</span>. Lipschitz continuity is stronger than continuity and weaker than having a bounded derivative: every <span class="math inline">\(C^1\)</span> function with bounded derivative is Lipschitz (with <span class="math inline">\(L = \sup_J|g'|\)</span>, by the mean value theorem), but a Lipschitz function need not be differentiable (for example <span class="math inline">\(|y|\)</span>). It fails for <span class="math inline">\(y^{1/3}\)</span> near <span class="math inline">\(0\)</span>, because the chord from the origin to <span class="math inline">\((y, y^{1/3})\)</span> has slope <span class="math inline">\(|y|^{-2/3}\)</span>, which tends to infinity as <span class="math inline">\(y \to 0\)</span>. This is why uniqueness can fail in <a href="#exm-5_3" class="quarto-xref">Example&nbsp;<span>2.1</span></a>.</p>
-<p>A weaker notion is <strong>local Lipschitz continuity</strong>. A function is <em>locally Lipschitz</em> if every point has a neighbourhood on which it is Lipschitz, though the constant <span class="math inline">\(L\)</span> may grow from one neighbourhood to the next and need not work globally. Every <span class="math inline">\(C^1\)</span> function is locally Lipschitz, since its derivative is continuous and therefore bounded on each compact set even when it is unbounded overall. This is all <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> really needs, because the theorem is local: it only uses the Lipschitz bound on the rectangle <span class="math inline">\(R\)</span> around the starting point. For example, <span class="math inline">\(f(y) = y^2\)</span> in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a> is smooth and hence locally Lipschitz on all of <span class="math inline">\(\mathbb{R}\)</span>, so there is a unique local solution. But the Lipschitz constant of <span class="math inline">\(f\)</span> grows without bound as <span class="math inline">\(|y| \to \infty\)</span>, and the solution blows up in finite time. So local Lipschitz continuity gives local existence and uniqueness, but not existence for all time.</p>
+<p>A weaker notion is <strong>local Lipschitz continuity</strong>. A function is <em>locally Lipschitz</em> if every point has a neighbourhood on which it is Lipschitz, though the constant <span class="math inline">\(L\)</span> may grow from one neighbourhood to the next and need not work globally. Every <span class="math inline">\(C^1\)</span> function is locally Lipschitz, since its derivative is continuous and therefore bounded on each closed bounded interval even when it is unbounded overall. This is all <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> really needs, because the theorem is local: it only uses the Lipschitz bound on the rectangle <span class="math inline">\(R\)</span> around the starting point. For example, <span class="math inline">\(f(y) = y^2\)</span> in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a> is smooth and hence locally Lipschitz on all of <span class="math inline">\(\mathbb{R}\)</span>, so there is a unique local solution. But the Lipschitz constant of <span class="math inline">\(f\)</span> grows without bound as <span class="math inline">\(|y| \to \infty\)</span>, and the solution blows up in finite time. So local Lipschitz continuity gives local existence and uniqueness, but not existence for all time.</p>
 </div>
 </div>
 </div>
@@ -627,7 +627,7 @@ y_n(x) = y_0(x) + \sum_{k=0}^{n-1}\bigl(y_{k+1}(x) - y_k(x)\bigr).
     |y(x) - z(x)| = \left|\int_{x_0}^x \bigl[f(t,y(t))-f(t,z(t))\bigr]\,\mathrm{d}t\right|
     \leqslant L\left|\int_{x_0}^x |y(t)-z(t)|\,\mathrm{d}t\right|.
 \]</span></p>
-<p>Let <span class="math inline">\(C = \max_{[x_0-h,x_0+h]}|y-z|\)</span>, which is finite since <span class="math inline">\(y(x)\)</span> and <span class="math inline">\(z(x)\)</span> are continuous on a compact interval, and strictly positive since <span class="math inline">\(y \not\equiv z\)</span>. The estimate above gives <span class="math inline">\(|y(x)-z(x)| \leqslant LC|x-x_0|\)</span>. Substituting this bound back into the integral inequality</p>
+<p>Let <span class="math inline">\(C = \max_{[x_0-h,x_0+h]}|y-z|\)</span>, which is finite since <span class="math inline">\(y(x)\)</span> and <span class="math inline">\(z(x)\)</span> are continuous on a closed bounded interval, and strictly positive since <span class="math inline">\(y \not\equiv z\)</span>. The estimate above gives <span class="math inline">\(|y(x)-z(x)| \leqslant LC|x-x_0|\)</span>. Substituting this bound back into the integral inequality</p>
 <p><span class="math display">\[
     |y(x)-z(x)| \leqslant L\left|\int_{x_0}^x LC|t-x_0|\,\mathrm{d}t\right| = \frac{L^2C|x-x_0|^2}{2}.
 \]</span></p>
@@ -709,9 +709,9 @@ y_n(x) = y_0(x) + \sum_{k=0}^{n-1}\bigl(y_{k+1}(x) - y_k(x)\bigr).
 <p><span class="math display">\[
     \mu(x)y(x) - y_0 = \int_{x_0}^x \mu(t)q(t)\,\mathrm{d}t,
 \]</span></p>
-<p>which rearranges to <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a>. This calculation is reversible: differentiating <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a> and using <span class="math inline">\(\mu'=p\mu\)</span> confirms it satisfies <a href="#eq-eq5_5" class="quarto-xref"><span>2.5</span></a>. Since <span class="math inline">\(\mu(x) = \exp(\cdots) &gt; 0\)</span> for all <span class="math inline">\(x \in I\)</span>, the formula <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a> is well-defined on the <strong>entire</strong> interval <span class="math inline">\(I\)</span>, with no possibility of blow-up: the integral <span class="math inline">\(\int_{x_0}^x \mu q\,\mathrm{d}t\)</span> is finite for every <span class="math inline">\(x \in I\)</span> because <span class="math inline">\(\mu\)</span> and <span class="math inline">\(q\)</span> are continuous (hence bounded on compact subintervals). Uniqueness follows from the derivation itself: the calculation above used only that <span class="math inline">\(y\)</span> solves <a href="#eq-eq5_5" class="quarto-xref"><span>2.5</span></a>, so <em>every</em> solution satisfies the integral identity and therefore equals <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>which rearranges to <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a>. This calculation is reversible: differentiating <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a> and using <span class="math inline">\(\mu'=p\mu\)</span> confirms it satisfies <a href="#eq-eq5_5" class="quarto-xref"><span>2.5</span></a>. Since <span class="math inline">\(\mu(x) = \exp(\cdots) &gt; 0\)</span> for all <span class="math inline">\(x \in I\)</span>, the formula <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a> is well-defined on the <strong>entire</strong> interval <span class="math inline">\(I\)</span>, with no possibility of blow-up: the integral <span class="math inline">\(\int_{x_0}^x \mu q\,\mathrm{d}t\)</span> is finite for every <span class="math inline">\(x \in I\)</span> because <span class="math inline">\(\mu\)</span> and <span class="math inline">\(q\)</span> are continuous (hence bounded on closed bounded subintervals). Uniqueness follows from the derivation itself: the calculation above used only that <span class="math inline">\(y\)</span> solves <a href="#eq-eq5_5" class="quarto-xref"><span>2.5</span></a>, so <em>every</em> solution satisfies the integral identity and therefore equals <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
-<p>So linear equations behave differently from the equation in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>: the solution exists and is unique on the <em>entire</em> interval <span class="math inline">\(I\)</span> on which <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are continuous, and it cannot blow up at any point of <span class="math inline">\(I\)</span>. Since <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a> is affine in <span class="math inline">\(y_0\)</span>, two solutions with initial values <span class="math inline">\(y_0\)</span> and <span class="math inline">\(\tilde y_0\)</span> differ by <span class="math inline">\((y_0 - \tilde y_0)/\mu(x)\)</span>, so on every closed bounded subinterval of <span class="math inline">\(I\)</span>, where <span class="math inline">\(1/\mu\)</span> is bounded, the solution also depends continuously on <span class="math inline">\(y_0\)</span>. First-order linear equations are well-posed on every closed bounded subinterval of <span class="math inline">\(I\)</span>; nonlinear ones, in general, only locally.</p>
+<p>So linear equations behave differently from the equation in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>: the solution exists and is unique on the <em>entire</em> interval <span class="math inline">\(I\)</span> on which <span class="math inline">\(p\)</span> and <span class="math inline">\(q\)</span> are continuous, and it cannot blow up at any point of <span class="math inline">\(I\)</span>. By <a href="#eq-eq5_6" class="quarto-xref"><span>2.6</span></a>, two solutions with initial values <span class="math inline">\(y_0\)</span> and <span class="math inline">\(\tilde y_0\)</span> differ by <span class="math inline">\((y_0 - \tilde y_0)/\mu(x)\)</span>, so on every closed bounded subinterval of <span class="math inline">\(I\)</span>, where <span class="math inline">\(1/\mu\)</span> is bounded, the solution also depends continuously on <span class="math inline">\(y_0\)</span>. First-order linear equations are well-posed on every closed bounded subinterval of <span class="math inline">\(I\)</span>; nonlinear ones, in general, only locally.</p>
 <hr>
 <div id="exm-5_7" class="example theorem">
 <p><span class="theorem-title"><strong>Example 2.3 (Population growth with time-varying rate)</strong></span> Consider a population <span class="math inline">\(N(t)\)</span> whose growth rate changes with the season: <span class="math inline">\(N' = r(t)N\)</span>, where <span class="math inline">\(r(t) = r_0(1+\sin t)\)</span>, with <span class="math inline">\(N(0) = N_0\)</span>. Here <span class="math inline">\(p(t) = -r(t)\)</span>, <span class="math inline">\(q=0\)</span> in the form <a href="#eq-eq5_5" class="quarto-xref"><span>2.5</span></a>. The integrating factor is</p>
@@ -772,7 +772,7 @@ y_n(x) = y_0(x) + \sum_{k=0}^{n-1}\bigl(y_{k+1}(x) - y_k(x)\bigr).
 <p><span class="math display">\[  
       \frac{\partial f}{\partial y} = \begin{cases} \dfrac{\mathrm{sgn}(y)}{2\sqrt{|y|}} &amp; y \ne 0, \\[1.5ex] \text{Not defined} &amp; y = 0. \end{cases}
   \]</span></p>
-<p>Hence <span class="math inline">\(|f_y| \to \infty\)</span> as <span class="math inline">\(y \to 0\)</span>. As the derivative of <span class="math inline">\(f\)</span> with respect to <span class="math inline">\(y\)</span> is unbounded as <span class="math inline">\(y \to 0\)</span> there is no Lipschitz constant, <span class="math inline">\(L\)</span>, such that <span class="math inline">\(|f(x, y_1) - f(x, y_2)| \leqslant L |y_1 - y_2|\)</span> for all <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span> in a neighbourhood of <span class="math inline">\(y=0\)</span>.</p></li>
+<p>Here <span class="math inline">\(\mathrm{sgn}(y) = 1\)</span> for <span class="math inline">\(y &gt; 0\)</span> and <span class="math inline">\(\mathrm{sgn}(y) = -1\)</span> for <span class="math inline">\(y &lt; 0\)</span>, so <span class="math inline">\(|f_y| = \dfrac{1}{2\sqrt{|y|}} \to \infty\)</span> as <span class="math inline">\(y \to 0\)</span>. If there were a Lipschitz constant <span class="math inline">\(L\)</span> such that <span class="math inline">\(|f(x, y_1) - f(x, y_2)| \leqslant L |y_1 - y_2|\)</span> for all <span class="math inline">\(y_1\)</span>, <span class="math inline">\(y_2\)</span> in a neighbourhood of <span class="math inline">\(y=0\)</span>, then dividing by <span class="math inline">\(|y_1 - y_2|\)</span> and letting <span class="math inline">\(y_2 \to y_1\)</span> would give <span class="math inline">\(|f_y(x, y_1)| \leqslant L\)</span> for all <span class="math inline">\(y_1 \neq 0\)</span> in this neighbourhood. This is not possible because <span class="math inline">\(f_y\)</span> is unbounded there, so no such <span class="math inline">\(L\)</span> exists.</p></li>
 <li><p><strong>Method 2</strong>:</p>
 <p>Consider</p>
 <p><span class="math display">\[
@@ -822,7 +822,7 @@ Figure&nbsp;2.1: The solution to <span class="math inline">\(y' = \sqrt{|y|}\)</
 </figure>
 </div>
 <ol start="2" type="a">
-<li><p>We have that <span class="math inline">\(f(x, y) = x^2 + y^2\)</span>. It follows that <span class="math inline">\(f_y = 2y\)</span>, which satisfies <span class="math inline">\(|f_y| \leqslant 2(1+b)\)</span> on the closed rectangle <span class="math inline">\(R = [-a, a]\times[1-b, 1+b]\)</span> for any <span class="math inline">\(a, b &gt; 0\)</span>, so <span class="math inline">\(f\)</span> is Lipschitz continuous in <span class="math inline">\(y\)</span> on <span class="math inline">\(R\)</span>. Thus the Picard–Lindelöf Theorem guarantees a unique solution on some interval <span class="math inline">\([-h, h]\)</span>.</p>
+<li><p>The function <span class="math inline">\(f(x, y) = x^2 + y^2\)</span> is continuous on <span class="math inline">\(\mathbb{R}^2\)</span>. We have that <span class="math inline">\(f_y = 2y\)</span>, which satisfies <span class="math inline">\(|f_y| \leqslant 2(1+b)\)</span> on the closed rectangle <span class="math inline">\(R = [-a, a]\times[1-b, 1+b]\)</span> for any <span class="math inline">\(a, b &gt; 0\)</span>, so by the mean value theorem <span class="math inline">\(f\)</span> is Lipschitz continuous in <span class="math inline">\(y\)</span> on <span class="math inline">\(R\)</span> with <span class="math inline">\(L = 2(1+b)\)</span>. Thus the Picard–Lindelöf Theorem guarantees a unique solution on some interval <span class="math inline">\([-h, h]\)</span>.</p>
 <p>However, the fact that there is a unique solution in a neighbourhood of <span class="math inline">\(x = 0\)</span> does not guarantee that a solution exists for all <span class="math inline">\(x \in \mathbb{R}\)</span>, as the solution may become singular in finite time (‘finite-time blow-up’). You can see that this is likely here without solving anything: for positive <span class="math inline">\(x\)</span> the equation behaves much like <span class="math inline">\(y' = y^2\)</span>, whose solution for <span class="math inline">\(y(0) = 1\)</span> is <span class="math inline">\(y(x) = (1 - x)^{-1}\)</span>, singular at <span class="math inline">\(x = 1\)</span>. A solution cannot be continued past such a singularity.</p>
 <p><em>Aside, beyond anything this question asks for.</em> The solution here does indeed become singular, at <span class="math inline">\(x = -2.22\)</span> and <span class="math inline">\(x = 0.97\)</span>, but confirming that means writing it in terms of <a href="https://en.wikipedia.org/wiki/Bessel_function">Bessel functions</a> of order <span class="math inline">\(\pm\tfrac{1}{4}\)</span>. <em>You are not expected to know what Bessel functions are</em>, and nothing in this module depends on them; the link is there purely in case you are curious about where those two numbers come from.</p></li>
 </ol>
@@ -847,7 +847,7 @@ Figure&nbsp;2.2: The solution to <span class="math inline">\(y' = x^2 + y^2\)</s
 \]</span></p>
 <p>Hence, <span class="math inline">\(y = cx\)</span> for some constant <span class="math inline">\(c\)</span>. Fitting the initial condition we have that the unique solution near <span class="math inline">\(x = 1\)</span> is <span class="math inline">\(y = 2x\)</span>.</p>
 <p>It looks like this solution is valid for all <span class="math inline">\(x \in \mathbb{R}\)</span>, but strictly the ODE is not defined at <span class="math inline">\(x=0\)</span> and the solution cannot be extended into the region <span class="math inline">\(x &lt; 0\)</span>. The solution is <span class="math inline">\(y = 2x\)</span>, valid for <span class="math inline">\(x &gt; 0\)</span>.</p></li>
-<li><p>The prescribed value <span class="math inline">\(f(x,0) = 0\)</span> makes <span class="math inline">\(f\)</span> continuous, so the initial point <span class="math inline">\((0,0)\)</span> lies in the domain of <span class="math inline">\(f\)</span> and there is an initial value problem to solve. Differentiating, for <span class="math inline">\(y \neq 0\)</span>,</p>
+<li><p>The value <span class="math inline">\(f(x,0) = 0\)</span> is prescribed, so the initial point <span class="math inline">\((0,0)\)</span> lies in the domain of <span class="math inline">\(f\)</span>. The function <span class="math inline">\(f\)</span> is continuous there because <span class="math inline">\(y\log\!|y| \to 0\)</span> as <span class="math inline">\(y \to 0\)</span>. Differentiating, for <span class="math inline">\(y \neq 0\)</span>,</p>
 <p><span class="math display">\[
     \frac{\partial f}{\partial y} = 1 + \log\!|y|,
 \]</span></p>
@@ -896,7 +896,7 @@ Figure&nbsp;2.2: The solution to <span class="math inline">\(y' = x^2 + y^2\)</s
 <p><span class="math display">\[
     y = \frac{1}{\left\{1 - 2x\right\}^{1/2}}, \quad\text{for}\quad x &lt; \tfrac{1}{2}.
 \]</span></p>
-<p>The solution is unbounded as <span class="math inline">\(x \to \frac{1}{2}^-\)</span>, and so, like <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>, the solution cannot be extended into <span class="math inline">\(x &gt; \tfrac{1}{2}\)</span>.</p>
+<p>The solution is unbounded as <span class="math inline">\(x \to \frac{1}{2}^-\)</span>, so it cannot be extended into <span class="math inline">\(x &gt; \tfrac{1}{2}\)</span>, and the blow-up time is <span class="math inline">\(x = \tfrac{1}{2}\)</span>. This is similar to <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>: <span class="math inline">\(f\)</span> is smooth everywhere, but because of the nonlinear term <span class="math inline">\(y^3\)</span> the solution grows so fast that it becomes infinite at a finite value of <span class="math inline">\(x\)</span>.</p>
 <div id="fig-q5_3a" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-q5_3a-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -913,7 +913,7 @@ Figure&nbsp;2.3: The solution <span class="math inline">\(y = (1-2x)^{-1/2}\)</s
     \quad\Rightarrow\quad
     \tan^{-1}y = x + c.
 \]</span></p>
-<p>The initial condition is satisfied when <span class="math inline">\(c=0\)</span> and so our solution is <span class="math inline">\(y = \tan x\)</span>. However, <span class="math inline">\(y\to-\infty\)</span> as <span class="math inline">\(x\to-\tfrac{\pi}{2}^+\)</span> and <span class="math inline">\(y\to\infty\)</span> as <span class="math inline">\(x\to\tfrac{\pi}{2}^-\)</span>. So, like <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>, the solution cannot be extended into either <span class="math inline">\(x &lt;-\tfrac{\pi}{2}\)</span> or into <span class="math inline">\(x&gt;\tfrac{\pi}{2}\)</span>.</p>
+<p>The initial condition is satisfied when <span class="math inline">\(c=0\)</span> and so our solution is <span class="math inline">\(y = \tan x\)</span>. However, <span class="math inline">\(y\to-\infty\)</span> as <span class="math inline">\(x\to-\tfrac{\pi}{2}^+\)</span> and <span class="math inline">\(y\to\infty\)</span> as <span class="math inline">\(x\to\tfrac{\pi}{2}^-\)</span>. So the solution cannot be extended into <span class="math inline">\(x &lt;-\tfrac{\pi}{2}\)</span> or into <span class="math inline">\(x&gt;\tfrac{\pi}{2}\)</span>, and it blows up on both sides of the initial point, at <span class="math inline">\(x = -\tfrac{\pi}{2}\)</span> and at <span class="math inline">\(x = \tfrac{\pi}{2}\)</span>. As in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>, <span class="math inline">\(f\)</span> is smooth everywhere, but because of the nonlinear term <span class="math inline">\(y^2\)</span> the solution becomes infinite at a finite value of <span class="math inline">\(x\)</span>.</p>
 <div id="fig-q5_3b" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-q5_3b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -933,7 +933,7 @@ Figure&nbsp;2.4: The solution <span class="math inline">\(y = \tan x\)</span> of
     -\frac{1}{y} = x + c.
 \]</span></p>
 <p>Fitting the initial condition <span class="math inline">\(y(0)=-1\)</span> gives <span class="math inline">\(c=1\)</span> and our solution is <span class="math inline">\(y = -\dfrac{1}{x+1}\)</span>.</p>
-<p>We observe that <span class="math inline">\(y\to-\infty\)</span> as <span class="math inline">\(x\to-1^+\)</span> and so, like <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>, the solution cannot be extended into <span class="math inline">\(x&lt;-1\)</span>, but the solution does not blow up for <span class="math inline">\(x&gt;0\)</span>, in fact <span class="math inline">\(y\)</span> is defined for all <span class="math inline">\(x&gt;0\)</span> and <span class="math inline">\(y\to0^-\)</span> as <span class="math inline">\(x\to\infty\)</span>. Here <span class="math inline">\(y &lt; 0\)</span> and <span class="math inline">\(y' = y^2 &gt; 0\)</span>, so <span class="math inline">\(y\)</span> increases towards the equilibrium <span class="math inline">\(0\)</span>, whereas in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a> <span class="math inline">\(y &gt; 0\)</span> grows away from it. The blow-up happens backwards, at <span class="math inline">\(x = -1\)</span>.</p>
+<p>This solution does not blow up for <span class="math inline">\(x&gt;0\)</span>, because <span class="math inline">\(x + 1 &gt; 0\)</span> there, and <span class="math inline">\(y\to0^-\)</span> as <span class="math inline">\(x\to\infty\)</span>. The difference from <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a> is the sign of <span class="math inline">\(y\)</span>. In both problems <span class="math inline">\(y' = y^2 &gt; 0\)</span>, so <span class="math inline">\(y\)</span> increases. Here <span class="math inline">\(y &lt; 0\)</span>, so <span class="math inline">\(y\)</span> increases towards the constant solution <span class="math inline">\(0\)</span>, whereas in <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a> <span class="math inline">\(y &gt; 0\)</span> and the solution increases away from <span class="math inline">\(0\)</span>. The blow-up is at <span class="math inline">\(x = -1\)</span>, to the left of the initial point: <span class="math inline">\(y\to-\infty\)</span> as <span class="math inline">\(x\to-1^+\)</span>, so the solution cannot be extended into <span class="math inline">\(x&lt;-1\)</span>.</p>
 <div id="fig-q5_3c" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-q5_3c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1155,7 +1155,7 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
 <p><span class="math display">\[
     |y(x)-z(x)| \leqslant \frac{\eta}{L}\left(\mathrm{e}^{L|x - x_0|} - 1\right).
 \]</span></p>
-<p>(<em>Hint: derive the differential inequality <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}x}|y - z| \leqslant \eta + L|y - z|\)</span> and use the differential form from <a href="#ex-2-2-4">Exercise 2.2.4</a>. Note that <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> cannot be applied to <span class="math inline">\(|y - z|\)</span> directly, since its <span class="math inline">\(\alpha\)</span> must be a constant and <span class="math inline">\(\eta|x-x_0|\)</span> is not (it can be applied to <span class="math inline">\(|y - z| + \eta/L\)</span>).</em>) This result shows that the solution is also stable with respect to small changes of the <em>model itself</em>. This matters when we know the right-hand side <span class="math inline">\(f\)</span> only approximately.</p>
+<p>(<em>Hint: show that <span class="math inline">\(|y' - z'| \leqslant \eta + L|y - z|\)</span>, integrate from <span class="math inline">\(x_0\)</span> to <span class="math inline">\(x\)</span> and apply</em> <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> <em>to <span class="math inline">\(|y - z| + \eta/L\)</span>. It cannot be applied to <span class="math inline">\(|y - z|\)</span> directly, since its <span class="math inline">\(\alpha\)</span> must be a constant and <span class="math inline">\(\eta|x-x_0|\)</span> is not.</em>) This result shows that the solution is also stable with respect to small changes of the <em>model itself</em>. This matters when we know the right-hand side <span class="math inline">\(f\)</span> only approximately.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1174,7 +1174,7 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
 <p><span class="math display">\[
     |f(x, y_1) - f(x, y_2)| = |-y_1 + y_2| = 1\cdot|y_1 - y_2|,
 \]</span></p>
-<p>so <span class="math inline">\(f\)</span> is Lipschitz continuous in <span class="math inline">\(y\)</span> with Lipschitz constant <span class="math inline">\(L = 1\)</span> and <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> applies.</p>
+<p>so the continuous function <span class="math inline">\(f\)</span> is Lipschitz continuous in <span class="math inline">\(y\)</span> with Lipschitz constant <span class="math inline">\(L = 1\)</span> on every rectangle, and we can apply <a href="#thm-6_4" class="quarto-xref">Theorem&nbsp;<span>2.4</span></a> on every interval around <span class="math inline">\(x_0 = 0\)</span>.</p>
 <p>The solution to the IVP follows from</p>
 <p><span class="math display">\[
     -\frac{1}{y}\frac{\mathrm{d}y}{\mathrm{d}x} = 1
@@ -1200,13 +1200,14 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
 <p>Here <span class="math inline">\(k = -1 &lt; 0\)</span>, which reverses the picture of <a href="#exm-6_5" class="quarto-xref">Example&nbsp;<span>2.4</span></a>. For <span class="math inline">\(x \leqslant 0\)</span> we have <span class="math inline">\(|x| = -x\)</span>, so the bound <span class="math inline">\(|\varepsilon|\mathrm{e}^{|x|}\)</span> is exactly the difference <span class="math inline">\(|\varepsilon|\mathrm{e}^{-x}\)</span> and is attained; for <span class="math inline">\(x &gt; 0\)</span> the difference decays while the bound grows, so there the estimate is very conservative. In <a href="#exm-6_5" class="quarto-xref">Example&nbsp;<span>2.4</span></a> with <span class="math inline">\(k &gt; 0\)</span> the same thing happens the other way round. The sign of <span class="math inline">\(k\)</span> therefore decides in which direction the estimate is sharp, and <span class="math inline">\(|k|\)</span> decides how fast the funnel opens.</p>
 <p><strong>2.2.3</strong></p>
 <ol type="a">
-<li><p><span class="math display">\[
-     \begin{aligned}
-         y' &amp; = y \cos x \\
-         \quad\Rightarrow\quad y' - y\cos x &amp; = 0 \\
-         \quad\Rightarrow\quad \mathrm{e}^{-\sin x} y' - y \mathrm{e}^{-\sin x}\cos x &amp; = 0 \\
-         \quad\Rightarrow\quad \frac{\mathrm{d}}{\mathrm{d}x}\left(\mathrm{e}^{-\sin x}y\right) &amp; = 0.
-     \end{aligned}
+<li><p>In the notation of <a href="#thm-5_6" class="quarto-xref">Theorem&nbsp;<span>2.2</span></a> we have that <span class="math inline">\(p(x) = -\cos x\)</span> and <span class="math inline">\(q(x) = 0\)</span>, so the integrating factor is <span class="math inline">\(\mu(x) = \exp\left(-\int_0^x \cos s\,\mathrm{d}s\right) = \mathrm{e}^{-\sin x}\)</span>. Multiplying the ODE by <span class="math inline">\(\mu\)</span> we have that</p>
+<p><span class="math display">\[
+    \begin{aligned}
+        y' &amp; = y \cos x \\
+        \quad\Rightarrow\quad y' - y\cos x &amp; = 0 \\
+        \quad\Rightarrow\quad \mathrm{e}^{-\sin x} y' - y \mathrm{e}^{-\sin x}\cos x &amp; = 0 \\
+        \quad\Rightarrow\quad \frac{\mathrm{d}}{\mathrm{d}x}\left(\mathrm{e}^{-\sin x}y\right) &amp; = 0.
+    \end{aligned}
 \]</span></p>
 <p>Hence, the solution that satisfies the initial condition <span class="math inline">\(y(0) = y_0\)</span> is <span class="math inline">\(y(x) = y_0\mathrm{e}^{\sin x}\)</span>.</p></li>
 <li><p>We have that <span class="math inline">\(f(x, y) = y\cos x\)</span>, hence</p>
@@ -1250,31 +1251,26 @@ Figure&nbsp;2.7: Two solutions of the same equation started from nearby data, <s
 <p><span class="math display">\[
     |u'(x)| = |y'(x) - z'(x)| \leqslant \eta + L|y - z| = \eta + L|u(x)|.
 \]</span></p>
+<p>We work with <span class="math inline">\(x \geqslant x_0\)</span>. The case <span class="math inline">\(x \leqslant x_0\)</span> is symmetric, as in the proof of <a href="#thm-6_4" class="quarto-xref">Theorem&nbsp;<span>2.4</span></a>. Since <span class="math inline">\(u(x_0) = 0\)</span>, integrating <span class="math inline">\(u'\)</span> from <span class="math inline">\(x_0\)</span> to <span class="math inline">\(x\)</span> gives</p>
+<p><span class="math display">\[
+    |u(x)| = \left|\int_{x_0}^x u'(t)\,\mathrm{d}t\right| \leqslant \int_{x_0}^x \bigl(\eta + L|u(t)|\bigr)\,\mathrm{d}t.
+\]</span></p>
 <p>Now, let</p>
 <p><span class="math display">\[
-    v(x) = |u(x)| + \frac{\eta}{L}.
+    v(x) = |u(x)| + \frac{\eta}{L},
 \]</span></p>
-<p>Since</p>
+<p>so that <span class="math inline">\(\eta + L|u(t)| = Lv(t)\)</span> and</p>
 <p><span class="math display">\[
-    \frac{\mathrm{d}}{\mathrm{d}x}|u(x)| \leqslant |u'(x)|,
+    v(x) \leqslant \frac{\eta}{L} + \int_{x_0}^x Lv(t)\,\mathrm{d}t.
 \]</span></p>
-<p>and</p>
-<p><span class="math display">\[
-    |u'(x)| \leqslant \eta+L|u(x)|,
-\]</span></p>
-<p>it follows that</p>
-<p><span class="math display">\[
-v'(x)=\frac{\mathrm{d}}{\mathrm{d}x} |u(x)| \leqslant \eta + L |u(x)| = \eta + L\left(v(x) - \frac{\eta}{L}\right) = Lv(x),
-\]</span></p>
-<p>and <span class="math inline">\(v(x_0) = \eta/L\)</span>. From <a href="#ex-2-2-4">Exercise 2.2.4</a>, applied for <span class="math inline">\(x \geqslant x_0\)</span> and then again after reflecting the variable to cover <span class="math inline">\(x \leqslant x_0\)</span> (the two cases are symmetric, exactly as in the proof of <a href="#thm-6_4" class="quarto-xref">Theorem&nbsp;<span>2.4</span></a>), it follows that</p>
+<p>This is the assumption of <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> for the function <span class="math inline">\(v(x_0 + t)\)</span>, with <span class="math inline">\(\alpha = \eta/L\)</span> and <span class="math inline">\(\beta \equiv L\)</span>. Hence</p>
 <p><span class="math display">\[
     v(x) \leqslant \frac{\eta}{L}\mathrm{e}^{L|x - x_0|},
 \]</span></p>
-<p>and hence</p>
+<p>and</p>
 <p><span class="math display">\[
-    |u(x)| = |y(x) - z(x)| \leqslant \frac{\eta}{L}\left(\mathrm{e}^{L|x - x_0|} - 1\right).
+    |u(x)| = |y(x) - z(x)| = v(x) - \frac{\eta}{L} \leqslant \frac{\eta}{L}\left(\mathrm{e}^{L|x - x_0|} - 1\right).
 \]</span></p>
-<p>[Note two things. First, as the hint said, <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> cannot be applied with <span class="math inline">\(\alpha = \eta|x-x_0|\)</span>, since its <span class="math inline">\(\alpha\)</span> must be a constant. Second, <span class="math inline">\(|u|\)</span> need not be differentiable where <span class="math inline">\(u\)</span> vanishes, and <span class="math inline">\(u(x_0) = 0\)</span> is such a point: where <span class="math inline">\(u \neq 0\)</span> we have <span class="math inline">\(\tfrac{\mathrm{d}}{\mathrm{d}x}|u| = \mathrm{sgn}(u)\,u' \leqslant |u'|\)</span>, which is the inequality used above, but at a zero of <span class="math inline">\(u\)</span> the graph of <span class="math inline">\(|u|\)</span> can have a corner. To avoid this problem we can repeat the argument with the smooth function <span class="math inline">\(\sqrt{u^2+\varepsilon}\)</span> in place of <span class="math inline">\(|u|\)</span>, and then let <span class="math inline">\(\varepsilon \to 0^+\)</span>; the final bound is unchanged.]</p>
 </div>
 </div>
 </div>
@@ -1392,7 +1388,7 @@ Figure&nbsp;2.8: Phase-plane trajectories of the oscillator, with <span class="m
 <p>Note that <a href="#fig-7-phase" class="quarto-xref">Figure&nbsp;<span>2.8</span></a>(b) shows more than <a href="#cor-7_4" class="quarto-xref">Corollary&nbsp;<span>2.2</span></a>: the trajectory spirals in towards the origin, so it looks as if the energy decays to zero. This is indeed what happens, but it does not follow from <span class="math inline">\(\dot E \leqslant 0\)</span> alone, which only tells us that <span class="math inline">\(E\)</span> decreases to <em>some</em> limit. To show that this limit is zero, we also need that <span class="math inline">\(E\)</span> can stop decreasing only where <span class="math inline">\(\dot x = 0\)</span>, and that a non-zero solution of <a href="#eq-7_3" class="quarto-xref"><span>2.12</span></a> cannot stay there. In <a href="#ex-2-3-2">Exercise 2.3.2</a> you will make this argument informally.</p>
 <hr>
 <blockquote class="blockquote">
-<p><span id="rmk-2-3-1"></span><strong>Remark 2.3.1 (Preview).</strong> Inequality <a href="#eq-7_4" class="quarto-xref"><span>2.13</span></a> is the ODE analogue of the energy <em>decay</em> estimate we will derive for the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>, where multiplying the PDE <span class="math inline">\(u_t = u_{xx}\)</span> by <span class="math inline">\(u\)</span>, integrating over the interval and then by parts, with <span class="math inline">\(u = 0\)</span> at both ends, gives <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\|u\|_{L^2}^2 = -2\|u_x\|_{L^2}^2 \leqslant 0\)</span>, so the energy (in the <span class="math inline">\(L^2\)</span> sense) decreases monotonically. The multipliers are different: here we multiply by the rate <span class="math inline">\(\dot x\)</span>, whereas for the heat equation we multiply by <span class="math inline">\(u\)</span> itself. But in both cases the multiplier turns part of the equation into the time derivative of a quantity we call the energy, and the remaining term has one sign, <span class="math inline">\(-\gamma\dot x^2\)</span> here and <span class="math inline">\(-2\|u_x\|_{L^2}^2\)</span> there, which makes the energy decrease.</p>
+<p><span id="rmk-2-3-1"></span><strong>Remark 2.3.1 (Preview).</strong> Inequality <a href="#eq-7_4" class="quarto-xref"><span>2.13</span></a> is the ODE analogue of the energy <em>decay</em> estimate we will derive for the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>, where multiplying the PDE <span class="math inline">\(u_t = u_{xx}\)</span> by <span class="math inline">\(u\)</span>, integrating over the interval and then by parts, with <span class="math inline">\(u = 0\)</span> at both ends, gives <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\int u^2\,\mathrm{d}x = -2\int u_x^2\,\mathrm{d}x \leqslant 0\)</span>, so the energy, which is here <span class="math inline">\(\int u^2\,\mathrm{d}x\)</span>, decreases monotonically. The multipliers are different: here we multiply by the rate <span class="math inline">\(\dot x\)</span>, whereas for the heat equation we multiply by <span class="math inline">\(u\)</span> itself. But in both cases the multiplier turns part of the equation into the time derivative of a quantity we call the energy, and the remaining term has one sign, <span class="math inline">\(-\gamma\dot x^2\)</span> here and <span class="math inline">\(-2\int u_x^2\,\mathrm{d}x\)</span> there, which makes the energy decrease.</p>
 </blockquote>
 <hr>
 <p><span id="idx-58"></span> <!-- index: Multiplier method --></p>
@@ -1494,18 +1490,18 @@ Figure&nbsp;2.8: Phase-plane trajectories of the oscillator, with <span class="m
 <p><span class="math display">\[
     \dot E = \dot x \ddot x - \omega^2 \dot x x = \dot x\left(\ddot x - \omega^2 x\right) = 0,
 \]</span></p>
-<p>by the governing ODE. But <span class="math inline">\(E(t) = E(0)\)</span> means</p>
+<p>by the governing ODE. In <a href="#sec-7_2" class="quarto-xref"><span>Section 2.3.2</span></a> both terms of <span class="math inline">\(E\)</span> are non-negative, so each of them is at most <span class="math inline">\(E(0)\)</span>. Here they have opposite signs, and <span class="math inline">\(E(t) = E(0)\)</span> means</p>
 <p><span class="math display">\[
     \tfrac{1}{2}\dot x^2 = E(0) + \tfrac{1}{2}\omega^2x^2,
 \]</span></p>
-<p>and so <span class="math inline">\(|x(t)|\)</span> is not necessarily bounded.</p>
+<p>so <span class="math inline">\(|x|\)</span> and <span class="math inline">\(|\dot x|\)</span> can both grow without bound while <span class="math inline">\(E\)</span> stays constant. Hence this <span class="math inline">\(E\)</span> does not give a boundedness result.</p>
 <p>For initial conditions <span class="math inline">\(x(0) = x_0\)</span> and <span class="math inline">\(\dot x (0) = v_0\)</span> we have that</p>
 <p><span class="math display">\[
     x(t) = \frac{1}{2\omega}\left[\left(v_0 + \omega x_0\right)\mathrm{e}^{\omega t} - \left(v_0 - \omega x_0\right)\mathrm{e}^{-\omega t}\right],
     \quad\Rightarrow\quad
     E(t) = \tfrac{1}{2}\left(v_0 + \omega x_0\right)\left(v_0 - \omega x_0\right).
 \]</span></p>
-<p>Hence the solutions are bounded for <span class="math inline">\(t \geqslant 0\)</span> only when <span class="math inline">\(v_0 + \omega x_0 = 0\)</span>, which gives <span class="math inline">\(E = 0\)</span>, and the only solution bounded for all <span class="math inline">\(t \in \mathbb{R}\)</span>, as in <a href="#sec-7_2" class="quarto-xref"><span>Section 2.3.2</span></a>, is <span class="math inline">\(x \equiv 0\)</span>. [Note that in this case <span class="math inline">\(E=0\)</span> is not sufficient to guarantee <span class="math inline">\(|x(t)|\)</span> is bounded.]</p>
+<p>So <span class="math inline">\(x(t)\)</span> is bounded for <span class="math inline">\(t \geqslant 0\)</span> only when the coefficient of <span class="math inline">\(\mathrm{e}^{\omega t}\)</span> is zero, and for <span class="math inline">\(t \leqslant 0\)</span> only when the coefficient of <span class="math inline">\(\mathrm{e}^{-\omega t}\)</span> is zero. Hence <span class="math inline">\(x \equiv 0\)</span> is the only solution bounded for all <span class="math inline">\(t \in \mathbb{R}\)</span>, and every other solution grows exponentially as <span class="math inline">\(t \to \infty\)</span> or as <span class="math inline">\(t \to -\infty\)</span>, although <span class="math inline">\(E\)</span> is constant. For example, <span class="math inline">\(x(t) = \mathrm{e}^{\omega t}\)</span> has <span class="math inline">\(E = 0\)</span> and is unbounded.</p>
 <p><strong>2.3.2</strong> The damped oscillator is</p>
 <p><span class="math display">\[
     \ddot x + \gamma \dot x + \omega^2 x = 0,
@@ -1525,7 +1521,7 @@ Figure&nbsp;2.8: Phase-plane trajectories of the oscillator, with <span class="m
 <p><span class="math display">\[
     \gamma\int_0^\infty \dot x(s)^2\,\mathrm{d}s = E(0) - L &lt; \infty.
 \]</span></p>
-<p>A non-negative integrand with a finite integral over <span class="math inline">\([0,\infty)\)</span> cannot stay away from zero, so <span class="math inline">\(\dot x(t) \to 0\)</span>. (This is the informal step: finiteness of the integral does not by itself force a limit, and to make it rigorous one needs a little more, for instance a bound on <span class="math inline">\(\ddot x\)</span> preventing <span class="math inline">\(\dot x\)</span> from oscillating ever faster.)</p>
+<p>A non-negative integrand with a finite integral over <span class="math inline">\([0,\infty)\)</span> cannot stay away from zero, so we expect that <span class="math inline">\(\dot x(t) \to 0\)</span>. This is the informal step, because a finite integral alone does not imply that the integrand tends to <span class="math inline">\(0\)</span>. It can be made rigorous here, because <span class="math inline">\(\dot x\)</span> and <span class="math inline">\(\ddot x = -\gamma\dot x - \omega^2x\)</span> are bounded by <a href="#cor-7_4" class="quarto-xref">Corollary&nbsp;<span>2.2</span></a>.</p>
 <p>If <span class="math inline">\(\dot x(t) \to 0\)</span> then the kinetic term of <span class="math inline">\(E\)</span> vanishes in the limit, so <span class="math inline">\(\tfrac{1}{2}\omega^2x(t)^2 \to L\)</span> and therefore <span class="math inline">\(|x(t)| \to X := \sqrt{2L}/\omega\)</span>. Suppose <span class="math inline">\(L &gt; 0\)</span>, so that <span class="math inline">\(X &gt; 0\)</span>. Then <span class="math inline">\(x(t)\)</span> settles near <span class="math inline">\(+X\)</span> or near <span class="math inline">\(-X\)</span>, and cannot alternate between them, since to pass from one to the other it would have to cross <span class="math inline">\(x = 0\)</span>, where <span class="math inline">\(|x|\)</span> is nowhere near <span class="math inline">\(X\)</span>. So <span class="math inline">\(x(t)\)</span> approaches one of them while <span class="math inline">\(\dot x(t) \to 0\)</span>, and the governing equation, written as <span class="math inline">\(\ddot x = -\gamma\dot x - \omega^2x\)</span>, gives <span class="math inline">\(\ddot x \to \mp\omega^2 X\)</span> in the two cases. Either way the limiting acceleration is non-zero, and a solution whose velocity tends to zero cannot keep an acceleration bounded away from zero: the restoring force <span class="math inline">\(-\omega^2 x\)</span> would push it straight off the value <span class="math inline">\(\pm X\)</span>. This contradiction forces <span class="math inline">\(X = 0\)</span>, hence <span class="math inline">\(L = 0\)</span> and <span class="math inline">\(E(t) \to 0\)</span> as <span class="math inline">\(t \to \infty\)</span>, for any <span class="math inline">\(\gamma &gt; 0\)</span>.</p>
 <p><em>Aside, beyond what the question asks.</em> Physically, the oscillator can stop losing energy only if it stops moving, since the loss rate is <span class="math inline">\(\gamma\dot x^2\)</span>. But the spring does not let it rest anywhere except at <span class="math inline">\(x = 0\)</span>, and at <span class="math inline">\(x = 0\)</span> with <span class="math inline">\(\dot x = 0\)</span> we have <span class="math inline">\(E = 0\)</span>. This is also what <a href="#fig-7-phase" class="quarto-xref">Figure&nbsp;<span>2.8</span></a>(b) shows: the spiral is tangent to the energy level sets exactly where it crosses the <span class="math inline">\(x\)</span>-axis, the points where <span class="math inline">\(\dot x = 0\)</span> and the energy is instantaneously stationary, but it does not stay there.</p>
 <p><strong>2.3.3</strong></p>
@@ -1542,7 +1538,7 @@ Figure&nbsp;2.8: Phase-plane trajectories of the oscillator, with <span class="m
 <p><span class="math display">\[
     |\dot\theta| \leqslant \sqrt{\dot\theta(0)^2 + 2\omega^2\left(1 - \cos\theta(0)\right)}.
 \]</span></p></li>
-<li><p>The energy method still applies as the system is conservative (there are no losses to <em>e.g.</em>, heat or friction). However, the equation is nonlinear and does not have a simple closed-form solution in terms of elementary functions.</p></li>
+<li><p>The energy method uses only the equation and not a formula for its solutions. When we multiply the ODE by <span class="math inline">\(\dot\theta\)</span>, both terms are derivatives, <span class="math inline">\(\dot\theta\ddot\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(\tfrac{1}{2}\dot\theta^2\right)\)</span> and <span class="math inline">\(\omega^2\dot\theta\sin\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(-\omega^2\cos\theta\right)\)</span>, although the equation is nonlinear. So <span class="math inline">\(E\)</span> is constant for every solution.</p></li>
 </ol>
 <p><strong>2.3.4</strong> Suppose we have two solutions, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> that satisfy</p>
 <p><span class="math display">\[
@@ -1558,7 +1554,7 @@ Figure&nbsp;2.8: Phase-plane trajectories of the oscillator, with <span class="m
    \quad\Rightarrow\quad
    \frac{\mathrm{d}}{\mathrm{d}t}\left(\tfrac{1}{2}\dot w^2 + \tfrac{1}{2}\omega^2 w^2\right) = 0.
 \]</span></p>
-<p>Hence the energy <span class="math inline">\(E_w(t) := \tfrac{1}{2}\dot w^2 + \tfrac{1}{2}\omega^2 w^2\)</span> is constant, and by the initial conditions on <span class="math inline">\(w\)</span> satisfies <span class="math inline">\(E_w(t)=0\)</span> for all <span class="math inline">\(t\)</span>. Hence, <span class="math inline">\(\dot w = 0\)</span> and <span class="math inline">\(w = 0\)</span> for all <span class="math inline">\(t\)</span>, and so <span class="math inline">\(w \equiv 0\)</span>, which implies <span class="math inline">\(x_1 \equiv x_2\)</span>, so the IVP has at most one solution.</p>
+<p>Hence the energy <span class="math inline">\(E_w(t) := \tfrac{1}{2}\dot w^2 + \tfrac{1}{2}\omega^2 w^2\)</span> is constant, and since <span class="math inline">\(w(0) = \dot w(0) = 0\)</span> we have that <span class="math inline">\(E_w(t) = E_w(0) = 0\)</span> for all <span class="math inline">\(t\)</span>. Both terms of <span class="math inline">\(E_w\)</span> are non-negative and their sum is zero, so each of them is zero. Hence <span class="math inline">\(w \equiv 0\)</span>, that is, <span class="math inline">\(x_1 \equiv x_2\)</span>, and the IVP has at most one solution.</p>
 </div>
 </div>
 </div>
@@ -1905,9 +1901,11 @@ Figure&nbsp;2.9: The spike <span class="math inline">\(f_n\)</span> of <a href="
         \|f\|_{L^2} &amp;= \sqrt{\langle f, f\rangle} = \sqrt{\frac{\pi}{2}} = \frac{(2\pi)^{1/2}}{2}.
     \end{align*}
 \]</span></p>
+<p>Here <span class="math inline">\(\sin(2n\pi) = 0\)</span> because <span class="math inline">\(n\)</span> is an integer. The sup norm is</p>
 <p><span class="math display">\[
-    \|f\|_\infty = \sup_{x\in[0, \pi]}|\sin(nx)| = 1.
+    \|f\|_\infty = \sup_{x\in[0, \pi]}|\sin(nx)| = 1,
 \]</span></p>
+<p>attained at <span class="math inline">\(x = \tfrac{\pi}{2n}\)</span>, which lies in <span class="math inline">\([0, \pi]\)</span> for every <span class="math inline">\(n \geqslant 1\)</span>.</p>
 <p>Although <span class="math inline">\(\sin(nx)\)</span> oscillates increasingly rapidly as <span class="math inline">\(n\)</span> grows, both the <span class="math inline">\(L^2\)</span> and sup norms remain constant. The <span class="math inline">\(L^2\)</span> norm measures the overall magnitude (or ‘energy’) of the function, while the sup norm measures only its maximum amplitude. Neither norm is sensitive to the frequency of oscillation.</p></li>
 <li><p><span class="math inline">\(f'(x) = n\cos(nx)\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span>, <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span></p>
 <p><span class="math display">\[
@@ -1942,22 +1940,17 @@ Figure&nbsp;2.9: The spike <span class="math inline">\(f_n\)</span> of <a href="
     n\left[1 - n^6\left(2x - 1\right)^2\right]^3 &amp; \text{otherwise}.
     \end{cases}
 \]</span></p>
-<p><span class="math inline">\(g_n\)</span> is a <span class="math inline">\(C^2[0, 1]\)</span> pulse centred on <span class="math inline">\(x = \tfrac{1}{2}\)</span>.</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}g_n}{\mathrm{d}x} = 0
-    \quad\Rightarrow\quad
-    x = \frac{1}{2}, \frac{1}{2}\pm\frac{1}{2n^3} \qquad \text{(or}\quad \tfrac{1}{n^3} \leqslant |2x - 1|\text{)}.
-\]</span></p>
-<p>As <span class="math inline">\(g_n(\tfrac{1}{2}\pm\tfrac{1}{2n^3}) = 0\)</span>, it follows that <span class="math inline">\(\displaystyle\sup_{x\in[0, 1]}|g_n(x)| = g_n(\tfrac{1}{2}) = n\)</span>, so <span class="math inline">\(\|g_n\|_\infty = n\)</span> and therefore <span class="math inline">\(\|g_n\|_\infty \to \infty\)</span> as <span class="math inline">\(n\to\infty\)</span>. We can show</p>
+<p>Both formulae give <span class="math inline">\(0\)</span> where <span class="math inline">\(|2x - 1| = \tfrac{1}{n^3}\)</span>, so <span class="math inline">\(g_n\)</span> is continuous on <span class="math inline">\([0, 1]\)</span>. It is a pulse centred on <span class="math inline">\(x = \tfrac{1}{2}\)</span>.</p>
+<p>For <span class="math inline">\(|2x - 1| &lt; \tfrac{1}{n^3}\)</span> we have that <span class="math inline">\(0 &lt; 1 - n^6\left(2x - 1\right)^2 \leqslant 1\)</span>, so <span class="math inline">\(0 \leqslant g_n(x) \leqslant n\)</span> for all <span class="math inline">\(x \in [0, 1]\)</span>. Since <span class="math inline">\(g_n(\tfrac{1}{2}) = n\)</span>, it follows that <span class="math inline">\(\|g_n\|_\infty = n \geqslant 1\)</span> for all <span class="math inline">\(n\)</span>, as required. In fact <span class="math inline">\(\|g_n\|_\infty \to \infty\)</span> as <span class="math inline">\(n\to\infty\)</span>. We can show</p>
 <p><span class="math display">\[
     \|g_n\|_{L^2}^2 = \int_{\tfrac{1}{2} - \tfrac{1}{2n^3}}^{\tfrac{1}{2} + \tfrac{1}{2n^3}} \left\{n\left[1 - n^6\left(2x - 1\right)^2\right]^3\right\}^2\,\mathrm{d}x
     = \int_{-1}^1 \frac{\left(1 - u^2\right)^6}{2n}\,\mathrm{d}u
 \]</span></p>
-<p>by making the substitution <span class="math inline">\(u = n^3(2x - 1)\)</span>. Hence</p>
+<p>by making the substitution <span class="math inline">\(u = n^3(2x - 1)\)</span>, for which <span class="math inline">\(\mathrm{d}u = 2n^3\,\mathrm{d}x\)</span>. For <span class="math inline">\(-1 \leqslant u \leqslant 1\)</span> we have that <span class="math inline">\(0 \leqslant 1 - u^2 \leqslant 1\)</span>, so the integrand is at most <span class="math inline">\(\tfrac{1}{2n}\)</span>. Hence</p>
 <p><span class="math display">\[
-    \|g_n\|_{L^2}^2 = \frac{1024}{3003n} \to 0 \quad\text{as}~n\to\infty,
+    0 \leqslant \|g_n\|_{L^2}^2 \leqslant 2\cdot\frac{1}{2n} = \frac{1}{n} \to 0 \quad\text{as}~n\to\infty,
 \]</span></p>
-<p>hence <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p>
+<p>and so <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p>
 <center>
 <div id="fig-gn" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">

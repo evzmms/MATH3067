@@ -1207,7 +1207,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 </section>
 <section id="exercises-for-section" class="level3" data-number="1.1.8">
 <h3 data-number="1.1.8" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">1.1.8</span> Exercises for Section</h3>
-<p><strong>1.1.1</strong> Classify each PDE. State the order.</p>
+<p><strong>1.1.1</strong> State the order of each PDE. Is it linear or nonlinear, homogeneous or inhomogeneous, time-dependent or steady-state?</p>
 <ol type="a">
 <li><p><span class="math inline">\(u_{xx} - u_{yy} = 0\)</span></p></li>
 <li><p><span class="math inline">\(u_t + u^3u_x = 0\)</span></p></li>
@@ -1237,54 +1237,58 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>1.1.1</strong></p>
+<p><strong>1.1.1</strong> All five equations are homogeneous, because <span class="math inline">\(u \equiv 0\)</span> satisfies each of them.</p>
 <ol type="a">
-<li><p><span class="math inline">\(u_{xx} - u_{yy} = 0\)</span> is second order, linear and homogeneous. Whether it is time-dependent or steady-state depends on interpretation: with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> both spatial variables it is steady-state, but if <span class="math inline">\(y\)</span> is read as time it is the wave equation (<span class="math inline">\(u_{yy} = u_{xx}\)</span>) and hence time-dependent.</p></li>
-<li><p><span class="math inline">\(u_t + u^3u_x = 0\)</span> is first order and nonlinear because <span class="math inline">\(u_x\)</span> has a nonlinear coefficient <span class="math inline">\(u^3\)</span>. The equation is homogeneous and time-dependent.</p></li>
-<li><p><span class="math inline">\(u_{tt} + \sin u = 0\)</span> is second order and nonlinear because <span class="math inline">\(u\)</span> does not appear linearly. Since <span class="math inline">\(u \equiv 0\)</span> satisfies the equation, it is homogeneous, and it is time-dependent.</p></li>
-<li><p><span class="math inline">\((1 + u_x^2)u_{yy} - 2u_xu_yu_{xy} + (1 + u_y^2)u_{xx} = 0\)</span> is second order, nonlinear, homogeneous and steady-state. (See <a href="#exm-a2" class="quarto-xref">Example&nbsp;<span>1.2</span></a>.)</p></li>
-<li><p><span class="math inline">\(u_t = u_{xx} + u^2\)</span> is second order, nonlinear, homogeneous and time-dependent.</p></li>
+<li><p><span class="math inline">\(u_{xx} - u_{yy} = 0\)</span> is second order and linear, because the coefficients of <span class="math inline">\(u_{xx}\)</span> and <span class="math inline">\(u_{yy}\)</span> are constants. Whether it is time-dependent or steady-state depends on interpretation: with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> both spatial variables it is steady-state, but if <span class="math inline">\(y\)</span> is read as time it is the wave equation (<span class="math inline">\(u_{yy} = u_{xx}\)</span>) and hence time-dependent.</p></li>
+<li><p><span class="math inline">\(u_t + u^3u_x = 0\)</span> is first order and nonlinear because the coefficient <span class="math inline">\(u^3\)</span> of <span class="math inline">\(u_x\)</span> depends on <span class="math inline">\(u\)</span>. It is time-dependent.</p></li>
+<li><p><span class="math inline">\(u_{tt} + \sin u = 0\)</span> is second order and nonlinear because of the term <span class="math inline">\(\sin u\)</span>. It is time-dependent.</p></li>
+<li><p><span class="math inline">\((1 + u_x^2)u_{yy} - 2u_xu_yu_{xy} + (1 + u_y^2)u_{xx} = 0\)</span> is second order and nonlinear because the coefficients of the second derivatives depend on <span class="math inline">\(u_x\)</span> and <span class="math inline">\(u_y\)</span>. This is the minimal surface equation of <a href="#exm-a2" class="quarto-xref">Example&nbsp;<span>1.2</span></a>, where <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are both spatial variables, so it is steady-state.</p></li>
+<li><p><span class="math inline">\(u_t = u_{xx} + u^2\)</span> is second order and nonlinear because of the term <span class="math inline">\(u^2\)</span>. It is time-dependent.</p></li>
 </ol>
-<p><strong>1.1.2</strong> Following the modelling recipe, we write the conservation law:</p>
+<p><strong>1.1.2</strong> Following the modelling recipe, we write the conservation law for the thermal energy, whose density is <span class="math inline">\(\rho c_p u\)</span>:</p>
 <p><span class="math display">\[
    \frac{\mathrm{d}}{\mathrm{d}t}\int_V \rho c_p u\,\mathrm{d}V
     = -\int_{\partial V} \mathbfit{J} \cdot\mathbfit{n} \, \mathrm{d}S + \int_V f\,\mathrm{d}V.
-\]</span> Noting that in this case the source/sink term <span class="math inline">\(f = 0\)</span> and applying the divergence theorem to the surface integral, we obtain <span class="math display">\[
+\]</span> We assume that there are no heat sources, so <span class="math inline">\(f = 0\)</span>. Differentiating under the integral on the left and applying the divergence theorem to the surface integral, we obtain <span class="math display">\[
     \int_V\left\{\rho c_p \frac{\partial u}{\partial t} + \nabla\cdot\mathbfit{J}\right\}\,\mathrm{d}V = 0.
-\]</span> As this is true for all volumes, <span class="math inline">\(V\)</span>, we have <span class="math display">\[
+\]</span> This is true for every region <span class="math inline">\(V\)</span> and the integrand is continuous, so the integrand must be zero: <span class="math display">\[
    \rho c_p \frac{\partial u}{\partial t} + \nabla\cdot\mathbfit{J} = 0.
 \]</span></p>
-<p>Now we add a constitutive relation expressing <span class="math inline">\(\mathbfit{J}\)</span> in terms of <span class="math inline">\(u\)</span> and obtain <span class="math display">\[  \mathbfit{J} = -k\nabla u,
-\]</span> for a constant <span class="math inline">\(k\)</span>.</p>
-<p>Combining these, we obtain the PDE: <span class="math display">\[
+<p>Now we add the constitutive relation, which here is Fourier’s law with a constant <span class="math inline">\(k\)</span>: <span class="math display">\[  \mathbfit{J} = -k\nabla u.
+\]</span></p>
+<p>Substituting it into the equation above, we obtain the PDE: <span class="math display">\[
 \rho c_p\frac{\partial u}{\partial t} - \nabla\cdot\left(k\nabla u\right) = 0
 \quad\Rightarrow\quad
 \frac{\partial u}{\partial t} = \frac{k}{\rho c_p} \Delta u.
 \]</span></p>
 <p>Writing <span class="math inline">\(\kappa = k/(\rho c_p)\)</span>, we get <span class="math display">\[
          \frac{\partial u}{\partial t} = \kappa \Delta u,
-\]</span> which is an unsteady heat equation in three dimensions.</p>
+\]</span> which is the heat equation in three dimensions.</p>
 <p>To write the energy stored as</p>
 <p><span class="math display">\[
        \rho c_p \int_V u\,\mathrm{d}V,
    \]</span></p>
-<p>we must assume the internal energy is proportional to temperature (<span class="math inline">\(e = \rho c_p u\)</span>) and that material in the domain is of constant density and specific heat.</p>
-<p><strong>1.1.3</strong> For an arbitrary segment <span class="math inline">\([a, b] \subseteq [0, L]\)</span> the conserved thermal energy is <span class="math inline">\(Q = \int_a^b \rho c_p u(x, t) \,\mathrm{d}x\)</span>, and now the flux is given by <span class="math inline">\(J = -k(x)u_x\)</span>. Since the balance holds for every such segment, the argument leading to <a href="#eq-1-1" class="quarto-xref"><span>1.1</span></a> gives</p>
+<p>we must assume that the thermal energy per unit volume is proportional to the temperature and equal to <span class="math inline">\(\rho c_p u\)</span>, and that the density <span class="math inline">\(\rho\)</span> and the specific heat capacity <span class="math inline">\(c_p\)</span> are constant, so that they can be taken outside the integral.</p>
+<p><strong>1.1.3</strong> For an arbitrary segment <span class="math inline">\([a, b] \subseteq [0, L]\)</span> the thermal energy is <span class="math inline">\(Q = \int_a^b \rho c_p u(x, t) \,\mathrm{d}x\)</span>, and by Fourier’s law the flux is now <span class="math inline">\(J = -k(x)u_x\)</span>. With no heat sources, the balance law is</p>
 <p><span class="math display">\[
-      \rho c_p u_t + J_x = 0 \quad\Rightarrow\quad \rho c_p u_t = \frac{\partial}{\partial x}\left(k(x) u_x\right),
+      \frac{\mathrm{d}}{\mathrm{d}t}\int_a^b \rho c_p u\,\mathrm{d}x = J(a, t) - J(b, t) = -\int_a^b J_x\,\mathrm{d}x.
   \]</span></p>
-<p>and so <span class="math inline">\(\rho c_p u_t = \left(k(x)u_x\right)_x\)</span> and we may not bring <span class="math inline">\(k\)</span> outside the derivative, unlike in the constant-conductivity case.</p>
+<p>Differentiating under the integral on the left, we have that <span class="math inline">\(\int_a^b \left(\rho c_p u_t + J_x\right)\mathrm{d}x = 0\)</span> for every such segment. The integrand is continuous, so it must be zero:</p>
+<p><span class="math display">\[
+      \rho c_p u_t + J_x = 0 \quad\Rightarrow\quad \rho c_p u_t = \frac{\partial}{\partial x}\left(k(x) u_x\right).
+  \]</span></p>
+<p>Unlike in the constant-conductivity case, we cannot take <span class="math inline">\(k\)</span> outside the derivative, because it depends on <span class="math inline">\(x\)</span>. By the product rule the right-hand side is <span class="math inline">\(k(x)u_{xx} + k'(x)u_x\)</span>, and the second term disappears when <span class="math inline">\(k\)</span> is constant.</p>
 <p><strong>1.1.4</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(u_t = \kappa u_{xx}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(x \in(0, L)\)</span>, subject to <span class="math inline">\(u_x(0, t) = 0\)</span>, <span class="math inline">\(u_x(L, t) = 0\)</span>, and <span class="math inline">\(u(x, 0) = T_0\sin(\pi x/L)\)</span>.</p></li>
-<li><p><span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(x \in (0, L)\)</span>, subject to <span class="math inline">\(u(0, t) = 0\)</span>, <span class="math inline">\(u(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span>, and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>.</p></li>
+<li><p>The ends are insulated, so no heat flows through them. By Fourier’s law the flux is <span class="math inline">\(-ku_x\)</span>, so <span class="math inline">\(u_x = 0\)</span> at both ends. The problem is <span class="math inline">\(u_t = \kappa u_{xx}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(x \in(0, L)\)</span>, subject to <span class="math inline">\(u_x(0, t) = 0\)</span>, <span class="math inline">\(u_x(L, t) = 0\)</span>, and <span class="math inline">\(u(x, 0) = T_0\sin(\pi x/L)\)</span>.</p></li>
+<li><p>The ends are fixed, so <span class="math inline">\(u = 0\)</span> at both ends. The problem is <span class="math inline">\(u_{tt} = c^2u_{xx}\)</span> for <span class="math inline">\(t &gt; 0\)</span>, <span class="math inline">\(x \in (0, L)\)</span>, subject to <span class="math inline">\(u(0, t) = 0\)</span>, <span class="math inline">\(u(L, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = f(x)\)</span>, and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>.</p></li>
 </ol>
 <p><strong>1.1.5</strong> (a) <span class="math inline">\(t_{\text{diff}} = \frac{L^2}{\kappa} = \frac{\left(10^{-2}\right)^2}{1.2\times10^{-4}} \approx 0.83\,\mathrm{s}\)</span>;</p>
 <ol start="2" type="a">
 <li><span class="math inline">\(t_{\text{diff}} = \frac{L^2}{\kappa} = \frac{\left(30\times10^{3}\right)^2}{10^{-6}} \approx 9.0\times10^{14}\,\mathrm{s}\)</span>.</li>
 </ol>
 <p>The solution to (b) tells us that the temperature of the crust changes extremely slowly (<span class="math inline">\(9.0\times10^{14}\,\)</span>s is approximately 29 million years). So the Earth has a long thermal memory: the temperature at the bottom of the crust still depends on the temperature at the surface millions of years ago.</p>
-<p><strong>1.1.6</strong></p>
+<p><strong>1.1.6</strong> We compute the gradient of <span class="math inline">\(u\)</span>, where <span class="math inline">\(\mathbfit{e}_x\)</span> and <span class="math inline">\(\mathbfit{e}_y\)</span> are the unit vectors in the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> directions:</p>
 <p><span class="math display">\[
        u(x, y) = \sqrt{x^2 + y^2}
        \quad\Rightarrow\quad
@@ -1306,15 +1310,15 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <p><span class="math display">\[
        |\nabla u|^2 = \cos^2\theta + \sin^2\theta = 1 \quad \forall \theta,
    \]</span></p>
-<p>which is sometimes referred to as the planar solution.</p>
-<p>The existence of these distinct solutions shows that the eikonal equation does not admit a unique solution in general. To select a unique solution, an additional condition is required, such as a boundary condition (<em>e.g.</em>, specifying <span class="math inline">\(u\)</span> on a curve <span class="math inline">\(\varGamma\)</span>), or an initial condition. For example, prescribing <span class="math inline">\(u = 0\)</span> on a curve <span class="math inline">\(\varGamma\)</span> together with the requirement that <span class="math inline">\(u \geqslant 0\)</span> singles out <span class="math inline">\(u(x,y)=\mathrm{dist}((x,y), \varGamma)\)</span> near <span class="math inline">\(\varGamma\)</span>, among solutions that are smooth on each side of <span class="math inline">\(\varGamma\)</span>; without the sign requirement <span class="math inline">\(-\mathrm{dist}((x,y),\varGamma)\)</span> would serve equally well. Note also that this <span class="math inline">\(u\)</span> satisfies <span class="math inline">\(|\nabla u|^2 = 1\)</span> only away from <span class="math inline">\(\varGamma\)</span> and the medial axis, where <span class="math inline">\(\nabla u\)</span> fails to exist (see <a href="#fig-eikonal-eq" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>). Further from <span class="math inline">\(\varGamma\)</span> these conditions alone do not fix <span class="math inline">\(u\)</span>: for any point <span class="math inline">\(P\)</span> not on <span class="math inline">\(\varGamma\)</span>, the function <span class="math inline">\(u(x,y) = \mathrm{dist}((x,y), \varGamma\cup\{P\})\)</span> also vanishes on <span class="math inline">\(\varGamma\)</span>, is non-negative and satisfies <span class="math inline">\(|\nabla u|^2 = 1\)</span> at every point where <span class="math inline">\(\nabla u\)</span> exists.</p>
+<p>so <span class="math inline">\(u\)</span> is a solution for every <span class="math inline">\(\theta\)</span>. Its graph is a plane, and it is sometimes called the planar solution.</p>
+<p>Each <span class="math inline">\(\theta\)</span> with <span class="math inline">\(0 \leqslant \theta &lt; 2\pi\)</span> gives a different solution, so the eikonal equation has infinitely many solutions. To pick one of them, we need an additional condition, such as the values of <span class="math inline">\(u\)</span> on a curve <span class="math inline">\(\varGamma\)</span>. For example, let <span class="math inline">\(u = 0\)</span> on <span class="math inline">\(\varGamma\)</span> and <span class="math inline">\(u \geqslant 0\)</span>. Near <span class="math inline">\(\varGamma\)</span> the only solution that is smooth on each side of <span class="math inline">\(\varGamma\)</span> is then <span class="math inline">\(u(x,y)=\mathrm{dist}((x,y), \varGamma)\)</span>, the distance from <span class="math inline">\((x, y)\)</span> to <span class="math inline">\(\varGamma\)</span>. Without the requirement <span class="math inline">\(u \geqslant 0\)</span>, the function <span class="math inline">\(-\mathrm{dist}((x,y),\varGamma)\)</span> is also a solution. The distance satisfies <span class="math inline">\(|\nabla u|^2 = 1\)</span> only away from <span class="math inline">\(\varGamma\)</span> and from its medial axis, which consists of the points having more than one closest point on <span class="math inline">\(\varGamma\)</span>. At these points and on <span class="math inline">\(\varGamma\)</span> the gradient <span class="math inline">\(\nabla u\)</span> does not exist (see <a href="#fig-eikonal-eq" class="quarto-xref">Figure&nbsp;<span>1.6</span></a>). Further from <span class="math inline">\(\varGamma\)</span> these conditions alone do not fix <span class="math inline">\(u\)</span>: for any point <span class="math inline">\(P\)</span> not on <span class="math inline">\(\varGamma\)</span>, the function <span class="math inline">\(u(x,y) = \mathrm{dist}((x,y), \varGamma\cup\{P\})\)</span> also vanishes on <span class="math inline">\(\varGamma\)</span>, is non-negative and satisfies <span class="math inline">\(|\nabla u|^2 = 1\)</span> at every point where <span class="math inline">\(\nabla u\)</span> exists.</p>
 <div id="fig-eikonal-eq" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-eikonal-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/eikonal_combined.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eikonal-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.6: A solution of the eikonal equation <span class="math inline">\(u(x, y) = \mathrm{dist}((x, y), \varGamma)\)</span> where <span class="math inline">\(\varGamma = \left\{(x, y)|y = f(x)\right\}\)</span>, <span class="math inline">\(f(x) = \tfrac{100}{9}x^3 - \tfrac{50}{3}x^2 + 7x - \tfrac{1}{5}\)</span>. You can check that <span class="math inline">\(|\nabla u|^2=1\)</span> at every point where <span class="math inline">\(\nabla u\)</span> exists. The gradient <span class="math inline">\(\nabla u\)</span> is not defined on <span class="math inline">\(\varGamma\)</span> itself, nor on the medial axis (dashed), which consists of points having more than one closest point on <span class="math inline">\(\varGamma\)</span>.
+Figure&nbsp;1.6: A solution of the eikonal equation <span class="math inline">\(u(x, y) = \mathrm{dist}((x, y), \varGamma)\)</span> where <span class="math inline">\(\varGamma = \left\{(x, y)|y = f(x)\right\}\)</span>, <span class="math inline">\(f(x) = \tfrac{100}{9}x^3 - \tfrac{50}{3}x^2 + 7x - \tfrac{1}{5}\)</span>. We have <span class="math inline">\(|\nabla u|^2=1\)</span> at every point where <span class="math inline">\(\nabla u\)</span> exists. The gradient <span class="math inline">\(\nabla u\)</span> is not defined on <span class="math inline">\(\varGamma\)</span> itself, nor on the medial axis (dashed), which consists of points having more than one closest point on <span class="math inline">\(\varGamma\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1412,18 +1416,18 @@ Figure&nbsp;1.6: A solution of the eikonal equation <span class="math inline">\(
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Step 1</strong>. The characteristic curves are given by</p>
+<p><strong>Step 1</strong>. Here <span class="math inline">\(a = 1\)</span> and <span class="math inline">\(b = 2\)</span>, so the characteristic curves are given by</p>
 <p><span id="eq-ex2-1-1"><span class="math display">\[
     \frac{\mathrm{d}x}{\mathrm{d}s} = 1, \qquad
     \frac{\mathrm{d}y}{\mathrm{d}s} = 2.
 \tag{1.13}\]</span></span></p>
 <p>We have boundary data prescribed on the curve <span class="math inline">\(\varGamma: y = 0\)</span>, where <span class="math inline">\(u\)</span> must satisfy <span class="math inline">\(u(x, 0) = \sin x\)</span>.</p>
-<p>If we solve <a href="#eq-ex2-1-1" class="quarto-xref"><span>1.13</span></a> together with the boundary conditions <span class="math inline">\(x(0) = x_0\)</span>, <span class="math inline">\(y(0) = 0\)</span> then our characteristic curve will intersect the boundary curve <span class="math inline">\(\varGamma\)</span> at <span class="math inline">\((x_0, 0)\)</span> when <span class="math inline">\(s=0\)</span> (see <a href="#fig-ex2-1-characteristics" class="quarto-xref">Figure&nbsp;<span>1.7</span></a>).</p>
+<p>If we solve <a href="#eq-ex2-1-1" class="quarto-xref"><span>1.13</span></a> together with the initial conditions <span class="math inline">\(x(0) = x_0\)</span>, <span class="math inline">\(y(0) = 0\)</span>, then our characteristic curve will intersect the boundary curve <span class="math inline">\(\varGamma\)</span> at <span class="math inline">\((x_0, 0)\)</span> when <span class="math inline">\(s=0\)</span> (see <a href="#fig-ex2-1-characteristics" class="quarto-xref">Figure&nbsp;<span>1.7</span></a>).</p>
 <p>Solving <a href="#eq-ex2-1-1" class="quarto-xref"><span>1.13</span></a> subject to <span class="math inline">\(x(0) = x_0\)</span> and <span class="math inline">\(y(0) = 0\)</span> gives</p>
 <p><span id="eq-ex2-1-1111"><span class="math display">\[
     x(s) = x_0 + s, \qquad y(s) = 2s.
 \tag{1.14}\]</span></span></p>
-<p><strong>Step 2</strong>. On characteristics <a href="#eq-ex2-1-1111" class="quarto-xref"><span>1.14</span></a> parametrised by <span class="math inline">\(s\)</span>, we have that <span class="math inline">\(u(s) = u(x(s), y(s))\)</span> and, by the chain rule,</p>
+<p><strong>Step 2</strong>. On characteristics <a href="#eq-ex2-1-1111" class="quarto-xref"><span>1.14</span></a> parametrised by <span class="math inline">\(s\)</span>, we write <span class="math inline">\(u(s)\)</span> for <span class="math inline">\(u(x(s), y(s))\)</span>. By the chain rule and the PDE,</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = \frac{\partial u}{\partial x}\frac{\mathrm{d}x}{\mathrm{d}s} +
     \frac{\partial u}{\partial y}\frac{\mathrm{d}y}{\mathrm{d}s} = \frac{\partial u}{\partial x} +
@@ -1440,11 +1444,11 @@ Figure&nbsp;1.6: A solution of the eikonal equation <span class="math inline">\(
 <img src="images/ex2_1_characteristics.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex2-1-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.7: The grey lines are the family of characteristics that satisfy <a href="#eq-ex2-1-1" class="quarto-xref"><span>1.13</span></a>. For an arbitrary point <span class="math inline">\((x,y)\in\mathbb{R}^2\)</span> there exists a unique characteristic, parametrised by <span class="math inline">\(s\)</span>, that passes through the boundary data curve <span class="math inline">\(\varGamma\)</span> at <span class="math inline">\((x_0, 0)\)</span>. On this characteristic the value of <span class="math inline">\(u\)</span> is constant and so is determined by its value on <span class="math inline">\(\varGamma\)</span>.
+Figure&nbsp;1.7: The grey lines are the family of characteristics that satisfy <a href="#eq-ex2-1-1" class="quarto-xref"><span>1.13</span></a>. Through every point <span class="math inline">\((x,y)\in\mathbb{R}^2\)</span> there passes a unique characteristic, parametrised by <span class="math inline">\(s\)</span>, and it crosses the boundary data curve <span class="math inline">\(\varGamma\)</span> at one point <span class="math inline">\((x_0, 0)\)</span>. On this characteristic the value of <span class="math inline">\(u\)</span> is constant and so is determined by its value on <span class="math inline">\(\varGamma\)</span>.
 </figcaption>
 </figure>
 </div>
-<p><strong>Step 3</strong>. Given an arbitrary point <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span> we know that <span class="math inline">\(u(x, y)\)</span> will be equal to <span class="math inline">\(u(x_0, 0) = \sin(x_0)\)</span> where <span class="math inline">\(x_0\)</span> is the point that the characteristic that passes through <span class="math inline">\((x, y)\)</span> intersects <span class="math inline">\(\varGamma\)</span>. We have</p>
+<p><strong>Step 3</strong>. Given an arbitrary point <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span>, we know that <span class="math inline">\(u(x, y) = u(x_0, 0) = \sin(x_0)\)</span>, where <span class="math inline">\((x_0, 0)\)</span> is the point at which the characteristic through <span class="math inline">\((x, y)\)</span> intersects <span class="math inline">\(\varGamma\)</span>. To find <span class="math inline">\(x_0\)</span>, we invert the parametrisation:</p>
 <p><span class="math display">\[
     \left\{\begin{array}{l} x = x_0 + s \\[1.5ex] y = 2s \end{array}\right.
     \quad\Rightarrow\quad
@@ -1454,8 +1458,8 @@ Figure&nbsp;1.7: The grey lines are the family of characteristics that satisfy <
 <p><span class="math display">\[
     u(x,y) = u(x_0, 0) = \sin(x_0) = \sin\!\left(x - \frac{y}{2}\right).
 \]</span></p>
-<p>We can easily verify that our solution <span class="math inline">\(\boxed{u(x, y) = \sin(x - y/2)}\)</span> satisfies the boundary condition and the governing equation.</p>
-<p><strong>Verification</strong>: <span class="math inline">\(u_x = \cos(x - y/2)\)</span>, <span class="math inline">\(u_y = -\tfrac{1}{2}\cos(x - y/2)\)</span>, and so <span class="math inline">\(u_x + 2u_y = 0\)</span> satisfying the governing equation. On <span class="math inline">\(y=0\)</span> we have that <span class="math inline">\(u = \sin x\)</span>, therefore satisfying the boundary condition.</p>
+<p>So the solution is <span class="math inline">\(\boxed{u(x, y) = \sin(x - y/2)}\)</span>.</p>
+<p><strong>Verification</strong>: <span class="math inline">\(u_x = \cos(x - y/2)\)</span> and <span class="math inline">\(u_y = -\tfrac{1}{2}\cos(x - y/2)\)</span>, so <span class="math inline">\(u_x + 2u_y = 0\)</span> and the governing equation is satisfied. On <span class="math inline">\(y=0\)</span> we have that <span class="math inline">\(u = \sin x\)</span>, so the boundary condition is satisfied.</p>
 <div id="fig-ex2-1-solution" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ex2-1-solution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1489,23 +1493,23 @@ Figure&nbsp;1.8: The solution satisfies <span class="math inline">\(u(x, 0) = \s
 <p><span id="eq-ex2-3-chars"><span class="math display">\[
     \frac{\mathrm{d}x}{\mathrm{d}s} = x, \qquad \frac{\mathrm{d}y}{\mathrm{d}s} = y,
 \tag{1.15}\]</span></span></p>
-<p>together with chosen boundary conditions <span class="math inline">\((x(0), y(0)) = (x_0, 1)\)</span>, where <span class="math inline">\(x_0\in\mathbb{R}\)</span>. Hence</p>
+<p>with the initial conditions <span class="math inline">\(x(0) = x_0\)</span> and <span class="math inline">\(y(0) = 1\)</span>, where <span class="math inline">\(x_0\in\mathbb{R}\)</span>, because the data are prescribed on the curve <span class="math inline">\(\varGamma: y = 1\)</span>. Solving these two ODEs, we get</p>
 <p><span class="math display">\[
     x(s) = x_0 \mathrm{e}^s, \qquad y(s) = \mathrm{e}^s \quad\text{for } s\in\mathbb{R}.
 \]</span></p>
-<p>Rearranging, we see that <span class="math inline">\(x = x_0 y\)</span>, which is a family of straight lines that pass through the origin. The characteristics are therefore rays through the origin in the <span class="math inline">\((x, y)\)</span> plane. (Note that there is a subtlety here: the solution <span class="math inline">\(y = \mathrm{e}^s\)</span> implies <span class="math inline">\(y &gt; 0\)</span>.)</p>
-<p><strong>Step 2</strong>. On a given characteristic</p>
+<p>Since <span class="math inline">\(\mathrm{e}^s = y\)</span>, we have that <span class="math inline">\(x = x_0 y\)</span>, which is a straight line through the origin. As <span class="math inline">\(y = \mathrm{e}^s &gt; 0\)</span>, the characteristic is only the part of this line with <span class="math inline">\(y &gt; 0\)</span>. So the characteristics are rays from the origin in the <span class="math inline">\((x, y)\)</span> plane, and the origin itself is not on them.</p>
+<p><strong>Step 2</strong>. On a given characteristic the PDE becomes</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = u,
 \]</span></p>
-<p>together with the boundary condition <span class="math inline">\(u(0) = x_0^2\)</span>. This gives <span class="math inline">\(u(s) = x_0^2 \mathrm{e}^s\)</span>.</p>
+<p>and the data on <span class="math inline">\(\varGamma\)</span> give the initial value <span class="math inline">\(u(0) = u(x_0, 1) = x_0^2\)</span>. Hence <span class="math inline">\(u(s) = x_0^2 \mathrm{e}^s\)</span>.</p>
 <div id="fig-ex2-3-characteristics" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-ex2-3-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/ex2_3_characteristics.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ex2-3-characteristics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a href="#eq-ex2-3-chars" class="quarto-xref"><span>1.15</span></a> that all pass through the origin. For a point <span class="math inline">\((x,y) \in \mathbb{R}\times\mathbb{R}_{&gt;0}\)</span> there exists a unique characteristic, parametrised by <span class="math inline">\(s\)</span>, that intersects the boundary data curve <span class="math inline">\(\varGamma\)</span> at <span class="math inline">\((x_0, 1)\)</span> where <span class="math inline">\(x_0 = x/y\)</span>. The rays drawn below the <span class="math inline">\(x\)</span>-axis carry no data: as <span class="math inline">\(y = \mathrm{e}^s &gt; 0\)</span>, no characteristic reaches the lower half-plane from <span class="math inline">\(\varGamma\)</span>, which is why the solution there is not unique. On this characteristic the value of <span class="math inline">\(u\)</span> is determined by its value on <span class="math inline">\(\varGamma\)</span> where <span class="math inline">\(u = x_0^2\)</span>, but note that <span class="math inline">\(u\)</span> is not constant along a characteristic in this case (<span class="math inline">\(\mathrm{d}u/\mathrm{d}s = u\)</span>).
+Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-ex2-3-chars" class="quarto-xref"><span>1.15</span></a>, which are rays from the origin. Through every point <span class="math inline">\((x,y) \in \mathbb{R}\times\mathbb{R}_{&gt;0}\)</span> there passes a unique characteristic, parametrised by <span class="math inline">\(s\)</span>, and it intersects the boundary data curve <span class="math inline">\(\varGamma\)</span> at <span class="math inline">\((x_0, 1)\)</span>, where <span class="math inline">\(x_0 = x/y\)</span>. On this characteristic the value of <span class="math inline">\(u\)</span> is determined by its value on <span class="math inline">\(\varGamma\)</span>, where <span class="math inline">\(u = x_0^2\)</span>, but note that <span class="math inline">\(u\)</span> is in general not constant along it (<span class="math inline">\(\mathrm{d}u/\mathrm{d}s = u\)</span>). The rays drawn below the <span class="math inline">\(x\)</span>-axis carry no data: as <span class="math inline">\(y = \mathrm{e}^s &gt; 0\)</span>, no characteristic reaches the lower half-plane from <span class="math inline">\(\varGamma\)</span>, which is why the solution there is not unique.
 </figcaption>
 </figure>
 </div>
@@ -1522,7 +1526,7 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
 \]</span></p>
 <p>and so the governing equation is satisfied.</p>
 <p>The solution ‘blows up’ as <span class="math inline">\(y \to 0^+\)</span> for <span class="math inline">\(x \neq 0\)</span>: the characteristic through <span class="math inline">\((x, y)\)</span> meets <span class="math inline">\(\varGamma\)</span> at <span class="math inline">\(x_0 = x/y\)</span>, which tends to <span class="math inline">\(\pm\infty\)</span>, and the data <span class="math inline">\(x_0^2\)</span> there grow faster than the factor <span class="math inline">\(\mathrm{e}^s = y\)</span> decays.</p>
-<p>It looks like our solution works for <span class="math inline">\((x, y) \in \mathbb{R}\times(\mathbb{R}\setminus\{0\})\)</span>, the governing equation is still satisfied, and our boundary condition is too. However, our solution is <strong>not unique</strong> if we extend the domain to <span class="math inline">\(y&lt;0\)</span>. No characteristic from <span class="math inline">\(\varGamma\)</span> reaches the lower half-plane, since <span class="math inline">\(y = \mathrm{e}^s &gt; 0\)</span> along each of them (they approach the origin only as <span class="math inline">\(s \to -\infty\)</span>), so the boundary data on <span class="math inline">\(\varGamma\)</span> no longer determine the solution there.</p>
+<p>The formula <span class="math inline">\(u = x^2/y\)</span> satisfies the governing equation for <span class="math inline">\(y &lt; 0\)</span> as well, so it looks like our solution works for <span class="math inline">\((x, y) \in \mathbb{R}\times(\mathbb{R}\setminus\{0\})\)</span>. However, our solution is <strong>not unique</strong> if we extend the domain to <span class="math inline">\(y&lt;0\)</span>. No characteristic from <span class="math inline">\(\varGamma\)</span> reaches the lower half-plane, since <span class="math inline">\(y = \mathrm{e}^s &gt; 0\)</span> along each of them. So the boundary data on <span class="math inline">\(\varGamma\)</span> do not determine the solution there.</p>
 <p><strong>Note</strong>: the following functions also satisfy the governing equation and the boundary condition:</p>
 <p><span class="math display">\[
     u(x, y) = \left\{ \begin{array}{ll} \displaystyle \frac{x^2}{y}, &amp; y &gt; 0, \\[1.5ex]
@@ -1531,7 +1535,7 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
     u(x, y) = \left\{ \begin{array}{ll} \displaystyle \frac{x^2}{y}, &amp; y &gt; 0, \\[1.5ex]
     \displaystyle \sin\left(\frac{x}{y}\right)y &amp; y &lt; 0 . \end{array}\right.
 \]</span></p>
-<p>Indeed, any function of the form <span class="math inline">\(u = yf(x/y)\)</span> can be prescribed in the lower half-plane.</p>
+<p>In the lower half-plane we can take any function of the form <span class="math inline">\(u = yf(x/y)\)</span> with a differentiable <span class="math inline">\(f\)</span>. It satisfies the governing equation, because <span class="math inline">\(u_x = f'(x/y)\)</span> and <span class="math inline">\(u_y = f(x/y) - \frac{x}{y}f'(x/y)\)</span>, so <span class="math inline">\(x\,u_x + y\,u_y = yf(x/y) = u\)</span>. The two examples above have <span class="math inline">\(f(z) = z^{n+1}\)</span> and <span class="math inline">\(f(z) = \sin z\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1663,22 +1667,23 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
 <div class="callout-body-container callout-body">
 <p><strong>1.2.1</strong></p>
 <ol type="a">
-<li><p>The characteristics are <span class="math inline">\(x(s) = 2s + x_0\)</span> and <span class="math inline">\(y(s) = 3s\)</span>, where the constants of integration have been chosen so that the characteristic meets the data curve <span class="math inline">\(y = 0\)</span> at <span class="math inline">\((x_0, 0)\)</span> when <span class="math inline">\(s = 0\)</span>.</p>
+<li><p>The characteristic equations are <span class="math inline">\(\mathrm{d}x/\mathrm{d}s = 2\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}s = 3\)</span>. Their solutions are <span class="math inline">\(x(s) = 2s + x_0\)</span> and <span class="math inline">\(y(s) = 3s\)</span>, where the constants of integration have been chosen so that the characteristic meets the data curve <span class="math inline">\(y = 0\)</span> at <span class="math inline">\((x_0, 0)\)</span> when <span class="math inline">\(s = 0\)</span>. Along each characteristic the PDE becomes</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = 1 \quad\Rightarrow\quad
-    u(s) = s + \mathrm{const}. = s + \mathrm{e}^{x_0}.
+    u(s) = s + \mathrm{const}. = s + \mathrm{e}^{x_0},
 \]</span></p>
+<p>because the data give <span class="math inline">\(u = \mathrm{e}^{x_0}\)</span> at <span class="math inline">\(s = 0\)</span>.</p>
 <p>Inverting the parametrisation, <span class="math inline">\(s = y/3\)</span> and <span class="math inline">\(x_0 = x - 2y/3\)</span>, so</p>
 <p><span class="math display">\[
     \boxed{u(x, y) = \frac{y}{3} + \mathrm{e}^{x - 2y/3}.}
 \]</span></p>
 <p>Verify: <span class="math inline">\(u(x, 0) = \mathrm{e}^x\)</span> and <span class="math inline">\(2u_x + 3u_y = 2\mathrm{e}^{x - 2y/3} + 3\left(\tfrac{1}{3} - \tfrac{2}{3}\mathrm{e}^{x - 2y/3}\right) = 1\)</span>.</p></li>
-<li><p>The characteristics are <span class="math inline">\(x(s) = s\)</span>, <span class="math inline">\(y(s) = y_0 - s\)</span>, where the constants of integration have been chosen so that the boundary curve coincides with <span class="math inline">\(s=0\)</span>.</p>
+<li><p>The characteristic equations are <span class="math inline">\(\mathrm{d}x/\mathrm{d}s = 1\)</span> and <span class="math inline">\(\mathrm{d}y/\mathrm{d}s = -1\)</span>. Their solutions are <span class="math inline">\(x(s) = s\)</span> and <span class="math inline">\(y(s) = y_0 - s\)</span>, where the constants of integration have been chosen so that the characteristic meets the data curve <span class="math inline">\(x = 0\)</span> at <span class="math inline">\((0, y_0)\)</span> when <span class="math inline">\(s = 0\)</span>. Along each characteristic the PDE becomes</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = u \quad\Rightarrow\quad
     u(s) = y_0\,\mathrm{e}^s,
 \]</span></p>
-<p>and the constant of integration has been chosen such that <span class="math inline">\(u(s=0) = y_0\)</span>. Hence</p>
+<p>because the data give <span class="math inline">\(u = y_0\)</span> at <span class="math inline">\(s = 0\)</span>. Inverting the parametrisation, <span class="math inline">\(s = x\)</span> and <span class="math inline">\(y_0 = y + s = x + y\)</span>, so</p>
 <p><span class="math display">\[
     \boxed{u(x, y) = \left(x + y\right)\mathrm{e}^x.}
 \]</span></p>
@@ -1691,13 +1696,13 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
     \frac{\mathrm{d}x}{\mathrm{d}s} = y(s), \qquad
     \frac{\mathrm{d}y}{\mathrm{d}s} = -x(s).
 \]</span></p>
-<p>There are many ways to solve this set of equations. One way, that does not require any tricks or prior knowledge of the solution, is to differentiate the first characteristic equation with respect to <span class="math inline">\(s\)</span> and substitute using the second characteristic equation.</p>
+<p>We differentiate the first characteristic equation with respect to <span class="math inline">\(s\)</span> and substitute the second one:</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}^2x}{\mathrm{d}s^2} = \frac{\mathrm{d}y}{\mathrm{d}s} = -x(s)
     \quad\Rightarrow\quad
     x(s) = A\sin s + B\cos s,
 \]</span></p>
-<p>for arbitrary constants <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. It follows using the first characteristic equation that</p>
+<p>for arbitrary constants <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. The first characteristic equation then gives</p>
 <p><span class="math display">\[
     y(s) = \frac{\mathrm{d}x}{\mathrm{d}s} = A\cos s - B\sin s.
 \]</span></p>
@@ -1706,50 +1711,42 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
     x(s)^2 + y(s)^2 &amp; = \left(A\sin s + B\cos s\right)^2 + \left(A\cos s - B\sin s\right)^2 \\
                     &amp; = A^2\left(\sin^2 s + \cos^2 s\right) + B^2\left(\cos^2 s + \sin^2 s\right),
 \end{align*}\]</span></p>
-<p>where the cross <span class="math inline">\(2AB\sin s \cos s\)</span> terms cancel. Hence <span class="math inline">\(x^2 + y^2 = A^2 + B^2 = \mathrm{const}.\)</span></p></li>
-<li><p><span class="math inline">\(\displaystyle u = f(x^2 + y^2) \quad\Rightarrow\quad
-   yu_x - xu_y = y\cdot2xf'(x^2 + y^2) - x\cdot2yf'(x^2 + y^2) = 0\)</span>,</p>
-<p>assuming <span class="math inline">\(f'\)</span> exists. Hence <span class="math inline">\(u = f(x^2 + y^2)\)</span> is a solution for any differentiable <span class="math inline">\(f\)</span>.</p></li>
+<p>where the two terms with <span class="math inline">\(2AB\sin s \cos s\)</span> cancel. Hence <span class="math inline">\(x^2 + y^2 = A^2 + B^2 = \mathrm{const}\)</span>, so the characteristics are the circles centred at the origin. The hint gives the same result in one line: <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}s}\left(x^2 + y^2\right) = 2x\,\frac{\mathrm{d}x}{\mathrm{d}s} + 2y\,\frac{\mathrm{d}y}{\mathrm{d}s} = 2xy - 2yx = 0\)</span>.</p></li>
+<li><p>By the chain rule, <span class="math inline">\(u = f(x^2 + y^2)\)</span> has <span class="math inline">\(u_x = 2xf'(x^2 + y^2)\)</span> and <span class="math inline">\(u_y = 2yf'(x^2 + y^2)\)</span>. Therefore <span class="math inline">\(yu_x - xu_y = 2xyf'(x^2 + y^2) - 2xyf'(x^2 + y^2) = 0\)</span>, and <span class="math inline">\(u = f(x^2 + y^2)\)</span> is a solution for any differentiable <span class="math inline">\(f\)</span>.</p></li>
 <li><p><strong>Method 1</strong>:</p>
-<p>The boundary data are prescribed on <span class="math inline">\(x &gt; 0\)</span>, <span class="math inline">\(y=0\)</span> so choose <span class="math inline">\(A = 0\)</span>, <span class="math inline">\(B = x_0\)</span> such that</p>
+<p>The boundary data are prescribed on the positive <span class="math inline">\(x\)</span>-axis, so each characteristic starts at a point <span class="math inline">\((x_0, 0)\)</span> with <span class="math inline">\(x_0 &gt; 0\)</span>. At <span class="math inline">\(s = 0\)</span> the formulas of part (a) give <span class="math inline">\(x = B\)</span> and <span class="math inline">\(y = A\)</span>, so we choose <span class="math inline">\(B = x_0\)</span> and <span class="math inline">\(A = 0\)</span>. Then</p>
 <p><span class="math display">\[
     x(s) = x_0\cos s, \qquad
-    y(s) = -x_0\sin s,
+    y(s) = -x_0\sin s.
 \]</span></p>
-<p>and <span class="math inline">\(x_0 &gt; 0\)</span>.</p>
-<p>The governing equation gives</p>
+<p>Along each characteristic the PDE becomes</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = 0
     \quad\Rightarrow\quad
-    u(s) = \mathrm{const}. = x_0^2.
+    u(s) = \mathrm{const}. = x_0^2,
 \]</span></p>
-<p>Hence</p>
+<p>because the data give <span class="math inline">\(u = x_0^2\)</span> at <span class="math inline">\(s = 0\)</span>. On this characteristic <span class="math inline">\(x^2 + y^2 = x_0^2\)</span>, so <span class="math inline">\(u = x^2 + y^2\)</span>. The circles cover the whole plane except the origin. No characteristic brings data to the origin, but continuity gives <span class="math inline">\(u(0,0) = 0\)</span>, and <span class="math inline">\(x^2 + y^2\)</span> satisfies the equation there too. So the solution is</p>
 <p><span class="math display">\[
     \boxed{u(x, y) = x^2 + y^2, \quad \forall\ (x, y) \in \mathbb{R}^2.}
 \]</span></p>
-<p>The characteristic that passes through the origin (the degenerate circular path of zero radius centred on the origin) does not intersect with any point where boundary data are prescribed. However, continuity gives <span class="math inline">\(u(0,0) = 0\)</span>, and <span class="math inline">\(x^2 + y^2\)</span> satisfies the equation at the origin too, so the solution extends to all of <span class="math inline">\(\mathbb{R}^2\)</span>.</p>
 <p>Verify: <span class="math inline">\(u(x, 0) = x^2\)</span> and <span class="math inline">\(yu_x - xu_y = y\cdot2x - x\cdot2y = 0\)</span>.</p>
 <p><strong>Method 2</strong>:</p>
-<p>Try a solution of the form <span class="math inline">\(u = f(x^2 + y^2)\)</span> as we know the governing equation will be automatically satisfied (by part (b)). To satisfy the boundary condition</p>
-<p><span class="math display">\[
-    u(x, 0) = f(x^2) = x^2 \quad\Rightarrow\quad f(x^2 + y^2) = x^2 + y^2,
-\]</span></p>
-<p>hence <span class="math inline">\(u(x, y) = x^2 + y^2\)</span> for <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span> as before.</p></li>
-<li><p>Using Method 1 from part (c)</p>
+<p>By part (b), <span class="math inline">\(u = f(x^2 + y^2)\)</span> satisfies the governing equation for any differentiable <span class="math inline">\(f\)</span>. The boundary condition requires <span class="math inline">\(f(x^2) = x^2\)</span> for all <span class="math inline">\(x &gt; 0\)</span>, that is, <span class="math inline">\(f(z) = z\)</span> for all <span class="math inline">\(z &gt; 0\)</span>. Hence <span class="math inline">\(u(x, y) = x^2 + y^2\)</span>, as before.</p></li>
+<li><p>As in Method 1 of part (c), <span class="math inline">\(u\)</span> is constant along each characteristic, and now the data give</p>
 <p><span class="math display">\[
     u(s) = \mathrm{const}. = x_0 &gt; 0.
 \]</span></p>
-<p>Hence</p>
+<p>On this characteristic <span class="math inline">\(x^2 + y^2 = x_0^2\)</span> and <span class="math inline">\(x_0 &gt; 0\)</span>, so <span class="math inline">\(x_0 = \sqrt{x^2 + y^2}\)</span>. Hence</p>
 <p><span class="math display">\[
     \boxed{u(x, y) = \sqrt{x^2 + y^2} \quad \forall\ (x, y) \in \mathbb{R}^2\setminus \{(0, 0)\}.}
 \]</span></p>
-<p><strong>Caution</strong>: It might be thought that this solution only applies in <span class="math inline">\((0, \infty)\times\mathbb{R}\)</span> because, for example, <span class="math inline">\(u(-2,0) = \sqrt{4} = 2 \ne -2\)</span>. But the boundary condition only needs to apply for <span class="math inline">\(x&gt;0\)</span>; we do not have a boundary condition to satisfy on <span class="math inline">\(y=0\)</span> for <span class="math inline">\(x\leqslant0\)</span>. The characteristics are circles that cut <span class="math inline">\(y=0\)</span> twice, but only cut <span class="math inline">\(y=0\)</span>, <span class="math inline">\(x&gt;0\)</span> once and so we have a unique solution. We must exclude the origin from the solution domain: no characteristic that carries data reaches it, and, unlike in part (c), the solution is not differentiable there.</p>
+<p><strong>Caution</strong>: One might think that this solution holds only for <span class="math inline">\(x &gt; 0\)</span>, because, for example, <span class="math inline">\(u(-2,0) = \sqrt{4} = 2 \ne -2\)</span>. But the data are prescribed only for <span class="math inline">\(x&gt;0\)</span>, so there is no condition to satisfy at <span class="math inline">\((-2, 0)\)</span>. Each characteristic is a circle that cuts the <span class="math inline">\(x\)</span>-axis twice, but it cuts the positive <span class="math inline">\(x\)</span>-axis only once. So the data give exactly one value of <span class="math inline">\(u\)</span> on each circle, and the solution is unique. The maximal domain is <span class="math inline">\(\mathbb{R}^2\setminus \{(0, 0)\}\)</span>. No characteristic brings data to the origin, and we cannot add it as in part (c), because <span class="math inline">\(\sqrt{x^2 + y^2}\)</span> is not differentiable there.</p>
 <p>Verify: <span class="math inline">\(u(x, 0) = \sqrt{x^2} = x\)</span> for <span class="math inline">\(x&gt;0\)</span> and <span class="math inline">\(yu_x - xu_y = y\cdot2x\tfrac{1}{2}\left\{x^2 + y^2\right\}^{-1/2}
 -x\cdot2y\tfrac{1}{2}\left\{x^2 + y^2\right\}^{-1/2} = 0\)</span>.</p></li>
 </ol>
 <p><strong>1.2.3</strong></p>
 <ol type="a">
-<li><p>We have that</p>
+<li><p>With <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>, the characteristic that passes through <span class="math inline">\((x_0, 0)\)</span> at <span class="math inline">\(s = 0\)</span> satisfies</p>
 <p><span class="math display">\[\begin{align*}
     \frac{\mathrm{d}t}{\mathrm{d}s} = 1 \quad\Rightarrow&amp;\quad t(s) = s, \\[1.5ex]
     \frac{\mathrm{d}x}{\mathrm{d}s} = x \quad\Rightarrow&amp;\quad x(s) = x_0\mathrm{e}^s.
@@ -1758,36 +1755,36 @@ Figure&nbsp;1.9: The grey lines are the rays of characteristics satisfying <a hr
 <p><span class="math display">\[
     x\mathrm{e}^{-t} = \left(x_0\mathrm{e}^s\right)\cdot\mathrm{e}^{-s} = x_0 = \mathrm{const}.
 \]</span></p></li>
-<li><p>The governing equation gives</p>
+<li><p>Along each characteristic the PDE becomes</p>
 <p><span class="math display">\[
-    \frac{\mathrm{d}u}{\mathrm{d}s} = 0 \quad\Rightarrow\quad u(s) = \mathrm{const}. = f(x_0).
+    \frac{\mathrm{d}u}{\mathrm{d}s} = 0 \quad\Rightarrow\quad u(s) = \mathrm{const}. = f(x_0),
 \]</span></p>
-<p>Therefore</p>
+<p>because the initial condition gives <span class="math inline">\(u = f(x_0)\)</span> at <span class="math inline">\(s = 0\)</span>. By part (a), <span class="math inline">\(x_0 = x\mathrm{e}^{-t}\)</span>. Therefore</p>
 <p><span class="math display">\[
     \boxed{u(x, t) = f(x\mathrm{e}^{-t}).}
 \]</span></p>
 <p>Verify: <span class="math inline">\(u(x, 0) = f(x)\)</span> and <span class="math inline">\(u_t + xu_x = -x\mathrm{e}^{-t}f'(x\mathrm{e}^{-t}) + x\mathrm{e}^{-t}f'(x\mathrm{e}^{-t}) = 0\)</span>.</p></li>
-<li><p>As <span class="math inline">\(t\to\infty\)</span>, <span class="math inline">\(u(x, t) \to f(0)\)</span>. The long-time behaviour of the solution depends only on <span class="math inline">\(f(0)\)</span>. If <span class="math inline">\(u\)</span> represents a concentration, the fact that the long-time behaviour is independent of <span class="math inline">\(x\)</span> means that the late-time concentration will be approximately uniform on any bounded interval.</p>
-<p>The equation can be interpreted as an advection equation with velocity <span class="math inline">\(x\)</span> which always points away from the origin. Hence the solution is stretched as time evolves, ultimately leaving a profile that approaches the constant value <span class="math inline">\(f(0)\)</span>. Note that the total amount is not conserved: <span class="math inline">\(\int u\,\mathrm{d}x = \mathrm{e}^t\int f\,\mathrm{d}x\)</span> for integrable <span class="math inline">\(f\)</span>. Written in the form <a href="#eq-1-1" class="quarto-xref"><span>1.1</span></a>, the equation is <span class="math inline">\(u_t + (xu)_x = u\)</span>: a flux <span class="math inline">\(xu\)</span> (velocity <span class="math inline">\(x\)</span>) together with a source term <span class="math inline">\(u\)</span>.</p></li>
+<li><p>For every fixed <span class="math inline">\(x\)</span> we have that <span class="math inline">\(x\mathrm{e}^{-t} \to 0\)</span> as <span class="math inline">\(t\to\infty\)</span>. Since <span class="math inline">\(f\)</span> is continuous, <span class="math inline">\(u(x, t) = f(x\mathrm{e}^{-t}) \to f(0)\)</span>. The long-time behaviour of the solution depends only on <span class="math inline">\(f(0)\)</span>. If <span class="math inline">\(u\)</span> represents a concentration, then at late times it is approximately uniform on any bounded interval, because <span class="math inline">\(x\mathrm{e}^{-t}\)</span> is then close to <span class="math inline">\(0\)</span> for all <span class="math inline">\(x\)</span> in the interval.</p>
+<p>The equation can be interpreted as an advection equation with velocity <span class="math inline">\(x\)</span>, which is positive for <span class="math inline">\(x &gt; 0\)</span> and negative for <span class="math inline">\(x &lt; 0\)</span>, so it always points away from the origin. Hence the solution is stretched as time evolves, ultimately leaving a profile that approaches the constant value <span class="math inline">\(f(0)\)</span>. Note that the total amount is in general not conserved. With <span class="math inline">\(z = x\mathrm{e}^{-t}\)</span> we have that <span class="math inline">\(\int u\,\mathrm{d}x = \int f(x\mathrm{e}^{-t})\,\mathrm{d}x = \mathrm{e}^t\int f(z)\,\mathrm{d}z\)</span> for integrable <span class="math inline">\(f\)</span>. The reason is a source term: since <span class="math inline">\((xu)_x = xu_x + u\)</span>, the equation in the form <a href="#eq-1-1" class="quarto-xref"><span>1.1</span></a> is <span class="math inline">\(u_t + (xu)_x = u\)</span>, with the flux <span class="math inline">\(xu\)</span> and the source <span class="math inline">\(u\)</span>.</p></li>
 </ol>
 <p><strong>1.2.4</strong> The characteristics are defined by</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}x}{\mathrm{d}s} = 1, \quad
     \frac{\mathrm{d}y}{\mathrm{d}s} = 1.
 \]</span></p>
-<p>Rearranging</p>
+<p>Subtracting the first equation from the second, we get</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}s}\left(y - x\right) = 0 \quad\Rightarrow\quad
     y - x = \mathrm{const}.
 \]</span></p>
-<p>Hence the characteristics are the family of straight lines <span class="math inline">\(y - x = \mathrm{const}.\)</span> On the characteristic lines</p>
+<p>Hence the characteristics are the family of straight lines <span class="math inline">\(y - x = \mathrm{const}.\)</span> On each of these lines the PDE becomes</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = 0 \quad\Rightarrow\quad u(s) = \mathrm{const.}
 \]</span></p>
-<p>Hence, the general solution is of the form <span class="math inline">\(u(x, y) = f(y - x)\)</span>. The boundary data are prescribed along the line <span class="math inline">\(y = x\)</span>, <em>i.e.</em>, along the characteristic <span class="math inline">\(y - x = 0\)</span>. Along this characteristic we have that <span class="math inline">\(u(x, x) = f(x - x) = f(0)\)</span>, so the solution must be constant on <span class="math inline">\(y = x\)</span>.</p>
+<p>So <span class="math inline">\(u\)</span> depends only on the value of <span class="math inline">\(y - x\)</span>, and the general solution is of the form <span class="math inline">\(u(x, y) = f(y - x)\)</span>. The boundary data are prescribed along the line <span class="math inline">\(y = x\)</span>, <em>i.e.</em>, along the characteristic <span class="math inline">\(y - x = 0\)</span>. Along this characteristic we have that <span class="math inline">\(u(x, x) = f(x - x) = f(0)\)</span>, so the solution must be constant on <span class="math inline">\(y = x\)</span>.</p>
 <ul>
 <li><p>If <span class="math inline">\(u(x, x) = x^2\)</span> then <span class="math inline">\(u\)</span> does not remain constant along <span class="math inline">\(y = x\)</span> and so no solution exists.</p></li>
-<li><p>If <span class="math inline">\(u(x, x) = 0\)</span> then any solution of the form <span class="math inline">\(u(x, y) = f(y - x)\)</span> with <span class="math inline">\(f(0) = 0\)</span> satisfies the governing equation and the boundary condition, leaving <span class="math inline">\(f\)</span> otherwise arbitrary, hence there are infinitely many solutions.</p></li>
+<li><p>If <span class="math inline">\(u(x, x) = 0\)</span> then <span class="math inline">\(u(x, y) = f(y - x)\)</span> is a solution for every differentiable <span class="math inline">\(f\)</span> with <span class="math inline">\(f(0) = 0\)</span>. For example, <span class="math inline">\(u(x, y) = \alpha(y - x)\)</span> is a solution for every number <span class="math inline">\(\alpha\)</span>, so there are infinitely many solutions.</p></li>
 </ul>
 </div>
 </div>
@@ -2397,7 +2394,7 @@ R = c_1r^n + c_2r^{-n}.
 <p><span class="math display">\[
     u(x, t) = \tfrac{1}{2}\left\{\mathrm{e}^{-(x + ct)^2} + \mathrm{e}^{-(x - ct)^2}\right\}.
 \]</span></p>
-<p>At <span class="math inline">\(t = 0\)</span> this equals <span class="math inline">\(\mathrm{e}^{-x^2}\)</span> and, by symmetry, has zero time-derivative, as required. The initial Gaussian splits into two half-height copies moving left and right at speed <span class="math inline">\(c\)</span>.</p></li>
+<p>Verify: <span class="math inline">\(u\)</span> is of the form <a href="#eq-3-2" class="quarto-xref"><span>1.17</span></a>, so it satisfies the wave equation. At <span class="math inline">\(t = 0\)</span> it equals <span class="math inline">\(\mathrm{e}^{-x^2}\)</span>, and <span class="math inline">\(u_t = -c(x + ct)\,\mathrm{e}^{-(x + ct)^2} + c(x - ct)\,\mathrm{e}^{-(x - ct)^2}\)</span> is zero at <span class="math inline">\(t = 0\)</span>, as required. The initial Gaussian splits into two half-height copies moving left and right at speed <span class="math inline">\(c\)</span>.</p></li>
 <li><p>Here both terms of <a href="#eq-3-3" class="quarto-xref"><span>1.18</span></a> contribute, with <span class="math inline">\(f(x) = \cos x\)</span> and <span class="math inline">\(g(x) = c\sin x\)</span>:</p>
 <p><span class="math display">\[
     u(x, t) = \frac{\cos(x + ct) + \cos(x - ct)}{2}
@@ -2413,19 +2410,18 @@ R = c_1r^n + c_2r^{-n}.
 <p><span class="math display">\[
     u(x, t) = \frac{\cos(x + ct) + \cos(x - ct)}{2} + \frac{\cos(x - ct) - \cos(x + ct)}{2} = \cos(x - ct).
 \]</span></p>
-<p>As a check, <span class="math inline">\(u(x, 0) = \cos x\)</span> and <span class="math inline">\(u_t(x, 0) = c\sin x\)</span>, matching the data. Here the initial displacement and velocity are arranged so that the left-moving part cancels exactly, leaving a single wave travelling to the right.</p></li>
-<li><p>We represent this solution with the <a href="https://en.wikipedia.org/wiki/Heaviside_step_function">Heaviside function</a> that is given by</p>
+<p>Verify: <span class="math inline">\(u_{tt} = -c^2\cos(x - ct) = c^2u_{xx}\)</span>, <span class="math inline">\(u(x, 0) = \cos x\)</span> and <span class="math inline">\(u_t(x, 0) = c\sin x\)</span>, as required. Here the initial displacement and velocity are arranged so that the left-moving part cancels exactly, leaving a single wave travelling to the right.</p></li>
+<li><p>To use d’Alembert’s formula, we write the initial condition in terms of the <a href="https://en.wikipedia.org/wiki/Heaviside_step_function">Heaviside function</a>, which is given by</p>
 <p><span class="math display">\[
     H(x) := \left\{\begin{array}{ll} 1, &amp; x \geqslant 0, \\ 0, &amp; x &lt; 0. \end{array}\right.
 \]</span></p>
-<p>The initial condition is given in terms of the Heaviside function by</p>
+<p>We have that <span class="math inline">\(H(x + 1) = 1\)</span> for <span class="math inline">\(x \geqslant -1\)</span> and <span class="math inline">\(H(x - 1) = 1\)</span> for <span class="math inline">\(x \geqslant 1\)</span>. So, except at the single point <span class="math inline">\(x = -1\)</span>, the initial condition is</p>
 <p><span class="math display">\[
     u(x, 0) = H(x + 1) - H(x - 1).
 \]</span></p>
-<p>(With the convention above the two expressions differ only at the single point <span class="math inline">\(x = -1\)</span>, which does not affect the solution.)</p>
-<p>Hence</p>
+<p>Since <span class="math inline">\(u_t(x, 0) = 0\)</span>, d’Alembert’s formula gives</p>
 <p><span class="math inline">\(u(x, t) = \tfrac{1}{2}\left\{H(x + ct + 1) - H(x + ct - 1) + H(x - ct + 1) - H(x - ct - 1)\right\}\)</span>.</p>
-<p>At each time this is the sum of two half-height rectangular pulses of width <span class="math inline">\(2\)</span>, one centred at <span class="math inline">\(x = -ct\)</span> (moving left) and one at <span class="math inline">\(x = ct\)</span> (moving right). For <span class="math inline">\(ct \geqslant 1\)</span> they no longer overlap; <a href="#fig-dalembert-pulse" class="quarto-xref">Figure&nbsp;<span>1.12</span></a> shows this splitting at <span class="math inline">\(t = \tfrac{1}{2}, 1, \tfrac{3}{2}\)</span> (with <span class="math inline">\(c = 1\)</span>). Since the initial displacement <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span> is not continuous, let alone <span class="math inline">\(C^2\)</span>, this is a weak solution in the sense of <a href="#rmk-1-3-1">Remark 1.3.1</a>. The solution jumps across the four lines <span class="math inline">\(x = \pm 1 \pm ct\)</span> and is not differentiable there. Away from these lines it is locally constant, so it satisfies the wave equation there, and <span class="math inline">\(u_t(x, 0) = 0\)</span> for <span class="math inline">\(|x| \neq 1\)</span>. At <span class="math inline">\(t = 0\)</span> the formula gives back <span class="math inline">\(H(x + 1) - H(x - 1)\)</span>.</p>
+<p>In the curly brackets the first two terms together give <span class="math inline">\(1\)</span> for <span class="math inline">\(-1 \leqslant x + ct &lt; 1\)</span> and <span class="math inline">\(0\)</span> otherwise. This is a pulse of width <span class="math inline">\(2\)</span> centred at <span class="math inline">\(x = -ct\)</span>. In the same way, the last two terms give a pulse of width <span class="math inline">\(2\)</span> centred at <span class="math inline">\(x = ct\)</span>. So at each time <span class="math inline">\(u\)</span> is the sum of two half-height rectangular pulses, one moving left and one moving right. For <span class="math inline">\(ct \geqslant 1\)</span> they no longer overlap. <a href="#fig-dalembert-pulse" class="quarto-xref">Figure&nbsp;<span>1.12</span></a> shows this splitting at <span class="math inline">\(t = \tfrac{1}{2}, 1, \tfrac{3}{2}\)</span> (with <span class="math inline">\(c = 1\)</span>). Since the initial displacement <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span> is not continuous, let alone <span class="math inline">\(C^2\)</span>, this is a weak solution in the sense of <a href="#rmk-1-3-1">Remark 1.3.1</a>. The solution jumps across the four lines <span class="math inline">\(x = \pm 1 \pm ct\)</span> and is not differentiable there. Away from these lines it is constant near every point, so it satisfies the wave equation there, and <span class="math inline">\(u_t(x, 0) = 0\)</span> for <span class="math inline">\(|x| \neq 1\)</span>. At <span class="math inline">\(t = 0\)</span> the formula gives back <span class="math inline">\(H(x + 1) - H(x - 1)\)</span>.</p>
 <div id="fig-dalembert-pulse" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2502,34 +2498,35 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <p><strong>1.3.2</strong></p>
 <ol type="a">
 <li><p><span class="math inline">\(u_t = -9\sin(3x)\mathrm{e}^{-9t}\)</span>, <span class="math inline">\(u_{xx} = -9\sin(3x)\mathrm{e}^{-9t}\)</span>. Therefore <span class="math inline">\(u_t = u_{xx}\)</span>.</p></li>
-<li><p>The decay rate of <span class="math inline">\(u(x, t)\)</span> is 9 (with units of dimension <span class="math inline">\([T]^{-1}\)</span>). Let <span class="math inline">\(\tau\)</span> be the time at which <span class="math inline">\(u\)</span> is <span class="math inline">\(1\%\)</span> of its initial value. Then</p>
+<li><p>The amplitude of <span class="math inline">\(u\)</span> is <span class="math inline">\(\mathrm{e}^{-9t}\)</span>, so the decay rate is <span class="math inline">\(9\)</span> per unit of time. Let <span class="math inline">\(\tau\)</span> be the time at which <span class="math inline">\(u\)</span> is <span class="math inline">\(1\%\)</span> of its initial value. Then</p>
 <p><span class="math display">\[
     u(x, \tau) = \frac{1}{100}u(x, 0)
     \quad\Rightarrow\quad
     \sin(3x)\mathrm{e}^{-9\tau} = \frac{\sin(3x)}{100}\mathrm{e}^0\quad\text{for all }x.
 \]</span></p>
-<p>Rearranging</p>
+<p>Dividing by <span class="math inline">\(\sin(3x)\)</span> at a point where it is not zero, we get</p>
 <p><span class="math display">\[
     \mathrm{e}^{-9\tau} = \frac{1}{100}\quad\Rightarrow\quad
     -9\tau = \log\left(\frac{1}{100}\right) = -2\log 10
     \quad\Rightarrow\quad
-    \tau = \frac{2\log 10}{9}\approx0.51 \text{ units}.
-\]</span></p></li>
-<li><p><span class="math inline">\(v\)</span> also satisfies <span class="math inline">\(u_t = u_{xx}\)</span> but has decay rate 100. The decay rate goes with the square of the perturbation wavenumber. High wavenumber perturbations decay much more rapidly than low wavenumber perturbations. (The wavenumber <span class="math inline">\(k\)</span> of a perturbation is <span class="math inline">\(2\pi\)</span> divided by its wavelength, and so has dimensions <span class="math inline">\([L]^{-1}\)</span>.)</p></li>
+    \tau = \frac{2\log 10}{9}\approx0.51,
+\]</span></p>
+<p>where <span class="math inline">\(\log\)</span> is the natural logarithm. So the amplitude is <span class="math inline">\(1\%\)</span> of its initial value after about <span class="math inline">\(0.51\)</span> units of time.</p></li>
+<li><p>The function <span class="math inline">\(v\)</span> also satisfies the heat equation, since <span class="math inline">\(v_t = -100v = v_{xx}\)</span>, but its decay rate is <span class="math inline">\(100\)</span>. In general, <span class="math inline">\(\sin(kx)\,\mathrm{e}^{-k^2t}\)</span> satisfies the heat equation and has decay rate <span class="math inline">\(k^2\)</span>. So the larger <span class="math inline">\(k\)</span> is, the faster this function oscillates in <span class="math inline">\(x\)</span> and the faster it decays in time. This is the smoothing effect of the heat equation: fast oscillations in the initial data disappear first, and the slowly varying part remains.</p></li>
 </ol>
 <p><strong>1.3.3</strong></p>
 <ol type="a">
 <li><p><span class="math inline">\(u_{xx} = \mathrm{e}^{x}\cos y\)</span>, <span class="math inline">\(u_{yy} = -\mathrm{e}^x\cos y\)</span> and so we have <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\displaystyle u_{xx} = 2\frac{\left(y^2 - x^2\right)}{\left(x^2 + y^2\right)^2}\)</span> and (<em>e.g.</em>, by symmetry) <span class="math inline">\(\displaystyle u_{yy} = 2\frac{\left(x^2 - y^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Combining we see that for <span class="math inline">\((x,y)\neq(0,0)\)</span> we have <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
+<li><p>We have <span class="math inline">\(\displaystyle u_x = \frac{2x}{x^2 + y^2}\)</span>, so by the quotient rule <span class="math inline">\(\displaystyle u_{xx} = \frac{2\left(y^2 - x^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Swapping <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> does not change <span class="math inline">\(u\)</span>, so <span class="math inline">\(\displaystyle u_{yy} = \frac{2\left(x^2 - y^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Adding these, we see that <span class="math inline">\(\Delta u = 0\)</span> for <span class="math inline">\((x,y)\neq(0,0)\)</span>.</p></li>
 </ol>
 <p><strong>1.3.4</strong></p>
 <ol type="a">
-<li><p>Consider a separable function <span class="math inline">\(u(r, \theta) = R(r)\Theta(\theta)\)</span>. Substituting into the Laplacian in polar coordinates</p>
+<li><p>We look for solutions of the form <span class="math inline">\(u(r, \theta) = R(r)\Theta(\theta)\)</span>. Since <span class="math inline">\(u_{rr} + \frac{1}{r}u_r = \frac{1}{r}\left(ru_r\right)_r\)</span>, the Laplacian in polar coordinates is</p>
 <p><span class="math display">\[\begin{align*}
     \Delta\, u(r, \theta) &amp;= \frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial u}{\partial r}\right) + \frac{1}{r^2}\frac{\partial^2 u}{\partial \theta^2} \\[1.5ex]
     &amp; = \frac{\Theta}{r}\frac{\mathrm{d}}{\mathrm{d}r}\left(r\frac{\mathrm{d}R}{\mathrm{d}r}\right) + \frac{R}{r^2}\frac{\mathrm{d}^2\Theta}{\mathrm{d}\theta^2}.
 \end{align*}\]</span></p>
-<p>For harmonic solutions therefore</p>
+<p>For a harmonic function this is zero. Multiplying by <span class="math inline">\(r^2/(R\Theta)\)</span>, we get</p>
 <p><span class="math display">\[
     \frac{r}{R}\frac{\mathrm{d}}{\mathrm{d}r}\left(r\frac{\mathrm{d}R}{\mathrm{d}r}\right) + \frac{1}{\Theta}\frac{\mathrm{d}^2\Theta}{\mathrm{d}\theta^2} = 0.
 \]</span></p>
@@ -2555,21 +2552,22 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <p><span class="math display">\[
     u = r^n\left[A\cos(n\theta) + B\sin(n\theta)\right].
 \]</span></p>
-<p>The Laplacian operator is linear and so we can combine solutions of the form above to satisfy the boundary conditions. The first term of the boundary condition has <span class="math inline">\(n = 1\)</span> and the second has <span class="math inline">\(n = 3\)</span>. Hence the solution is</p>
+<p>The Laplacian operator is linear and so we can combine solutions of the form above to satisfy the boundary conditions. The first term of the boundary condition is the case <span class="math inline">\(n = 1\)</span> with <span class="math inline">\(A = 2\)</span> and <span class="math inline">\(B = 0\)</span>, and the second is the case <span class="math inline">\(n = 3\)</span> with <span class="math inline">\(A = 0\)</span> and <span class="math inline">\(B = -1\)</span>. Hence the solution is</p>
 <p><span class="math display">\[
     u(r, \theta) = 2r\cos\theta - r^3\sin(3\theta).
 \]</span></p></li>
-<li><p>If we seek a solution of the form <span class="math inline">\(u = u(r)\)</span> that is independent of <span class="math inline">\(\theta\)</span>, we see</p>
+<li><p>The boundary data do not depend on <span class="math inline">\(\theta\)</span>, so we look for a solution <span class="math inline">\(u = u(r)\)</span> that does not depend on <span class="math inline">\(\theta\)</span> either. Then</p>
 <p><span class="math display">\[
     \frac{1}{r}\frac{\mathrm{d}}{\mathrm{d}r}\left(r\frac{\mathrm{d}u}{\mathrm{d}r}\right) = 0
+    \quad\Rightarrow\quad
+    r\frac{\mathrm{d}u}{\mathrm{d}r} = A
     \quad\Rightarrow\quad
     u = A\log r + B,
 \]</span></p>
 <p>for arbitrary constants <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Our solution must be bounded at <span class="math inline">\(r = 0\)</span>, so <span class="math inline">\(A = 0\)</span>, and the boundary condition gives <span class="math inline">\(B = 4\)</span>. Hence <span class="math inline">\(u = 4\)</span>.</p></li>
-<li><p>Using the hint, <span class="math inline">\(\cos^2\theta = \tfrac{1}{2}\left(1 + \cos2\theta\right)\)</span> and so combining solutions of the form in parts (a) and (b) we have</p>
+<li><p>Using the hint, <span class="math inline">\(\cos^2\theta = \tfrac{1}{2} + \tfrac{1}{2}\cos2\theta\)</span>. The first term is a constant, as in part (b), and the second is the case <span class="math inline">\(n = 2\)</span> in part (a) with <span class="math inline">\(A = \tfrac{1}{2}\)</span> and <span class="math inline">\(B = 0\)</span>. Adding the two solutions, we have</p>
 <p><span class="math display">\[
-    u(r, \theta) = \frac{1}{2} + \frac{1}{2}r^2\cos2\theta = \tfrac{1}{2}\left(1 + r^2\cos2\theta\right)
-    = \tfrac{1}{2}(1 - r^2) + r^2\cos^2\theta.
+    u(r, \theta) = \frac{1}{2} + \frac{1}{2}r^2\cos2\theta.
 \]</span></p></li>
 </ol>
 </div>
@@ -2588,7 +2586,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 </div>
 <div id="callout-27" class="callout-27-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The change of variables <span class="math inline">\(x = r\cos\theta\)</span>, <span class="math inline">\(y = r\sin\theta\)</span> has</p>
+<p>We write <span class="math inline">\(u_r\)</span> and <span class="math inline">\(u_\theta\)</span> for the derivatives of <span class="math inline">\(u(r\cos\theta,\, r\sin\theta)\)</span> with respect to <span class="math inline">\(r\)</span> and <span class="math inline">\(\theta\)</span>. Since <span class="math inline">\(x = r\cos\theta\)</span> and <span class="math inline">\(y = r\sin\theta\)</span>, we have</p>
 <p><span class="math display">\[
     x_r = \cos\theta, \quad y_r = \sin\theta, \qquad
     x_\theta = -r\sin\theta, \quad y_\theta = r\cos\theta .
@@ -2598,11 +2596,11 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
     u_r      &amp;= u_x x_r + u_y y_r = u_x\cos\theta + u_y\sin\theta, \\[1ex]
     u_\theta &amp;= u_x x_\theta + u_y y_\theta = r\left(-u_x\sin\theta + u_y\cos\theta\right).
 \end{align*}\]</span></p>
-<p><strong>Second derivative in <span class="math inline">\(r\)</span>.</strong> The first derivatives <span class="math inline">\(u_x\)</span> and <span class="math inline">\(u_y\)</span> are themselves functions of <span class="math inline">\((x,y)\)</span>, so, differentiating again in <span class="math inline">\(r\)</span> (with <span class="math inline">\(\theta\)</span> held fixed), <span class="math inline">\(\partial_r u_x = u_{xx}\cos\theta + u_{xy}\sin\theta\)</span> and <span class="math inline">\(\partial_r u_y = u_{xy}\cos\theta + u_{yy}\sin\theta\)</span>. Hence</p>
+<p><strong>Second derivative in <span class="math inline">\(r\)</span>.</strong> The first derivatives <span class="math inline">\(u_x\)</span> and <span class="math inline">\(u_y\)</span> are themselves functions of <span class="math inline">\((x,y)\)</span>, so the chain rule gives <span class="math inline">\(\partial_r u_x = u_{xx}\cos\theta + u_{xy}\sin\theta\)</span> and <span class="math inline">\(\partial_r u_y = u_{xy}\cos\theta + u_{yy}\sin\theta\)</span>. Differentiating <span class="math inline">\(u_r = u_x\cos\theta + u_y\sin\theta\)</span> in <span class="math inline">\(r\)</span>, with <span class="math inline">\(\theta\)</span> held fixed, we get</p>
 <p><span class="math display">\[
     u_{rr} = u_{xx}\cos^2\theta + 2u_{xy}\sin\theta\cos\theta + u_{yy}\sin^2\theta .
 \]</span></p>
-<p><strong>Second derivative in <span class="math inline">\(\theta\)</span>.</strong> Differentiating <span class="math inline">\(u_\theta\)</span> in <span class="math inline">\(\theta\)</span> (with <span class="math inline">\(r\)</span> held fixed), and using <span class="math inline">\(\partial_\theta u_x = r\left(-u_{xx}\sin\theta + u_{xy}\cos\theta\right)\)</span> and <span class="math inline">\(\partial_\theta u_y = r\left(-u_{xy}\sin\theta + u_{yy}\cos\theta\right)\)</span>,</p>
+<p><strong>Second derivative in <span class="math inline">\(\theta\)</span>.</strong> In the same way, <span class="math inline">\(\partial_\theta u_x = r\left(-u_{xx}\sin\theta + u_{xy}\cos\theta\right)\)</span> and <span class="math inline">\(\partial_\theta u_y = r\left(-u_{xy}\sin\theta + u_{yy}\cos\theta\right)\)</span>. Now we differentiate <span class="math inline">\(u_\theta\)</span> in <span class="math inline">\(\theta\)</span>, with <span class="math inline">\(r\)</span> held fixed. By the product rule,</p>
 <p><span class="math display">\[\begin{align*}
     u_{\theta\theta}
     &amp;= r\left[ -(\partial_\theta u_x)\sin\theta - u_x\cos\theta + (\partial_\theta u_y)\cos\theta - u_y\sin\theta \right] \\[1ex]
@@ -2610,7 +2608,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
     &amp;= r^2\left(u_{xx}\sin^2\theta - 2u_{xy}\sin\theta\cos\theta + u_{yy}\cos^2\theta\right) - r\,u_r ,
 \end{align*}\]</span></p>
 <p>where the last line used <span class="math inline">\(u_x\cos\theta + u_y\sin\theta = u_r\)</span>.</p>
-<p><strong>Combine.</strong> Adding the three pieces and dividing <span class="math inline">\(u_{\theta\theta}\)</span> by <span class="math inline">\(r^2\)</span>,</p>
+<p><strong>Combine.</strong> Dividing <span class="math inline">\(u_{\theta\theta}\)</span> by <span class="math inline">\(r^2\)</span> and adding the three pieces, we get</p>
 <p><span class="math display">\[\begin{align*}
     u_{rr} + \frac{1}{r}u_r + \frac{1}{r^2}u_{\theta\theta}
     &amp;= \left(u_{xx}\cos^2\theta + 2u_{xy}\sin\theta\cos\theta + u_{yy}\sin^2\theta\right) + \frac{1}{r}u_r \\
@@ -2650,7 +2648,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```xjfgbgg Discriminant
+```xfqydpk Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -3023,11 +3021,11 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <div class="callout-body-container callout-body">
 <p><strong>1.4.1</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(\mathcal{D} = 6^2 - 4\times1\times9 = 0\)</span>: parabolic.</p></li>
-<li><p><span class="math inline">\(\mathcal{D} = 0^2 - 4\times1\times4 = -16\)</span>: elliptic.</p></li>
-<li><p><span class="math inline">\(\mathcal{D} = 4x^2y^2\)</span>: hyperbolic for <span class="math inline">\(xy \ne 0\)</span> and parabolic on the axes <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, apart from the origin, where <span class="math inline">\(A = B = C = 0\)</span>, the principal part vanishes identically and the classification does not apply.</p></li>
-<li><p><span class="math inline">\(\mathcal{D} = 4\sin^2 x + 4\cos^2 x = 4 &gt; 0\)</span>: hyperbolic for all <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span>.</p></li>
-<li><p>With <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>, <span class="math inline">\(A = -2\)</span>, <span class="math inline">\(B = 1\)</span> and <span class="math inline">\(C = 1\)</span>, so <span class="math inline">\(\mathcal{D} = 1^2 - 4\times(-2)\times1 = 9\)</span>: hyperbolic.</p></li>
+<li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = -6\)</span> and <span class="math inline">\(C = 9\)</span>, so <span class="math inline">\(\mathcal{D} = (-6)^2 - 4\times1\times9 = 0\)</span>: parabolic at every point.</p></li>
+<li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span> and <span class="math inline">\(C = 4\)</span>, so <span class="math inline">\(\mathcal{D} = 0^2 - 4\times1\times4 = -16\)</span>: elliptic at every point. The term <span class="math inline">\(u\)</span> does not affect the type.</p></li>
+<li><p><span class="math inline">\(A = x^2\)</span>, <span class="math inline">\(B = 0\)</span> and <span class="math inline">\(C = -y^2\)</span>, so <span class="math inline">\(\mathcal{D} = 4x^2y^2\)</span>: hyperbolic for <span class="math inline">\(xy \ne 0\)</span> and parabolic on the axes <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, apart from the origin. At the origin <span class="math inline">\(A = B = C = 0\)</span> and the classification does not apply.</p></li>
+<li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 2\sin x\)</span> and <span class="math inline">\(C = -\cos^2 x\)</span>, so <span class="math inline">\(\mathcal{D} = 4\sin^2 x + 4\cos^2 x = 4 &gt; 0\)</span>: hyperbolic for all <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span>.</p></li>
+<li><p>With <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>, <span class="math inline">\(A = -2\)</span>, <span class="math inline">\(B = 1\)</span> and <span class="math inline">\(C = 1\)</span>, so <span class="math inline">\(\mathcal{D} = 1^2 - 4\times(-2)\times1 = 9\)</span>: hyperbolic at every point.</p></li>
 </ol>
 <p><strong>1.4.2</strong></p>
 <ol type="a">
@@ -3035,18 +3033,14 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     A\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - B\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + C = 0.
 \]</span></p>
-<p>Thus</p>
+<p>With <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = -6\)</span> and <span class="math inline">\(C = 9\)</span> this is</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^2 + 6\frac{\mathrm{d}y}{\mathrm{d}x} + 9 = 0,
     \quad\Rightarrow\quad
     \left(\frac{\mathrm{d}y}{\mathrm{d}x} + 3\right)^2 = 0.
 \]</span></p>
-<p>We see that we have one family of characteristic curves, consistently with the PDE being parabolic.</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}y}{\mathrm{d}x} + 3 = 0 \quad\Rightarrow\quad y + 3x = \mathrm{const}.
-\]</span></p>
-<p>So the characteristic curves are <span class="math inline">\(y + 3x = \mathrm{const}.\)</span></p></li>
-<li><p>Let <span class="math inline">\(\xi(x, y) = y + 3x\)</span> and <span class="math inline">\(\eta(x, y) = x\)</span>, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = 3\)</span>, <span class="math inline">\(\eta_x = 1\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
+<p>Hence <span class="math inline">\(\mathrm{d}y/\mathrm{d}x = -3\)</span>, and the characteristics are the lines <span class="math inline">\(y + 3x = \mathrm{const}\)</span>. There is one family of them, as expected for a parabolic PDE.</p></li>
+<li><p>We set <span class="math inline">\(\xi(x, y) = y + 3x\)</span>, which is constant along the characteristics, and <span class="math inline">\(\eta(x, y) = x\)</span>, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = 3\)</span>, <span class="math inline">\(\eta_x = 1\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
 <p><span class="math display">\[
     u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = 3U_\xi + U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
@@ -3056,7 +3050,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \frac{\partial}{\partial x}\big(U_\eta\big) = 3U_{\xi\eta} + U_{\eta\eta}, \qquad
     \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
-<p>Differentiating again</p>
+<p>Hence, differentiating <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>, we get</p>
 <p><span class="math display">\[
     u_{xx} = 3\left(3U_{\xi\xi} + U_{\xi\eta}\right) + \left(3U_{\xi\eta} + U_{\eta\eta}\right) = 9U_{\xi\xi} + 6U_{\xi\eta} + U_{\eta\eta},
 \]</span></p>
@@ -3076,15 +3070,15 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     U_{\eta\eta} = 0.
 \]</span></p></li>
-<li><p>Integrating with respect to <span class="math inline">\(\eta\)</span></p>
+<li><p>Integrating with respect to <span class="math inline">\(\eta\)</span> with <span class="math inline">\(\xi\)</span> held fixed, we get</p>
 <p><span class="math display">\[
     U_\eta = f_1(\xi),
 \]</span></p>
-<p>for some arbitrary function <span class="math inline">\(f_1\)</span>. Integrating again</p>
+<p>where <span class="math inline">\(f_1\)</span> is an arbitrary function, since the ‘constant’ of integration may depend on <span class="math inline">\(\xi\)</span>. Integrating again, we get</p>
 <p><span class="math display">\[
     U(\xi, \eta) = f_2(\xi) + \eta f_1(\xi),
 \]</span></p>
-<p>for some arbitrary function <span class="math inline">\(f_2\)</span>. Hence the general solution to the PDE is</p>
+<p>where <span class="math inline">\(f_2\)</span> is an arbitrary function. Since <span class="math inline">\(\xi = y + 3x\)</span> and <span class="math inline">\(\eta = x\)</span>, the general solution to the PDE is</p>
 <p><span class="math display">\[
     u(x, y) = f_2(y + 3x) + x f_1(y + 3x),
 \]</span></p>
@@ -3121,21 +3115,20 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     U_{\eta\eta} + U_\eta = U_\xi.
 \]</span></p>
-<p>This resembles the heat equation, with <span class="math inline">\(\xi\)</span> playing the role of time and <span class="math inline">\(\eta\)</span> the role of space. The only difference is the first-order term <span class="math inline">\(U_\eta\)</span>. The substitution <span class="math inline">\(U = \mathrm{e}^{-\eta/2}v\)</span> removes it and gives <span class="math inline">\(v_\xi = v_{\eta\eta} - \tfrac{1}{4}v\)</span>. Then <span class="math inline">\(v = \mathrm{e}^{-\xi/4}w\)</span> gives the heat equation <span class="math inline">\(w_\xi = w_{\eta\eta}\)</span>.</p>
-<p><strong>1.4.4</strong> For the given PDE <span class="math inline">\(\mathcal{D} = 2^2 - 4\times5 = -16 &lt; 0\)</span>. The PDE is elliptic and we anticipate the canonical form being equivalent to Laplace’s equation.</p>
-<p>The characteristics satisfy <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a>, hence</p>
+<p>This resembles the heat equation, with <span class="math inline">\(\xi\)</span> playing the role of time and <span class="math inline">\(\eta\)</span> the role of space. The only difference is the first-order term <span class="math inline">\(U_\eta\)</span>. We can remove it by writing <span class="math inline">\(U = \mathrm{e}^{-\eta/2 - \xi/4}w\)</span>. Then <span class="math inline">\(U_\xi = \mathrm{e}^{-\eta/2 - \xi/4}\left(w_\xi - \tfrac{1}{4}w\right)\)</span>, <span class="math inline">\(U_\eta = \mathrm{e}^{-\eta/2 - \xi/4}\left(w_\eta - \tfrac{1}{2}w\right)\)</span> and <span class="math inline">\(U_{\eta\eta} = \mathrm{e}^{-\eta/2 - \xi/4}\left(w_{\eta\eta} - w_\eta + \tfrac{1}{4}w\right)\)</span>. Substituting these into the canonical form, we get the heat equation <span class="math inline">\(w_\xi = w_{\eta\eta}\)</span>.</p>
+<p><strong>1.4.4</strong> Here <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 2\)</span> and <span class="math inline">\(C = 5\)</span>, so <span class="math inline">\(\mathcal{D} = 2^2 - 4\times1\times5 = -16 &lt; 0\)</span> and the PDE is elliptic. The characteristic equation <a href="#eq-4-2" class="quarto-xref"><span>1.24</span></a> is</p>
 <p><span class="math display">\[
     \left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)^{\!2} - 2\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right) + 5 = 0
     \quad\Rightarrow\quad
     \frac{\mathrm{d}y}{\mathrm{d}x} = \frac{1}{2}\left(2 \pm \sqrt{-16}\right) = 1 \pm 2\mathrm{i}.
 \]</span></p>
-<p>It follows that</p>
+<p>The roots are complex, so there are no real characteristic curves, but we can use the complex roots to find real coordinates. Integrating, we get</p>
 <p><span class="math display">\[
     y = \left(1 \pm 2\mathrm{i}\right)\,x + \mathrm{const}.
     \quad\Rightarrow\quad
     \left(y - x\right) \mp 2\mathrm{i}x = \mathrm{const}.
 \]</span></p>
-<p>Separating the real and imaginary parts, we set <span class="math inline">\(\xi(x, y) = y - x\)</span> and <span class="math inline">\(\eta(x, y) = 2x\)</span>, and write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = -1\)</span>, <span class="math inline">\(\eta_x = 2\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
+<p>We take the root <span class="math inline">\(1 - 2\mathrm{i}\)</span>, for which <span class="math inline">\(\left(y - x\right) + 2\mathrm{i}x = \mathrm{const}\)</span>. The real and imaginary parts of the left-hand side give <span class="math inline">\(\xi(x, y) = y - x\)</span> and <span class="math inline">\(\eta(x, y) = 2x\)</span>. We write <span class="math inline">\(u(x,y) = U(\xi,\eta)\)</span>. Here <span class="math inline">\(\xi_x = -1\)</span>, <span class="math inline">\(\eta_x = 2\)</span>, <span class="math inline">\(\xi_y = 1\)</span>, <span class="math inline">\(\eta_y = 0\)</span>, so by the chain rule</p>
 <p><span class="math display">\[
     u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = -U_\xi + 2U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
@@ -3145,7 +3138,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \frac{\partial}{\partial x}\big(U_\eta\big) = -U_{\xi\eta} + 2U_{\eta\eta}, \qquad
     \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
-<p>Thus</p>
+<p>Hence, differentiating <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>, we get</p>
 <p><span class="math display">\[
     u_{xx} = -\left(-U_{\xi\xi} + 2U_{\xi\eta}\right) + 2\left(-U_{\xi\eta} + 2U_{\eta\eta}\right) = U_{\xi\xi} - 4U_{\xi\eta} + 4U_{\eta\eta},
 \]</span></p>
@@ -3166,12 +3159,12 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     U_{\xi\xi} + U_{\eta\eta} = 0,
 \]</span></p>
 <p>which is Laplace’s equation in the transformed coordinates <span class="math inline">\((\xi, \eta)\)</span>.</p>
-<p><strong>1.4.5</strong> Rewriting the Telegrapher’s equation as</p>
+<p><strong>1.4.5</strong>(a) Rewriting the Telegrapher’s equation as</p>
 <p><span class="math display">\[
     u_{tt} - c^2 u_{xx} + \left[\left(a + b\right)u_t + abu\right] = 0,
 \]</span></p>
-<p>we see that <span class="math inline">\(\mathcal{D} = 0 + 4c^2 &gt; 0\)</span>, hence the PDE is hyperbolic.</p>
-<p>Let <span class="math inline">\(u = \mathrm{e}^{-\frac{a+b}{2}t}\,v\)</span>, then</p>
+<p>we see that, with <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>, <span class="math inline">\(A = -c^2\)</span>, <span class="math inline">\(B = 0\)</span> and <span class="math inline">\(C = 1\)</span>. So <span class="math inline">\(\mathcal{D} = 0^2 - 4\times(-c^2)\times1 = 4c^2 &gt; 0\)</span> and the PDE is hyperbolic.</p>
+<p><strong>1.4.5</strong>(b) Let <span class="math inline">\(u = \mathrm{e}^{-\frac{a+b}{2}t}\,v\)</span>, then</p>
 <p><span class="math display">\[
     u_x = \mathrm{e}^{-\frac{a+b}{2}t}\,v_x, \qquad u_{xx} = \mathrm{e}^{-\frac{a+b}{2}t}\,v_{xx},
 \]</span></p>
@@ -3179,7 +3172,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     u_t = \mathrm{e}^{-\frac{a+b}{2}t}\,v_t - \tfrac{1}{2}\left(a + b\right)\mathrm{e}^{-\frac{a+b}{2}t}\,v = \mathrm{e}^{-\frac{a+b}{2}t}\left[v_t - \tfrac{1}{2}\left(a + b\right)v\right].
 \]</span></p>
-<p>So we have that</p>
+<p>Differentiating <span class="math inline">\(u_t\)</span> with respect to <span class="math inline">\(t\)</span>, we get</p>
 <p><span class="math display">\[\begin{align*}
     u_{tt} &amp;= \mathrm{e}^{-\frac{a+b}{2}t}\left[v_{tt} - \tfrac{1}{2}\left(a + b\right)v_t\right]
     - \tfrac{1}{2}\left(a + b\right)\mathrm{e}^{-\frac{a+b}{2}t}\left[v_t - \tfrac{1}{2}\left(a + b\right)v\right] \\[1.5ex]
@@ -3193,7 +3186,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
    + \left(a + b\right)\mathrm{e}^{-\frac{a+b}{2}t}\left[v_t - \tfrac{1}{2}\left(a + b\right)v\right] \\[1.5ex]
    &amp; \qquad + ab\, \mathrm{e}^{-\frac{a+b}{2}t}\,v = c^2 \mathrm{e}^{-\frac{a+b}{2}t}\,v_{xx}.
 \end{align*}\]</span></p>
-<p>As <span class="math inline">\(\mathrm{e}^{-\frac{a+b}{2}t} \ne 0\)</span> for all <span class="math inline">\(t\in\mathbb{R}\)</span> it follows that</p>
+<p>Since <span class="math inline">\(\mathrm{e}^{-\frac{a+b}{2}t} \ne 0\)</span> for all <span class="math inline">\(t\in\mathbb{R}\)</span>, we can divide by it and get</p>
 <p><span class="math display">\[
     \left[v_{tt} - (a+b)v_t + \tfrac{1}{4}\left(a + b\right)^2v\right]
    + \left(a + b\right)\left[v_t - \tfrac{1}{2}\left(a + b\right)v\right]
@@ -3203,13 +3196,17 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     v_{tt} -\tfrac{1}{4} \left\{\left(a + b\right)^2 - 4ab\right\}v = c^2 v_{xx}.
 \]</span></p>
-<p>Rearranging</p>
+<p>Since <span class="math inline">\(\left(a + b\right)^2 - 4ab = \left(a - b\right)^2\)</span>, this is</p>
 <p><span class="math display">\[
     v_{tt} = c^2 v_{xx} + \tfrac{1}{4}\left(a - b\right)^2 v.
 \]</span></p>
-<p>For this PDE we have that <span class="math inline">\(\mathcal{D} = 4c^2&gt;0\)</span>, which is hyperbolic, the same as for the original given form of the Telegrapher’s equation.</p>
-<p>When <span class="math inline">\(a = b\)</span> the PDE for <span class="math inline">\(v\)</span> is exactly the wave equation with general solution <span class="math inline">\(v(x, t) = f_1(x + ct) + f_2(x - ct)\)</span>, for suitable <span class="math inline">\(f_1\)</span>, <span class="math inline">\(f_2\)</span>. Hence, for this special case, the solution <span class="math inline">\(u\)</span> looks like a solution of the wave equation, with wavespeed <span class="math inline">\(c\)</span>, that decays exponentially in time.</p>
-<p>More generally, the substitution shows that the Telegrapher’s equation may be viewed as a damped wave equation. Solutions consist of damped propagating modes together with exponentially decaying non-propagating modes. In all cases the damping causes the amplitude to decay as <span class="math inline">\(t\to\infty\)</span>. For <span class="math inline">\(a \neq b\)</span> this needs a check, since <span class="math inline">\(v\)</span> itself can grow. A mode <span class="math inline">\(\mathrm{e}^{\mathrm{i}kx + st}\)</span> of the equation for <span class="math inline">\(v\)</span> has <span class="math inline">\(s^2 = \tfrac{1}{4}(a - b)^2 - c^2k^2\)</span>, so its growth rate is at most <span class="math inline">\(\tfrac{1}{2}|a - b|\)</span>, which is less than <span class="math inline">\(\tfrac{1}{2}(a + b)\)</span>. When the two roots <span class="math inline">\(s\)</span> are distinct, each mode decays exponentially, at a rate no slower than <span class="math inline">\(\min(a,b)\)</span>. If a root is repeated, a factor of <span class="math inline">\(t\)</span> may multiply the exponential, as for the spatially constant solution <span class="math inline">\(u(x,t)=t\,\mathrm{e}^{-at}\)</span> when <span class="math inline">\(a=b\)</span>. The modes still decay to zero.</p>
+<p>The second-order terms are the same as before, so again <span class="math inline">\(\mathcal{D} = 4c^2 &gt; 0\)</span> and this PDE is also hyperbolic.</p>
+<p>When <span class="math inline">\(a = b\)</span>, the PDE for <span class="math inline">\(v\)</span> is exactly the wave equation, whose general solution is <span class="math inline">\(v(x, t) = f_1(x + ct) + f_2(x - ct)\)</span>. Then <span class="math inline">\(u(x, t) = \mathrm{e}^{-at}\left[f_1(x + ct) + f_2(x - ct)\right]\)</span>, that is, two waves that travel at speed <span class="math inline">\(c\)</span> and decay exponentially in time.</p>
+<p>When <span class="math inline">\(a \neq b\)</span>, the equation for <span class="math inline">\(v\)</span> has the extra term <span class="math inline">\(\tfrac{1}{4}(a - b)^2v\)</span>, so <span class="math inline">\(v\)</span> itself can grow. We compare this growth with the decay of the factor <span class="math inline">\(\mathrm{e}^{-\frac{a+b}{2}t}\)</span> for solutions of the form <span class="math inline">\(v(x, t) = \sin(kx)\,T(t)\)</span>. Substituting this into the equation for <span class="math inline">\(v\)</span>, we get</p>
+<p><span class="math display">\[
+    T'' = \left[\tfrac{1}{4}\left(a - b\right)^2 - c^2k^2\right]T.
+\]</span></p>
+<p>The number in the square brackets is at most <span class="math inline">\(\tfrac{1}{4}(a - b)^2\)</span>, so <span class="math inline">\(T\)</span> grows at most like <span class="math inline">\(\mathrm{e}^{\frac{1}{2}|a - b|t}\)</span>. We have that <span class="math inline">\(\tfrac{1}{2}(a + b) - \tfrac{1}{2}|a - b| = \min(a, b) &gt; 0\)</span>, so <span class="math inline">\(u = \mathrm{e}^{-\frac{a+b}{2}t}\,v\)</span> decays to zero at least as fast as <span class="math inline">\(\mathrm{e}^{-\min(a, b)t}\)</span>. In both cases the solution decays as <span class="math inline">\(t\to\infty\)</span>, and the Telegrapher’s equation may be viewed as a damped wave equation.</p>
 </div>
 </div>
 </div>

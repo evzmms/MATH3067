@@ -614,7 +614,7 @@ Figure&nbsp;6.1
 <p><span class="theorem-title"><strong>Theorem 6.2 (Infinite smoothing)</strong></span> If <span class="math inline">\(f\)</span> is bounded on <span class="math inline">\(\mathbb{R}\)</span> and integrable on every bounded interval (for example bounded and piecewise continuous, so <span class="math inline">\(f\)</span> need not be continuous), the formula <a href="#eq-21_7" class="quarto-xref"><span>6.7</span></a> defines <span class="math inline">\(u\in C^\infty(\mathbb{R}\times(0,\infty))\)</span>, infinitely differentiable for all <span class="math inline">\(t &gt; 0\)</span>.</p>
 </div>
 <hr>
-<p><strong>Proof</strong>. Since differentiation under the integral sign is justified to any order (the Gaussian factor <span class="math inline">\(\Phi(x-y,t)\)</span> and all its <span class="math inline">\(x\)</span>- and <span class="math inline">\(t\)</span>-derivatives are bounded by integrable functions of <span class="math inline">\(y\)</span>, uniformly for <span class="math inline">\((x,t)\)</span> in compact subsets of <span class="math inline">\(\mathbb{R}\times(0,\infty)\)</span>), the function <span class="math inline">\(u\)</span> defined by <a href="#eq-21_7" class="quarto-xref"><span>6.7</span></a> is smooth for all <span class="math inline">\(t&gt;0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p><strong>Proof</strong>. Since differentiation under the integral sign is justified to any order (the Gaussian factor <span class="math inline">\(\Phi(x-y,t)\)</span> and all its <span class="math inline">\(x\)</span>- and <span class="math inline">\(t\)</span>-derivatives are bounded by integrable functions of <span class="math inline">\(y\)</span>, uniformly for <span class="math inline">\((x,t)\)</span> in every rectangle <span class="math inline">\([-R,R]\times[t_1,t_2]\)</span> with <span class="math inline">\(R &gt; 0\)</span> and <span class="math inline">\(0 &lt; t_1 &lt; t_2\)</span>), the function <span class="math inline">\(u\)</span> defined by <a href="#eq-21_7" class="quarto-xref"><span>6.7</span></a> is smooth for all <span class="math inline">\(t&gt;0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p>In physical terms, heat conduction instantly ‘rounds off’ corners and jumps in the temperature profile. The wave equation behaves differently: there an initial jump in <span class="math inline">\(f\)</span> propagates as a jump, without any smoothing, as you saw from d’Alembert’s formula in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</p>
 <hr>
@@ -873,10 +873,16 @@ Figure&nbsp;6.1
     U(x, t) = \frac{1}{\sqrt{4\pi\kappa t}}
     \int_{-\infty}^\infty \exp\!\left(-\frac{(x - y)^2}{4\kappa t}+\mathrm{i}\,\omega y\right)\,\mathrm{d}y.
 \]</span></p>
-<p>We can show by completing the square that</p>
+<p>Completing the square in <span class="math inline">\(y\)</span>, we get</p>
 <p><span class="math display">\[
-    -\frac{(x - y)^2}{4\kappa t} + \mathrm{i}\,\omega y = -\left[\frac{y - \left(x + 2\mathrm{i}\,\kappa\omega t\right)}{\sqrt{4\kappa t}}
-    \right]^2 + \mathrm{i}\,\omega x - \kappa \omega^2 t.
+    \begin{align*}
+        -\frac{(x - y)^2}{4\kappa t} + \mathrm{i}\,\omega y
+        &amp;= -\frac{y^2 - 2\left(x + 2\mathrm{i}\,\kappa\omega t\right)y + x^2}{4\kappa t} \\[1.5ex]
+        &amp;= -\frac{\left[y - \left(x + 2\mathrm{i}\,\kappa\omega t\right)\right]^2}{4\kappa t}
+            + \frac{\left(x + 2\mathrm{i}\,\kappa\omega t\right)^2 - x^2}{4\kappa t} \\[1.5ex]
+        &amp;= -\left[\frac{y - \left(x + 2\mathrm{i}\,\kappa\omega t\right)}{\sqrt{4\kappa t}}
+            \right]^2 + \mathrm{i}\,\omega x - \kappa \omega^2 t.
+    \end{align*}
 \]</span></p>
 <p>Hence, we let</p>
 <p><span class="math display">\[
@@ -884,7 +890,7 @@ Figure&nbsp;6.1
     \quad\Rightarrow\quad
     \mathrm{d}z = \frac{1}{\sqrt{4\kappa t}}\,\mathrm{d}y.
 \]</span></p>
-<p>The original range of integration <span class="math inline">\(y\in \mathbb{R}\)</span> transforms to <span class="math inline">\(z \in \mathbb{R} - \mathrm{i}\sqrt{\kappa t}\omega\)</span>. However, any suitable contour that covers this range of integration can be deformed back to <span class="math inline">\(\mathbb{R}\)</span>, because <span class="math inline">\(\exp\)</span> has no singularities (it is <strong>entire</strong>) and <span class="math inline">\(\mathrm{e}^{-z^2}\to0\)</span> as <span class="math inline">\(|\mathrm{Re}\,z|\to\infty\)</span> in the strip between the two lines, so the ends of the contour contribute nothing in the limit. This is the only step here that uses complex analysis. If you have not met contour integration, accept the shift for now: the <strong>Verify</strong> below checks that the answer solves the heat equation with these initial data. With the contour shifted back to <span class="math inline">\(\mathbb{R}\)</span> we have</p>
+<p>As <span class="math inline">\(y\)</span> runs through <span class="math inline">\(\mathbb{R}\)</span>, the variable <span class="math inline">\(z\)</span> runs along the horizontal line <span class="math inline">\(\mathrm{Im}\,z = -\omega\sqrt{\kappa t}\)</span> in the complex plane. By Cauchy’s theorem we can shift this line back to <span class="math inline">\(\mathbb{R}\)</span> without changing the integral, because <span class="math inline">\(\mathrm{e}^{-z^2}\)</span> has no singularities (it is <strong>entire</strong>) and tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(|\mathrm{Re}\,z|\to\infty\)</span> in the strip between the two lines. This is the only step here that uses complex analysis. If you have not met contour integration, accept the shift for now: the <strong>Verify</strong> below checks that the answer solves the heat equation with these initial data. With the contour shifted back to <span class="math inline">\(\mathbb{R}\)</span> we have</p>
 <p><span class="math display">\[
     \begin{align*}
         U(x, t)
@@ -933,7 +939,7 @@ Figure&nbsp;6.1
     v_t - \kappa v_{xx} = u_t - \varepsilon - \kappa u_{xx}
     = (u_t-\kappa u_{xx}) - \varepsilon \leqslant -\varepsilon &lt; 0 \quad\text{in }Q_T.
 \tag{6.11}\]</span></span></p>
-<p><strong>Step 2 (maximum of <span class="math inline">\(v\)</span> is on <span class="math inline">\(\Gamma_T\)</span>)</strong>. Since <span class="math inline">\(v\in C(\overline{Q_T})\)</span> and <span class="math inline">\(\overline{Q_T}\)</span> is compact, <span class="math inline">\(v\)</span> attains its maximum at some point <span class="math inline">\((x^*, t^*)\in\overline{Q_T}\)</span>. We show <span class="math inline">\((x^*, t^*)\in\Gamma_T\)</span> by ruling out the alternatives.</p>
+<p><strong>Step 2 (maximum of <span class="math inline">\(v\)</span> is on <span class="math inline">\(\Gamma_T\)</span>)</strong>. Since <span class="math inline">\(v\in C(\overline{Q_T})\)</span> and <span class="math inline">\(\overline{Q_T}\)</span> is closed and bounded, <span class="math inline">\(v\)</span> attains its maximum at some point <span class="math inline">\((x^*, t^*)\in\overline{Q_T}\)</span>. We show <span class="math inline">\((x^*, t^*)\in\Gamma_T\)</span> by ruling out the alternatives.</p>
 <ul>
 <li><p><strong>Case 1</strong>: <span class="math inline">\((x^*, t^*)\in(0, L)\times(0, T)\)</span>, an interior point. The top face <span class="math inline">\(t = T\)</span> belongs to <span class="math inline">\(Q_T\)</span> as well, and is left to Case 2.</p>
 <p>At an interior maximum the standard calculus conditions give <span class="math inline">\(v_t(x^*, t^*) = 0\)</span> and <span class="math inline">\(v_{xx}(x^*, t^*) \leqslant 0\)</span> (spatial concavity). Since <span class="math inline">\(\kappa&gt;0\)</span>, <span class="math inline">\(v_t - \kappa v_{xx} = -\kappa v_{xx} \geqslant 0\)</span>, contradicting <a href="#eq-22_3" class="quarto-xref"><span>6.11</span></a>.</p></li>
@@ -1122,15 +1128,15 @@ Figure&nbsp;6.2
 </tbody>
 </table>
 <p>Hence, by <a href="#eq-22_4" class="quarto-xref"><span>6.12</span></a>, <span class="math inline">\(0 \leqslant u(x, t) \leqslant 1\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>.</p></li>
-<li><p>Try a solution of the form <span class="math inline">\(u(x, t) = f(t)\sin x\)</span>. Substituting this ansatz into the governing PDE</p>
+<li><p>The initial data are the first eigenfunction <span class="math inline">\(\sin x\)</span> of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> with <span class="math inline">\(L = \pi\)</span>, so only this mode is present and <span class="math inline">\(u(x, t) = f(t)\sin x\)</span>. Substituting into the heat equation</p>
 <p><span class="math display">\[
     f'\,\sin x = -\kappa f \sin x \quad \forall x \in (0, \pi)
     \quad\Rightarrow\quad
     \frac{\mathrm{d}f}{\mathrm{d}t} = -\kappa f.
 \]</span></p>
 <p>The initial condition <span class="math inline">\(u(x, 0) = \sin x\)</span> gives <span class="math inline">\(f(0) = 1\)</span>. Hence, <span class="math inline">\(f(t) = \mathrm{e}^{-\kappa t}\)</span> and <span class="math inline">\(u(x, t) = \mathrm{e}^{-\kappa t}\sin x\)</span>.</p>
-<p><strong>Verify</strong>: <span class="math inline">\(u_t = -\kappa u = \kappa u_{xx}\)</span>. <span class="math inline">\(u(0, t) = \sin 0 = 0\)</span>, <span class="math inline">\(u(\pi, t) = \sin \pi = 0\)</span> and finally, checking the initial condition, <span class="math inline">\(u(x, 0) = \sin x\)</span>.</p>
-<p>Therefore the bounds of (a) are true, <span class="math inline">\(0 \leqslant u(x, t) \leqslant 1\)</span>. The maximum value is attained, and only attained, at <span class="math inline">\(x = \pi/2\)</span>, <span class="math inline">\(t = 0\)</span> on the boundary <span class="math inline">\(t = 0\)</span>. (There is no interior point for which <span class="math inline">\(u=1\)</span>.) This is consistent with the strong maximum principle, <a href="#thm-22_4" class="quarto-xref">Theorem&nbsp;<span>6.4</span></a>.</p></li>
+<p><strong>Verify</strong>: <span class="math inline">\(u_t = -\kappa u = \kappa u_{xx}\)</span>. <span class="math inline">\(u(0, t) = \mathrm{e}^{-\kappa t}\sin 0 = 0\)</span>, <span class="math inline">\(u(\pi, t) = \mathrm{e}^{-\kappa t}\sin \pi = 0\)</span> and <span class="math inline">\(u(x, 0) = \mathrm{e}^0\sin x = \sin x\)</span>.</p>
+<p>We have that <span class="math inline">\(0 \leqslant \sin x \leqslant 1\)</span> for <span class="math inline">\(0 \leqslant x \leqslant \pi\)</span> and <span class="math inline">\(0 &lt; \mathrm{e}^{-\kappa t} \leqslant 1\)</span> for <span class="math inline">\(t \geqslant 0\)</span>, so <span class="math inline">\(0 \leqslant u(x, t) \leqslant 1\)</span> as in (a). The maximum value <span class="math inline">\(1\)</span> is attained only at <span class="math inline">\((x, t) = (\pi/2, 0)\)</span>, because <span class="math inline">\(\mathrm{e}^{-\kappa t} &lt; 1\)</span> for <span class="math inline">\(t &gt; 0\)</span> and <span class="math inline">\(\sin x = 1\)</span> only at <span class="math inline">\(x = \pi/2\)</span>. This agrees with the strong maximum principle, <a href="#thm-22_4" class="quarto-xref">Theorem&nbsp;<span>6.4</span></a>: if the maximum were attained at a point with <span class="math inline">\(0 &lt; x &lt; \pi\)</span> and <span class="math inline">\(t &gt; 0\)</span>, then <span class="math inline">\(u\)</span> would be constant up to that time, and it is not.</p></li>
 </ol>
 <div id="fig-q22_2" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1145,9 +1151,9 @@ Figure&nbsp;6.3
 </figcaption>
 </figure>
 </div>
-<p><strong>6.2.3</strong> Let <span class="math inline">\(w = v - u\)</span> for <span class="math inline">\(x \in [0, L]\)</span> and <span class="math inline">\(t \in [0, T]\)</span>. We have that <span class="math inline">\(w(0, t) = v(0, t) - u(0, t) = 0\)</span> and <span class="math inline">\(w(L, t) = v(L, t) - u(L, t) = 0\)</span>. On <span class="math inline">\(t = 0\)</span> we have that <span class="math inline">\(w(x, 0) = v(x, 0) - u(x, 0) \geqslant 0\)</span> for all <span class="math inline">\(x \in (0, L)\)</span>.</p>
+<p><strong>6.2.3</strong> Let <span class="math inline">\(w = v - u\)</span>. The heat equation is linear, so <span class="math inline">\(w_t = \kappa w_{xx}\)</span> in <span class="math inline">\(Q_T\)</span>. We have that <span class="math inline">\(w(0, t) = v(0, t) - u(0, t) = 0\)</span> and <span class="math inline">\(w(L, t) = v(L, t) - u(L, t) = 0\)</span>. On <span class="math inline">\(t = 0\)</span> we have that <span class="math inline">\(w(x, 0) = v(x, 0) - u(x, 0) \geqslant 0\)</span> for all <span class="math inline">\(x \in (0, L)\)</span>.</p>
 <p>By the minimum principle (<span class="math inline">\(\displaystyle \min_{\overline{Q_T}} w = \min_{\Gamma_T} w\)</span>, <a href="#cor-22_2" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>) we have that <span class="math inline">\(\displaystyle \min_{\overline{Q_T}} w = \min\{0, \min\{v(x, 0) - u(x, 0)\}\} \geqslant 0\)</span>. Hence <span class="math inline">\(w(x, t) \geqslant 0\)</span> for all <span class="math inline">\((x, t) \in \overline{Q_T}\)</span> and hence <span class="math inline">\(v(x, t) \geqslant u(x, t)\)</span> for all <span class="math inline">\((x, t)\in[0, L]\times[0, T]\)</span>.</p>
-<p><strong>6.2.4</strong> Let <span class="math inline">\(v = u - \varepsilon t\)</span>. Then</p>
+<p><strong>6.2.4</strong> Let <span class="math inline">\(v = u - \varepsilon t\)</span> with <span class="math inline">\(\varepsilon &gt; 0\)</span>. Then, since <span class="math inline">\(u_t - \kappa u_{xx} = cu\)</span>,</p>
 <p><span class="math display">\[
 \begin{align*}
     v_t - \kappa v_{xx}
@@ -1252,7 +1258,7 @@ Figure&nbsp;6.3
     = \|w(\cdot,s)\|_{L^2}^2 - 2\kappa\int_s^t \|w_x(\cdot,\tau)\|_{L^2}^2\,\mathrm{d}\tau
     \leqslant \|w(\cdot,s)\|_{L^2}^2.
 \]</span></p>
-<p>Continuity on the compact cylinder <span class="math inline">\(\overline{Q_T}\)</span> and <span class="math inline">\(w(\cdot,0)=0\)</span> give <span class="math inline">\(w(\cdot,s)\to0\)</span> uniformly as <span class="math inline">\(s\to0^+\)</span>. The right-hand side therefore tends to zero. For each <span class="math inline">\(t&gt;0\)</span>, <span class="math inline">\(w(\cdot,t)\)</span> is continuous with zero <span class="math inline">\(L^2\)</span> norm, so it vanishes everywhere. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>Since <span class="math inline">\(w\)</span> is continuous on the closed and bounded set <span class="math inline">\(\overline{Q_T}\)</span>, it is uniformly continuous there. As <span class="math inline">\(w(\cdot,0)=0\)</span>, this gives <span class="math inline">\(w(\cdot,s)\to0\)</span> uniformly as <span class="math inline">\(s\to0^+\)</span>. The right-hand side therefore tends to zero. For each <span class="math inline">\(t&gt;0\)</span>, <span class="math inline">\(w(\cdot,t)\)</span> is continuous with zero <span class="math inline">\(L^2\)</span> norm, so it vanishes everywhere. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p>This is the PDE version of <a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a>, the uniqueness proof for the damped oscillator in <a href="Chapter2.html#sec-7_4" class="quarto-xref"><span>Section 2.3.4</span></a>. In both the ODE and the PDE setting, the argument is</p>
 <p><span class="math display">\[
@@ -1485,10 +1491,11 @@ Figure&nbsp;6.3
 <p><span class="math display">\[
     \|u(\cdot, t)\|_{L^2}^2 = E(t) = \frac{A_0^2L}{4} + \frac{L}{2}\sum_{n = 1}^\infty A_n^2\mathrm{e}^{-2\kappa n^2 \pi^2 t/L^2}.
 \]</span></p>
-<p>Hence, as <span class="math inline">\(t\to\infty\)</span></p>
+<p>The sum is at most <span class="math inline">\(\mathrm{e}^{-2\kappa \pi^2 t/L^2}\sum_{n = 1}^\infty A_n^2\)</span>, which tends to <span class="math inline">\(0\)</span> as <span class="math inline">\(t\to\infty\)</span> because <span class="math inline">\(\sum_{n = 1}^\infty A_n^2\)</span> is finite. Since <span class="math inline">\(A_0 = \frac{2}{L}\int_0^L f\,\mathrm{d}x\)</span>, we have that</p>
 <p><span class="math display">\[
-    \|u(\cdot, t)\|_{L^2}^2 \to \frac{A_0^2L}{4} = \frac{1}{L}\left(\int_0^L f\,\mathrm{d}x\right)^2.
-\]</span></p></li>
+    \|u(\cdot, t)\|_{L^2}^2 \to \frac{A_0^2L}{4} = \frac{1}{L}\left(\int_0^L f\,\mathrm{d}x\right)^2 \quad\text{as } t\to\infty.
+\]</span></p>
+<p>This limit is positive when <span class="math inline">\(\int_0^L f\,\mathrm{d}x \neq 0\)</span>, so in general the <span class="math inline">\(L^2\)</span> norm does not decay to zero.</p></li>
 </ol>
 <p><strong>6.3.3</strong></p>
 <ol type="a">
@@ -1797,17 +1804,15 @@ of @thm-5_6.) --></li>
 <img src="images/q24_3.png" class="img-fluid figure-img" width="440">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-q24_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6.4: The solution with <span class="math inline">\(\kappa = 1\)</span> and <span class="math inline">\(L = \pi\)</span> for <span class="math inline">\(t \in [0, 5]\)</span>. The initial condition is <span class="math inline">\(u(x, 0) = f(x)\)</span> and as <span class="math inline">\(t\to\infty\)</span> we see <span class="math inline">\(u \to u_\infty\)</span>.
+Figure&nbsp;6.4: The solution with <span class="math inline">\(\kappa = 1\)</span> and <span class="math inline">\(L = \pi\)</span> for <span class="math inline">\(t \in [0, 5]\)</span>. The initial condition is <span class="math inline">\(u(x, 0) = \sin x\)</span>, and as <span class="math inline">\(t\)</span> grows the solution approaches <span class="math inline">\(u_\infty(x) = \tfrac{1}{9}\sin\!\left(3x\right)\)</span>.
 </figcaption>
 </figure>
 </div>
-<p><strong>6.4.4</strong> The forcing is given by</p>
+<p><strong>6.4.4</strong> The forcing</p>
 <p><span class="math display">\[
     g(x, t) = \sum_{n = 1}^N g_n^0 \sin\!\left(\frac{n\pi x}{L}\right)
-    \quad\Rightarrow\quad
-    g_n(s) = g_n^0.
 \]</span></p>
-<p>Hence</p>
+<p>is already a sine series, so <span class="math inline">\(g_n(s) = g_n^0\)</span> for <span class="math inline">\(n \leqslant N\)</span> and <span class="math inline">\(g_n(s) = 0\)</span> for <span class="math inline">\(n &gt; N\)</span>. Hence <span class="math inline">\(c_n(t) = 0\)</span> for <span class="math inline">\(n &gt; N\)</span>, and for <span class="math inline">\(n \leqslant N\)</span> we have from <a href="#eq-24_5" class="quarto-xref"><span>6.22</span></a> that</p>
 <p><span class="math display">\[
     c_n(t) = \int_0^t g_n^0\,\mathrm{e}^{-\kappa \lambda_n(t - s)}\,\mathrm{d}s = \frac{g_n^0}{\kappa \lambda_n}\left(1 - \mathrm{e}^{-\kappa
     \lambda_n t}\right).
@@ -1824,7 +1829,7 @@ Figure&nbsp;6.4: The solution with <span class="math inline">\(\kappa = 1\)</spa
 <p><span class="math display">\[
     u(x, t) - u_\infty(x) = -\sum_{n = 1}^N g_n^0\frac{\mathrm{e}^{-\kappa\lambda_n t}}{\kappa \lambda_n}\sin\!\left(\frac{n\pi x}{L}\right).
 \]</span></p>
-<p>Therefore, by the orthogonality of <span class="math inline">\(\sin\)</span></p>
+<p>The functions <span class="math inline">\(\sin(n\pi x/L)\)</span> are orthogonal on <span class="math inline">\((0, L)\)</span>, each with squared norm <span class="math inline">\(L/2\)</span>, so <span class="math inline">\(\|g\|_{L^2}^2 = \frac{L}{2}\sum_{n = 1}^N \left(g_n^0\right)^2\)</span>. In the same way, and with <span class="math inline">\(\lambda_n \geqslant \lambda_1\)</span> in the second line,</p>
 <p><span class="math display">\[
     \begin{align*}
     \|u(\cdot, t) - u_\infty\|_{L^2}^2

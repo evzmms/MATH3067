@@ -544,13 +544,13 @@ window.Quarto = {
 <p><span class="math display">\[
       X''Y + XY''=0 \quad\Rightarrow\quad \frac{X''}{X} = -\frac{Y''}{Y} = -\lambda,
   \]</span></p>
-<p>for some constant <span class="math inline">\(\lambda\)</span>.</p></li>
-<li><p><strong>Step 2: Spatial eigenvalue problem</strong>. The <span class="math inline">\(x\)</span>-equation is <span class="math inline">\(X''+\lambda X = 0\)</span>, <span class="math inline">\(X(0) = X(a) = 0\)</span>. This is the Sturm–Liouville problem of <a href="Chapter3.html#sec-11" class="quarto-xref"><span>Section 3.3</span></a>. The only non-trivial solutions have <span class="math inline">\(\lambda &gt; 0\)</span></p>
+<p>for some constant <span class="math inline">\(\lambda\)</span>: the first quotient depends only on <span class="math inline">\(x\)</span> and the second only on <span class="math inline">\(y\)</span>, so both are constant, as in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>.</p></li>
+<li><p><strong>Step 2: Spatial eigenvalue problem</strong>. The <span class="math inline">\(x\)</span>-equation is <span class="math inline">\(X''+\lambda X = 0\)</span>, and <span class="math inline">\(u(0,y) = u(a,y) = 0\)</span> gives <span class="math inline">\(X(0) = X(a) = 0\)</span>. This is the Sturm–Liouville problem of <a href="Chapter3.html#sec-11" class="quarto-xref"><span>Section 3.3</span></a>. The only non-trivial solutions have <span class="math inline">\(\lambda &gt; 0\)</span></p>
 <p><span id="eq-27_5"><span class="math display">\[
       \lambda_n = \frac{n^2\pi^2}{a^2}, \qquad X_n(x) = \sin\!\left(\frac{n\pi x}{a}\right), \qquad n = 1, 2, 3, \ldots
    \tag{8.5}\]</span></span></p>
 <p>The cases <span class="math inline">\(\lambda \leqslant 0\)</span> give only the trivial solution <span class="math inline">\(X \equiv 0\)</span>, as we saw in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>.</p></li>
-<li><p><strong>Step 3: Transverse (<span class="math inline">\(y\)</span>) equation</strong>. For each <span class="math inline">\(\lambda_n\)</span>, the <span class="math inline">\(y\)</span>-equation is <span class="math inline">\(Y'' - \lambda_n Y = 0\)</span>, <span class="math inline">\(Y(0) = 0\)</span>. The general solution is <span class="math inline">\(Y = A\sinh(\mu_n y) + B\cosh(\mu_n y)\)</span> with <span class="math inline">\(\mu_n = n\pi/a &gt; 0\)</span>. The condition <span class="math inline">\(Y(0) = 0\)</span> gives <span class="math inline">\(B=0\)</span>, so</p>
+<li><p><strong>Step 3: Transverse (<span class="math inline">\(y\)</span>) equation</strong>. For each <span class="math inline">\(\lambda_n\)</span>, the <span class="math inline">\(y\)</span>-equation is <span class="math inline">\(Y'' - \lambda_n Y = 0\)</span>, and <span class="math inline">\(u(x,0) = 0\)</span> gives <span class="math inline">\(Y(0) = 0\)</span>. The general solution is <span class="math inline">\(Y = A\sinh(\mu_n y) + B\cosh(\mu_n y)\)</span> with <span class="math inline">\(\mu_n = n\pi/a &gt; 0\)</span>. The condition <span class="math inline">\(Y(0) = 0\)</span> gives <span class="math inline">\(B=0\)</span>, so</p>
 <p><span id="eq-27_6"><span class="math display">\[
       Y_n(y) = \sinh\!\left(\frac{n\pi y}{a}\right).
    \tag{8.6}\]</span></span></p></li>
@@ -734,7 +734,7 @@ Figure&nbsp;8.1: The solution <span class="math inline">\(u(x, y)\)</span>. Homo
 <p><span class="math display">\[
     u_t = \kappa \Delta u,
 \]</span></p>
-<p>so if a steady state is achieved such that <span class="math inline">\(u_t=0\)</span> over <span class="math inline">\(\Omega\)</span> then <span class="math inline">\(\Delta u = 0\)</span> over <span class="math inline">\(\Omega\)</span>. The statement that <span class="math inline">\(\displaystyle \oint_{\partial\Omega} \partial u/\partial n\,\mathrm{d}s = 0\)</span> is saying that there is zero net flux of heat across the boundary, <em>i.e.</em>, <span class="math inline">\(\Omega\)</span> is neither gaining nor losing heat through its boundary.</p>
+<p>so in a steady state, where <span class="math inline">\(u_t = 0\)</span>, we have that <span class="math inline">\(\Delta u = 0\)</span> in <span class="math inline">\(\Omega\)</span>. By Fourier’s law the heat flux out of <span class="math inline">\(\Omega\)</span> through the boundary is proportional to <span class="math inline">\(-\partial u/\partial n\)</span>, so <span class="math inline">\(\displaystyle \oint_{\partial\Omega} \partial u/\partial n\,\mathrm{d}s = 0\)</span> says that the net flow of heat through the boundary is zero. This must be true: there are no heat sources in <span class="math inline">\(\Omega\)</span>, so a net flow through the boundary would change the total heat in <span class="math inline">\(\Omega\)</span>, but in a steady state the total heat is constant.</p>
 <p><strong>8.1.3</strong> Following the hint, try a separable solution of the form <span class="math inline">\(u = X(x)Y(y)\)</span>, then Laplace’s equation gives</p>
 <p><span class="math display">\[
     \Delta u = X''Y + XY'' = 0
@@ -1252,20 +1252,20 @@ Figure&nbsp;8.6: The solution <span class="math inline">\(u(x, y)\)</span>. Diri
 <p><span class="math display">\[
     \Delta u_x = \frac{\partial}{\partial x}\Delta u = 0,
 \]</span></p>
-<p>and so we have automatically that <span class="math inline">\(u_x\)</span> is harmonic. By the disc mean value property</p>
+<p>and so <span class="math inline">\(u_x\)</span> is harmonic too. The mean value property needs a closed disc inside the region where the function is harmonic, so we follow the hint on the disc <span class="math inline">\(B_r\)</span> with <span class="math inline">\(0 &lt; r &lt; R\)</span> and let <span class="math inline">\(r\to R\)</span> at the end. By the disc mean value property <a href="#eq-28_2" class="quarto-xref"><span>8.10</span></a></p>
 <p><span class="math display">\[
-    u_x(0, 0) = \frac{1}{\pi R^2}\iint_{B_R}u_x\,\mathrm{d}A = \frac{1}{\pi R^2}\oint_{\partial B_R} u n_1\,\mathrm{d}s
-    = \frac{1}{\pi R}\int_0^{2\pi} u(R\cos\theta, R\sin\theta)\,\cos\theta\,\mathrm{d}\theta,
+    u_x(0, 0) = \frac{1}{\pi r^2}\iint_{B_r}u_x\,\mathrm{d}A = \frac{1}{\pi r^2}\oint_{\partial B_r} u n_1\,\mathrm{d}s
+    = \frac{1}{\pi r}\int_0^{2\pi} u(r\cos\theta, r\sin\theta)\,\cos\theta\,\mathrm{d}\theta,
 \]</span></p>
-<p>by the divergence theorem (and <span class="math inline">\(\hat{\boldsymbol{n}} = (\cos\theta, \sin\theta)\)</span>). But on <span class="math inline">\(\partial B_R\)</span> we have that <span class="math inline">\(|u|\leqslant M\)</span> and <span class="math inline">\(|\cos\theta|\leqslant 1\)</span> and so</p>
+<p>where the second equality is the divergence theorem for the vector field <span class="math inline">\((u, 0)\)</span>, and the third holds because <span class="math inline">\(n_1 = \cos\theta\)</span> and <span class="math inline">\(\mathrm{d}s = r\,\mathrm{d}\theta\)</span> on <span class="math inline">\(\partial B_r\)</span>. By the maximum principle (<a href="#thm-28_3" class="quarto-xref">Theorem&nbsp;<span>8.4</span></a>) <span class="math inline">\(|u|\leqslant M\)</span> on <span class="math inline">\(\partial B_r\)</span>, and <span class="math inline">\(|\cos\theta|\leqslant 1\)</span>, so</p>
 <p><span class="math display">\[
     \begin{align*}
-        |u_x(0, 0)| &amp;= \left|\frac{1}{\pi R}\int_0^{2\pi} u(R\cos\theta, R\sin\theta)\,\cos\theta\,\mathrm{d}\theta\right| \\[1.5ex]
-                &amp;\leqslant \frac{1}{\pi R}\int_0^{2\pi} |u(R\cos\theta, R\sin\theta)|\,|\cos\theta|\,\mathrm{d}\theta \\[1.5ex]
-                &amp;\leqslant \frac{1}{\pi R}\cdot2\pi M = \frac{2M}{R}.
+        |u_x(0, 0)| &amp;= \left|\frac{1}{\pi r}\int_0^{2\pi} u(r\cos\theta, r\sin\theta)\,\cos\theta\,\mathrm{d}\theta\right| \\[1.5ex]
+                &amp;\leqslant \frac{1}{\pi r}\int_0^{2\pi} |u(r\cos\theta, r\sin\theta)|\,|\cos\theta|\,\mathrm{d}\theta \\[1.5ex]
+                &amp;\leqslant \frac{1}{\pi r}\cdot2\pi M = \frac{2M}{r}.
     \end{align*}
 \]</span></p>
-<p>By an identical argument <span class="math inline">\(|u_y(0, 0)| \leqslant 2M/R\)</span>. Strictly, the mean value property needs a closed disc inside the region where <span class="math inline">\(u\)</span> is harmonic, so the argument should be run on <span class="math inline">\(B_r\)</span> with <span class="math inline">\(r &lt; R\)</span>: it gives <span class="math inline">\(|u_x(0, 0)| \leqslant 2M/r\)</span>, since <span class="math inline">\(|u| \leqslant M\)</span> on <span class="math inline">\(\partial B_r\)</span> by the maximum principle (<a href="#thm-28_3" class="quarto-xref">Theorem&nbsp;<span>8.4</span></a>), and letting <span class="math inline">\(r\to R\)</span> gives the stated bound.</p>
+<p>Letting <span class="math inline">\(r\to R\)</span> gives <span class="math inline">\(|u_x(0, 0)| \leqslant 2M/R\)</span>. The same argument for <span class="math inline">\(u_y\)</span>, with the vector field <span class="math inline">\((0, u)\)</span> and <span class="math inline">\(n_2 = \sin\theta\)</span>, gives <span class="math inline">\(|u_y(0, 0)| \leqslant 2M/R\)</span>.</p>
 </div>
 </div>
 </div>
@@ -1547,7 +1547,7 @@ Figure&nbsp;8.7: The region <span class="math inline">\(B_R\setminus B_\varepsil
     = \frac{1}{4\pi}\int_{\mathbb{R}^3} \frac{f(\boldsymbol{x})}{\left|\boldsymbol{x} - \boldsymbol{x}_0\right|}\,\mathrm{d}\boldsymbol{x}.
 \]</span></p>
 <p>It tends to <span class="math inline">\(0\)</span> at infinity: since <span class="math inline">\(f\)</span> has compact support, there is <span class="math inline">\(R &gt; 0\)</span> with <span class="math inline">\(f = 0\)</span> outside <span class="math inline">\(B_R\)</span>, and for <span class="math inline">\(|\boldsymbol{x}_0| &gt; R\)</span> every <span class="math inline">\(\boldsymbol{x}\in B_R\)</span> has <span class="math inline">\(|\boldsymbol{x} - \boldsymbol{x}_0|\geqslant|\boldsymbol{x}_0| - R\)</span>, so <span class="math inline">\(|u(\boldsymbol{x}_0)|\leqslant\frac{1}{4\pi(|\boldsymbol{x}_0| - R)}\int_{\mathbb{R}^3}|f|\,\mathrm{d}\boldsymbol{x}\to0\)</span> as <span class="math inline">\(|\boldsymbol{x}_0|\to\infty\)</span>.</p>
-<p>If <span class="math inline">\(f\)</span> represents a mass density, then <span class="math inline">\(f(\boldsymbol{x})\,\mathrm{d}\boldsymbol{x} = \mathrm{d}m\)</span> is a mass element, and the gravitational potential of the whole mass is <span class="math inline">\(V = -4\pi G\,u = -G\int_{\mathbb{R}^3} f(\boldsymbol{x})\,|\boldsymbol{x} - \boldsymbol{x}_0|^{-1}\,\mathrm{d}\boldsymbol{x}\)</span>, where <span class="math inline">\(G\)</span> is the gravitational constant. It satisfies <span class="math inline">\(\Delta V = 4\pi G f\)</span>, and the gravitational acceleration <span class="math inline">\(\boldsymbol{g} = -\boldsymbol{\nabla}V = 4\pi G\,\boldsymbol{\nabla}u\)</span> points towards the mass. Each mass element contributes to the potential a term decaying as <span class="math inline">\(|\boldsymbol{x} - \boldsymbol{x}_0|^{-1}\)</span>, and to the acceleration a pull decaying as <span class="math inline">\(|\boldsymbol{x} - \boldsymbol{x}_0|^{-2}\)</span>, the inverse-square law.</p>
+<p>If <span class="math inline">\(f\)</span> represents a mass density, then <span class="math inline">\(f(\boldsymbol{x})\,\mathrm{d}\boldsymbol{x} = \mathrm{d}m\)</span> is a mass element, and the gravitational potential of the whole mass is <span class="math inline">\(V = -4\pi G\,u = -G\int_{\mathbb{R}^3} f(\boldsymbol{x})\,|\boldsymbol{x} - \boldsymbol{x}_0|^{-1}\,\mathrm{d}\boldsymbol{x}\)</span>, where <span class="math inline">\(G\)</span> is the gravitational constant. Since <span class="math inline">\(-\Delta u = f\)</span>, it satisfies <span class="math inline">\(\Delta V = 4\pi G f\)</span>. The gravitational acceleration is <span class="math inline">\(\boldsymbol{g} = -\boldsymbol{\nabla}V = 4\pi G\,\boldsymbol{\nabla}u\)</span>, and each mass element contributes to it a pull towards the element that decays as <span class="math inline">\(|\boldsymbol{x} - \boldsymbol{x}_0|^{-2}\)</span>, the inverse-square law.</p>
 <p><em>Aside, beyond what the question asks.</em> If <span class="math inline">\(f\)</span> is a charge density instead, <span class="math inline">\(u\)</span> itself is the electrostatic potential, in units in which the permittivity <span class="math inline">\(\varepsilon_0\)</span> is <span class="math inline">\(1\)</span>. Also, <span class="math inline">\(u\)</span> is the only <span class="math inline">\(C^2\)</span> solution that tends to <span class="math inline">\(0\)</span> at infinity: the difference of two such solutions would be harmonic on <span class="math inline">\(\mathbb{R}^3\)</span> and tend to <span class="math inline">\(0\)</span>, so it would be bounded, hence constant by the three-dimensional analogue of Liouville’s theorem (<a href="#thm-28_7" class="quarto-xref">Theorem&nbsp;<span>8.6</span></a>; see <a href="#rmk-8-2-3">Remark 8.2.3</a>), hence <span class="math inline">\(0\)</span>.</p>
 </div>
 </div>
@@ -1780,7 +1780,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
             + \frac{c_3}{(x - t)^2 + y^2}\right\}\,\mathrm{d}t.
     \end{align*}
 \]</span></p>
-<p>Each term can be integrated, giving</p>
+<p>Integrating each term, and combining the two logarithms before we take the limits because each of them alone tends to infinity, we have</p>
 <p><span class="math display">\[
     \begin{align*}
         I &amp;= \left[c_0\tan^{-1}t + \frac{c_1}{2}\log(1 + t^2)
@@ -1851,7 +1851,7 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
             &amp;= -u_{xx}.
     \end{align*}
 \]</span></p>
-<p>Hence, the governing PDE, <span class="math inline">\(\Delta u = 0\)</span>, is satisfied. The solution is valid for all <span class="math inline">\((x, y) \in \mathbb{R}\times[0, \infty)\)</span>, <em>i.e.</em>, there are no special cases that have to be considered on <span class="math inline">\(x = 0\)</span>.</p>
+<p>Hence <span class="math inline">\(\Delta u = 0\)</span> for all <span class="math inline">\(x\in\mathbb{R}\)</span> and <span class="math inline">\(y &gt; 0\)</span>. This check did not use <span class="math inline">\(x \neq 0\)</span>, so the solution is valid on the line <span class="math inline">\(x = 0\)</span> too. It is bounded, as the question asks, because <span class="math inline">\(0 &lt; u \leqslant \frac{1}{y + 1} \leqslant 1\)</span>.</p>
 <center>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
