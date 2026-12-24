@@ -2653,7 +2653,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```ryiocsp Discriminant
+```qvmaatu Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -3081,7 +3081,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \frac{\partial}{\partial x}\big(U_\eta\big) = 3U_{\xi\eta} + U_{\eta\eta}, \qquad
     \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
-<p>Hence, differentiating <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>, we get</p>
+<p>We now differentiate <span class="math inline">\(u_x\)</span> with respect to <span class="math inline">\(x\)</span>, and <span class="math inline">\(u_y\)</span> with respect to <span class="math inline">\(x\)</span> and to <span class="math inline">\(y\)</span>:</p>
 <p><span class="math display">\[
     u_{xx} = 3\left(3U_{\xi\xi} + U_{\xi\eta}\right) + \left(3U_{\xi\eta} + U_{\eta\eta}\right) = 9U_{\xi\xi} + 6U_{\xi\eta} + U_{\eta\eta},
 \]</span></p>
@@ -3089,7 +3089,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     u_{xy} = \frac{\partial}{\partial x}\big(U_\xi\big) = 3U_{\xi\xi} + U_{\xi\eta}, \qquad
     u_{yy} = \frac{\partial}{\partial y}\big(U_\xi\big) = U_{\xi\xi}.
 \]</span></p>
-<p>Hence, changing variables</p>
+<p>Substituting these derivatives into the PDE, we have</p>
 <p><span class="math display">\[\begin{align*}
     &amp; u_{xx} - 6u_{xy} + 9u_{yy} = 0 \\[1.5ex]
     \quad\Rightarrow\quad &amp;
@@ -3097,10 +3097,11 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
     \quad\Rightarrow\quad &amp;
     \left(9 - 18 + 9\right)U_{\xi\xi} + \left(6 - 6\right)U_{\xi\eta} + U_{\eta\eta} = 0.
 \end{align*}\]</span></p>
-<p>Hence, the canonical form of the PDE is</p>
+<p>The first two coefficients are zero, and the canonical form of the PDE is</p>
 <p><span class="math display">\[
     U_{\eta\eta} = 0.
-\]</span></p></li>
+\]</span></p>
+<p>This equation is parabolic, as it should be, because its discriminant is <span class="math inline">\(0^2 - 4\times0\times1 = 0\)</span>. The canonical form of an elliptic PDE contains both <span class="math inline">\(U_{\xi\xi}\)</span> and <span class="math inline">\(U_{\eta\eta}\)</span>.</p></li>
 <li><p>Integrating with respect to <span class="math inline">\(\eta\)</span> with <span class="math inline">\(\xi\)</span> held fixed, we get</p>
 <p><span class="math display">\[
     U_\eta = f_1(\xi),
