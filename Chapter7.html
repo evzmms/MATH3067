@@ -403,8 +403,8 @@ window.Quarto = {
 <p><span class="math display">\[
 \newcommand{\mathbfit}[1]{\boldsymbol{#1}}
 \]</span></p>
-<p>We met the wave equation in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>, where we derived it for a vibrating string. In <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> we stated d’Alembert’s formula, and you used it in <a href="./Chapter1.html#ex-1-3-1">Exercise 1.3.1</a>. In this chapter we derive this formula and then ask what it tells us. The derivation uses the classification of <a href="Chapter1.html#sec-4" class="quarto-xref"><span>Section 1.4</span></a> directly. The wave equation is hyperbolic, and its operator factors as <span class="math inline">\(\partial_{tt}-c^2\partial_{xx} = (\partial_t+c\partial_x)(\partial_t-c\partial_x)\)</span>, which gives two families of characteristics. In coordinates along them the equation becomes <span class="math inline">\(u_{\xi\eta}=0\)</span>, which can be integrated directly, and every solution is the sum of a left-travelling and a right-travelling wave, each keeping its shape. Imposing the initial data on these two waves gives d’Alembert’s formula. The formula shows a property the heat equation does not have: the solution at a point depends on the data only on a bounded interval, and data at a point affect the solution only in a cone, so information travels at speed <span class="math inline">\(c\)</span> and no faster. For the heat equation, the heat kernel of <a href="Chapter6.html#sec-21" class="quarto-xref"><span>Section 6.1</span></a> spreads information everywhere as soon as <span class="math inline">\(t &gt; 0\)</span>. Corners in the data also persist, since nothing in the formula smooths them. The first section ends with a string fixed at one end, where the boundary condition makes the right-travelling wave the reflection of the left-travelling one, with a change of sign.</p>
-<p>In the second section we use the energy method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> once more. For the oscillator we multiplied the equation by the rate <span class="math inline">\(\dot x\)</span>, for the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a> by <span class="math inline">\(u\)</span> itself, and here we multiply by <span class="math inline">\(u_t\)</span>. This gives the physical energy of the string (kinetic plus elastic), which is conserved. Uniqueness then follows as it did for the oscillator and for the heat equation: the energy of the difference of two solutions is zero initially and stays zero. Continuous dependence follows too, but without the exponential decay we had for the heat equation: if the data are different, the energy of the difference stays constant in time. The chapter ends by splitting the energy density along the characteristics, which shows that each of the two travelling waves of the first section carries its own energy, without loss. By the end of the chapter we will have solved the wave equation on the line and shown its finite speed of propagation in two different ways, through the domain of dependence in d’Alembert’s formula and through the energy carried along the characteristics.</p>
+<p>We met the wave equation in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>, where we derived it for a vibrating string. In <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> we found its general solution and stated d’Alembert’s formula, which you used in <a href="./Chapter1.html#ex-1-3-1">Exercise 1.3.1</a>. In this chapter we derive this formula from the general solution and then ask what it tells us. The wave equation is hyperbolic (<a href="Chapter1.html#sec-4" class="quarto-xref"><span>Section 1.4</span></a>), and its operator factors as <span class="math inline">\(\partial_{tt}-c^2\partial_{xx} = (\partial_t+c\partial_x)(\partial_t-c\partial_x)\)</span>, which gives two families of characteristics. Written in coordinates along them as <span class="math inline">\(U(\xi,\eta)\)</span>, the solution satisfies <span class="math inline">\(U_{\xi\eta}=0\)</span>, which can be integrated directly, and every solution is the sum of a left-travelling and a right-travelling wave, each keeping its shape. Imposing the initial data on these two waves gives d’Alembert’s formula. The formula shows a property the heat equation does not have: the solution at a point depends on the data only on a bounded interval, and data at a point affect the solution only in a cone, so information travels at speed <span class="math inline">\(c\)</span> and no faster. For the heat equation, the heat kernel of <a href="Chapter6.html#sec-21" class="quarto-xref"><span>Section 6.1</span></a> spreads information everywhere as soon as <span class="math inline">\(t &gt; 0\)</span>. Corners in the initial displacement also persist, since nothing in the formula smooths them. The first section ends with a string fixed at one end, where the boundary condition makes the right-travelling wave the reflection of the left-travelling one, with a change of sign.</p>
+<p>In the second section we use the energy method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> once more. For the oscillator we multiplied the equation by the rate <span class="math inline">\(\dot x\)</span>, for the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a> by <span class="math inline">\(u\)</span> itself, and here we multiply by <span class="math inline">\(u_t\)</span>. This gives the physical energy of the string (kinetic plus elastic), which is conserved. Uniqueness then follows as it did for the oscillator and for the heat equation: the energy of the difference of two solutions is zero initially and stays zero. Continuous dependence follows too, but without the exponential decay we had for the heat equation: if the data are different, the energy of the difference stays constant in time. The chapter ends by splitting the energy density along the characteristics, which shows that each of the two travelling waves of the first section carries its own energy, without loss. By the end of the chapter we will have solved the wave equation on the line and shown its finite speed of propagation. We will also have seen that the energy travels along the characteristics at the same speed.</p>
 <p>For additional reading related to this chapter, Strauss <span class="citation" data-cites="strauss2008pde">(<a href="references.html#ref-strauss2008pde" role="doc-biblioref">Strauss 2008</a>)</span> is the closest: his chapters on the wave equation cover the characteristic derivation, causality (the finite speed of propagation) and the energy method in nearly the order used here, and his treatment of reflection covers the semi-infinite string of <a href="#sec-25" class="quarto-xref"><span>Section 7.1</span></a>. Olver <span class="citation" data-cites="olver2014pde">(<a href="references.html#ref-olver2014pde" role="doc-biblioref">Olver 2014</a>)</span> and Pinchover and Rubinstein <span class="citation" data-cites="pinchover2005pde">(<a href="references.html#ref-pinchover2005pde" role="doc-biblioref">Pinchover and Rubinstein 2005</a>)</span> both treat d’Alembert’s formula and the domains of dependence and influence carefully. For the wave equation in higher dimensions, which we do not cover, and for energy methods in general, see Evans <span class="citation" data-cites="evans2010pde">(<a href="references.html#ref-evans2010pde" role="doc-biblioref">Evans 2010</a>)</span>; the classical theory of hyperbolic equations is in Courant and Hilbert <span class="citation" data-cites="courant1962methods">(<a href="references.html#ref-courant1962methods" role="doc-biblioref">Courant and Hilbert 1962</a>)</span>.</p>
 <section id="sec-25" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="sec-25"><span class="header-section-number">7.1</span> d’Alembert’s Formula</h2>
@@ -427,41 +427,20 @@ window.Quarto = {
 <p><span id="idx-188"></span> <!-- index: Characteristics --></p>
 <p>This factorisation gives the two families of <strong>characteristics</strong>. The characteristics of the first factor <span class="math inline">\((\partial_t + c\,\partial_x)\)</span> are the lines <span class="math inline">\(x - ct = \text{const}\)</span> (solving <span class="math inline">\(\dot t = 1\)</span>, <span class="math inline">\(\dot x = c\)</span>, as in <a href="Chapter1.html#sec-2" class="quarto-xref"><span>Section 1.2</span></a>), and those of the second factor <span class="math inline">\((\partial_t - c\,\partial_x)\)</span> are the lines <span class="math inline">\(x + ct = \text{const}\)</span>.</p>
 <p><span id="idx-189"></span> <!-- index: Characteristic variables --></p>
-<p>We change to <strong>characteristic variables</strong> defined by</p>
-<p><span id="eq-25_3"><span class="math display">\[
-    \xi = x + ct, \qquad \eta = x - ct,
-\tag{7.3}\]</span></span></p>
-<p>and write the solution in these variables as <span class="math inline">\(u(x,t) = U(\xi,\eta)\)</span>. Since <span class="math inline">\(\xi_x = \eta_x = 1\)</span>, <span class="math inline">\(\xi_t = c\)</span> and <span class="math inline">\(\eta_t = -c\)</span>, the chain rule gives</p>
-<p><span class="math display">\[
-    u_x = U_\xi + U_\eta, \qquad u_t = c\,U_\xi - c\,U_\eta .
-\]</span></p>
-<p>Applying the chain rule once more, now to <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span>, gives</p>
-<p><span class="math display">\[
-    u_{xx} = U_{\xi\xi} + 2U_{\xi\eta} + U_{\eta\eta}, \qquad u_{tt} = c^2\left(U_{\xi\xi} - 2U_{\xi\eta} + U_{\eta\eta}\right),
-\]</span></p>
-<p>and therefore</p>
-<p><span id="eq-25_4"><span class="math display">\[
-    u_{tt}-c^2u_{xx} = -4c^2\,U_{\xi\eta}.
-\tag{7.4}\]</span></span></p>
-<p>(<em>This computation is worked in full in <a href="Chapter1.html#exm-wave-char" class="quarto-xref">Example&nbsp;<span>1.12</span></a>.</em>)</p>
-<p>Hence <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a> becomes <span class="math inline">\(U_{\xi\eta}=0\)</span>, <em>i.e.</em>, the mixed second partial derivative vanishes. This integrates immediately as <span class="math inline">\(U_\xi\)</span> is independent of <span class="math inline">\(\eta\)</span>, that is, <span class="math inline">\(U_\xi = \phi(\xi)\)</span> for some function <span class="math inline">\(\phi\)</span>. Now integrate in <span class="math inline">\(\xi\)</span>, holding <span class="math inline">\(\eta\)</span> fixed. The constant of integration may depend on <span class="math inline">\(\eta\)</span>, and this gives the second function:</p>
-<p><span class="math display">\[
-    U(\xi, \eta) = F(\xi) + G(\eta),
-\]</span></p>
-<p>for arbitrary differentiable functions <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span>. Reverting to <span class="math inline">\((x,t)\)</span> via <span class="math inline">\(u(x,t) = U(x+ct,\,x-ct)\)</span> leads to the following proposition.</p>
+<p>In <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> we wrote the solution in the <strong>characteristic variables</strong> <span class="math inline">\(\xi = x + ct\)</span> and <span class="math inline">\(\eta = x - ct\)</span> as <span class="math inline">\(u(x,t) = U(\xi,\eta)\)</span>. The wave equation then became <span class="math inline">\(U_{\xi\eta} = 0\)</span> (<a href="Chapter1.html#exm-wave-char" class="quarto-xref">Example&nbsp;<span>1.12</span></a>). We integrated this equation in <span class="math inline">\(\eta\)</span> and then in <span class="math inline">\(\xi\)</span>, which gave <span class="math inline">\(U = F(\xi) + G(\eta)\)</span>, that is, the general solution <a href="Chapter1.html#eq-3-2" class="quarto-xref"><span>1.17</span></a>. We state this result as a proposition.</p>
 <hr>
 <div id="prp-25_1" class="proposition theorem">
 <p><span class="theorem-title"><strong>Proposition 7.1 (General solution of the wave equation)</strong></span> Every classical (<span class="math inline">\(C^2\)</span>) solution of <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a> on <span class="math inline">\(\mathbb{R}\times(0,\infty)\)</span> can be written as</p>
 <p><span id="eq-25_5"><span class="math display">\[
     u(x,t) = F(x+ct) + G(x-ct)
-\tag{7.5}\]</span></span></p>
+\tag{7.3}\]</span></span></p>
 <p>for some <span class="math inline">\(C^2\)</span> functions <span class="math inline">\(F,G:\mathbb{R}\to\mathbb{R}\)</span>.</p>
 </div>
 <hr>
 <p><span id="idx-190"></span> <!-- index: Travelling wave --></p>
-<p>The two terms in <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a> have a simple physical meaning:</p>
+<p>The two terms in <a href="#eq-25_5" class="quarto-xref"><span>7.3</span></a> have a simple physical meaning:</p>
 <ul>
-<li><span class="math inline">\(G(x - ct)\)</span>: at time <span class="math inline">\(t\)</span>, this has the same value as <span class="math inline">\(G(x_0 - c\cdot0) = G(x_0)\)</span> when <span class="math inline">\(x - ct = x_0-0\)</span>, <em>i.e.</em>, when <span class="math inline">\(x=x_0 + ct\)</span>. The profile moves to the <strong>right</strong> at speed <span class="math inline">\(c\)</span>. This is a <strong>right-travelling wave</strong>.</li>
+<li><span class="math inline">\(G(x - ct)\)</span>: at time <span class="math inline">\(t\)</span>, this has the value <span class="math inline">\(G(x_0)\)</span> at the point where <span class="math inline">\(x - ct = x_0\)</span>, <em>i.e.</em>, at <span class="math inline">\(x=x_0 + ct\)</span>. The profile moves to the <strong>right</strong> at speed <span class="math inline">\(c\)</span>. This is a <strong>right-travelling wave</strong>.</li>
 <li><span class="math inline">\(F(x + ct)\)</span>: the profile moves to the <strong>left</strong> at speed <span class="math inline">\(c\)</span>. This is a <strong>left-travelling wave</strong>.</li>
 </ul>
 <p>Every solution of the wave equation is a superposition of a left-travelling and a right-travelling wave, each maintaining its shape and moving at constant speed <span class="math inline">\(c\)</span>. <a href="#fig-q25_1c" class="quarto-xref">Figure&nbsp;<span>7.1</span></a>, in the solution of <a href="#ex-7-1-1">Exercise 7.1.1</a>(c), shows a single peak splitting into a left-travelling and a right-travelling wave.</p>
@@ -472,8 +451,8 @@ window.Quarto = {
 <p>Given initial conditions</p>
 <p><span id="eq-25_6"><span class="math display">\[
     u(x,0) = f(x), \qquad u_t(x,0) = g(x),
-\tag{7.6}\]</span></span></p>
-<p>we impose them on the general solution <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a> at <span class="math inline">\(t = 0\)</span></p>
+\tag{7.4}\]</span></span></p>
+<p>we impose them on the general solution <a href="#eq-25_5" class="quarto-xref"><span>7.3</span></a> at <span class="math inline">\(t = 0\)</span></p>
 <p><span class="math display">\[
     F(x) + G(x) = f(x), \tag{i}
 \]</span> <span class="math display">\[
@@ -483,18 +462,18 @@ window.Quarto = {
 <p><span class="math display">\[
     F(x) = \frac{f(x)}{2}+\frac{1}{2c}\int_0^x g(s)\,\mathrm{d}s, \qquad G(x) = \frac{f(x)}{2}-\frac{1}{2c}\int_0^x g(s)\,\mathrm{d}s.
 \]</span></p>
-<p>Substituting into <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> gives the following theorem.</p>
+<p>Substituting into <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> gives the following theorem, which we stated without proof in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> (<a href="Chapter1.html#thm-dalembert" class="quarto-xref">Theorem&nbsp;<span>1.1</span></a>).</p>
 <hr>
 <p><span id="idx-191"></span> <!-- index: d'Alembert's formula --></p>
 <div id="thm-25_2" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7.1 (d’Alembert’s formula)</strong></span> The unique classical (<span class="math inline">\(C^2\)</span>) solution of the initial value problem <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a>, <a href="#eq-25_6" class="quarto-xref"><span>7.6</span></a> with <span class="math inline">\(f\in C^2(\mathbb{R})\)</span> and <span class="math inline">\(g\in C^1(\mathbb{R})\)</span> is</p>
+<p><span class="theorem-title"><strong>Theorem 7.1 (d’Alembert’s formula)</strong></span> The unique classical (<span class="math inline">\(C^2\)</span>) solution of the initial value problem <a href="#eq-25_1" class="quarto-xref"><span>7.1</span></a>, <a href="#eq-25_6" class="quarto-xref"><span>7.4</span></a> with <span class="math inline">\(f\in C^2(\mathbb{R})\)</span> and <span class="math inline">\(g\in C^1(\mathbb{R})\)</span> is</p>
 <p><span id="eq-25_7"><span class="math display">\[
     u(x,t) = \frac{f(x+ct)+f(x-ct)}{2} + \frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,\mathrm{d}s.
-\tag{7.7}\]</span></span></p>
+\tag{7.5}\]</span></span></p>
 </div>
 <hr>
-<p><strong>Verification</strong>. The formula was derived on the assumption that a solution exists and, by <a href="#prp-25_1" class="quarto-xref">Proposition&nbsp;<span>7.1</span></a>, has the form <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a>. Every solution is therefore given by <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a>, which proves uniqueness. What is left is to check that <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a> really is a solution. We check the initial conditions here. That the wave equation itself holds is <a href="#ex-7-1-2">Exercise 7.1.2</a>, where we differentiate once more in <span class="math inline">\(t\)</span> and twice in <span class="math inline">\(x\)</span>.</p>
-<p>At <span class="math inline">\(t=0\)</span>: <span class="math inline">\(u(x, 0) = \frac{f(x)+f(x)}{2} + 0 = f(x)\)</span>. For <span class="math inline">\(u_t\)</span>, differentiating <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a> with respect to <span class="math inline">\(t\)</span> (using the Leibniz rule for the integral term, recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>)</p>
+<p><strong>Verification</strong>. The formula was derived on the assumption that a solution exists and, by <a href="#prp-25_1" class="quarto-xref">Proposition&nbsp;<span>7.1</span></a>, has the form <a href="#eq-25_5" class="quarto-xref"><span>7.3</span></a>. Every solution is therefore given by <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a>, which proves uniqueness. What is left is to check that <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a> really is a solution. We check the initial conditions here. That the wave equation itself holds is <a href="#ex-7-1-2">Exercise 7.1.2</a>, where we differentiate once more in <span class="math inline">\(t\)</span> and twice in <span class="math inline">\(x\)</span>.</p>
+<p>At <span class="math inline">\(t=0\)</span>: <span class="math inline">\(u(x, 0) = \frac{f(x)+f(x)}{2} + 0 = f(x)\)</span>. For <span class="math inline">\(u_t\)</span>, differentiating <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a> with respect to <span class="math inline">\(t\)</span> (using the Leibniz rule for the integral term, recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>)</p>
 <p><span class="math display">\[
     \begin{align*}
         u_t &amp;= \frac{c f'(x + ct) - cf'(x - ct)}{2} + \frac{1}{2c}\bigl[c\,g(x + ct) + c\,g(x - ct)\bigr] \\[1.5ex]
@@ -509,10 +488,10 @@ window.Quarto = {
 <p><span id="idx-192"></span> <!-- index: Domain of dependence --></p>
 <p><span id="idx-193"></span> <!-- index: Finite speed of propagation --></p>
 <div id="def-25_3" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 7.1 (Domain of dependence)</strong></span> From <a href="#eq-25_7" class="quarto-xref"><span>7.7</span></a> we see that <span class="math inline">\(u(x_0, t_0)\)</span> depends on <span class="math inline">\(f\)</span> only at the two points <span class="math inline">\(x_0\pm ct_0\)</span>, and on <span class="math inline">\(g\)</span> only on the interval <span class="math inline">\([x_0 - ct_0,\,x_0 + ct_0]\)</span>. The <strong>domain of dependence</strong> of the point <span class="math inline">\((x_0,t_0)\)</span> is the interval</p>
+<p><span class="theorem-title"><strong>Definition 7.1 (Domain of dependence)</strong></span> From <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a> we see that <span class="math inline">\(u(x_0, t_0)\)</span> depends on <span class="math inline">\(f\)</span> only at the two points <span class="math inline">\(x_0\pm ct_0\)</span>, and on <span class="math inline">\(g\)</span> only on the interval <span class="math inline">\([x_0 - ct_0,\,x_0 + ct_0]\)</span>. The <strong>domain of dependence</strong> of the point <span class="math inline">\((x_0,t_0)\)</span> is the interval</p>
 <p><span id="eq-25_8"><span class="math display">\[
     [x_0 - ct_0,\;x_0 + ct_0].
-\tag{7.8}\]</span></span></p>
+\tag{7.6}\]</span></span></p>
 <p>Initial data outside this interval have <em>no effect</em> on <span class="math inline">\(u(x_0, t_0)\)</span>. This is <strong>finite speed of propagation</strong>. Information travels at speed at most <span class="math inline">\(c\)</span>.</p>
 </div>
 <hr>
@@ -537,7 +516,7 @@ window.Quarto = {
 </div>
 <hr>
 <div id="exm-25_6" class="example theorem">
-<p><span class="theorem-title"><strong>Example 7.2 (Impulsive forcing: zero initial displacement)</strong></span> Let <span class="math inline">\(f = 0\)</span> and <span class="math inline">\(g(x) = \mathrm{e}^{-x^2}\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Example 7.2 (Zero initial displacement)</strong></span> Let <span class="math inline">\(f = 0\)</span> and <span class="math inline">\(g(x) = \mathrm{e}^{-x^2}\)</span>. Then</p>
 <p><span class="math display">\[
     u(x,t) = \frac{1}{2c}\int_{x-ct}^{x+ct}\mathrm{e}^{-s^2}\,\mathrm{d}s = \frac{\sqrt\pi}{4c}\bigl[\mathrm{erf}(x+ct)-\mathrm{erf}(x-ct)\bigr].
 \]</span></p>
@@ -548,14 +527,18 @@ window.Quarto = {
 <p>pointwise in <span class="math inline">\(x\)</span> (and uniformly on every bounded interval of <span class="math inline">\(x\)</span>). <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
-<div id="exm-25_7" class="example theorem">
-<p><span class="theorem-title"><strong>Example 7.3 (Domain of dependence in practice)</strong></span> Suppose <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are both supported on <span class="math inline">\([-1, 1]\)</span>. Recall the domain of dependence of <span class="math inline">\((x_0, t_0)\)</span> is <span class="math inline">\([x_0 - ct_0,\,x_0 + ct_0]\)</span>; the solution vanishes at <span class="math inline">\((x_0, t_0)\)</span> whenever this interval misses the support <span class="math inline">\([-1, 1]\)</span> of the data. For any point <span class="math inline">\((x_0, t_0)\)</span> with <span class="math inline">\(x_0 - ct_0 &gt; 1\)</span> (<em>i.e.</em>, the whole domain of dependence lies to the right of the support), <span class="math inline">\(u(x_0, t_0) = 0\)</span>; since <span class="math inline">\(x_0 &gt; 1\)</span>, the point sits to the right of the data and the wave has not yet reached it. For <span class="math inline">\(x_0 + ct_0 &lt; -1\)</span> (the whole domain of dependence lies to the left of the support), <span class="math inline">\(u(x_0, t_0) = 0\)</span>; since <span class="math inline">\(x_0 &lt; -1\)</span>, the point sits to the left of the data and again the wave has not yet reached it. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
-</div>
-<hr>
 </section>
 <section id="the-semi-infinite-string-reflection" class="level3" data-number="7.1.6">
 <h3 data-number="7.1.6" class="anchored" data-anchor-id="the-semi-infinite-string-reflection"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</h3>
-<p>For the semi-infinite string <span class="math inline">\(x \geqslant 0\)</span> with a fixed endpoint <span class="math inline">\(u(0, t) = 0\)</span>, the solution still has the form <a href="#eq-25_5" class="quarto-xref"><span>7.5</span></a>, but <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> are constrained by the boundary condition. Evaluating <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> at <span class="math inline">\(x = 0\)</span> gives <span class="math inline">\(u(0, t) = F(ct) + G(-ct) = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, which determines <span class="math inline">\(G\)</span> at negative arguments in terms of <span class="math inline">\(F\)</span> at positive ones: <span class="math inline">\(G(-s) = -F(s)\)</span> for <span class="math inline">\(s \geqslant 0\)</span>, hence <span class="math inline">\(G(x-ct) = -F(ct-x)\)</span> whenever <span class="math inline">\(x &lt; ct\)</span>. For <span class="math inline">\(x \geqslant 0\)</span> the argument <span class="math inline">\(x + ct\)</span> is never negative, while <span class="math inline">\(x - ct\)</span> is negative when <span class="math inline">\(t &gt; x/c\)</span>, that is, at the points which a wave reflected at <span class="math inline">\(x = 0\)</span> can reach. At these points the right-travelling wave <span class="math inline">\(G(x - ct)\)</span> is the <em>reflection</em> of the left-travelling wave <span class="math inline">\(F(x + ct)\)</span> in the boundary <span class="math inline">\(x = 0\)</span>, and it has the opposite sign because <span class="math inline">\(u(0, t) = 0\)</span>.</p>
+<p>For the semi-infinite string <span class="math inline">\(x \geqslant 0\)</span> with a fixed endpoint <span class="math inline">\(u(0, t) = 0\)</span>, the solution still has the form <a href="#eq-25_5" class="quarto-xref"><span>7.3</span></a>, because its derivation used only the equation, and it works for <span class="math inline">\(x \geqslant 0\)</span> too. But <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> are now constrained by the boundary condition. Evaluating <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> at <span class="math inline">\(x = 0\)</span> gives</p>
+<p><span class="math display">\[
+    F(ct) + G(-ct) = 0 \qquad \text{for all } t \geqslant 0,
+\]</span></p>
+<p>which determines <span class="math inline">\(G\)</span> at negative arguments in terms of <span class="math inline">\(F\)</span> at positive ones: <span class="math inline">\(G(-s) = -F(s)\)</span> for <span class="math inline">\(s \geqslant 0\)</span>. Hence</p>
+<p><span class="math display">\[
+    G(x - ct) = -F(ct - x) \qquad \text{for } 0 \leqslant x &lt; ct.
+\]</span></p>
+<p>For <span class="math inline">\(x \geqslant 0\)</span> the argument <span class="math inline">\(x + ct\)</span> is never negative, while <span class="math inline">\(x - ct\)</span> is negative when <span class="math inline">\(t &gt; x/c\)</span>, that is, at the points which a wave reflected at <span class="math inline">\(x = 0\)</span> can reach. At these points the right-travelling wave <span class="math inline">\(G(x - ct)\)</span> is the <em>reflection</em> of the left-travelling wave <span class="math inline">\(F(x + ct)\)</span> in the boundary <span class="math inline">\(x = 0\)</span>, and it has the opposite sign because <span class="math inline">\(u(0, t) = 0\)</span>.</p>
 <hr>
 </section>
 <section id="summary-of-section" class="level3" data-number="7.1.7">
@@ -565,7 +548,7 @@ window.Quarto = {
 <li><strong>General solution</strong>: <span class="math inline">\(u=F(x+ct)+G(x-ct)\)</span>, a left-travelling plus a right-travelling wave, each maintaining its shape.</li>
 <li><strong>d’Alembert’s formula</strong> (proved, verified directly): <span class="math inline">\(u=\frac{f(x+ct)+f(x-ct)}{2}+\frac{1}{2c}\int_{x-ct}^{x+ct}g(s)\,\mathrm{d}s\)</span>.</li>
 <li><strong>Finite speed of propagation</strong>: <span class="math inline">\(u(x_0,t_0)\)</span> depends only on initial data in <span class="math inline">\([x_0-ct_0,x_0+ct_0]\)</span>. The heat equation, by contrast, has infinite speed of propagation.</li>
-<li>The wave equation preserves singularities (no smoothing); the heat equation removes them instantaneously.</li>
+<li>The wave equation does not smooth the initial displacement: a corner in <span class="math inline">\(f\)</span> travels along the characteristics (<a href="Chapter1.html#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>). The heat equation removes corners immediately.</li>
 </ul>
 <hr>
 </section>
@@ -804,7 +787,7 @@ Figure&nbsp;7.2
 <p>For a string of length <span class="math inline">\(L\)</span> vibrating transversally, the kinetic energy per unit length is <span class="math inline">\(\frac12\rho u_t^2\)</span> (where <span class="math inline">\(\rho\)</span> is the mass density), and the potential (elastic) energy per unit length is <span class="math inline">\(\frac12\rho c^2u_x^2\)</span>, the work done against the tension <span class="math inline">\(\rho c^2\)</span> of <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a> in lengthening an element from <span class="math inline">\(\mathrm{d}x\)</span> to <span class="math inline">\(\sqrt{1+u_x^2}\,\mathrm{d}x\approx(1+\tfrac12u_x^2)\,\mathrm{d}x\)</span>. This lengthening is of second order in <span class="math inline">\(u_x\)</span>, which is why <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a> could treat the string as inextensible, with constant tension. The total energy is therefore <span class="math inline">\(\frac{\rho}{2}\int_0^L(u_t^2+c^2u_x^2)\,\mathrm{d}x\)</span>. Dividing by the constant <span class="math inline">\(\rho\)</span>, which cannot affect whether the energy is conserved, leaves the (mass-normalised) <strong>energy</strong></p>
 <p><span id="eq-26_1"><span class="math display">\[
     E(t) = \frac{1}{2} \int_0^L \left(u_t(x, t)^2 + c^2\,u_x(x, t)^2\right)\,\mathrm{d}x.
-\tag{7.9}\]</span></span></p>
+\tag{7.7}\]</span></span></p>
 <p>This is the analogue of <span class="math inline">\(\frac12\dot x^2 + \frac12\omega^2x^2\)</span> from <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> for the wave equation. The first term is the kinetic energy and the second is the elastic potential energy. The integral <span class="math inline">\(\int_0^L\)</span> adds up the energy over the length of the string.</p>
 <hr>
 </section>
@@ -813,13 +796,13 @@ Figure&nbsp;7.2
 <hr>
 <p><span id="idx-196"></span> <!-- index: Energy conservation --></p>
 <div id="thm-26_1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 7.2 (Energy conservation)</strong></span> Let <span class="math inline">\(Q_T = (0, L)\times(0, T)\)</span> and let <span class="math inline">\(u\in C^2(\overline{Q_T})\)</span> solve <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> on <span class="math inline">\(Q_T\)</span>, with either homogeneous Dirichlet BCs <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> or homogeneous Neumann BCs <span class="math inline">\(u_x(0, t) = u_x(L, t) = 0\)</span>. Then <span class="math inline">\(E(t)\)</span>, defined by <a href="#eq-26_1" class="quarto-xref"><span>7.9</span></a>, is constant</p>
+<p><span class="theorem-title"><strong>Theorem 7.2 (Energy conservation)</strong></span> Let <span class="math inline">\(Q_T = (0, L)\times(0, T)\)</span> and let <span class="math inline">\(u\in C^2(\overline{Q_T})\)</span> solve <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> on <span class="math inline">\(Q_T\)</span>, with either homogeneous Dirichlet BCs <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span> or homogeneous Neumann BCs <span class="math inline">\(u_x(0, t) = u_x(L, t) = 0\)</span>. Then <span class="math inline">\(E(t)\)</span>, defined by <a href="#eq-26_1" class="quarto-xref"><span>7.7</span></a>, is constant</p>
 <p><span id="eq-26_2"><span class="math display">\[
     \dot E(t) = 0 \qquad \text{for all } t\in[0,T].
-\tag{7.10}\]</span></span></p>
+\tag{7.8}\]</span></span></p>
 </div>
 <hr>
-<p><strong>Proof</strong>. Differentiating <a href="#eq-26_1" class="quarto-xref"><span>7.9</span></a> with respect to <span class="math inline">\(t\)</span> gives</p>
+<p><strong>Proof</strong>. Differentiating <a href="#eq-26_1" class="quarto-xref"><span>7.7</span></a> with respect to <span class="math inline">\(t\)</span> gives</p>
 <p><span class="math display">\[
     \dot E = \int_0^L \left(u_t\,u_{tt} + c^2\,u_x\,u_{xt}\right)\,\mathrm{d}x.
 \]</span></p>
@@ -842,7 +825,7 @@ Figure&nbsp;7.2
 <p>In both cases, <span class="math inline">\(\dot E=0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <blockquote class="blockquote">
-<p><strong>Remark 7.2.1 (The multiplier method again).</strong> The calculation above (multiply the PDE by <span class="math inline">\(u_t\)</span>, integrate over the spatial domain, then integrate by parts) is exactly the multiplier method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> (<a href="Chapter2.html#sec-7_5" class="quarto-xref"><span>Section 2.3.5</span></a>), applied to a PDE instead of an ODE. The multiplier is <span class="math inline">\(u_t\)</span> (the ‘rate’ variable), just as it was <span class="math inline">\(\dot x\)</span> in <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>. The boundary term <span class="math inline">\(c^2[u_xu_t]_0^L\)</span> represents the rate at which energy flows in through the endpoints. Dirichlet and Neumann conditions each make this flux zero, so no energy enters or leaves the string.</p>
+<p><strong>Remark 7.2.1 (The multiplier method again).</strong> We can also do this calculation in the opposite order: multiply <span class="math inline">\(u_{tt} - c^2u_{xx} = 0\)</span> by <span class="math inline">\(u_t\)</span>, integrate over <span class="math inline">\((0, L)\)</span> and integrate by parts. The result is again <span class="math inline">\(\dot E = c^2[u_xu_t]_0^L\)</span>. This is the multiplier method of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> (<a href="Chapter2.html#sec-7_5" class="quarto-xref"><span>Section 2.3.5</span></a>), applied to a PDE instead of an ODE. The multiplier is <span class="math inline">\(u_t\)</span> (the ‘rate’ variable), just as it was <span class="math inline">\(\dot x\)</span> in <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>. The boundary term <span class="math inline">\(c^2[u_xu_t]_0^L\)</span> represents the rate at which energy flows in through the endpoints. Dirichlet and Neumann conditions each make this flux zero, so no energy enters or leaves the string.</p>
 </blockquote>
 <hr>
 </section>
@@ -858,18 +841,18 @@ Figure&nbsp;7.2
 <p><span class="math display">\[
     E_w(0) = \frac{1}{2}\int_0^L \left(w_t(x,0)^2+c^2w_x(x,0)^2\right)\,\mathrm{d}x = 0,
 \]</span></p>
-<p>since <span class="math inline">\(w_t(x, 0) = 0\)</span> and <span class="math inline">\(w(x, 0) = 0\)</span> (and <span class="math inline">\(w_x(x, 0) = 0\)</span> too).</p>
-<p>By energy conservation, <span class="math inline">\(E_w(t) = E_w(0) = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>. Since <span class="math inline">\(E_w(t)\)</span> is a sum of non-negative terms, each must vanish separately,</p>
+<p>since <span class="math inline">\(w_t(x, 0) = 0\)</span>, and since <span class="math inline">\(w(x, 0) = 0\)</span> for every <span class="math inline">\(x\)</span> gives <span class="math inline">\(w_x(x, 0) = 0\)</span>.</p>
+<p>By energy conservation, <span class="math inline">\(E_w(t) = E_w(0) = 0\)</span> for all <span class="math inline">\(t\in[0, T]\)</span>. Since <span class="math inline">\(E_w(t)\)</span> is a sum of non-negative terms, each must vanish separately,</p>
 <p><span class="math display">\[
     \frac{1}{2}\int_0^L w_t^2\,\mathrm{d}x = 0 \quad \text{and} \quad \frac{c^2}{2}\int_0^L w_x^2\,\mathrm{d}x = 0,
 \]</span></p>
-<p>and hence <span class="math inline">\(w_t = 0\)</span> and <span class="math inline">\(w_x = 0\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>: both integrands are continuous and non-negative, and a continuous non-negative function with zero integral vanishes identically. This means <span class="math inline">\(w\)</span> is constant in both <span class="math inline">\(x\)</span> and <span class="math inline">\(t\)</span>, and since <span class="math inline">\(w(0, t) = 0\)</span>, <span class="math inline">\(w\equiv0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>and hence <span class="math inline">\(w_t = 0\)</span> and <span class="math inline">\(w_x = 0\)</span> for all <span class="math inline">\(t\in[0, T]\)</span>: both integrands are continuous and non-negative, and a continuous non-negative function with zero integral vanishes identically. This means <span class="math inline">\(w\)</span> is constant in both <span class="math inline">\(x\)</span> and <span class="math inline">\(t\)</span>, and since <span class="math inline">\(w(0, t) = 0\)</span>, <span class="math inline">\(w\equiv0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p>We have now used this argument for the oscillator (<a href="Chapter2.html#prp-7_2" class="quarto-xref">Proposition&nbsp;<span>2.2</span></a>, and <a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a> with damping), for the heat equation (<a href="Chapter6.html#thm-23_3" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a>), and here. The energy of the difference <span class="math inline">\(w\)</span> of two solutions is zero initially and cannot increase (it is conserved here and for the undamped oscillator, and dissipated in the other two cases), and it is never negative, so it stays zero and <span class="math inline">\(w \equiv 0\)</span>. The argument has the same form each time, for an ODE and for a PDE alike, and it is worth remembering.</p>
 <hr>
 <p><strong>Continuous dependence</strong>. If <span class="math inline">\(u\)</span> solves the wave IBVP with initial data <span class="math inline">\((f, g)\)</span> and <span class="math inline">\(\tilde u\)</span> solves it with data <span class="math inline">\((\tilde f, \tilde g)\)</span>, then <span class="math inline">\(w = u - \tilde u\)</span> solves the IBVP with data <span class="math inline">\((f-\tilde f, g-\tilde g)\)</span>. Energy conservation gives</p>
 <p><span class="math display">\[
-    E_w(t) = E_w(0) = \frac{1}{2}\int_0^L\bigl[(g-\tilde g)^2+c^2(f'-\tilde f')^2\bigr]\,\mathrm{d}x \quad\text{for all }t\geqslant0.
+    E_w(t) = E_w(0) = \frac{1}{2}\int_0^L\bigl[(g-\tilde g)^2+c^2(f'-\tilde f')^2\bigr]\,\mathrm{d}x \quad\text{for all }t\in[0,T].
 \]</span></p>
 <p>The energy of the difference stays equal to its initial value. For the heat equation we had the exponentially decaying bound <a href="Chapter6.html#eq-23_3" class="quarto-xref"><span>6.15</span></a>. Here there is no decay at all, because the energy is conserved.</p>
 <p>The wave IBVP is therefore well-posed in the sense of Hadamard (<a href="Chapter1.html#def-a2" class="quarto-xref">Definition&nbsp;<span>1.2</span></a>), if the data are smooth enough and compatible with the boundary conditions, so that the Fourier series of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> is a classical solution. Existence follows from this series, uniqueness from <a href="#thm-26_2" class="quarto-xref">Theorem&nbsp;<span>7.3</span></a>, and continuous dependence from the energy equality above, where we measure the difference of two solutions by its energy (for ODEs we used the absolute value). We had a similar result for the heat IBVP in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>.</p>
@@ -930,15 +913,19 @@ Figure&nbsp;7.2
 <p><span class="math display">\[
     q = -c^2u_x\,u_t
 \]</span></p>
-<p>is the <strong>energy flux</strong>, measuring the rate at which energy passes through a point. The corresponding <strong>energy density</strong> is</p>
+<p>is the <strong>energy flux</strong>, the rate at which energy passes through a point from left to right. The corresponding <strong>energy density</strong> is</p>
 <p><span class="math display">\[
     e = \frac12\left(u_t^2 + c^2u_x^2\right).
 \]</span></p>
-<p>Let us see how <span class="math inline">\(e\)</span> and <span class="math inline">\(q\)</span> are related. If we differentiate <span class="math inline">\(e\)</span> in <span class="math inline">\(t\)</span> and <span class="math inline">\(q\)</span> in <span class="math inline">\(x\)</span> and add the results, the terms with <span class="math inline">\(u_xu_{xt}\)</span> cancel, and the sum of the remaining terms is zero by the wave equation. This gives the local conservation law</p>
+<p>Let us see how <span class="math inline">\(e\)</span> and <span class="math inline">\(q\)</span> are related. We differentiate <span class="math inline">\(e\)</span> in <span class="math inline">\(t\)</span> and <span class="math inline">\(q\)</span> in <span class="math inline">\(x\)</span>:</p>
+<p><span class="math display">\[
+    e_t = u_tu_{tt} + c^2u_xu_{xt}, \qquad q_x = -c^2u_{xx}u_t - c^2u_xu_{xt}.
+\]</span></p>
+<p>Adding them, we get <span class="math inline">\(e_t + q_x = u_t(u_{tt} - c^2u_{xx})\)</span>, which is zero by the wave equation. This gives the local conservation law</p>
 <p><span id="eq-26_3"><span class="math display">\[
     e_t + q_x = 0,
-\tag{7.11}\]</span></span></p>
-<p>which is why <span class="math inline">\(q\)</span> is called the flux: energy leaves a small interval only by crossing its ends. It is the conservation law <a href="Chapter1.html#eq-1-1" class="quarto-xref"><span>1.1</span></a> of <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>, with density <span class="math inline">\(e\)</span>, flux <span class="math inline">\(q\)</span> and no source. Integrating <a href="#eq-26_3" class="quarto-xref"><span>7.11</span></a> over <span class="math inline">\((0, L)\)</span> gives <span class="math inline">\(\dot E = -\bigl[q\bigr]_0^L = c^2\bigl[u_x u_t\bigr]_0^L\)</span>, the boundary term from the proof of <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>; this is why <span class="math inline">\(q\)</span> is defined with a minus sign.</p>
+\tag{7.9}\]</span></span></p>
+<p>which is why <span class="math inline">\(q\)</span> is called the flux: energy leaves a small interval only by crossing its ends. It is the conservation law <a href="Chapter1.html#eq-1-1" class="quarto-xref"><span>1.1</span></a> of <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>, with density <span class="math inline">\(e\)</span>, flux <span class="math inline">\(q\)</span> and no source. Integrating <a href="#eq-26_3" class="quarto-xref"><span>7.9</span></a> over <span class="math inline">\((0, L)\)</span> gives <span class="math inline">\(\dot E = -\bigl[q\bigr]_0^L = c^2\bigl[u_x u_t\bigr]_0^L\)</span>, the boundary term from the proof of <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>; this is why <span class="math inline">\(q\)</span> is defined with a minus sign.</p>
 <p>Using the identity</p>
 <p><span class="math display">\[
     (u_t+cu_x)^2+(u_t-cu_x)^2 = 2(u_t^2+c^2u_x^2),
@@ -949,9 +936,9 @@ Figure&nbsp;7.2
 \]</span></p>
 <p>Now recall from <a href="#sec-25" class="quarto-xref"><span>Section 7.1</span></a> that the general solution of the wave equation is</p>
 <p><span class="math display">\[
-    u(x, t) = F(x + ct) + G(x - ct),
+    u(x, t) = F(x + ct) + G(x - ct).
 \]</span></p>
-<p>so that</p>
+<p>We derived this on the whole line, but the derivation works on <span class="math inline">\((0, L)\)</span> too. We have</p>
 <p><span class="math display">\[
     u_t + cu_x = 2cF'(x+ct), \qquad u_t - cu_x = -2cG'(x - ct).
 \]</span></p>
@@ -973,7 +960,7 @@ Figure&nbsp;7.3
 </figcaption>
 </figure>
 </div>
-<p>We see that the energy travels along the characteristics, just as the two waves in d’Alembert’s formula do. The total energy stays constant, because energy only moves along the string and is not created or destroyed.</p>
+<p>We see that the energy travels along the characteristics, just as the two waves in d’Alembert’s formula do. When no energy passes through the ends, the total energy stays constant, because energy only moves along the string and is not created or destroyed.</p>
 <hr>
 </section>
 <section id="summary-of-section-1" class="level3" data-number="7.2.6">
@@ -989,7 +976,7 @@ Figure&nbsp;7.3
 </section>
 <section id="exercises-for-section-1" class="level3" data-number="7.2.7">
 <h3 data-number="7.2.7" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">7.2.7</span> Exercises for Section</h3>
-<p><strong>7.2.1</strong> Let <span class="math inline">\(n\)</span> be a positive integer and <span class="math inline">\(u(x,t) = \sin(n\pi x/L)\cos(n\pi ct/L)\)</span> (a standing wave, from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>). Compute <span class="math inline">\(E(t)\)</span> explicitly using <a href="#eq-26_1" class="quarto-xref"><span>7.9</span></a>, and verify that <span class="math inline">\(\dot E = 0\)</span> directly, <em>i.e.</em>, confirm the energy is constant without using <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>.</p>
+<p><strong>7.2.1</strong> Let <span class="math inline">\(n\)</span> be a positive integer and <span class="math inline">\(u(x,t) = \sin(n\pi x/L)\cos(n\pi ct/L)\)</span> (a standing wave, from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>). Compute <span class="math inline">\(E(t)\)</span> explicitly using <a href="#eq-26_1" class="quarto-xref"><span>7.7</span></a>, and verify that <span class="math inline">\(\dot E = 0\)</span> directly, <em>i.e.</em>, confirm the energy is constant without using <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>.</p>
 <p><strong>7.2.2</strong> A string on <span class="math inline">\([0, L]\)</span> has initial displacement <span class="math inline">\(\displaystyle f(x)=\sin\!\left(\frac{\pi x}{L}\right)\)</span> and initial velocity <span class="math inline">\(\displaystyle g(x)=\frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right)\)</span> (homogeneous Dirichlet BCs; note <span class="math inline">\(g\)</span> is taken as a sine so that <span class="math inline">\(g(0) = g(L) = 0\)</span>, compatible with the boundary conditions). Write down the solution (from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>) and compute <span class="math inline">\(E(0)\)</span>. Then verify <span class="math inline">\(E(t) = E(0)\)</span> at time <span class="math inline">\(t = L/(2c)\)</span>.</p>
 <p><strong>7.2.3</strong> For the wave equation on <span class="math inline">\((0, L)\)</span> with homogeneous Dirichlet BCs and initial data <span class="math inline">\((f, g)\)</span>, the <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> solution is <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span>. Show directly from this series that</p>
 <p><span class="math display">\[
@@ -999,8 +986,8 @@ Figure&nbsp;7.3
 <p>(<strong>Hint</strong>: compute <span class="math inline">\(\int_0^L u_t^2\,\mathrm{d}x\)</span> and <span class="math inline">\(\int_0^L u_x^2\,\mathrm{d}x\)</span> separately from the Fourier series, using orthogonality of <span class="math inline">\(\{\sin(n\pi x/L)\}\)</span> and <span class="math inline">\(\{\cos(n\pi x/L)\}\)</span> on <span class="math inline">\([0, L]\)</span>; the time-dependent cross terms cancel between the kinetic and potential parts after using <span class="math inline">\(c^2(n\pi/L)^2 = \omega_n^2\)</span>.)</p>
 <p><strong>7.2.4</strong> (Damped wave equation.) Consider <span class="math inline">\(u_{tt} + \gamma u_t = c^2 u_{xx}\)</span> (<span class="math inline">\(\gamma&gt;0\)</span>) with homogeneous Dirichlet BCs. Show</p>
 <ol type="a">
-<li><p><span class="math inline">\(\dot E = -\gamma\int_0^L u_t^2\,\mathrm{d}x \leqslant 0\)</span> (use the multiplier method of <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>).</p></li>
-<li><p>Deduce <span class="math inline">\(E(t)\leqslant E(0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, with strict inequality for <span class="math inline">\(t &gt; 0\)</span> unless <span class="math inline">\(u_t \equiv 0\)</span>.</p></li>
+<li><p><span class="math inline">\(\dot E = -\gamma\int_0^L u_t^2\,\mathrm{d}x \leqslant 0\)</span> (use the multiplier method of Remark 7.2.1).</p></li>
+<li><p>Deduce <span class="math inline">\(E(t)\leqslant E(0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, with strict inequality for <span class="math inline">\(t &gt; 0\)</span> unless <span class="math inline">\(u_t \equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span>.</p></li>
 <li><p>State (without full proof) what you would expect about uniqueness for this damped wave equation.</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
@@ -1166,7 +1153,7 @@ Figure&nbsp;7.3
     \end{align*}
 \]</span></p></li>
 <li><p>As <span class="math inline">\(\gamma &gt; 0\)</span> it follows that <span class="math inline">\(-\gamma\int_0^L u_t^2\,\mathrm{d}x \leqslant 0\)</span> and hence <span class="math inline">\(E(t) \leqslant E(0)\)</span>.</p>
-<p>If <span class="math inline">\(u_t \equiv 0\)</span> then <span class="math inline">\(\dot{E} = 0\)</span> and hence <span class="math inline">\(E(t) = E(0)\)</span>.</p>
+<p>If <span class="math inline">\(u_t \equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span>, then <span class="math inline">\(\dot{E} = 0\)</span> there and hence <span class="math inline">\(E(t) = E(0)\)</span>.</p>
 <p>If <span class="math inline">\(u_t \not\equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span>, then the integral of <span class="math inline">\(u_t^2\)</span> over this set is positive, because <span class="math inline">\(u_t^2\)</span> is continuous, non-negative and not identically zero. Integrating the identity of (a) from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> gives</p>
 <p><span class="math display">\[
     E(t) - E(0) = -\gamma\int_0^t \int_0^L u_t(x, s)^2\,\mathrm{d}x\,\mathrm{d}s &lt; 0,
