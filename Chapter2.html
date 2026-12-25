@@ -1391,7 +1391,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 </div>
 <hr>
 <p>The multiplier has to be chosen to suit the equation, so that what comes out is a total derivative. For second-order equations in time (like <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a> and <a href="#eq-7_3" class="quarto-xref"><span>2.12</span></a>), the multiplier <span class="math inline">\(\dot x\)</span> works because it converts <span class="math inline">\(\ddot x \cdot \dot x\)</span> into <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}(\frac{1}{2}\dot x^2)\)</span>. For the wave equation we make the same choice, the rate <span class="math inline">\(u_t\)</span>, and integrate over the spatial domain (<a href="Chapter7.html#sec-26" class="quarto-xref"><span>Section 7.2</span></a>). For the heat equation we multiply by <span class="math inline">\(u\)</span> itself (<a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>).</p>
-<p>The method is not restricted to mechanics, as the next two examples show.</p>
+<p>The method is not restricted to mechanics, as the next example shows.</p>
 <hr>
 <div id="exm-7_6" class="example theorem">
 <p><span class="theorem-title"><strong>Example 2.5 (A first-order illustration)</strong></span> Consider <span class="math inline">\(\dot y = -y^3\)</span>, <span class="math inline">\(y(0) = y_0 \neq 0\)</span>. Multiply by <span class="math inline">\(y\)</span></p>
@@ -1399,40 +1399,6 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
     y\dot y = -y^4 \quad\Rightarrow\quad \frac{1}{2}\frac{\mathrm{d}}{\mathrm{d}t}(y^2) = -y^4 \leqslant 0.
 \]</span></p>
 <p>We see that <span class="math inline">\(y(t)^2\)</span> is non-increasing. Therefore <span class="math inline">\(|y(t)| \leqslant |y_0|\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, again without solving the (separable, but nonlinear) equation explicitly.</p>
-</div>
-<hr>
-<p><span id="idx-59"></span> <!-- index: Skew-symmetric matrix --></p>
-<div id="exm-7_7" class="example theorem">
-<p><span class="theorem-title"><strong>Example 2.6 (A linear system)</strong></span> Consider the system <span class="math inline">\(\dot{\mathbfit{x}} = \mathbf{A}\mathbfit{x}\)</span> where <span class="math inline">\(\mathbf{A}\)</span> is a real <span class="math inline">\(n\times n\)</span> <strong>skew-symmetric</strong> matrix (<span class="math inline">\(\mathbf{A}^\mathsf{T} = -\mathbf{A}\)</span>), and <span class="math inline">\(\mathbfit{x}(t) \in \mathbb{R}^n\)</span>. Define <span class="math inline">\(E(t) = |\mathbfit{x}(t)|^2 = \mathbfit{x}^\mathsf{T}\mathbfit{x}\)</span>. Then</p>
-<p><span class="math display">\[
-    \dot E = \dot{\mathbfit{x}}^\mathsf{T}\mathbfit{x} + \mathbfit{x}^\mathsf{T}\dot{\mathbfit{x}} = (\mathbf{A}\mathbfit{x})^\mathsf{T}\mathbfit{x} +
-    \mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x} =
-    \mathbfit{x}^\mathsf{T}\mathbf{A}^\mathsf{T}\mathbfit{x} + \mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x} =
-    \mathbfit{x}^\mathsf{T}(\mathbf{A}^\mathsf{T} + \mathbf{A})\mathbfit{x} = 0,
-\]</span></p>
-<p>using skew-symmetry <span class="math inline">\(\mathbf{A}^\mathsf{T} = -\mathbf{A}\)</span> in the last step. Hence <span class="math inline">\(|\mathbfit{x}(t)|\)</span> is constant and the trajectory stays on a sphere (a circle when <span class="math inline">\(n = 2\)</span>). This is an analogue of energy conservation: the map <span class="math inline">\(\mathbfit{x}(0) \mapsto \mathbfit{x}(t)\)</span> preserves length, as a rotation does. In the language of <a href="#sec-7_5" class="quarto-xref"><span>Section 2.3.5</span></a>, the multiplier here is <span class="math inline">\(\mathbfit{x}\)</span>, because <span class="math inline">\(\mathbfit{x}^\mathsf{T}\dot{\mathbfit{x}} = \tfrac{1}{2}\dot E\)</span>.</p>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (skew-symmetric matrices)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Self-study reminder (skew-symmetric matrices)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>A real square matrix <span class="math inline">\(\mathbf{A}\)</span> is <strong>skew-symmetric</strong> (or antisymmetric) if <span class="math inline">\(\mathbf{A}^\mathsf{T} = -\mathbf{A}\)</span>, so that reflecting it in the main diagonal flips the sign of every entry. The diagonal entries must then satisfy <span class="math inline">\(a_{ii} = -a_{ii}\)</span> and are all zero. The <span class="math inline">\(2\times2\)</span> case <span class="math inline">\(\begin{pmatrix}0 &amp; -\omega \\ \omega &amp; 0\end{pmatrix}\)</span> is the standard example, and it generates rotations.</p>
-<p>The calculation above uses one fact from Year 1 linear algebra, <span class="math inline">\((\mathbf{A}\mathbfit{x})^\mathsf{T} = \mathbfit{x}^\mathsf{T}\mathbf{A}^\mathsf{T}\)</span>, in the third equality. It also shows that <span class="math inline">\(\mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x} = 0\)</span> for <em>every</em> <span class="math inline">\(\mathbfit{x}\)</span> when <span class="math inline">\(\mathbf{A}\)</span> is skew-symmetric, because <span class="math inline">\(\dot E = 2\mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x}\)</span>. We can also see this directly: <span class="math inline">\(\mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x}\)</span> is a <span class="math inline">\(1\times1\)</span> matrix, that is, a single number, and it equals its own transpose:</p>
-<p><span class="math display">\[
-    \mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x} = \left(\mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x}\right)^\mathsf{T} = \mathbfit{x}^\mathsf{T}\mathbf{A}^\mathsf{T}\mathbfit{x} = -\mathbfit{x}^\mathsf{T}\mathbf{A}\mathbfit{x},
-\]</span></p>
-<p>and the only number equal to minus itself is zero.</p>
-<p>To revise matrix algebra and the transpose more generally, see, <em>e.g.</em>, Riley, Hobson &amp; Bence <span class="citation" data-cites="riley2006methods">(<a href="references.html#ref-riley2006methods" role="doc-biblioref">Riley et al. 2006</a>, ch.&nbsp;8)</span> or Boas <span class="citation" data-cites="boas2006methods">(<a href="references.html#ref-boas2006methods" role="doc-biblioref">Boas 2006</a>, ch.&nbsp;3)</span>.</p>
-</div>
-</div>
 </div>
 <hr>
 </section>
@@ -1460,7 +1426,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 </ol>
 <p><strong>2.3.4</strong> Prove an analogue of <a href="#prp-7_2" class="quarto-xref">Proposition&nbsp;<span>2.2</span></a> for the <em>forced</em> oscillator <span class="math inline">\(\ddot x + \omega^2 x = F(t)\)</span> for a given continuous forcing <span class="math inline">\(F\)</span>: show that if <span class="math inline">\(x_1,x_2\)</span> both solve this equation with the <em>same</em> initial data <span class="math inline">\(x(0)=x_0,\dot x(0)=v_0\)</span>, then <span class="math inline">\(x_1 \equiv x_2\)</span>. (<em>Hint: the difference <span class="math inline">\(w=x_1-x_2\)</span> satisfies the homogeneous equation.</em>)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1469,7 +1435,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>2.3.1</strong> We have that <span class="math inline">\(\ddot x - \omega^2 x = 0\)</span> and <span class="math inline">\(E = \tfrac{1}{2}\dot x^2 - \tfrac{1}{2}\omega^2 x^2\)</span>. Differentiating</p>
 <p><span class="math display">\[
@@ -1563,7 +1529,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 </div>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (supremum)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1572,7 +1538,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The <strong>supremum</strong> <span class="math inline">\(\sup_{x\in[a,b]} h(x)\)</span> of a real function is its least upper bound: the smallest number that no value of <span class="math inline">\(h\)</span> exceeds. When <span class="math inline">\(h\)</span> attains a largest value the supremum is simply that maximum, and for a <em>continuous</em> <span class="math inline">\(h\)</span> on a closed bounded interval this is always the case, so for the functions of this section you may read <span class="math inline">\(\sup\)</span> as <span class="math inline">\(\max\)</span> without harm. The distinction matters only when the largest value is approached but never reached. On the open interval <span class="math inline">\((0,1)\)</span> the function <span class="math inline">\(h(x) = x\)</span> has supremum <span class="math inline">\(1\)</span>, yet there is no point at which it equals <span class="math inline">\(1\)</span>, <em>i.e.</em>, it has no maximum. The supremum still exists in such cases, which is why norms are defined with it.</p>
 <p>Two properties are used repeatedly, and both are worth checking for yourself. First, <span class="math inline">\(\sup_x |\lambda h(x)| = |\lambda| \sup_x |h(x)|\)</span> for a constant <span class="math inline">\(\lambda\)</span>, since scaling every value by <span class="math inline">\(|\lambda|\)</span> scales the least upper bound by <span class="math inline">\(|\lambda|\)</span>. Second, <span class="math inline">\(\sup_x\bigl(g(x) + h(x)\bigr) \leqslant \sup_x g(x) + \sup_x h(x)\)</span>, because the right-hand side is an upper bound for <span class="math inline">\(g + h\)</span> at every single <span class="math inline">\(x\)</span>, and the supremum is the <em>least</em> upper bound. Note that the second is an inequality and not an equality, since <span class="math inline">\(g\)</span> and <span class="math inline">\(h\)</span> need not reach their largest values at the same point. You will need both in <a href="#ex-2-4-1">Exercise 2.4.1</a>.</p>
@@ -1716,20 +1682,20 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p><strong>Proof.</strong> <span class="math inline">\(\displaystyle \|f\|_{L^2}^2 = \int_a^b f(x)^2\,\mathrm{d}x \leqslant \int_a^b \|f\|_\infty^2\,\mathrm{d}x = (b-a)\|f\|_\infty^2\)</span>. Taking square roots gives the result. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <div id="exm-both_norms" class="example theorem">
-<p><span class="theorem-title"><strong>Example 2.7 (Both norms, computed)</strong></span> Let us compute both norms for two functions on <span class="math inline">\([0,1]\)</span>, to see what each one is measuring.</p>
+<p><span class="theorem-title"><strong>Example 2.6 (Both norms, computed)</strong></span> Let us compute both norms for two functions on <span class="math inline">\([0,1]\)</span>, to see what each one is measuring.</p>
 <p>First take <span class="math inline">\(f(x) = 1\)</span>. Then <span class="math inline">\(\|f\|_\infty = 1\)</span>, and <span class="math inline">\(\|f\|_{L^2}^2 = \int_0^1 1\,\mathrm{d}x = 1\)</span>, which gives <span class="math inline">\(\|f\|_{L^2} = 1\)</span> as well. The two agree, and <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a> holds with equality, because <span class="math inline">\(f\)</span> equals its maximum everywhere.</p>
 <p>Now take <span class="math inline">\(g(x) = \sin(\pi x)\)</span>, which also has <span class="math inline">\(\|g\|_\infty = 1\)</span>, attained at <span class="math inline">\(x = \tfrac{1}{2}\)</span>. This time</p>
 <p><span class="math display">\[
     \|g\|_{L^2}^2 = \int_0^1 \sin^2(\pi x)\,\mathrm{d}x = \int_0^1 \tfrac{1}{2}\bigl(1 - \cos 2\pi x\bigr)\,\mathrm{d}x = \tfrac{1}{2},
     \qquad \|g\|_{L^2} = \frac{1}{\sqrt 2} \approx 0.707.
 \]</span></p>
-<p>The function <span class="math inline">\(g\)</span> has the same sup norm as <span class="math inline">\(f\)</span> but a smaller <span class="math inline">\(L^2\)</span> norm, because <span class="math inline">\(g\)</span> equals <span class="math inline">\(1\)</span> only at one point and is smaller everywhere else. The <span class="math inline">\(L^2\)</span> norm takes all values of <span class="math inline">\(g\)</span> into account, while the sup norm depends only on the largest value of <span class="math inline">\(|g|\)</span>. The difference between the two norms can be made as large as we like, as we shall see in <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a>.</p>
+<p>The function <span class="math inline">\(g\)</span> has the same sup norm as <span class="math inline">\(f\)</span> but a smaller <span class="math inline">\(L^2\)</span> norm, because <span class="math inline">\(g\)</span> equals <span class="math inline">\(1\)</span> only at one point and is smaller everywhere else. The <span class="math inline">\(L^2\)</span> norm takes all values of <span class="math inline">\(g\)</span> into account, while the sup norm depends only on the largest value of <span class="math inline">\(|g|\)</span>. The difference between the two norms can be made as large as we like, as we shall see in <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>.</p>
 </div>
 <hr>
 <p>By <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>, a bound on the sup norm gives a bound on the <span class="math inline">\(L^2\)</span> norm. The converse fails: a small <span class="math inline">\(L^2\)</span> norm does <em>not</em> imply a small sup norm.</p>
 <hr>
 <div id="exm-8_6" class="example theorem">
-<p><span class="theorem-title"><strong>Example 2.8 (A ‘spike’ with small <span class="math inline">\(L^2\)</span> norm but large sup norm)</strong></span> For <span class="math inline">\(n=1, 2, 3,\ldots\)</span>, define on <span class="math inline">\([0, 1]\)</span></p>
+<p><span class="theorem-title"><strong>Example 2.7 (A ‘spike’ with small <span class="math inline">\(L^2\)</span> norm but large sup norm)</strong></span> For <span class="math inline">\(n=1, 2, 3,\ldots\)</span>, define on <span class="math inline">\([0, 1]\)</span></p>
 <p><span class="math display">\[
     f_n(x) = \begin{cases}  n\bigl(1-n^3x\bigr) &amp; 0       \leqslant   x   \leqslant 1/n^3, \\
                             0                   &amp; 1/n^3   &lt;           x   \leqslant 1.
@@ -1747,7 +1713,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <img src="images/ex2_8_fn_norms.png" class="img-fluid quarto-figure quarto-figure-center figure-img" width="640">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-8-spike-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a> on <span class="math inline">\([0,1]\)</span>. In (a) the height <span class="math inline">\(n\)</span> grows while the base <span class="math inline">\(1/n^3\)</span> shrinks, and the spike becomes taller and narrower (at <span class="math inline">\(n = 3\)</span> its base has width <span class="math inline">\(1/27\)</span>). In (b) the two norms are plotted against <span class="math inline">\(n\)</span> on logarithmic axes: the sup norm rises without bound while the <span class="math inline">\(L^2\)</span> norm falls to zero, because the base <span class="math inline">\(1/n^3\)</span> shrinks faster than the square <span class="math inline">\(n^2\)</span> of the height grows. No inequality of the form <span class="math inline">\(c\|f\|_\infty \leqslant \|f\|_{L^2}\)</span> with a constant <span class="math inline">\(c &gt; 0\)</span> can hold for every continuous <span class="math inline">\(f\)</span>.
+Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a> on <span class="math inline">\([0,1]\)</span>. In (a) the height <span class="math inline">\(n\)</span> grows while the base <span class="math inline">\(1/n^3\)</span> shrinks, and the spike becomes taller and narrower (at <span class="math inline">\(n = 3\)</span> its base has width <span class="math inline">\(1/27\)</span>). In (b) the two norms are plotted against <span class="math inline">\(n\)</span> on logarithmic axes: the sup norm rises without bound while the <span class="math inline">\(L^2\)</span> norm falls to zero, because the base <span class="math inline">\(1/n^3\)</span> shrinks faster than the square <span class="math inline">\(n^2\)</span> of the height grows. No inequality of the form <span class="math inline">\(c\|f\|_\infty \leqslant \|f\|_{L^2}\)</span> with a constant <span class="math inline">\(c &gt; 0\)</span> can hold for every continuous <span class="math inline">\(f\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1755,7 +1721,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <hr>
 <p><span id="idx-69"></span> <!-- index: Sobolev embedding theorems --></p>
 <blockquote class="blockquote">
-<p><span id="rmk-2-4-1"></span><strong>Remark 2.4.1.</strong> The difference between the two norms is important for PDEs. The energy method of <a href="#sec-7" class="quarto-xref"><span>Section 2.3</span></a>, applied to the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>, gives a bound on the <span class="math inline">\(L^2\)</span> norm of the solution, and by <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a> such a bound tells us nothing about its largest value. We need extra work to get a bound on the sup norm. This is what the <em>Sobolev embedding theorems</em> help with. The one-dimensional case is proved in <a href="Chapter5.html#sec-18" class="quarto-xref"><span>Section 5.2</span></a>.</p>
+<p><span id="rmk-2-4-1"></span><strong>Remark 2.4.1.</strong> The difference between the two norms is important for PDEs. The energy method of <a href="#sec-7" class="quarto-xref"><span>Section 2.3</span></a>, applied to the heat equation in <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>, gives a bound on the <span class="math inline">\(L^2\)</span> norm of the solution, and by <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a> such a bound tells us nothing about its largest value. We need extra work to get a bound on the sup norm. This is what the <em>Sobolev embedding theorems</em> help with. The one-dimensional case is proved in <a href="Chapter5.html#sec-18" class="quarto-xref"><span>Section 5.2</span></a>.</p>
 </blockquote>
 <hr>
 <p><span id="idx-70"></span> <!-- index: Energy; $L^2$ --></p>
@@ -1786,12 +1752,12 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <p>For part (b), show that neither <span class="math inline">\(\|f\|_{L^2}\)</span> nor <span class="math inline">\(\|f\|_\infty\)</span> depends on <span class="math inline">\(n\)</span> at all. Comment on what (b) and (c) together tell you about high-frequency oscillation as ‘seen’ by these norms: measuring <span class="math inline">\(f\)</span> itself does not detect the frequency, and to ‘see’ rapid oscillation one must measure a derivative.</p>
 <p><strong>2.4.3</strong> Prove the <strong>parallelogram law</strong> for the <span class="math inline">\(L^2\)</span> inner product: <span class="math inline">\(\|f+g\|_{L^2}^2 + \|f-g\|_{L^2}^2 = 2\|f\|_{L^2}^2+2\|g\|_{L^2}^2\)</span>. (<em>This identity holds in every inner product space; the sup norm does not satisfy it.</em>)</p>
 <div id="ex-2-4-4">
-<p><strong>2.4.4</strong> Construct your own example (different from <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a>) of a sequence of continuous functions <span class="math inline">\(g_n\)</span> on <span class="math inline">\([0, 1]\)</span> with <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> but <span class="math inline">\(\|g_n\|_\infty \geqslant 1\)</span> for all <span class="math inline">\(n\)</span>. (<em>Try varying the width and height of the spike independently.</em>)</p>
+<p><strong>2.4.4</strong> Construct your own example (different from <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>) of a sequence of continuous functions <span class="math inline">\(g_n\)</span> on <span class="math inline">\([0, 1]\)</span> with <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> but <span class="math inline">\(\|g_n\|_\infty \geqslant 1\)</span> for all <span class="math inline">\(n\)</span>. (<em>Try varying the width and height of the spike independently.</em>)</p>
 </div>
-<p><strong>2.4.5</strong> Show that, conversely to <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a>, it is <strong>not</strong> possible to have <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> while <span class="math inline">\(\|f_n\|_{L^2} \not\to 0\)</span>, for <span class="math inline">\(f_n\)</span> on a fixed bounded interval <span class="math inline">\([a,b]\)</span>. (<em>Use <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>.</em>) Which of the two statements <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n\|_{L^2} \to 0\)</span> is the stronger one?</p>
+<p><strong>2.4.5</strong> Show that, conversely to <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>, it is <strong>not</strong> possible to have <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> while <span class="math inline">\(\|f_n\|_{L^2} \not\to 0\)</span>, for <span class="math inline">\(f_n\)</span> on a fixed bounded interval <span class="math inline">\([a,b]\)</span>. (<em>Use <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>.</em>) Which of the two statements <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n\|_{L^2} \to 0\)</span> is the stronger one?</p>
 <p><strong>2.4.6</strong> Let <span class="math inline">\(f(x) = x(\pi - x)\)</span> on <span class="math inline">\([0,\pi]\)</span> (the same function as <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>). Compute <span class="math inline">\(\|f\|_{L^2}\)</span> exactly.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1800,7 +1766,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>2.4.1</strong> Let <span class="math inline">\(f\)</span> be continuous on <span class="math inline">\([a, b]\)</span> then <span class="math inline">\(\|f\|_\infty = \sup_{x\in[a, b]}|f|\)</span>. We have that</p>
 <p><span class="math display">\[
@@ -1931,7 +1897,7 @@ Figure&nbsp;2.11: The functions <span class="math inline">\(g_1\)</span>, <span 
     0 \leqslant \|f_n\|_{L^2} \leqslant \sqrt{b - a}\|f_n\|_\infty.
 \]</span></p>
 <p>Hence, if <span class="math inline">\(\|f_n\|_\infty\to0\)</span> as <span class="math inline">\(n\to\infty\)</span> then <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p>
-<p>By <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.8</span></a> the converse is false. Therefore, <span class="math inline">\(\|f_n\|_\infty\to0\)</span> is a stronger statement about convergence than <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span>.</p>
+<p>By <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a> the converse is false. Therefore, <span class="math inline">\(\|f_n\|_\infty\to0\)</span> is a stronger statement about convergence than <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span>.</p>
 <p><strong>2.4.6</strong> <span class="math inline">\(f(x) = x\left(\pi - x\right)\)</span> on <span class="math inline">\([0, \pi]\)</span>. Hence</p>
 <p><span class="math display">\[
     \begin{align*}
