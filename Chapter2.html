@@ -1766,12 +1766,10 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <li><p>the derivative <span class="math inline">\(f'(x) = n\cos(nx)\)</span> of the function in (b)</p></li>
 </ol>
 <p>For part (b), show that neither <span class="math inline">\(\|f\|_{L^2}\)</span> nor <span class="math inline">\(\|f\|_\infty\)</span> depends on <span class="math inline">\(n\)</span> at all. Comment on what (b) and (c) together tell you about high-frequency oscillation as ‘seen’ by these norms: measuring <span class="math inline">\(f\)</span> itself does not detect the frequency, and to ‘see’ rapid oscillation one must measure a derivative.</p>
-<p><strong>2.4.3</strong> Prove the <strong>parallelogram law</strong> for the <span class="math inline">\(L^2\)</span> inner product: <span class="math inline">\(\|f+g\|_{L^2}^2 + \|f-g\|_{L^2}^2 = 2\|f\|_{L^2}^2+2\|g\|_{L^2}^2\)</span>. (<em>This identity holds in every inner product space; the sup norm does not satisfy it.</em>)</p>
-<div id="ex-2-4-4">
-<p><strong>2.4.4</strong> Construct your own example (different from <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>) of a sequence of continuous functions <span class="math inline">\(g_n\)</span> on <span class="math inline">\([0, 1]\)</span> with <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> but <span class="math inline">\(\|g_n\|_\infty \geqslant 1\)</span> for all <span class="math inline">\(n\)</span>. (<em>Try varying the width and height of the spike independently.</em>)</p>
+<div id="ex-2-4-3">
+<p><strong>2.4.3</strong> Construct your own example (different from <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>) of a sequence of continuous functions <span class="math inline">\(g_n\)</span> on <span class="math inline">\([0, 1]\)</span> with <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> but <span class="math inline">\(\|g_n\|_\infty \geqslant 1\)</span> for all <span class="math inline">\(n\)</span>. (<em>Try varying the width and height of the spike independently.</em>)</p>
 </div>
-<p><strong>2.4.5</strong> Show that, conversely to <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>, it is <strong>not</strong> possible to have <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> while <span class="math inline">\(\|f_n\|_{L^2} \not\to 0\)</span>, for <span class="math inline">\(f_n\)</span> on a fixed bounded interval <span class="math inline">\([a,b]\)</span>. (<em>Use <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>.</em>) Which of the two statements <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n\|_{L^2} \to 0\)</span> is the stronger one?</p>
-<p><strong>2.4.6</strong> Let <span class="math inline">\(f(x) = x(\pi - x)\)</span> on <span class="math inline">\([0,\pi]\)</span> (the same function as <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>). Compute <span class="math inline">\(\|f\|_{L^2}\)</span> exactly.</p>
+<p><strong>2.4.4</strong> Show that, conversely to <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>, it is <strong>not</strong> possible to have <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> while <span class="math inline">\(\|f_n\|_{L^2} \not\to 0\)</span>, for <span class="math inline">\(f_n\)</span> on a fixed bounded interval <span class="math inline">\([a,b]\)</span>. (<em>Use <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>.</em>) Which of the two statements <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n\|_{L^2} \to 0\)</span> is the stronger one?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1858,17 +1856,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <p>the supremum being attained at <span class="math inline">\(x = 0\)</span>. Both norms of the derivative grow linearly with <span class="math inline">\(n\)</span>, whereas in (b) the norms of <span class="math inline">\(f\)</span> itself do not depend on <span class="math inline">\(n\)</span>. This is because each differentiation gives a factor of <span class="math inline">\(n\)</span>.</p>
 <p>[This is why the <strong>Sobolev norms</strong>, which are used when oscillation matters, contain the derivatives of a function as well as the function itself. They are also the norms used in the embedding theorems mentioned in <a href="#rmk-2-4-1">Remark 2.4.1</a>.]</p></li>
 </ol>
-<p><strong>2.4.3</strong> Given two functions <span class="math inline">\(f:[a, b]\to\mathbb{R}\)</span> and <span class="math inline">\(g:[a, b]\to\mathbb{R}\)</span> we have that</p>
-<p><span class="math display">\[
-    \begin{align*}
-        \|f + g\|_{L^2}^2 + \|f - g\|_{L^2}^2   &amp;= \int_a^b \left(f + g\right)^2\,\mathrm{d}x + \int_a^b \left(f - g\right)^2\,\mathrm{d}x \\[1.5ex]
-                                                &amp;= \int_a^b \left[\left(f^2 + 2fg + g^2\right) + \left(f^2 - 2fg + g^2\right)\right]\,\mathrm{d}x \\[1.5ex]
-                                                &amp;= \int_a^b \left(2f^2 + 2g^2\right)\,\mathrm{d}x \\[1.5ex]
-                                                &amp;= 2\int_a^b f^2\,\mathrm{d}x + 2\int_a^b g^2\,\mathrm{d}x \\[1.5ex]
-                                                &amp;= 2\|f\|_{L^2}^2 + 2\|g\|_{L^2}^2
-    \end{align*}
-\]</span></p>
-<p><strong>2.4.4</strong> The simplest way is to keep the height equal to <span class="math inline">\(1\)</span> and to shrink only the width. For <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span> let <span class="math inline">\(h_n\)</span> be the tent of height <span class="math inline">\(1\)</span> on a base of width <span class="math inline">\(1/n\)</span>, centred at <span class="math inline">\(x = \tfrac{1}{2}\)</span>:</p>
+<p><strong>2.4.3</strong> The simplest way is to keep the height equal to <span class="math inline">\(1\)</span> and to shrink only the width. For <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span> let <span class="math inline">\(h_n\)</span> be the tent of height <span class="math inline">\(1\)</span> on a base of width <span class="math inline">\(1/n\)</span>, centred at <span class="math inline">\(x = \tfrac{1}{2}\)</span>:</p>
 <p><span class="math display">\[
     h_n(x) = \begin{cases} 1 - n\left|2x - 1\right| &amp; |2x - 1| &lt; \tfrac{1}{n}, \\[1.5ex]
     0 &amp; \text{otherwise}.
@@ -1908,20 +1896,12 @@ Figure&nbsp;2.11: The functions <span class="math inline">\(g_1\)</span>, <span 
 </figure>
 </div>
 </center>
-<p><strong>2.4.5</strong> As <span class="math inline">\(0 \leqslant \|f_n\|_{L^2}\)</span> for all <span class="math inline">\(f_n:[a, b]\to\mathbb{R}\)</span> it follows from <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a> that</p>
+<p><strong>2.4.4</strong> As <span class="math inline">\(0 \leqslant \|f_n\|_{L^2}\)</span> for all <span class="math inline">\(f_n:[a, b]\to\mathbb{R}\)</span> it follows from <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a> that</p>
 <p><span class="math display">\[
     0 \leqslant \|f_n\|_{L^2} \leqslant \sqrt{b - a}\|f_n\|_\infty.
 \]</span></p>
 <p>Hence, if <span class="math inline">\(\|f_n\|_\infty\to0\)</span> as <span class="math inline">\(n\to\infty\)</span> then <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p>
 <p>By <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a> the converse is false. Therefore, <span class="math inline">\(\|f_n\|_\infty\to0\)</span> is a stronger statement about convergence than <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span>.</p>
-<p><strong>2.4.6</strong> <span class="math inline">\(f(x) = x\left(\pi - x\right)\)</span> on <span class="math inline">\([0, \pi]\)</span>. Hence</p>
-<p><span class="math display">\[
-    \begin{align*}
-        \langle f, f \rangle &amp;= \int_0^\pi x^2\left(\pi - x\right)^2\,\mathrm{d}x = \int_0^\pi \left(\pi^2x^2 - 2\pi x^3 + x^4\right)\,\mathrm{d}x \\[1.5ex]
-                                &amp;= \pi^5\left(\tfrac{1}{3} - \tfrac{1}{2} + \tfrac{1}{5}\right) = \frac{\pi^5}{30}.
-    \end{align*}
-\]</span></p>
-<p>Hence <span class="math inline">\(\displaystyle \|f\|_{L^2} = \sqrt{\langle f, f \rangle} = \sqrt{\frac{\pi^5}{30}} = \frac{30^{1/2}\pi^{5/2}}{30}\)</span>.</p>
 </div>
 </div>
 </div>
