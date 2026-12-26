@@ -578,7 +578,7 @@ Figure&nbsp;6.1
 \]</span> <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p><span id="idx-173"></span> <!-- index: Nascent delta function --></p>
-<p>Property 4 is what we mean by <span class="math inline">\(\Phi(\cdot,t)\to\delta_0\)</span> as <span class="math inline">\(t\to0^+\)</span>. The heat kernel is a <strong>nascent delta function</strong>, that is, a family of functions that tends to <span class="math inline">\(\delta_0\)</span> in the sense of Property 4. Here the family consists of Gaussians which become taller and narrower as <span class="math inline">\(t\to0^+\)</span>, so that their mass concentrates at the origin.</p>
+<p>Property 4 is what we mean by <span class="math inline">\(\Phi(\cdot,t)\to\delta_0\)</span> as <span class="math inline">\(t\to0^+\)</span>. Here <span class="math inline">\(\Phi(\cdot,t)\)</span> denotes <span class="math inline">\(\Phi(x,t)\)</span> as a function of <span class="math inline">\(x\)</span> at a fixed time <span class="math inline">\(t\)</span>, and we use this notation for other functions too. The heat kernel is a <strong>nascent delta function</strong>, that is, a family of functions that tends to <span class="math inline">\(\delta_0\)</span> in the sense of Property 4. Here the family consists of Gaussians which become taller and narrower as <span class="math inline">\(t\to0^+\)</span>, so that their mass concentrates at the origin.</p>
 <hr>
 </section>
 <section id="the-solution-formula-for-general-initial-data" class="level3" data-number="6.1.5">
@@ -598,7 +598,7 @@ Figure&nbsp;6.1
 <p><span class="math display">\[
     u(x,t) - f(x_0) = \int_{-\infty}^\infty\Phi(x-y,t)\bigl(f(y)-f(x_0)\bigr)\,\mathrm{d}y.
 \]</span></p>
-<p>We split this integral into two parts. As <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(x_0\)</span>, there is a <span class="math inline">\(\delta &gt; 0\)</span> such that <span class="math inline">\(|f(y)-f(x_0)| \leqslant \varepsilon\)</span> for <span class="math inline">\(|y-x_0|\leqslant\delta\)</span>. The part of the integral over these <span class="math inline">\(y\)</span> is at most <span class="math inline">\(\varepsilon\)</span> in absolute value. For the other <span class="math inline">\(y\)</span> we use <span class="math inline">\(|f(y)-f(x_0)|\leqslant2\|f\|_\infty\)</span>. If <span class="math inline">\(|x-x_0|&lt;\delta/2\)</span>, then <span class="math inline">\(|x-y|&gt;\delta/2\)</span> for all of them. Together this gives</p>
+<p>We split this integral into two parts. As <span class="math inline">\(f\)</span> is continuous at <span class="math inline">\(x_0\)</span>, there is a <span class="math inline">\(\delta &gt; 0\)</span> such that <span class="math inline">\(|f(y)-f(x_0)| \leqslant \varepsilon\)</span> for <span class="math inline">\(|y-x_0|\leqslant\delta\)</span>. The part of the integral over these <span class="math inline">\(y\)</span> is at most <span class="math inline">\(\varepsilon\)</span> in absolute value. For the other <span class="math inline">\(y\)</span> we use <span class="math inline">\(|f(y)-f(x_0)|\leqslant2\|f\|_\infty\)</span>. If <span class="math inline">\(|x-x_0|&lt;\delta/2\)</span>, then <span class="math inline">\(|x-y|&gt;\delta/2\)</span> for all these <span class="math inline">\(y\)</span>. With the substitution <span class="math inline">\(z = x-y\)</span> we get</p>
 <p><span class="math display">\[
     |u(x,t)-f(x_0)| \leqslant \varepsilon + 2\|f\|_\infty\int_{|z|&gt;\delta/2}\Phi(z,t)\,\mathrm{d}z.
 \]</span></p>
@@ -934,7 +934,7 @@ Figure&nbsp;6.1
 <hr>
 <p><span id="idx-180"></span> <!-- index: Weak maximum principle --></p>
 <div id="thm-22_1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6.3 (Weak maximum principle for the heat equation)</strong></span> Let <span class="math inline">\(u\in C^2(Q_T)\cap C(\overline{Q_T})\)</span> satisfy <span class="math inline">\(u_t - \kappa u_{xx} \leqslant 0\)</span> in <span class="math inline">\(Q_T\)</span>. Then</p>
+<p><span class="theorem-title"><strong>Theorem 6.3 (Weak maximum principle for the heat equation)</strong></span> Let <span class="math inline">\(u\in C^2(Q_T)\cap C(\overline{Q_T})\)</span>, where <span class="math inline">\(\overline{Q_T} = [0,L]\times[0,T]\)</span>, satisfy <span class="math inline">\(u_t - \kappa u_{xx} \leqslant 0\)</span> in <span class="math inline">\(Q_T\)</span>. Then</p>
 <p><span id="eq-22_2"><span class="math display">\[
     \max_{\overline{Q_T}} u = \max_{\Gamma_T} u.
 \tag{6.10}\]</span></span></p>
@@ -1219,7 +1219,7 @@ Figure&nbsp;6.3
 <h2 data-number="6.3" class="anchored" data-anchor-id="sec-23"><span class="header-section-number">6.3</span> Energy Methods for the Heat Equation</h2>
 <section id="the-l2-energy-identity" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="the-l2-energy-identity"><span class="header-section-number">6.3.1</span> The <span class="math inline">\(L^2\)</span> Energy Identity</h3>
-<p>In <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> we proved energy identities for ODEs by multiplying the equation by the ‘rate’ variable and identifying total time-derivatives. The same method applies to the heat equation, with one step added: after multiplying, we integrate over the spatial domain. The multiplier is different, though. For the oscillator <span class="math inline">\(\ddot x+\omega^2 x = 0\)</span> it was <span class="math inline">\(\dot x\)</span>, since <span class="math inline">\(\dot x\ddot x\)</span> is a total time-derivative. The heat equation is only first order in time, so we multiply by <span class="math inline">\(u\)</span> itself and use <span class="math inline">\(uu_t = \frac{\partial}{\partial t}\bigl(\tfrac12u^2\bigr)\)</span>.</p>
+<p>In <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> we proved energy identities for ODEs by multiplying the equation by a suitable function, the multiplier, and identifying total time-derivatives. The same method applies to the heat equation, with one step added: after multiplying, we integrate over the spatial domain. The multiplier is different, though. For the oscillator <span class="math inline">\(\ddot x+\omega^2 x = 0\)</span> it was <span class="math inline">\(\dot x\)</span>, since <span class="math inline">\(\dot x\ddot x\)</span> is a total time-derivative. The heat equation is only first order in time, so we multiply by <span class="math inline">\(u\)</span> itself and use <span class="math inline">\(uu_t = \frac{\partial}{\partial t}\bigl(\tfrac12u^2\bigr)\)</span>.</p>
 <p>Throughout this section, let <span class="math inline">\(u\)</span> solve the heat equation</p>
 <p><span id="eq-23_1"><span class="math display">\[
     u_t = \kappa\,u_{xx}, \qquad x \in (0, L), \quad t&gt;0,
@@ -1268,7 +1268,7 @@ Figure&nbsp;6.3
 \]</span></p>
 <p>Since <span class="math inline">\(w\)</span> is continuous on the closed and bounded set <span class="math inline">\(\overline{Q_T}\)</span>, it is uniformly continuous there. As <span class="math inline">\(w(\cdot,0)=0\)</span>, this gives <span class="math inline">\(w(\cdot,s)\to0\)</span> uniformly as <span class="math inline">\(s\to0^+\)</span>. The right-hand side of the inequality above therefore tends to zero, and <span class="math inline">\(\|w(\cdot,t)\|_{L^2} = 0\)</span> for each <span class="math inline">\(t&gt;0\)</span>. Since <span class="math inline">\(w(\cdot,t)\)</span> is continuous, it vanishes everywhere. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
-<p>This proof is the PDE version of the uniqueness proof for the damped oscillator in <a href="Chapter2.html#sec-7_4" class="quarto-xref"><span>Section 2.3.4</span></a> (<a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a>). In both the ODE and the PDE setting, the argument is</p>
+<p>This proof is the PDE version of the uniqueness proof for the damped oscillator in <a href="Chapter2.html#sec-7_4" class="quarto-xref"><span>Section 2.3.4</span></a> (<a href="Chapter2.html#cor-7_3" class="quarto-xref">Corollary&nbsp;<span>2.1</span></a>). In both the ODE and the PDE setting we have, with <span class="math inline">\(E_w(t) = \|w(\cdot,t)\|_{L^2}^2\)</span> for the heat equation,</p>
 <p><span class="math display">\[
     \underbrace{E_w(0) = 0}_{\text{zero data}} + \underbrace{\dot E_w \leqslant 0}_{\text{dissipation}} \implies E_w(t) = 0 \;\forall t\geqslant0
     \quad\Rightarrow\quad w \equiv 0.
