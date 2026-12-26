@@ -689,9 +689,9 @@ window.Quarto = {
 <p><strong>5.1.2</strong> We have that for <span class="math inline">\(x\in(-2, 2)\)</span></p>
 <p><span class="math display">\[
     u(x) = \max\{1 - |x|, 0\}  = \begin{cases}
-        0   &amp;   -2 &lt; x &lt; -1 \\
-        1+x &amp;   -1 \leqslant x &lt; 0 \\
-        1-x &amp;   \phantom{-}0 \leqslant x &lt; 1 \\
+        0   &amp;   -2 &lt; x &lt; -1, \\
+        1+x &amp;   -1 \leqslant x &lt; 0, \\
+        1-x &amp;   \phantom{-}0 \leqslant x &lt; 1, \\
         0   &amp;   \phantom{-}1 \leqslant x &lt; 2 \end{cases}
 \]</span></p>
 <p>Hence, splitting the integral into four intervals and integrating by parts</p>
@@ -706,9 +706,9 @@ window.Quarto = {
 <p>Hence <span class="math inline">\(\displaystyle \int_{-2}^2 u\phi'\,\mathrm{d}x = -\int_{-2}^2 v\phi\,\mathrm{d}x\)</span> where <span class="math inline">\(v\)</span> is the weak derivative of <span class="math inline">\(u\)</span> defined by</p>
 <p><span class="math display">\[
     v(x) = \begin{cases}
-        0   &amp;   -2 &lt; x &lt; -1 \\
-        1 &amp;   -1 &lt; x &lt; 0 \\
-        -1 &amp;   \phantom{-}0 &lt; x &lt; 1 \\
+        0   &amp;   -2 &lt; x &lt; -1, \\
+        1 &amp;   -1 &lt; x &lt; 0, \\
+        -1 &amp;   \phantom{-}0 &lt; x &lt; 1, \\
         0   &amp;   \phantom{-}1 &lt; x &lt; 2 \end{cases}
 \]</span></p>
 <center>
@@ -1483,7 +1483,7 @@ Hence, $-u'' = 1$.
 ::: -->
 <p>We can confirm that our solution is the Fourier series representation of the closed form <span class="math inline">\(u(x) = \tfrac12 x(\pi - x)\)</span> by considering the odd extension of <span class="math inline">\(u\)</span> over <span class="math inline">\((-\pi, \pi)\)</span>,</p>
 <p><span class="math display">\[
-    \tilde{u}(x) = \begin{cases} \tfrac12 x(\pi + x) &amp; x &lt; 0 \\ \tfrac12 x(\pi - x) &amp; x \geqslant 0. \end{cases}
+    \tilde{u}(x) = \begin{cases} \tfrac12 x(\pi + x) &amp; x &lt; 0, \\ \tfrac12 x(\pi - x) &amp; x \geqslant 0. \end{cases}
 \]</span></p>
 <p>Then</p>
 <p><span class="math display">\[
@@ -1521,7 +1521,7 @@ Hence, $-u'' = 1$.
 <p><span class="math display">\[
     B_n = \left(\frac{L}{n\pi}\right)^2\frac{2}{L}\int_0^L\sin\!\left(\frac{\pi x}{L}\right)\sin\!\left(\frac{n \pi x}{L}\right)\,\mathrm{d}x
     = \begin{cases}
-    \left(\frac{L}{\pi}\right)^2 &amp; n = 1\\
+    \left(\frac{L}{\pi}\right)^2 &amp; n = 1,\\
     0 &amp; n \ne 1
     \end{cases}
 \]</span></p>

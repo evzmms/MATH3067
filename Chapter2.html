@@ -795,7 +795,7 @@ y_n(x) = y_0(x) + \sum_{k=0}^{n-1}\bigl(y_{k+1}(x) - y_k(x)\bigr).
 <p>Since <span class="math inline">\(f\)</span> is not Lipschitz continuous in <span class="math inline">\(y\)</span> near <span class="math inline">\(y = 0\)</span>, the assumptions of the Picard–Lindelöf theorem are not satisfied at the initial point, and the theorem guarantees neither existence nor uniqueness here. (Solutions do exist here, as we are about to see, but <em>this</em> theorem does not guarantee it.)</p>
 <p><em>Aside, beyond what the question asks.</em> In fact uniqueness fails, and there are infinitely many solutions. As in <a href="#exm-5_3" class="quarto-xref">Example&nbsp;<span>2.1</span></a>, one of them is <span class="math inline">\(y \equiv 0\)</span>. To find others, we separate the variables where <span class="math inline">\(y &gt; 0\)</span>. The equation <span class="math inline">\(y^{-1/2}y' = 1\)</span> gives <span class="math inline">\(2\sqrt{y} = x - a\)</span> with a constant <span class="math inline">\(a\)</span>, that is, <span class="math inline">\(y = (x-a)^2/4\)</span> for <span class="math inline">\(x &gt; a\)</span>. We continue this function by zero to the left of <span class="math inline">\(a\)</span>, and for every <span class="math inline">\(a \geqslant 0\)</span> we get the solution</p>
 <p><span class="math display">\[
-    y(x) = \begin{cases} \quad~~ 0 &amp; x \leqslant a \\[1.5ex] \dfrac{(x - a)^2}{4} &amp; x &gt; a. \end{cases}
+    y(x) = \begin{cases} \quad~~ 0 &amp; x \leqslant a, \\[1.5ex] \dfrac{(x - a)^2}{4} &amp; x &gt; a. \end{cases}
 \]</span></p>
 <p>Another solution is <span class="math inline">\(y = \dfrac{x|x|}{4}\)</span>, since <span class="math inline">\(y' = \dfrac{|x|}{2} = \sqrt{|y|}\)</span> and <span class="math inline">\(y(0) = 0\)</span>.</p></li>
 </ol>
@@ -1869,7 +1869,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <p>The sup norm does not have to grow: a spike of fixed height which gets thinner is already enough.</p>
 <p>In our second example the height grows as well. Define <span class="math inline">\(g_n:[0, 1]\to\mathbb{R}\)</span> for <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span> by</p>
 <p><span class="math display">\[
-    g_n(x) = \begin{cases} 0 &amp; \tfrac{1}{n^3} \leqslant |2x - 1| \\[1.5ex]
+    g_n(x) = \begin{cases} 0 &amp; |2x - 1| \geqslant \tfrac{1}{n^3}, \\[1.5ex]
     n\left[1 - n^6\left(2x - 1\right)^2\right]^3 &amp; \text{otherwise}.
     \end{cases}
 \]</span></p>
