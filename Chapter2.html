@@ -1494,7 +1494,18 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p>Since <span class="math inline">\(\cos\theta \leqslant 1\)</span> for every <span class="math inline">\(\theta\)</span>, the right-hand side is at most <span class="math inline">\([\dot\theta(0)]^2 + 2\omega^2\left(1 - \cos\theta(0)\right)\)</span>, and hence</p>
 <p><span class="math display">\[
     |\dot\theta| \leqslant \sqrt{[\dot\theta(0)]^2 + 2\omega^2\left(1 - \cos\theta(0)\right)}.
-\]</span></p></li>
+\]</span></p>
+<p>The energy does not give a bound on <span class="math inline">\(\theta\)</span> for every solution, because <span class="math inline">\(\theta\)</span> enters <span class="math inline">\(E\)</span> only through <span class="math inline">\(\cos\theta\)</span>, which is bounded. There are two main cases.</p>
+<p>If <span class="math inline">\(E &gt; \omega^2\)</span>, then</p>
+<p><span class="math display">\[
+    \dot\theta^2 = 2E + 2\omega^2\cos\theta \geqslant 2\left(E - \omega^2\right) &gt; 0.
+\]</span></p>
+<p>The velocity never vanishes and keeps its sign, and <span class="math inline">\(|\theta(t)|\)</span> grows without bound. The pendulum goes over the top again and again.</p>
+<p>If <span class="math inline">\(E &lt; \omega^2\)</span>, then</p>
+<p><span class="math display">\[
+    \omega^2\cos\theta = \tfrac{1}{2}\dot\theta^2 - E \geqslant -E &gt; -\omega^2.
+\]</span></p>
+<p>Hence <span class="math inline">\(\cos\theta\)</span> is never equal to <span class="math inline">\(-1\)</span>, and <span class="math inline">\(\theta\)</span> cannot pass through an odd multiple of <span class="math inline">\(\pi\)</span>. The pendulum swings to and fro, and <span class="math inline">\(\theta\)</span> is bounded.</p></li>
 <li><p>The energy method uses only the equation and not a formula for its solutions. When we multiply the ODE by <span class="math inline">\(\dot\theta\)</span>, both terms are derivatives, <span class="math inline">\(\dot\theta\ddot\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(\tfrac{1}{2}\dot\theta^2\right)\)</span> and <span class="math inline">\(\omega^2\dot\theta\sin\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(-\omega^2\cos\theta\right)\)</span>, although the equation is nonlinear. Hence <span class="math inline">\(E\)</span> is constant for every solution.</p></li>
 </ol>
 <p><strong>2.3.4</strong> Suppose we have two solutions, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> that satisfy</p>
