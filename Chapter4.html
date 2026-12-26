@@ -423,7 +423,7 @@ window.Quarto = {
 <p>In <a href="Chapter1.html#sec-2" class="quarto-xref"><span>Section 1.2</span></a> you met <em>linear</em> first-order PDEs and the method of characteristics, and in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a> we used characteristics for the wave equation. We noted at the end of <a href="Chapter1.html#sec-2" class="quarto-xref"><span>Section 1.2</span></a> that when the coefficients <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> depend on <span class="math inline">\(u\)</span> itself (quasilinear equations), the characteristic direction is no longer known in advance and must be found simultaneously with <span class="math inline">\(u\)</span>. We deferred this to the present section.</p>
 <p>You now have the tools to handle it properly. In particular:</p>
 <ul>
-<li>Picard–Lindelöf, which you met in <a href="Chapter2.html#sec-5" class="quarto-xref"><span>Section 2.1</span></a> for a single equation, extends to systems with the same proof, and guarantees local existence for the coupled ODE system that arises.</li>
+<li>The Picard–Lindelöf theorem, which you met in <a href="Chapter2.html#sec-5" class="quarto-xref"><span>Section 2.1</span></a> for a single equation, extends to systems with the same proof, and guarantees local existence for the coupled ODE system that arises.</li>
 <li>The <span class="math inline">\(L^2\)</span> norm, which you met in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a> for continuous functions, is used in <a href="#sec-15" class="quarto-xref"><span>Section 4.3</span></a>, where we look for solutions that need not be continuous.</li>
 </ul>
 <p>The first is used in the present section. We do not need the second in <a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a>, because there we work directly with the integral form of the conservation law, which makes sense for discontinuous functions.</p>
@@ -468,7 +468,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
     \qquad
     \frac{\mathrm{d}u}{\mathrm{d}s} = c(x, y, u).
 \tag{4.2}\]</span></span></p>
-<p>These three ODEs are <strong>coupled</strong>. Unlike the linear case, where the first two equations for <span class="math inline">\(x(s)\)</span> and <span class="math inline">\(y(s)\)</span> could be solved independently of <span class="math inline">\(u\)</span>, here <span class="math inline">\(u\)</span> can appear in the first two equations as well, and in general all three must be solved simultaneously. Picard–Lindelöf, in its version for systems, guarantees a local solution given smooth <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>.</p>
+<p>These three ODEs are <strong>coupled</strong>. Unlike the linear case, where the first two equations for <span class="math inline">\(x(s)\)</span> and <span class="math inline">\(y(s)\)</span> could be solved independently of <span class="math inline">\(u\)</span>, here <span class="math inline">\(u\)</span> can appear in the first two equations as well, and in general all three must be solved simultaneously. The Picard–Lindelöf theorem, in its version for systems, guarantees a local solution given smooth <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span>, <span class="math inline">\(c\)</span>.</p>
 <p><strong>The method.</strong> Given initial data <span class="math inline">\(u = g\)</span> on a curve <span class="math inline">\(\varGamma\)</span>, for each starting point <span class="math inline">\((x_0, y_0) \in \varGamma\)</span> with <span class="math inline">\(u_0 = g(x_0, y_0)\)</span>:</p>
 <ol type="1">
 <li>Solve the system <a href="#eq-13_2" class="quarto-xref"><span>4.2</span></a> with <span class="math inline">\((x(0), y(0), u(0)) = (x_0, y_0, u_0)\)</span> to find the characteristic curve and the value of <span class="math inline">\(u\)</span> along it.</li>
@@ -1036,7 +1036,7 @@ Figure&nbsp;4.5
     u(x,0) = \begin{cases} 2 &amp; x &lt; 0 \\ 0 &amp; x &gt; 0. \end{cases}
 \]</span></p>
 <p>Since <span class="math inline">\(u_L = 2 &gt; u_R = 0\)</span>, the characteristics from the left (slope <span class="math inline">\(\mathrm{d}x/\mathrm{d}t = 2\)</span>) overtake those from the right (slope <span class="math inline">\(\mathrm{d}x/\mathrm{d}t = 0\)</span>). A shock forms immediately at <span class="math inline">\(t = 0^+\)</span>.</p>
-<p>By Rankine–Hugoniot <a href="#eq-14_4" class="quarto-xref"><span>4.12</span></a> <span class="math inline">\(\dot s = (2+0)/2 = 1\)</span>, <em>i.e.</em>, the shock travels at speed 1 and <span class="math inline">\(s(t) = t\)</span>. The solution is</p>
+<p>By the Rankine–Hugoniot condition <a href="#eq-14_4" class="quarto-xref"><span>4.12</span></a> <span class="math inline">\(\dot s = (2+0)/2 = 1\)</span>, <em>i.e.</em>, the shock travels at speed 1 and <span class="math inline">\(s(t) = t\)</span>. The solution is</p>
 <p><span class="math display">\[
     u(x,t) = \begin{cases} 2 &amp; x &lt; t \\ 0 &amp; x &gt; t. \end{cases}
 \]</span></p>
@@ -1059,11 +1059,11 @@ Figure&nbsp;4.6: The step <span class="math inline">\(u_L = 2\)</span>, <span cl
 </section>
 <section id="the-entropy-condition" class="level3" data-number="4.2.3">
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="the-entropy-condition"><span class="header-section-number">4.2.3</span> The Entropy Condition</h3>
-<p>Let us stress that not every discontinuity satisfying Rankine–Hugoniot represents a physically valid shock. Consider the <strong>reverse step</strong>:</p>
+<p>Let us stress that not every discontinuity satisfying the Rankine–Hugoniot condition represents a physically valid shock. Consider the <strong>reverse step</strong>:</p>
 <p><span class="math display">\[
     u(x,0) = \begin{cases} 0 &amp; x &lt; 0 \\ 2 &amp; x &gt; 0. \end{cases}
 \]</span></p>
-<p>Here <span class="math inline">\(u_L = 0 &lt; u_R = 2\)</span>. The Rankine–Hugoniot condition gives <span class="math inline">\(\dot s = 1\)</span> which is mathematically valid. But the characteristics from the left (speed 0) move <em>slower</em> than those from the right (speed 2): they <em>diverge</em>, leaving a “gap” that the “shock” does not fill. This “shock” is physically inadmissible. <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> draws it: it looks much like <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, and Rankine–Hugoniot is satisfied by both.</p>
+<p>Here <span class="math inline">\(u_L = 0 &lt; u_R = 2\)</span>. The Rankine–Hugoniot condition gives <span class="math inline">\(\dot s = 1\)</span> which is mathematically valid. But the characteristics from the left (speed 0) move <em>slower</em> than those from the right (speed 2): they <em>diverge</em>, leaving a “gap” that the “shock” does not fill. This “shock” is physically inadmissible. <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> draws it: it looks much like <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, and the Rankine–Hugoniot condition is satisfied by both.</p>
 <div id="fig-14_2" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-14_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1492,7 +1492,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <p><span id="ex-4-3-6"></span><strong>4.3.6</strong> Show that <span class="math inline">\(\sin(n\pi x)\)</span> on <span class="math inline">\([0,1]\)</span>:</p>
 <ol type="a">
 <li><p>Does NOT converge to zero in <span class="math inline">\(L^2[0,1]\)</span> (compute <span class="math inline">\(\|\sin(n\pi x)\|_{L^2}\)</span>).</p></li>
-<li><p>DOES satisfy <span class="math inline">\(\langle\sin(n\pi x), g\rangle \to 0\)</span> for any <span class="math inline">\(g \in L^2[0,1]\)</span>. (<em>Use Parseval: the Fourier coefficients of any <span class="math inline">\(L^2\)</span> function tend to zero.</em>)</p></li>
+<li><p>DOES satisfy <span class="math inline">\(\langle\sin(n\pi x), g\rangle \to 0\)</span> for any <span class="math inline">\(g \in L^2[0,1]\)</span>. (<em>Use Parseval’s identity: the Fourier coefficients of any <span class="math inline">\(L^2\)</span> function tend to zero.</em>)</p></li>
 <li><p>Conclude that <span class="math inline">\(\sin(n\pi x)\)</span> converges <em>weakly</em> but not <em>strongly</em> to zero in <span class="math inline">\(L^2[0,1]\)</span>. (<em>As <span class="math inline">\(n\)</span> grows the function oscillates faster and faster. Its norm does not change, but its inner product with any fixed <span class="math inline">\(g\)</span> tends to zero.</em>)</p></li>
 </ol>
 <p><strong>4.3.7</strong> The sequence of “sliding bumps” <span class="math inline">\(g_n = \mathbf{1}_{[k/m,(k+1)/m]}\)</span>, with <span class="math inline">\(n\)</span> indexed by pairs <span class="math inline">\((m,k)\)</span> with <span class="math inline">\(0 \leqslant k &lt; m\)</span> and ordered as <span class="math inline">\((1,0),(2,0),(2,1),(3,0),(3,1),(3,2),\ldots\)</span>, converges to zero in <span class="math inline">\(L^2[0,1]\)</span> but at no point of <span class="math inline">\([0,1]\)</span> does it converge pointwise.</p>
