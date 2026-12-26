@@ -646,7 +646,7 @@ Figure&nbsp;6.1
 <li><p>For fixed <span class="math inline">\(t&gt;0\)</span>: <span class="math inline">\(u\)</span> is a smooth, strictly increasing function of <span class="math inline">\(x\)</span> (a ‘smeared’ step function).</p></li>
 <li><p><span class="math inline">\(u(0,t) = \tfrac12\)</span> for all <span class="math inline">\(t&gt;0\)</span>: the temperature at <span class="math inline">\(x = 0\)</span> is always the average of the two initial values.</p></li>
 <li><p>As <span class="math inline">\(t\to0^+\)</span> with <span class="math inline">\(x&gt;0\)</span>: <span class="math inline">\(\mathrm{erf}(x/\sqrt{4\kappa t})\to1\)</span> and <span class="math inline">\(u\to1\)</span>. With <span class="math inline">\(x&lt;0\)</span>: <span class="math inline">\(u\to0\)</span>. The sharp step is recovered in the limit.</p></li>
-<li><p>As <span class="math inline">\(t\to\infty\)</span>: <span class="math inline">\(\mathrm{erf}\to0\)</span> and <span class="math inline">\(u\to\tfrac12\)</span> everywhere: the temperature equilibrates.</p></li>
+<li><p>As <span class="math inline">\(t\to\infty\)</span> with <span class="math inline">\(x\)</span> fixed: <span class="math inline">\(\mathrm{erf}\to0\)</span> and <span class="math inline">\(u\to\tfrac12\)</span>, the temperature equilibrates.</p></li>
 </ul>
 <center>
 <div class="quarto-figure quarto-figure-center">
@@ -973,6 +973,7 @@ Figure&nbsp;6.1
 </section>
 <section id="consequences" class="level3" data-number="6.2.3">
 <h3 data-number="6.2.3" class="anchored" data-anchor-id="consequences"><span class="header-section-number">6.2.3</span> Consequences</h3>
+<p>Here and in the exercises of this section all solutions are in <span class="math inline">\(C^2(Q_T)\cap C(\overline{Q_T})\)</span>, as in <a href="#thm-22_1" class="quarto-xref">Theorem&nbsp;<span>6.3</span></a>.</p>
 <p><strong>Uniqueness</strong>. Suppose <span class="math inline">\(u_1, u_2\)</span> both solve <span class="math inline">\(u_t = \kappa u_{xx}\)</span> in <span class="math inline">\(Q_T\)</span> with the same boundary data (<em>i.e.</em>, the same values on <span class="math inline">\(\Gamma_T\)</span>). Then <span class="math inline">\(w = u_1 - u_2\)</span> satisfies the heat equation and <span class="math inline">\(w = 0\)</span> on <span class="math inline">\(\Gamma_T\)</span>. By <a href="#eq-22_4" class="quarto-xref"><span>6.12</span></a>: <span class="math inline">\(0 = \min_{\Gamma_T}w \leqslant w(x,t) \leqslant \max_{\Gamma_T}w = 0\)</span>, hence <span class="math inline">\(w \equiv 0\)</span>, <em>i.e.</em>, <span class="math inline">\(u_1 \equiv u_2\)</span>. This proves uniqueness for the heat equation. In <a href="#sec-23" class="quarto-xref"><span>Section 6.3</span></a> we use the energy method to prove uniqueness for solutions with spatial derivatives continuous up to the walls at positive times.</p>
 <p><span id="idx-181"></span> <!-- index: Comparison principle --></p>
 <p><strong>Comparison principle</strong>. If <span class="math inline">\(u_t = \kappa u_{xx}\)</span> and <span class="math inline">\(v_t = \kappa v_{xx}\)</span> with <span class="math inline">\(u \leqslant v\)</span> on <span class="math inline">\(\Gamma_T\)</span>, then <span class="math inline">\(u \leqslant v\)</span> throughout <span class="math inline">\(Q_T\)</span> (apply the minimum principle, <a href="#cor-22_2" class="quarto-xref">Corollary&nbsp;<span>6.1</span></a>, to <span class="math inline">\(v - u\)</span>; <a href="#ex-6-2-3">Exercise 6.2.3</a> asks you to carry this out when <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> agree on the two walls).</p>
@@ -1582,7 +1583,7 @@ Figure&nbsp;6.3
 <hr>
 <p><span id="idx-187"></span> <!-- index: Duhamel's principle --></p>
 <div id="thm-24_1" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 6.9 (Duhamel’s principle)</strong></span> For smooth <span class="math inline">\(g\)</span>, the solution of the forced problem <a href="#eq-24_1" class="quarto-xref"><span>6.18</span></a> with zero initial data and homogeneous Dirichlet BCs is</p>
+<p><span class="theorem-title"><strong>Theorem 6.9 (Duhamel’s principle)</strong></span> For <span class="math inline">\(g\)</span> smooth on <span class="math inline">\([0,L]\times[0,\infty)\)</span>, the solution of the forced problem <a href="#eq-24_1" class="quarto-xref"><span>6.18</span></a> with zero initial data and homogeneous Dirichlet BCs is</p>
 <p><span id="eq-24_3"><span class="math display">\[
     u(x,t) = \int_0^t v(x, t;\,s)\,\mathrm{d}s,
 \tag{6.20}\]</span></span></p>
