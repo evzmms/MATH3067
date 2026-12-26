@@ -786,7 +786,7 @@ Figure&nbsp;7.2
 <p><span id="idx-195"></span> <!-- index: Energy; physical --></p>
 <p>For a string of length <span class="math inline">\(L\)</span> vibrating transversally, the kinetic energy per unit length is <span class="math inline">\(\frac12\rho u_t^2\)</span> (where <span class="math inline">\(\rho\)</span> is the mass density), and the potential (elastic) energy per unit length is <span class="math inline">\(\frac12\rho c^2u_x^2\)</span>, the work done against the tension <span class="math inline">\(\rho c^2\)</span> of <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a> in lengthening an element from <span class="math inline">\(\mathrm{d}x\)</span> to <span class="math inline">\(\sqrt{1+u_x^2}\,\mathrm{d}x\approx(1+\tfrac12u_x^2)\,\mathrm{d}x\)</span>. This lengthening is of second order in <span class="math inline">\(u_x\)</span>, which is why <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a> could treat the string as inextensible, with constant tension. The total energy is therefore <span class="math inline">\(\frac{\rho}{2}\int_0^L(u_t^2+c^2u_x^2)\,\mathrm{d}x\)</span>. Dividing by the constant <span class="math inline">\(\rho\)</span>, which cannot affect whether the energy is conserved, leaves the (mass-normalised) <strong>energy</strong></p>
 <p><span id="eq-26_1"><span class="math display">\[
-    E(t) = \frac{1}{2} \int_0^L \left(u_t(x, t)^2 + c^2\,u_x(x, t)^2\right)\,\mathrm{d}x.
+    E(t) = \frac{1}{2} \int_0^L \left(u_t^2(x, t) + c^2\,u_x^2(x, t)\right)\,\mathrm{d}x.
 \tag{7.7}\]</span></span></p>
 <p>This is the analogue of <span class="math inline">\(\frac12\dot x^2 + \frac12\omega^2x^2\)</span> from <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a> for the wave equation. The first term is the kinetic energy and the second is the elastic potential energy. The integral <span class="math inline">\(\int_0^L\)</span> adds up the energy over the length of the string.</p>
 <hr>
@@ -839,7 +839,7 @@ Figure&nbsp;7.2
 <p><strong>Proof</strong>. Suppose <span class="math inline">\(u_1, u_2\)</span> both solve the IBVP. Let <span class="math inline">\(w = u_1 - u_2\)</span>. By linearity, <span class="math inline">\(w\)</span> solves the same PDE with zero initial and boundary data, that is, <span class="math inline">\(w(x, 0) = 0\)</span>, <span class="math inline">\(w_t(x, 0) = 0\)</span>, <span class="math inline">\(w(0, t) = w(L, t) = 0\)</span>.</p>
 <p>The energy of <span class="math inline">\(w\)</span> is <span class="math inline">\(\displaystyle E_w(t)=\frac12\int_0^L(w_t^2+c^2w_x^2)\,\mathrm{d}x\)</span>. At <span class="math inline">\(t=0\)</span></p>
 <p><span class="math display">\[
-    E_w(0) = \frac{1}{2}\int_0^L \left(w_t(x,0)^2+c^2w_x(x,0)^2\right)\,\mathrm{d}x = 0,
+    E_w(0) = \frac{1}{2}\int_0^L \left(w_t^2(x,0)+c^2w_x^2(x,0)\right)\,\mathrm{d}x = 0,
 \]</span></p>
 <p>since <span class="math inline">\(w_t(x, 0) = 0\)</span>, and since <span class="math inline">\(w(x, 0) = 0\)</span> for every <span class="math inline">\(x\)</span> gives <span class="math inline">\(w_x(x, 0) = 0\)</span>.</p>
 <p>By energy conservation, <span class="math inline">\(E_w(t) = E_w(0) = 0\)</span> for all <span class="math inline">\(t\in[0, T]\)</span>. Since <span class="math inline">\(E_w(t)\)</span> is a sum of non-negative terms, each must vanish separately,</p>
@@ -944,7 +944,7 @@ Figure&nbsp;7.2
 \]</span></p>
 <p>Substituting into the expression for <span class="math inline">\(e\)</span> gives</p>
 <p><span class="math display">\[
-    e = c^2 \Bigl(F'(x + ct)^2 + G'(x - ct)^2\Bigr).
+    e = c^2 \Bigl([F'(x + ct)]^2 + [G'(x - ct)]^2\Bigr).
 \]</span></p>
 <p>Thus the total energy density splits into two non-negative contributions, one associated with the left-travelling wave <span class="math inline">\(F(x + ct)\)</span>, and one associated with the right-travelling wave <span class="math inline">\(G(x-ct)\)</span>. The first is constant along the lines <span class="math inline">\(x + ct = \text{const}\)</span> and the second along the lines <span class="math inline">\(x - ct = \text{const}\)</span>, so each contribution keeps its shape as it travels.</p>
 <div id="fig-26_1" class="figure quarto-float quarto-figure quarto-figure-center anchored">
@@ -952,7 +952,7 @@ Figure&nbsp;7.2
 <div aria-describedby="fig-26_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <p><img src="images/fig26_energy_split.png" class="img-fluid figure-img" width="620"></p>
 <ol type="a">
-<li>The energy density <span class="math inline">\(e = c^2\bigl(F'(x+ct)^2 + G'(x-ct)^2\bigr)\)</span> at <span class="math inline">\(t = 0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>, for <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(F'(z) = \mathrm{e}^{-z^2}\)</span> and <span class="math inline">\(G'(z) = \tfrac34\mathrm{e}^{-1.6z^2}\)</span>. The single hump at <span class="math inline">\(t = 0\)</span> separates into two, one travelling left and one right at speed <span class="math inline">\(c\)</span>, each keeping its shape. (b) The same density at <span class="math inline">\(t = 0.8\)</span>, while the two still overlap, with each contribution drawn separately: <span class="math inline">\(e\)</span> is their sum. The total <span class="math inline">\(\int e\,\mathrm{d}x = 1.8107\)</span> is the same at every time.</li>
+<li>The energy density <span class="math inline">\(e = c^2\bigl([F'(x+ct)]^2 + [G'(x-ct)]^2\bigr)\)</span> at <span class="math inline">\(t = 0\)</span>, <span class="math inline">\(1\)</span> and <span class="math inline">\(2\)</span>, for <span class="math inline">\(c = 1\)</span>, <span class="math inline">\(F'(z) = \mathrm{e}^{-z^2}\)</span> and <span class="math inline">\(G'(z) = \tfrac34\mathrm{e}^{-1.6z^2}\)</span>. The single hump at <span class="math inline">\(t = 0\)</span> separates into two, one travelling left and one right at speed <span class="math inline">\(c\)</span>, each keeping its shape. (b) The same density at <span class="math inline">\(t = 0.8\)</span>, while the two still overlap, with each contribution drawn separately: <span class="math inline">\(e\)</span> is their sum. The total <span class="math inline">\(\int e\,\mathrm{d}x = 1.8107\)</span> is the same at every time.</li>
 </ol>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-26_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1031,9 +1031,9 @@ Figure&nbsp;7.3
 <p>and therefore</p>
 <p><span class="math display">\[
     \begin{align*}
-        E(0) &amp;= \frac{1}{2}\int_0^L \left(u_t(x, 0)^2 + c^2u_x(x, 0)^2\right)\,\mathrm{d}x \\[1.5ex]
+        E(0) &amp;= \frac{1}{2}\int_0^L \left(u_t^2(x, 0) + c^2u_x^2(x, 0)\right)\,\mathrm{d}x \\[1.5ex]
             &amp;=   \frac{1}{2}\int_0^L \left(\frac{\pi c}{L}\right)^2\left[
-                    \sin\!\left(\frac{\pi x}{L}\right)^2 + \cos\!\left(\frac{\pi x}{L}\right)^2\right]\,\mathrm{d}x \\[1.5ex]
+                    \sin^2\!\left(\frac{\pi x}{L}\right) + \cos^2\!\left(\frac{\pi x}{L}\right)\right]\,\mathrm{d}x \\[1.5ex]
             &amp;= \frac{L}{2}\left(\frac{\pi c}{L}\right)^2 = \frac{\pi^2c^2}{2L}.
     \end{align*}
 \]</span></p>
@@ -1096,7 +1096,7 @@ Figure&nbsp;7.3
         \int_0^L u_t^2\,\mathrm{d}x
             &amp;= \int_0^L \left\{\sum_{n=1}^\infty(-A_n\omega_n \sin\omega_n t
                 + B_n\omega_n\cos\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\right\}^2\mathrm{d}x \\[1.5ex]
-            &amp;= \sum_{n = 1}^\infty\omega_n^2(-A_n\sin\omega_n t  + B_n\cos\omega_n t)^2 \int_0^L \sin\!\left(\frac{n\pi x}{L}\right)^2\,\mathrm{d}x,
+            &amp;= \sum_{n = 1}^\infty\omega_n^2(-A_n\sin\omega_n t  + B_n\cos\omega_n t)^2 \int_0^L \sin^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x,
     \end{align*}
 \]</span></p>
 <p>by the orthogonality of <span class="math inline">\(\{\sin(n\pi x/L)\}\)</span>, assuming summation and integration may be interchanged. Hence</p>
@@ -1110,7 +1110,7 @@ Figure&nbsp;7.3
             &amp;= \int_0^L \left\{\sum_{n=1}^\infty (A_n\cos\omega_n t
             + B_n\sin\omega_n t)\left(\frac{n\pi}{L}\right)\cos\!\left(\frac{n\pi x}{L}\right)\right\}^2\mathrm{d}x \\[1.5ex]
             &amp;= \sum_{n = 1}^\infty\left(\frac{n\pi}{L}\right)^2(A_n\cos\omega_n t
-            + B_n\sin\omega_n t)^2 \int_0^L \cos\!\left(\frac{n\pi x}{L}\right)^2\,\mathrm{d}x,
+            + B_n\sin\omega_n t)^2 \int_0^L \cos^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x,
     \end{align*}
 \]</span></p>
 <p>by the orthogonality of <span class="math inline">\(\{\cos(n\pi x/L)\}\)</span>, assuming summation and integration may be interchanged. Hence</p>
@@ -1156,7 +1156,7 @@ Figure&nbsp;7.3
 <p>If <span class="math inline">\(u_t \equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span>, then <span class="math inline">\(\dot{E} = 0\)</span> there and hence <span class="math inline">\(E(t) = E(0)\)</span>.</p>
 <p>If <span class="math inline">\(u_t \not\equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span>, then the integral of <span class="math inline">\(u_t^2\)</span> over this set is positive, because <span class="math inline">\(u_t^2\)</span> is continuous, non-negative and not identically zero. Integrating the identity of (a) from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> gives</p>
 <p><span class="math display">\[
-    E(t) - E(0) = -\gamma\int_0^t \int_0^L u_t(x, s)^2\,\mathrm{d}x\,\mathrm{d}s &lt; 0,
+    E(t) - E(0) = -\gamma\int_0^t \int_0^L u_t^2(x, s)\,\mathrm{d}x\,\mathrm{d}s &lt; 0,
 \]</span></p>
 <p><em>i.e.</em>, <span class="math inline">\(E(t) &lt; E(0)\)</span>.</p></li>
 <li><p>By (b), if <span class="math inline">\(u_1\)</span> and <span class="math inline">\(u_2\)</span> solve the damped problem with the same initial and boundary data, then <span class="math inline">\(w = u_1 - u_2\)</span> solves it with zero data, which gives <span class="math inline">\(0 \leqslant E_w(t) \leqslant E_w(0) = 0\)</span>, and as in <a href="#thm-26_2" class="quarto-xref">Theorem&nbsp;<span>7.3</span></a> this forces <span class="math inline">\(w \equiv 0\)</span>. That is, the solution to the damped wave equation is unique.</p></li>

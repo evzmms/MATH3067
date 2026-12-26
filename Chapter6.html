@@ -1441,7 +1441,7 @@ Figure&nbsp;6.3
 <p>where the coefficients, <span class="math inline">\(B_n\)</span>, are determined by the initial condition <span class="math inline">\(u(x, 0) = f(x)\)</span>. The energy is therefore given by</p>
 <p><span class="math display">\[
     \begin{align*}
-        E(t) &amp;= \|u\|_{L^2}^2 = \int_0^L u(x, t)^2\,\mathrm{d}x \\[1.5ex]
+        E(t) &amp;= \|u\|_{L^2}^2 = \int_0^L u^2(x, t)\,\mathrm{d}x \\[1.5ex]
             &amp;= \sum_{n = 1}^\infty B_n^2 \left(\int_0^L \sin^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x\right)
             \mathrm{e}^{-2\kappa n^2\pi^2 t/L^2} \qquad \text{(orthogonality)} \\[1.5ex]
             &amp;= \frac{L}{2} \sum_{n = 1}^\infty B_n^2 \mathrm{e}^{-2\kappa n^2\pi^2 t/L^2}.
@@ -1458,7 +1458,7 @@ Figure&nbsp;6.3
 <p>Hence</p>
 <p><span class="math display">\[
     \begin{align*}
-        \|u_x\|_{L^2}^2 &amp;= \int_0^L u_x(x, t)^2\,\mathrm{d}x \\[1.5ex]
+        \|u_x\|_{L^2}^2 &amp;= \int_0^L u_x^2(x, t)\,\mathrm{d}x \\[1.5ex]
         &amp;= \frac{\pi^2}{L^2} \sum_{n=1}^\infty B_n^2 n^2 \left(\int_0^L \cos^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x \right)
         \mathrm{e}^{-2\kappa n^2\pi^2 t/L^2} \qquad \text{(orthogonality)} \\[1.5ex]
         &amp;= \frac{\pi^2}{2L}\sum_{n = 1}^\infty B_n^2 n^2 \mathrm{e}^{-2\kappa n^2\pi^2 t/L^2}.

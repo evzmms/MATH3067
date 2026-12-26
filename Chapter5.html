@@ -833,7 +833,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p><strong>Proof for <span class="math inline">\(u\in C^1[a,b]\)</span></strong>. By the Fundamental Theorem of Calculus, <span class="math inline">\(u(x)-u(y) = \int_y^x u'(t)\,\mathrm{d}t\)</span> for <span class="math inline">\(x\geqslant y\)</span> (and symmetrically for <span class="math inline">\(x&lt;y\)</span>). By the Cauchy–Schwarz inequality you proved in <a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>, applied to the constant function <span class="math inline">\(1\)</span> and <span class="math inline">\(u'\)</span> on <span class="math inline">\([y, x]\)</span></p>
 <p><span class="math display">\[
-    |u(x)-u(y)| = \left|\int_y^x u'(t)\,\mathrm{d}t\right| \leqslant \left(\int_y^x 1^2\,\mathrm{d}t\right)^{1/2}\left(\int_y^x u'(t)^2\,\mathrm{d}t\right)^{1/2}
+    |u(x)-u(y)| = \left|\int_y^x u'(t)\,\mathrm{d}t\right| \leqslant \left(\int_y^x 1^2\,\mathrm{d}t\right)^{1/2}\left(\int_y^x [u'(t)]^2\,\mathrm{d}t\right)^{1/2}
     \leqslant |x-y|^{1/2}\,\|u'\|_{L^2(a,b)}.
 \]</span></p>
 <p>This is <a href="#eq-18_1" class="quarto-xref"><span>5.6</span></a> for <span class="math inline">\(u\in C^1[a,b]\)</span>.</p>

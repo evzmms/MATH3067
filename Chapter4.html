@@ -964,7 +964,7 @@ Figure&nbsp;4.5
 <p>a <strong>conservative form</strong>, with <strong>flux</strong> <span class="math inline">\(F(u) = u^2/2\)</span>. Since <span class="math inline">\(F(u)_x = F'(u)\,u_x\)</span>, this is the same equation as <span class="math inline">\(u_t + F'(u)\,u_x = 0\)</span>, which is the form used throughout <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>: the characteristic speed written <span class="math inline">\(a(u)\)</span> there is <span class="math inline">\(F'(u)\)</span> here, and the flux is an antiderivative of it. For Burgers’ equation <span class="math inline">\(F'(u) = u\)</span>, as in <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>.</p>
 <p>The corresponding integral conservation law for any interval <span class="math inline">\([a, b]\)</span> is</p>
 <p><span id="eq-14_2"><span class="math display">\[
-    \frac{\mathrm{d}}{\mathrm{d}t}\int_a^b u(x,t)\,\mathrm{d}x = F(u(a,t)) - F(u(b,t)) = \frac{u(a,t)^2}{2} - \frac{u(b,t)^2}{2}.
+    \frac{\mathrm{d}}{\mathrm{d}t}\int_a^b u(x,t)\,\mathrm{d}x = F(u(a,t)) - F(u(b,t)) = \frac{u^2(a,t)}{2} - \frac{u^2(b,t)}{2}.
 \tag{4.10}\]</span></span></p>
 <p>This holds as long as <span class="math inline">\(u\)</span> is smooth on <span class="math inline">\([a, b]\)</span>: the left-hand side is then <span class="math inline">\(\int_a^b u_t\,\mathrm{d}x = -\int_a^b F(u)_x\,\mathrm{d}x\)</span>, and the fundamental theorem of calculus gives the right-hand side. But the right side of <a href="#eq-14_2" class="quarto-xref"><span>4.10</span></a> makes sense even when <span class="math inline">\(u\)</span> is discontinuous, because it only involves the values of <span class="math inline">\(u\)</span> at the <em>endpoints</em>. The integral <span class="math inline">\(\int_a^b u\,\mathrm{d}x\)</span> is also well-defined for a piecewise continuous <span class="math inline">\(u\)</span>.</p>
 <p>From now on we take the integral conservation law <a href="#eq-14_2" class="quarto-xref"><span>4.10</span></a>, rather than the PDE, as the basic statement. A discontinuous function <span class="math inline">\(u\)</span> satisfying <a href="#eq-14_2" class="quarto-xref"><span>4.10</span></a> for all <span class="math inline">\([a, b]\)</span> and all <span class="math inline">\(t\)</span>, except at the instants when a jump of <span class="math inline">\(u\)</span> sits at <span class="math inline">\(a\)</span> or <span class="math inline">\(b\)</span>, is accepted as a solution, even when the PDE <span class="math inline">\(u_t + F(u)_x = 0\)</span> cannot be interpreted pointwise. We will see that there can be more than one such solution with the same data.</p>
@@ -1706,7 +1706,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
         &amp; = \frac{1}{2}\int_{-1}^1 G(x)\sin\!\left(n\pi x\right)\,\mathrm{d}x = \frac{b_n}{2}.
     \end{align*}
 \]</span></p>
-<p>By Parseval’s identity (<a href="Chapter3.html#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) the sum <span class="math inline">\(\sum_{n=1}^\infty b_n^2 = \int_{-1}^1 G(x)^2\,\mathrm{d}x = 2\|g\|_{L^2}^2\)</span> is finite, so <span class="math inline">\(b_n\to0\)</span>, because the terms of a convergent series tend to zero. Hence <span class="math inline">\(\langle \sin\!\left(n \pi x\right), g \rangle \to 0\)</span> for any <span class="math inline">\(g\in L^2[0,1]\)</span>.</p></li>
+<p>By Parseval’s identity (<a href="Chapter3.html#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) the sum <span class="math inline">\(\sum_{n=1}^\infty b_n^2 = \int_{-1}^1 G^2(x)\,\mathrm{d}x = 2\|g\|_{L^2}^2\)</span> is finite, so <span class="math inline">\(b_n\to0\)</span>, because the terms of a convergent series tend to zero. Hence <span class="math inline">\(\langle \sin\!\left(n \pi x\right), g \rangle \to 0\)</span> for any <span class="math inline">\(g\in L^2[0,1]\)</span>.</p></li>
 <li><p>By (b) <span class="math inline">\(\langle \sin\!\left(n \pi x\right), g \rangle \to 0\)</span> for any <span class="math inline">\(g\in L^2[0, 1]\)</span>. By the definition of weak convergence, <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> converges weakly to zero, <span class="math inline">\(\sin\!\left(n\pi x\right) \rightharpoonup 0\)</span>.</p>
 <p>By (a) <span class="math inline">\(\|\sin(n\pi x) - 0\|_{L^2} = 1/\sqrt{2}\)</span>, independently of <span class="math inline">\(n\)</span>, hence <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> does not converge strongly to 0.</p></li>
 </ol>
@@ -1768,7 +1768,7 @@ table td, table th {
 </style>
 <ol type="a">
 <li><p><span class="math display">\[
-     \|g_n\|_{L^2}^2 = \int_0^1 g_n(x)^2\,\mathrm{d}x = \int_{k/m}^{(k+1)/m} 1^2\,\mathrm{d}x = \frac{1}{m}.
+     \|g_n\|_{L^2}^2 = \int_0^1 g_n^2(x)\,\mathrm{d}x = \int_{k/m}^{(k+1)/m} 1^2\,\mathrm{d}x = \frac{1}{m}.
 \]</span></p>
 <p>We see that <span class="math inline">\(\|g_n\|_{L^2}^2\to0\)</span> as <span class="math inline">\(m\to\infty\)</span>.</p></li>
 <li><p>For <span class="math inline">\(x_0\in[0,1)\)</span> and any <span class="math inline">\(m\in\mathbb{N}\)</span>, let <span class="math inline">\(k = \lfloor m x_0\rfloor\)</span>. It follows that for every <span class="math inline">\(m\in\mathbb{N}\)</span> there exists a <span class="math inline">\(k\)</span> such that <span class="math inline">\(x_0\in[k/m,(k+1)/m]\)</span>. Hence, for any <span class="math inline">\(x_0 \in [0, 1)\)</span> there are infinitely many <span class="math inline">\(n\)</span> that satisfy <span class="math inline">\(g_n(x_0) = 1\)</span>.<br>
@@ -1818,7 +1818,7 @@ However, <span class="math inline">\(x_0\)</span> lies in at most two of the <sp
 <li><p>Let <span class="math inline">\(g(x) = H(x - \tfrac12)\)</span>. For <span class="math inline">\(x &lt; c_n\)</span> both <span class="math inline">\(f_n\)</span> and <span class="math inline">\(g\)</span> are <span class="math inline">\(0\)</span>, for <span class="math inline">\(x &gt; \tfrac12\)</span> both are <span class="math inline">\(1\)</span>, and for <span class="math inline">\(c_n &lt; x &lt; \tfrac12\)</span> we have that <span class="math inline">\(g = 0\)</span>. This gives</p>
 <p><span class="math display">\[
     \begin{align*}
-        \|f_n - g\|_{L^2}^2 &amp;= \int_{c_n}^{1/2} f_n(x)^2\,\mathrm{d}x \\[1.5ex]
+        \|f_n - g\|_{L^2}^2 &amp;= \int_{c_n}^{1/2} f_n^2(x)\,\mathrm{d}x \\[1.5ex]
         &amp;= \int_{c_n}^{1/2} \left[n(x - c_n)\right]^2\,\mathrm{d}x = \frac{n^2}{3}\left[(x - c_n)^3\right]_{c_n}^{1/2}
             = \frac{n^2}{3}\frac{1}{n^3} = \frac{1}{3n}.
     \end{align*}
