@@ -1611,16 +1611,15 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 \tag{2.16}\]</span></span></p>
 </div>
 <hr>
-<p><strong>Proof.</strong> If <span class="math inline">\(g \equiv 0\)</span> the inequality is trivial (both sides are zero). Otherwise, for any real number <span class="math inline">\(t\)</span></p>
+<p><strong>Proof.</strong> If <span class="math inline">\(g \equiv 0\)</span>, the inequality is trivial (both sides are zero). Otherwise <span class="math inline">\(\|g\|_{L^2} &gt; 0\)</span>, and for any real number <span class="math inline">\(t\)</span></p>
 <p><span class="math display">\[
     0 \leqslant \|f - tg\|_{L^2}^2 = \langle f-tg,\,f-tg\rangle = \|f\|_{L^2}^2 - 2t\langle f,g\rangle + t^2\|g\|_{L^2}^2.
 \]</span></p>
-<p>Since <span class="math inline">\(\|g\|_{L^2} &gt; 0\)</span>, the right-hand side is a quadratic polynomial in <span class="math inline">\(t\)</span> with a positive leading coefficient. If its discriminant were positive, the polynomial would have two different real roots and would be negative between them. But it is non-negative for <strong>all</strong> <span class="math inline">\(t\)</span>, and therefore its discriminant is not positive:</p>
+<p>We choose <span class="math inline">\(t = \langle f,g\rangle/\|g\|_{L^2}^2\)</span>, for which the right-hand side is smallest. This gives</p>
 <p><span class="math display">\[
-    4\langle f,g\rangle^2 - 4\|f\|_{L^2}^2\|g\|_{L^2}^2 \leqslant 0
-    \quad\Rightarrow\quad
-    \langle f,g\rangle^2 \leqslant \|f\|_{L^2}^2\|g\|_{L^2}^2.
+    0 \leqslant \|f\|_{L^2}^2 - \frac{2\langle f,g\rangle^2}{\|g\|_{L^2}^2} + \frac{\langle f,g\rangle^2}{\|g\|_{L^2}^2} = \|f\|_{L^2}^2 - \frac{\langle f,g\rangle^2}{\|g\|_{L^2}^2}.
 \]</span></p>
+<p>Hence <span class="math inline">\(\langle f,g\rangle^2 \leqslant \|f\|_{L^2}^2\,\|g\|_{L^2}^2\)</span>.</p>
 <p>Taking square roots gives the result. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <div id="cor-8_4" class="corollary theorem">
