@@ -467,7 +467,6 @@ window.Quarto = {
 <p><span class="math display">\[
     \phi_0 = 1, \qquad \phi_n^c(x) = \cos\!\left(\frac{n\pi x}{L}\right), \qquad \phi_n^s(x) = \sin\!\left(\frac{n\pi x}{L}\right), \quad n = 1, 2, 3, \ldots
 \]</span></p>
-<p>Here the functions are labelled in three groups rather than by a single subscript. This makes no difference to the results of this section, since none of them depends on the order in which the functions are listed.</p>
 <p>We now prove orthogonality of this family by explicit integration.</p>
 <hr>
 <div id="prp-9_2" class="proposition theorem">
@@ -526,11 +525,12 @@ window.Quarto = {
     c_n = \frac{\langle f,\phi_n\rangle}{\|\phi_n\|_{L^2}^2} = \frac{\int_a^b f\phi_n\,\mathrm{d}x}{\int_a^b\phi_n^2\,\mathrm{d}x}.
 \tag{3.1}\]</span></span></p>
 <p><span id="idx-76"></span> <!-- index: Fourier series --></p>
-<p>For the trigonometric system on <span class="math inline">\([-L,L]\)</span>, writing the Fourier series in the traditional form</p>
+<p>For the trigonometric system on <span class="math inline">\([-L,L]\)</span>, we write the Fourier series in the traditional form</p>
 <p><span id="eq-9_2"><span class="math display">\[
-    f(x) \sim \frac{a_0}{2} + \sum_{n=1}^\infty\left[a_n\cos\!\left(\tfrac{n\pi x}{L}\right) + b_n\sin\!\left(\tfrac{n\pi x}{L}\right)\right],
+    f(x) \sim \frac{a_0}{2} + \sum_{n=1}^\infty\left[a_n\cos\!\left(\tfrac{n\pi x}{L}\right) + b_n\sin\!\left(\tfrac{n\pi x}{L}\right)\right].
 \tag{3.2}\]</span></span></p>
-<p>the formula <a href="#eq-9_1" class="quarto-xref"><span>3.1</span></a> with the norms from <a href="#prp-9_2" class="quarto-xref">Proposition&nbsp;<span>3.1</span></a> gives:</p>
+<p>Here the symbol <span class="math inline">\(\sim\)</span> means that the series on the right is the Fourier series of <span class="math inline">\(f\)</span>. We do not write <span class="math inline">\(=\)</span>, because the series need not converge to <span class="math inline">\(f(x)\)</span> at every <span class="math inline">\(x\)</span>. When it does, and in what sense, is the subject of <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>.</p>
+<p>The formula <a href="#eq-9_1" class="quarto-xref"><span>3.1</span></a> with the norms from <a href="#prp-9_2" class="quarto-xref">Proposition&nbsp;<span>3.1</span></a> gives:</p>
 <p><span id="eq-9_3"><span class="math display">\[
     \begin{align*}
         a_0 &amp;= \frac{1}{L}\int_{-L}^L f(x)\,\mathrm{d}x, \\[1.5ex]
@@ -539,7 +539,6 @@ window.Quarto = {
     \end{align*}
 \tag{3.3}\]</span></span></p>
 <p>The constant term is written as <span class="math inline">\(a_0/2\)</span> rather than <span class="math inline">\(a_0\)</span> by convention. By <a href="#eq-9_1" class="quarto-xref"><span>3.1</span></a> it equals <span class="math inline">\(\langle f,1\rangle/\|1\|^2 = \frac{1}{2L}\int_{-L}^L f(x)\,\mathrm{d}x\)</span>, because <span class="math inline">\(\|1\|^2 = 2L\)</span>, whereas <span class="math inline">\(\|\cos(n\pi x/L)\|^2 = L\)</span> for <span class="math inline">\(n \geqslant 1\)</span>. With the factor <span class="math inline">\(\tfrac12\)</span> taken out, the prefactors in front of the integrals in <a href="#eq-9_3" class="quarto-xref"><span>3.3</span></a> are all <span class="math inline">\(1/L\)</span>, and the formula for <span class="math inline">\(a_n\)</span> holds for <span class="math inline">\(n = 0\)</span> as well.</p>
-<p>The symbol <span class="math inline">\(\sim\)</span> means “has Fourier series”; whether the series converges to <span class="math inline">\(f\)</span>, and in what sense, is the subject of <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>.</p>
 <hr>
 <section id="best-approximation-and-bessels-inequality" class="level4" data-number="3.1.3.1">
 <h4 data-number="3.1.3.1" class="anchored" data-anchor-id="best-approximation-and-bessels-inequality"><span class="header-section-number">3.1.3.1</span> Best Approximation and Bessel’s Inequality</h4>
@@ -1067,9 +1066,9 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     S_Nf(x) - \frac{f(x^+)+f(x^-)}{2} = \frac{1}{L}\int_0^L g_x(t)\sin\!\left((N+\tfrac{1}{2})\frac{\pi t}{L}\right)\,\mathrm{d}t.
 \]</span></p>
-<p>The integrand is well behaved away from <span class="math inline">\(t = 0\)</span> by inspection, but care needs to be taken near <span class="math inline">\(t = 0\)</span>. Near <span class="math inline">\(t=0\)</span>, <span class="math inline">\(\sin(\tfrac{\pi t}{2L}) \sim \tfrac{\pi t}{2L}\)</span> as <span class="math inline">\(t \to 0\)</span>, which gives</p>
+<p>The integrand is well behaved away from <span class="math inline">\(t = 0\)</span> by inspection, but care needs to be taken near <span class="math inline">\(t = 0\)</span>. Near <span class="math inline">\(t=0\)</span>, <span class="math inline">\(\sin(\tfrac{\pi t}{2L}) \approx \tfrac{\pi t}{2L}\)</span>, which gives</p>
 <p><span class="math display">\[
-    \frac{\pi}{L} g_x(t) \sim \frac{f(x + t) - f(x^+) + f(x - t) - f(x^-)}{t}.
+    \frac{\pi}{L} g_x(t) \approx \frac{f(x + t) - f(x^+) + f(x - t) - f(x^-)}{t}.
 \]</span></p>
 <p>By the mean value theorem and piecewise smoothness,</p>
 <p><span class="math display">\[

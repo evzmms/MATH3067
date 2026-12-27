@@ -1319,7 +1319,7 @@ Figure&nbsp;6.3
 </section>
 <section id="l2-well-posedness" class="level3" data-number="6.3.4">
 <h3 data-number="6.3.4" class="anchored" data-anchor-id="l2-well-posedness"><span class="header-section-number">6.3.4</span> <span class="math inline">\(L^2\)</span> Well-Posedness</h3>
-<p>Existence comes from the Fourier series of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, and uniqueness from <a href="#thm-23_3" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> in its form for <span class="math inline">\(L^2\)</span> data. <a href="#thm-23_4" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a> gives the third condition of <a href="Chapter1.html#def-a2" class="quarto-xref">Definition&nbsp;<span>1.2</span></a>, with the <span class="math inline">\(L^2\)</span> norm playing the role that the absolute value played for ODEs in <a href="Chapter2.html#def-well_posedness" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>:</p>
+<p>Existence comes from the Fourier series of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, and uniqueness from <a href="#thm-23_3" class="quarto-xref">Theorem&nbsp;<span>6.6</span></a> in the form for <span class="math inline">\(L^2\)</span> data given after its proof. <a href="#thm-23_4" class="quarto-xref">Theorem&nbsp;<span>6.7</span></a> gives the third condition of <a href="Chapter1.html#def-a2" class="quarto-xref">Definition&nbsp;<span>1.2</span></a>, continuous dependence on the data, with the <span class="math inline">\(L^2\)</span> norm playing the role that the absolute value played for ODEs in <a href="Chapter2.html#def-well_posedness" class="quarto-xref">Definition&nbsp;<span>2.1</span></a>:</p>
 <p><strong>Continuous dependence</strong>. Let <span class="math inline">\(u\)</span> and <span class="math inline">\(\tilde u\)</span> solve <a href="#eq-23_1" class="quarto-xref"><span>6.13</span></a> with initial data <span class="math inline">\(f\)</span> and <span class="math inline">\(\tilde f\)</span> respectively (same boundary conditions). Their difference <span class="math inline">\(w = u - \tilde u\)</span> satisfies the heat equation with initial data <span class="math inline">\(f - \tilde f\)</span>. By <a href="#eq-23_3" class="quarto-xref"><span>6.15</span></a></p>
 <p><span class="math display">\[
     \|u(\cdot,t) - \tilde u(\cdot,t)\|_{L^2} \leqslant \mathrm{e}^{-\kappa\pi^2t/L^2}\|f-\tilde f\|_{L^2}
@@ -1447,7 +1447,7 @@ Figure&nbsp;6.3
             &amp;= \frac{L}{2} \sum_{n = 1}^\infty B_n^2 \mathrm{e}^{-2\kappa n^2\pi^2 t/L^2}.
     \end{align*}
 \]</span></p>
-<p>Differentiating the energy with respect to <span class="math inline">\(t\)</span> for <span class="math inline">\(t&gt;0\)</span> (term by term, which is allowed for the same reason as in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>)</p>
+<p>Differentiating the energy with respect to <span class="math inline">\(t\)</span> for <span class="math inline">\(t&gt;0\)</span> (term by term, which is allowed, as in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, because each term contains a factor that decays exponentially in <span class="math inline">\(n^2\)</span>)</p>
 <p><span class="math display">\[
     \dot{E}(t) = -2\kappa \frac{\pi^2}{2L} \sum_{n = 1}^\infty B_n^2 n^2 \mathrm{e}^{-2\kappa n^2\pi^2 t/L^2}.
 \]</span></p>
