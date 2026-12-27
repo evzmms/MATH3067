@@ -461,6 +461,7 @@ window.Quarto = {
 \]</span></p>
 <p>It is <strong>orthonormal</strong> if additionally <span class="math inline">\(\|\phi_n\|_{L^2} = 1\)</span> for all <span class="math inline">\(n\)</span>.</p>
 </div>
+<p>In this chapter we also write <span class="math inline">\(\|\cdot\|\)</span> in place of <span class="math inline">\(\|\cdot\|_{L^2}\)</span>. The integral in the norm is over the interval on which we consider the functions, as in the inner product.</p>
 <hr>
 <p><span id="idx-74"></span> <!-- index: Trigonometric system --></p>
 <p>Our main example is the <strong>trigonometric system</strong> on <span class="math inline">\([-L,L]\)</span>, where <span class="math inline">\(L&gt;0\)</span> is fixed throughout:</p>
@@ -803,7 +804,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     x \sim \frac{2L}{\pi}\sum_{n = 1}^\infty\frac{(-1)^{n+1}}{n}\sin\!\left(\frac{n\pi x}{L}\right).
 \]</span></p>
-<p>Bessel’s inequality <a href="#eq-9_5" class="quarto-xref"><span>3.5</span></a> for <span class="math inline">\(f(x) = x\)</span> in <span class="math inline">\(L^2[0, L]\)</span> and the orthogonal family <span class="math inline">\(\{\sin(n\pi x/L)\}_{n=1}^N\)</span> says that</p>
+<p>In the rest of this solution <span class="math inline">\(\|\cdot\|\)</span> is the norm of <span class="math inline">\(L^2[0,L]\)</span>, that is, <span class="math inline">\(\|g\|^2 = \int_0^L g^2(x)\,\mathrm{d}x\)</span>. Bessel’s inequality <a href="#eq-9_5" class="quarto-xref"><span>3.5</span></a> for <span class="math inline">\(f(x) = x\)</span> and the orthogonal family <span class="math inline">\(\{\sin(n\pi x/L)\}_{n=1}^N\)</span> says that</p>
 <p><span class="math display">\[
     \sum_{n=1}^N b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \leqslant \| x \|^2.
 \]</span></p>
@@ -830,7 +831,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 \]</span></p>
 <p>Finally, we take <span class="math inline">\(d_n = c_n\)</span> in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a>. Here the functions <span class="math inline">\(\phi_n\)</span> are the sines, and the coefficients <span class="math inline">\(c_n\)</span> are the numbers <span class="math inline">\(b_n\)</span>. This gives</p>
 <p><span class="math display">\[
-    \|f-S_Nf\|_{L^2}^2 = \|f\|_{L^2}^2 - \sum_{n=1}^{N} b_n^2 \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \to 0,
+    \|f-S_Nf\|^2 = \|f\|^2 - \sum_{n=1}^{N} b_n^2 \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \to 0,
 \]</span></p>
 <p>as <span class="math inline">\(N\to\infty\)</span>.</p>
 <p><strong>3.1.4</strong> We have that on <span class="math inline">\([-L, L]\)</span></p>
