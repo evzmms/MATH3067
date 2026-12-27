@@ -644,7 +644,7 @@ Figure&nbsp;6.1
 <p><strong>Behaviour.</strong> The solution <span class="math inline">\(u(x,t) = \tfrac12[1+\mathrm{erf}(x/\sqrt{4\kappa t})]\)</span> has the following properties:</p>
 <ul>
 <li><p>For fixed <span class="math inline">\(t&gt;0\)</span>: <span class="math inline">\(u\)</span> is a smooth, strictly increasing function of <span class="math inline">\(x\)</span> (a ‘smeared’ step function).</p></li>
-<li><p><span class="math inline">\(u(0,t) = \tfrac12\)</span> for all <span class="math inline">\(t&gt;0\)</span>: the temperature at <span class="math inline">\(x = 0\)</span> is always the average of the two initial values.</p></li>
+<li><p>We have <span class="math inline">\(u(0,t) = \tfrac12\)</span> for all <span class="math inline">\(t&gt;0\)</span>: the temperature at <span class="math inline">\(x = 0\)</span> is always the average of the two initial values.</p></li>
 <li><p>As <span class="math inline">\(t\to0^+\)</span> with <span class="math inline">\(x&gt;0\)</span>: <span class="math inline">\(\mathrm{erf}(x/\sqrt{4\kappa t})\to1\)</span> and <span class="math inline">\(u\to1\)</span>. With <span class="math inline">\(x&lt;0\)</span>: <span class="math inline">\(u\to0\)</span>. The sharp step is recovered in the limit.</p></li>
 <li><p>As <span class="math inline">\(t\to\infty\)</span> with <span class="math inline">\(x\)</span> fixed: <span class="math inline">\(\mathrm{erf}\to0\)</span> and <span class="math inline">\(u\to\tfrac12\)</span>, the temperature equilibrates.</p></li>
 </ul>
@@ -663,7 +663,7 @@ Figure&nbsp;6.1
 <h3 data-number="6.1.8" class="anchored" data-anchor-id="summary-of-section"><span class="header-section-number">6.1.8</span> Summary of Section</h3>
 <ul>
 <li><p>The heat kernel <span class="math inline">\(\Phi(x,t) = (4\pi\kappa t)^{-1/2}\exp(-x^2/(4\kappa t))\)</span> (<a href="#def-21_2" class="quarto-xref">Definition&nbsp;<span>6.1</span></a>) is derived via self-similarity (<span class="math inline">\(\eta=x/\sqrt{4\kappa t}\)</span>), the self-similar ODE <span class="math inline">\(F'' + 2\eta F' + 2F = 0\)</span>, and the Gaussian solution <span class="math inline">\(F = C\,\mathrm{e}^{-\eta^2}\)</span> (<a href="#prp-21_1" class="quarto-xref">Proposition&nbsp;<span>6.1</span></a>, verified by direct substitution).</p></li>
-<li><p><span class="math inline">\(\Phi\)</span> solves the heat equation (verified), is strictly positive, has unit mass, and concentrates to <span class="math inline">\(\delta_0\)</span> as <span class="math inline">\(t\to0^+\)</span> (<a href="#prp-21_3" class="quarto-xref">Proposition&nbsp;<span>6.2</span></a>, all proved).</p></li>
+<li><p>The heat kernel <span class="math inline">\(\Phi\)</span> solves the heat equation (verified), is strictly positive, has unit mass, and concentrates to <span class="math inline">\(\delta_0\)</span> as <span class="math inline">\(t\to0^+\)</span> (<a href="#prp-21_3" class="quarto-xref">Proposition&nbsp;<span>6.2</span></a>, all proved).</p></li>
 <li><p>The solution formula <span class="math inline">\(u = \Phi*f\)</span> (<a href="#thm-21_4" class="quarto-xref">Theorem&nbsp;<span>6.1</span></a>) is smooth for <span class="math inline">\(t &gt; 0\)</span> for every <span class="math inline">\(f\)</span> that is bounded and integrable on every bounded interval, with no further regularity (<strong>infinite smoothing effect</strong>, <a href="#thm-21_6" class="quarto-xref">Theorem&nbsp;<span>6.2</span></a>), confirmed by differentiating under the integral.</p></li>
 <li><p>Heaviside initial data give the error-function solution <a href="#eq-21_8" class="quarto-xref"><span>6.8</span></a>, a smooth spreading profile for all <span class="math inline">\(t&gt;0\)</span>.</p></li>
 </ul>
@@ -906,7 +906,7 @@ Figure&nbsp;6.1
     \end{align*}
 \]</span></p>
 <p>Taking the imaginary part, <span class="math inline">\(u(x, t) = \mathrm{Im}\,U(x, t) = \mathrm{e}^{-\kappa\omega^2 t}\sin(\omega x)\)</span>.</p>
-<p><strong>Verify</strong>: <span class="math inline">\(u(x, 0) = 1\cdot\sin(\omega x)\)</span> and the initial condition is satisfied. <span class="math inline">\(u_{xx} = -\omega^2 u\)</span>, and <span class="math inline">\(u_t = -\kappa \omega^2 u\)</span>, hence <span class="math inline">\(u_t = \kappa u_{xx}\)</span> and the governing PDE is satisfied.</p>
+<p><strong>Verify</strong>: <span class="math inline">\(u(x, 0) = 1\cdot\sin(\omega x)\)</span> and the initial condition is satisfied. We also have <span class="math inline">\(u_{xx} = -\omega^2 u\)</span>, and <span class="math inline">\(u_t = -\kappa \omega^2 u\)</span>, hence <span class="math inline">\(u_t = \kappa u_{xx}\)</span> and the governing PDE is satisfied.</p>
 <p>The peaks and troughs of heat do not travel along the rod; they remain stationary, but the heat equilibrates in time.</p>
 </div>
 </div>
@@ -1143,7 +1143,7 @@ Figure&nbsp;6.2
     \frac{\mathrm{d}c_1}{\mathrm{d}t} = -\kappa c_1.
 \]</span></p>
 <p>The initial condition <span class="math inline">\(u(x, 0) = \sin x\)</span> gives <span class="math inline">\(c_1(0) = 1\)</span>. Hence, <span class="math inline">\(c_1(t) = \mathrm{e}^{-\kappa t}\)</span> and <span class="math inline">\(u(x, t) = \mathrm{e}^{-\kappa t}\sin x\)</span>.</p>
-<p><strong>Verify</strong>: <span class="math inline">\(u_t = -\kappa u = \kappa u_{xx}\)</span>. <span class="math inline">\(u(0, t) = \mathrm{e}^{-\kappa t}\sin 0 = 0\)</span>, <span class="math inline">\(u(\pi, t) = \mathrm{e}^{-\kappa t}\sin \pi = 0\)</span> and <span class="math inline">\(u(x, 0) = \mathrm{e}^0\sin x = \sin x\)</span>.</p>
+<p><strong>Verify</strong>: <span class="math inline">\(u_t = -\kappa u = \kappa u_{xx}\)</span>. We also have <span class="math inline">\(u(0, t) = \mathrm{e}^{-\kappa t}\sin 0 = 0\)</span>, <span class="math inline">\(u(\pi, t) = \mathrm{e}^{-\kappa t}\sin \pi = 0\)</span> and <span class="math inline">\(u(x, 0) = \mathrm{e}^0\sin x = \sin x\)</span>.</p>
 <p>We have that <span class="math inline">\(0 \leqslant \sin x \leqslant 1\)</span> for <span class="math inline">\(0 \leqslant x \leqslant \pi\)</span> and <span class="math inline">\(0 &lt; \mathrm{e}^{-\kappa t} \leqslant 1\)</span> for <span class="math inline">\(t \geqslant 0\)</span>, so <span class="math inline">\(0 \leqslant u(x, t) \leqslant 1\)</span> as in (a). The maximum value <span class="math inline">\(1\)</span> is attained only at <span class="math inline">\((x, t) = (\pi/2, 0)\)</span>, because <span class="math inline">\(\mathrm{e}^{-\kappa t} &lt; 1\)</span> for <span class="math inline">\(t &gt; 0\)</span> and <span class="math inline">\(\sin x = 1\)</span> only at <span class="math inline">\(x = \pi/2\)</span>. This agrees with the strong maximum principle, <a href="#thm-22_4" class="quarto-xref">Theorem&nbsp;<span>6.4</span></a>: if the maximum were attained at a point with <span class="math inline">\(0 &lt; x &lt; \pi\)</span> and <span class="math inline">\(t &gt; 0\)</span>, then <span class="math inline">\(u\)</span> would be constant up to that time, and it is not.</p></li>
 </ol>
 <div id="fig-q22_2" class="figure quarto-float quarto-figure quarto-figure-center anchored">
@@ -1742,12 +1742,12 @@ of @thm-5_6.) --></li>
 <p><span class="math display">\[
     u(x, t) = \left(1 - \mathrm{e}^{-t}\right)\sin x.
 \]</span></p>
-<p><strong>Verify</strong>: <span class="math inline">\(u(0, t) = 0\)</span> and <span class="math inline">\(u(\pi, t) = 0\)</span>, hence the homogeneous Dirichlet boundary conditions are satisfied. <span class="math inline">\(u(x, 0) = 0\)</span> and the zero initial condition is satisfied. Differentiating, we have that <span class="math inline">\(u_t = \mathrm{e}^{-t}\sin x\)</span> and <span class="math inline">\(u_{xx} = -(1 - \mathrm{e}^{-t})\sin x\)</span>. Substitution into the forced heat equation gives</p>
+<p><strong>Verify</strong>: <span class="math inline">\(u(0, t) = 0\)</span> and <span class="math inline">\(u(\pi, t) = 0\)</span>, hence the homogeneous Dirichlet boundary conditions are satisfied. Moreover, <span class="math inline">\(u(x, 0) = 0\)</span> and the zero initial condition is satisfied. Differentiating, we have that <span class="math inline">\(u_t = \mathrm{e}^{-t}\sin x\)</span> and <span class="math inline">\(u_{xx} = -(1 - \mathrm{e}^{-t})\sin x\)</span>. Substitution into the forced heat equation gives</p>
 <p><span class="math display">\[
     u_t - u_{xx} =  \mathrm{e}^{-t}\sin x - \left[-(1 - \mathrm{e}^{-t})\sin x\right] = \sin x,
 \]</span></p>
 <p>and the governing PDE is satisfied.</p></li>
-<li><p><span class="math inline">\(B_n=0\)</span> for all <span class="math inline">\(n\)</span> as in (a). Here <span class="math inline">\(g(x, t) = t\sin x\)</span>, which gives <span class="math inline">\(g_n(s) = 0\)</span> for all <span class="math inline">\(n\ne1\)</span> and <span class="math inline">\(g_1(s) = s\)</span>. Hence, as in (a), <span class="math inline">\(c_n(t)=0\)</span> for all <span class="math inline">\(n\ne 1\)</span> but here</p>
+<li><p>We have <span class="math inline">\(B_n=0\)</span> for all <span class="math inline">\(n\)</span> as in (a). Here <span class="math inline">\(g(x, t) = t\sin x\)</span>, which gives <span class="math inline">\(g_n(s) = 0\)</span> for all <span class="math inline">\(n\ne1\)</span> and <span class="math inline">\(g_1(s) = s\)</span>. Hence, as in (a), <span class="math inline">\(c_n(t)=0\)</span> for all <span class="math inline">\(n\ne 1\)</span> but here</p>
 <p><span class="math display">\[
     \begin{align*}
         c_1(t) &amp;= \int_0^t s\mathrm{e}^{-(t - s)}\,\mathrm{d}s \\[1.5ex]
@@ -1760,7 +1760,7 @@ of @thm-5_6.) --></li>
 <p><span class="math display">\[
     u(x, t) = \left(t - 1 + \mathrm{e}^{-t}\right)\sin x.
 \]</span></p></li>
-<li><p><span class="math inline">\(B_n=0\)</span> for all <span class="math inline">\(n\)</span> as in (a). Here <span class="math inline">\(g(x, t) = \mathrm{e}^{-t}\sin\!\left(2x\right)\)</span>, and</p>
+<li><p>We have <span class="math inline">\(B_n=0\)</span> for all <span class="math inline">\(n\)</span> as in (a). Here <span class="math inline">\(g(x, t) = \mathrm{e}^{-t}\sin\!\left(2x\right)\)</span>, and</p>
 <p><span class="math display">\[
     g_n(s) = \frac{2}{\pi}\int_0^\pi \mathrm{e}^{-s}\sin\!\left(2x\right)\sin\!\left(nx\right)\,\mathrm{d}x =
     \begin{cases} 0 &amp; n\ne2, \\ \mathrm{e}^{-s} &amp; n = 2\end{cases}.

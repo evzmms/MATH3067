@@ -699,7 +699,7 @@ Figure&nbsp;3.1: The same <span class="math inline">\(f\)</span> on <span class=
 <div class="callout-body-container callout-body">
 <p><strong>3.1.1</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(f(x) = |x|\)</span> on <span class="math inline">\([-\pi, \pi]\)</span>. Noting that <span class="math inline">\(f\)</span> is an even function we have that <span class="math inline">\(b_n=0\)</span> for all <span class="math inline">\(n\)</span>. The result is a pure cosine series and we need only calculate <span class="math inline">\(a_0\)</span> and <span class="math inline">\(a_n\)</span> to determine it.</p>
+<li><p>Here <span class="math inline">\(f(x) = |x|\)</span> on <span class="math inline">\([-\pi, \pi]\)</span>. Noting that <span class="math inline">\(f\)</span> is an even function we have that <span class="math inline">\(b_n=0\)</span> for all <span class="math inline">\(n\)</span>. The result is a pure cosine series and we need only calculate <span class="math inline">\(a_0\)</span> and <span class="math inline">\(a_n\)</span> to determine it.</p>
 <p><span class="math display">\[
     a_0 = \frac{1}{\pi}\int_{-\pi}^\pi |x|\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi x\,\mathrm{d}x = \pi.
 \]</span></p>
@@ -715,7 +715,7 @@ Figure&nbsp;3.1: The same <span class="math inline">\(f\)</span> on <span class=
     |x| \sim \frac{\pi}{2} - \frac{2}{\pi}\sum_{n=1}^\infty\frac{\left(1 - (-1)^n\right)}{n^2}\cos(nx).
 \]</span></p>
 <p>Since <span class="math inline">\(1 - (-1)^n\)</span> is <span class="math inline">\(0\)</span> for even <span class="math inline">\(n\)</span> and <span class="math inline">\(2\)</span> for odd <span class="math inline">\(n\)</span>, only the terms with odd <span class="math inline">\(n\)</span> remain in the sum. Writing the odd numbers as <span class="math inline">\(2n-1\)</span>, we have that <span class="math inline">\(|x|\sim \frac{\pi}{2} - \frac{4}{\pi}\sum_{n=1}^\infty\frac{1}{(2n-1)^2}\cos\left((2n-1)x\right)\)</span>.</p></li>
-<li><p><span class="math inline">\(f(x) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi, \\ -1 &amp; -\pi &lt; x &lt; 0 \end{cases}\)</span> is an odd function, so <span class="math inline">\(a_n=0\)</span> for all <span class="math inline">\(n \geqslant 0\)</span>, the result is a pure sine series, and we need only calculate <span class="math inline">\(b_n\)</span>.</p>
+<li><p>The function <span class="math inline">\(f(x) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi, \\ -1 &amp; -\pi &lt; x &lt; 0 \end{cases}\)</span> is an odd function, so <span class="math inline">\(a_n=0\)</span> for all <span class="math inline">\(n \geqslant 0\)</span>, the result is a pure sine series, and we need only calculate <span class="math inline">\(b_n\)</span>.</p>
 <p><span class="math display">\[
     \begin{align*}
         b_n &amp;= \frac{1}{\pi}\int_{-\pi}^\pi f(x)\sin(nx)\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi\sin(nx)\,\mathrm{d}x &amp;  \text{(even integrand)} \\[1.5ex]
@@ -727,7 +727,7 @@ Figure&nbsp;3.1: The same <span class="math inline">\(f\)</span> on <span class=
     f(x) \sim \frac{2}{\pi}\sum_{n = 1}^\infty\frac{\left(1 - (-1)^n\right)}{n}\sin(nx).
 \]</span></p>
 <p>[Again, we note that only the odd modes are non-zero, and this can be reindexed and written as <span class="math inline">\(f(x)\sim \frac{4}{\pi}\sum_{n = 1}^\infty \frac{1}{2n-1}\sin\left((2n-1)x\right)\)</span>.]</p></li>
-<li><p><span class="math inline">\(f(x) = \mathrm{e}^x\)</span> is neither even nor odd, because <span class="math inline">\(\mathrm{e}^{-x} \neq \pm\mathrm{e}^x\)</span> for <span class="math inline">\(x \neq 0\)</span>, so we have to calculate both <span class="math inline">\(a_n\)</span> and <span class="math inline">\(b_n\)</span>. By Euler’s formula <span class="math inline">\(\mathrm{e}^{\mathrm{i}nx} = \cos(nx) + \mathrm{i}\sin(nx)\)</span>, the integral <span class="math inline">\(I_n\)</span> below has real part <span class="math inline">\(\pi a_n\)</span> and imaginary part <span class="math inline">\(\pi b_n\)</span>:</p>
+<li><p>The function <span class="math inline">\(f(x) = \mathrm{e}^x\)</span> is neither even nor odd, because <span class="math inline">\(\mathrm{e}^{-x} \neq \pm\mathrm{e}^x\)</span> for <span class="math inline">\(x \neq 0\)</span>, so we have to calculate both <span class="math inline">\(a_n\)</span> and <span class="math inline">\(b_n\)</span>. By Euler’s formula <span class="math inline">\(\mathrm{e}^{\mathrm{i}nx} = \cos(nx) + \mathrm{i}\sin(nx)\)</span>, the integral <span class="math inline">\(I_n\)</span> below has real part <span class="math inline">\(\pi a_n\)</span> and imaginary part <span class="math inline">\(\pi b_n\)</span>:</p>
 <p><span class="math display">\[
     \begin{align*}
         I_n &amp;= \int_{-\pi}^\pi \mathrm{e}^{\mathrm{i}nx}\mathrm{e}^x\,\mathrm{d}x = \int_{-\pi}^\pi \mathrm{e}^{\left(1 + \mathrm{i}n\right)x}\,\mathrm{d}x \\[1.5ex]
@@ -834,7 +834,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     f(x) = \sum_{n = 1}^N B_n\sin\!\left(\frac{n\pi x}{L}\right).
 \]</span></p>
-<p><span class="math inline">\(f\)</span> is an odd function and the only non-zero coefficients of its Fourier series are the sine coefficients. For every <span class="math inline">\(m \geqslant 1\)</span> we have that</p>
+<p>The function <span class="math inline">\(f\)</span> is odd and the only non-zero coefficients of its Fourier series are the sine coefficients. For every <span class="math inline">\(m \geqslant 1\)</span> we have that</p>
 <p><span class="math display">\[
     \begin{align*}
         b_m &amp;= \frac{1}{L}\int_{-L}^L \left[\sum_{n = 1}^N B_n\sin\!\left(\frac{n\pi x}{L}\right)\right]\sin\!\left(\frac{m\pi x}{L}\right)\,\mathrm{d}x \\[1.5ex]
@@ -906,7 +906,6 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 \]</span></p>
 <p>By periodicity it converges to the same value at <span class="math inline">\(x = -L\)</span>.</p>
 <p>If <span class="math inline">\(f(L^-) \ne f(-L^+)\)</span>, the extension jumps at <span class="math inline">\(x = \pm L\)</span>, even when <span class="math inline">\(f\)</span> itself is continuous on <span class="math inline">\([-L,L]\)</span>. For example, the function <span class="math inline">\(f(x) = x\)</span> is continuous on <span class="math inline">\([-L,L]\)</span>, but at <span class="math inline">\(x = L\)</span> its extension jumps from <span class="math inline">\(L\)</span> to <span class="math inline">\(-L\)</span>. The series converges there to <span class="math inline">\(\tfrac12(L - L) = 0\)</span>, and not to <span class="math inline">\(f(L) = L\)</span>.</p>
-<p><span id="idx-84"></span> <!-- index: Dirichlet kernel --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of Dirichlet’s theorem on Fourier convergence">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -919,184 +918,62 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>Proof.</strong> The <span class="math inline">\(N\)</span>-th partial sum is</p>
+<p><strong>Proof.</strong> We fix a point <span class="math inline">\(x\)</span>.</p>
+<p><em>Step 1: a special case is enough.</em> It is enough to prove the theorem in the special case <span class="math inline">\(f(x^+)+f(x^-) = 0\)</span>. In this case it says that <span class="math inline">\(S_Nf(x)\to 0\)</span> as <span class="math inline">\(N\to\infty\)</span>. For a general <span class="math inline">\(f\)</span> we take the constant <span class="math inline">\(c = \tfrac12\left(f(x^+)+f(x^-)\right)\)</span> and consider the function <span class="math inline">\(f - c\)</span>. The sum of the one-sided limits of <span class="math inline">\(f - c\)</span> at <span class="math inline">\(x\)</span> is <span class="math inline">\(f(x^+)+f(x^-)-2c = 0\)</span>, and by the special case the partial sums of its Fourier series at <span class="math inline">\(x\)</span> tend to zero. This Fourier series differs from that of <span class="math inline">\(f\)</span> only in the constant term, which is <span class="math inline">\(a_0/2 - c\)</span> in place of <span class="math inline">\(a_0/2\)</span>. Hence its partial sums at <span class="math inline">\(x\)</span> are <span class="math inline">\(S_Nf(x) - c\)</span>. We conclude that <span class="math inline">\(S_Nf(x)\to c\)</span>, which is the statement of the theorem.</p>
+<p>In the next steps we assume that <span class="math inline">\(f(x^+)+f(x^-) = 0\)</span>.</p>
+<p><em>Step 2: one term of the series.</em> Let <span class="math inline">\(n \geqslant 1\)</span>. We use the formulas <a href="#eq-9_3" class="quarto-xref"><span>3.3</span></a> for <span class="math inline">\(a_n\)</span> and <span class="math inline">\(b_n\)</span> and write <span class="math inline">\(t\)</span> for the variable of integration, because <span class="math inline">\(x\)</span> is fixed. By the formula <span class="math inline">\(\cos A\cos B + \sin A\sin B = \cos(A-B)\)</span> we have</p>
 <p><span class="math display">\[
-    S_Nf(x) = \frac{a_0}{2} + \sum_{n = 1}^N a_n \cos\!\left(\frac{n\pi x}{L}\right) + \sum_{n = 1}^N b_n \sin\!\left(\frac{n\pi x}{L}\right).
+    a_n\cos\!\left(\frac{n\pi x}{L}\right) + b_n\sin\!\left(\frac{n\pi x}{L}\right) = \frac{1}{L}\int_{-L}^L f(t)\cos\!\left(\frac{n\pi(t-x)}{L}\right)\,\mathrm{d}t.
 \]</span></p>
-<p>Using the definitions of the Fourier coefficients we have</p>
-<p><span class="math display">\[
-    \begin{align*}
-        S_Nf(x) &amp;= \frac{1}{2L}\int_{-L}^L f(t)\,\mathrm{d}t + \sum_{n = 1}^N \left(\frac{1}{L}\int_{-L}^L f(t)\cos\!\left(\frac{n\pi t}{L}\right)\,\mathrm{d}t
-        \right) \cos\!\left(\frac{n\pi x}{L}\right)
-        \\[1.5ex] &amp; \qquad
-        + \sum_{n = 1}^N \left(\frac{1}{L}\int_{-L}^L f(t) \sin\!\left(\frac{n\pi t}{L}\right)\,\mathrm{d}t\right) \sin\!\left(\frac{n\pi x}{L}\right),
-    \end{align*}
-\]</span></p>
-<p>where <span class="math inline">\(t\)</span> is a dummy integration variable. Rearranging</p>
-<p><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_{-L}^L f(t) \left\{\frac{1}{2} + \sum_{n = 1}^N \left[\cos\!\left(\frac{n\pi t}{L}\right)
-    \cos\!\left(\frac{n\pi x}{L}\right) + \sin\!\left(\frac{n\pi t}{L}\right) \sin\!\left(\frac{n\pi x}{L}\right)\right]\right\}\,\mathrm{d}t.
-\]</span></p>
-<p>By the formula <span class="math inline">\(\cos A\cos B + \sin A\sin B = \cos(A-B)\)</span> this simplifies to</p>
-<p><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_{-L}^L f(t) \left\{\frac{1}{2} + \sum_{n = 1}^N \cos\!\left(n\pi\frac{x - t}{L}\right)\right\}\,\mathrm{d}t.
-\]</span></p>
-<p>We define the <em>Dirichlet kernel</em></p>
-<p><span class="math display">\[
-    D_N(\theta) = \frac{1}{2} + \sum_{n = 1}^N\cos(n\theta),
-\]</span></p>
-<p>such that the partial sum <span class="math inline">\(S_Nf(x)\)</span> can be written as a convolution with the Dirichlet kernel</p>
+<p>We substitute <span class="math inline">\(t = x + s\)</span>. The new integrand <span class="math inline">\(f(x+s)\cos(n\pi s/L)\)</span> is a <span class="math inline">\(2L\)</span>-periodic function of <span class="math inline">\(s\)</span>, and the integral of such a function is the same over every interval of length <span class="math inline">\(2L\)</span>. Therefore we can integrate over <span class="math inline">\([-L,L]\)</span> again. In the part of the integral over <span class="math inline">\([-L,0]\)</span> we replace <span class="math inline">\(s\)</span> by <span class="math inline">\(-s\)</span>. With the notation <span class="math inline">\(h(s) = f(x+s)+f(x-s)\)</span> we get</p>
 <p><span id="eq-10_1a"><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_{-L}^L f(t)\,D_N\!\left(\pi\frac{x-t}{L}\right)\mathrm{d}t.
+    a_n\cos\!\left(\frac{n\pi x}{L}\right) + b_n\sin\!\left(\frac{n\pi x}{L}\right) = \frac{1}{L}\int_{-L}^L f(x+s)\cos\!\left(\frac{n\pi s}{L}\right)\,\mathrm{d}s = \frac{1}{L}\int_0^L h(s)\cos\!\left(\frac{n\pi s}{L}\right)\,\mathrm{d}s.
 \tag{3.8}\]</span></span></p>
-<p>We note the following properties of the Dirichlet kernel</p>
-<ul>
-<li><p><span class="math inline">\(D_N(\theta)\)</span> is an even function, even though <span class="math inline">\(S_Nf(x)\)</span> contained constant, cosine <em>and</em> sine terms.</p></li>
-<li><p><span class="math inline">\(D_N(\theta)\)</span> is <span class="math inline">\(2\pi\)</span>-periodic.</p></li>
-<li><p>Integrating over <span class="math inline">\([-L, L]\)</span> and dividing by <span class="math inline">\(L\)</span></p>
-<p><span class="math display">\[
-      \begin{align*}
-          \frac{1}{L}\int_{-L}^L D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t &amp;=
-          \frac{1}{L}\int_{-L}^L \left\{\frac{1}{2} + \sum_{n=1}^N \cos\!\left(\frac{n\pi t}{L}\right)\right\}\,\mathrm{d}t \\[1.5ex]
-          &amp;=
-          \frac{1}{L}\left\{\left[\frac{t}{2} + \sum_{n=1}^N\frac{L}{n\pi}\sin\!\left(\frac{n\pi t}{L}\right)\right]_{-L}^L\right\} = 1.
-      \end{align*}
-  \]</span></p>
-<p>It also immediately follows that <span class="math inline">\(\frac{1}{L}\int_0^L D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t = \tfrac{1}{2}\)</span>.</p></li>
-<li><p>Multiplying the definition of <span class="math inline">\(D_N\)</span> by <span class="math inline">\(2\sin(\tfrac{\theta}{2})\)</span></p>
-<p><span class="math display">\[
-    2\sin(\tfrac{\theta}{2})D_N(\theta) = \sin(\tfrac{\theta}{2}) + \sum_{n=1}^N2\sin(\tfrac{\theta}{2})\cos(n\theta).
-\]</span></p>
-<p>Using the sum-product formula it follows that</p>
-<p><span class="math display">\[
-    2\sin(\tfrac{\theta}{2})D_N(\theta) = \sin(\tfrac{\theta}{2}) + \sum_{n=1}^N\left[\sin\!\left((n+\tfrac{1}{2})\theta\right) - \sin\!\left((n-\tfrac{1}{2})\theta\right)\right].
-\]</span></p>
-<p>This is a telescoping series giving</p>
-<p><span class="math display">\[
-    2\sin(\tfrac{\theta}{2})D_N(\theta) = \sin\!\left((N+\tfrac{1}{2})\theta\right)
-    \quad\Rightarrow\quad
-    D_N(\theta) = \frac{\sin\!\left((N+\tfrac{1}{2})\theta\right)}{2\sin(\tfrac{\theta}{2})}.
-\]</span></p></li>
-</ul>
-<p>We now make the substitution <span class="math inline">\(\xi = t - x\)</span> in <a href="#eq-10_1a" class="quarto-xref"><span>3.8</span></a> such that</p>
+<p>In the same way we get for the constant term</p>
 <p><span id="eq-10_1b"><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_{-L-x}^{L-x} f(x + \xi)D_N\left(-\frac{\pi\xi}{L}\right)\,\mathrm{d}\xi
-    = \frac{1}{L}\int_{-L-x}^{L-x} f(x + \xi)D_N\left(\frac{\pi\xi}{L}\right)\,\mathrm{d}\xi,
+    \frac{a_0}{2} = \frac{1}{2L}\int_0^L h(s)\,\mathrm{d}s.
 \tag{3.9}\]</span></span></p>
-<p>since <span class="math inline">\(D_N\)</span> is an even function.</p>
-<p><span class="math inline">\(f\)</span> is <span class="math inline">\(2L\)</span>-periodic by assumption and since <span class="math inline">\(D_N(\theta)\)</span> is <span class="math inline">\(2\pi\)</span>-periodic it follows that <span class="math inline">\(D_N(\pi\xi/L)\)</span> is <span class="math inline">\(2L\)</span>-periodic and the integrand in <a href="#eq-10_1b" class="quarto-xref"><span>3.9</span></a> is <span class="math inline">\(2L\)</span>-periodic. As the integrand is <span class="math inline">\(2L\)</span>-periodic, the value of the integral is the same over any interval of length <span class="math inline">\(2L\)</span> and we have</p>
+<p><em>Step 3: division by a sine.</em> For <span class="math inline">\(0 &lt; s \leqslant L\)</span> we define</p>
 <p><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_{-L}^L f(x + \xi)D_N\left(\frac{\pi\xi}{L}\right)\,\mathrm{d}\xi.
+    g(s) = \frac{h(s)}{2\sin\!\left(\frac{\pi s}{2L}\right)}.
 \]</span></p>
-<p>We split the integral at <span class="math inline">\(0\)</span> such that</p>
+<p>The denominator is positive for these <span class="math inline">\(s\)</span>, but it tends to zero as <span class="math inline">\(s\to 0^+\)</span>. We now show that <span class="math inline">\(g(s)\)</span> still has a finite limit. Since <span class="math inline">\(f(x^+)+f(x^-) = 0\)</span>, we can write</p>
 <p><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_{-L}^0 f(x + \xi)D_N\left(\frac{\pi\xi}{L}\right)\,\mathrm{d}\xi
-            + \frac{1}{L}\int_0^L f(x + \xi)D_N\left(\frac{\pi\xi}{L}\right)\,\mathrm{d}\xi.
+    \frac{h(s)}{s} = \frac{f(x+s)-f(x^+)}{s} + \frac{f(x-s)-f(x^-)}{s}.
 \]</span></p>
-<p>Now we make the substitution <span class="math inline">\(\xi = -\eta\)</span> in the first integral</p>
+<p>By the mean value theorem, for small <span class="math inline">\(s\)</span> the first fraction is equal to <span class="math inline">\(f'(\xi)\)</span> at some point <span class="math inline">\(\xi\)</span> between <span class="math inline">\(x\)</span> and <span class="math inline">\(x+s\)</span>. Since <span class="math inline">\(f\)</span> is piecewise smooth, this value tends to <span class="math inline">\(f'(x^+)\)</span> as <span class="math inline">\(s\to 0^+\)</span>. In the same way the second fraction tends to <span class="math inline">\(-f'(x^-)\)</span>. We divide the numerator and the denominator of <span class="math inline">\(g(s)\)</span> by <span class="math inline">\(s\)</span>. The numerator <span class="math inline">\(h(s)/s\)</span> then tends to <span class="math inline">\(f'(x^+)-f'(x^-)\)</span>, and the denominator <span class="math inline">\(\frac{2}{s}\sin\!\left(\frac{\pi s}{2L}\right)\)</span> tends to <span class="math inline">\(\frac{\pi}{L}\)</span>. This gives</p>
 <p><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_L^0 -f(x - \eta)D_N\left(-\frac{\pi\eta}{L}\right)\,\mathrm{d}\eta
-            + \frac{1}{L}\int_0^L f(x + \xi)D_N\left(\frac{\pi\xi}{L}\right)\,\mathrm{d}\xi.
+    \lim_{s\to 0^+} g(s) = \frac{L}{\pi}\left(f'(x^+)-f'(x^-)\right).
 \]</span></p>
-<p>Hence using the fact that <span class="math inline">\(D_N\)</span> is even</p>
+<p>This limit is finite, and <span class="math inline">\(h\)</span> is piecewise continuous. Hence <span class="math inline">\(g\)</span> is bounded and piecewise continuous, and it belongs to <span class="math inline">\(L^2[0,L]\)</span>.</p>
+<p><em>Step 4: the sum telescopes.</em> By the definition of <span class="math inline">\(g\)</span> we have <span class="math inline">\(h(s) = 2\sin\!\left(\frac{\pi s}{2L}\right)g(s)\)</span>. The formula <span class="math inline">\(2\sin A\cos B = \sin(B+A)-\sin(B-A)\)</span> gives</p>
 <p><span class="math display">\[
-    S_Nf(x) = \frac{1}{L}\int_0^L \left\{f(x + t) + f(x - t)\right\}D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t.
+    h(s)\cos\!\left(\frac{n\pi s}{L}\right) = g(s)\left[\sin\!\left(\frac{(n+\frac12)\pi s}{L}\right) - \sin\!\left(\frac{(n-\frac12)\pi s}{L}\right)\right].
 \]</span></p>
-<p>We multiply <span class="math inline">\(\frac{1}{L}\int_0^L D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t = \tfrac{1}{2}\)</span> by <span class="math inline">\(f(x^+)+f(x^-)\)</span>, which does not depend on <span class="math inline">\(t\)</span>, and subtract the result from the previous formula. This gives</p>
+<p>Let us write</p>
 <p><span class="math display">\[
-    S_Nf(x) - \frac{f(x^+)+f(x^-)}{2} = \frac{1}{L}\int_0^L\left[f(x+t)+f(x-t)-f(x^+)-f(x^-)\right]D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t.
+    I_n = \frac{1}{L}\int_0^L g(s)\sin\!\left(\frac{(n+\frac12)\pi s}{L}\right)\,\mathrm{d}s, \qquad n = 0, 1, 2, \ldots
 \]</span></p>
-<p>Finally, using the telescoping series result we have</p>
+<p>By <a href="#eq-10_1a" class="quarto-xref"><span>3.8</span></a> the term of the Fourier series with index <span class="math inline">\(n \geqslant 1\)</span> is equal to <span class="math inline">\(I_n - I_{n-1}\)</span>, and by <a href="#eq-10_1b" class="quarto-xref"><span>3.9</span></a> the constant term is equal to <span class="math inline">\(I_0\)</span>. When we add the terms up to the index <span class="math inline">\(N\)</span>, everything except <span class="math inline">\(I_N\)</span> cancels, and we get</p>
 <p><span class="math display">\[
-    S_Nf(x) - \frac{f(x^+)+f(x^-)}{2}
-    = \frac{1}{L}\int_0^L\left[f(x+t)+f(x-t)-f(x^+)-f(x^-)\right]\frac{\sin((N+\tfrac{1}{2})\tfrac{\pi t}{L})}
-    {2\sin(\tfrac{\pi t}{2L})}\,\mathrm{d}t.
+    S_Nf(x) = I_0 + (I_1 - I_0) + (I_2 - I_1) + \cdots + (I_N - I_{N-1}) = I_N.
 \]</span></p>
-<p>We now define</p>
+<p><em>Step 5: the limit.</em> It remains to show that <span class="math inline">\(I_N\to 0\)</span> as <span class="math inline">\(N\to\infty\)</span>. For <span class="math inline">\(n = 0, 1, 2, \ldots\)</span> we consider the functions <span class="math inline">\(\phi_n(s) = \sin\!\left(\frac{(n+\frac12)\pi s}{L}\right)\)</span> on the interval <span class="math inline">\([0,L]\)</span>. By the formula <span class="math inline">\(2\sin A\sin B = \cos(A-B)-\cos(A+B)\)</span> we have</p>
 <p><span class="math display">\[
-    g_x(t) = \frac{f(x+t)+f(x-t)-f(x^+)-f(x^-)}{2\sin(\pi t/2L)},
+    \int_0^L \phi_m(s)\phi_n(s)\,\mathrm{d}s = \frac{1}{2}\int_0^L\left[\cos\!\left(\frac{(m-n)\pi s}{L}\right) - \cos\!\left(\frac{(m+n+1)\pi s}{L}\right)\right]\,\mathrm{d}s.
 \]</span></p>
-<p>and it follows that</p>
+<p>The integral of <span class="math inline">\(\cos(k\pi s/L)\)</span> over <span class="math inline">\([0,L]\)</span> is zero for every integer <span class="math inline">\(k \neq 0\)</span>. Therefore the right-hand side is zero for <span class="math inline">\(m \neq n\)</span>, and it is equal to <span class="math inline">\(L/2\)</span> for <span class="math inline">\(m = n\)</span>. This means that the functions <span class="math inline">\(\phi_n\)</span> form an orthogonal family in <span class="math inline">\(L^2[0,L]\)</span> with <span class="math inline">\(\|\phi_n\|^2 = L/2\)</span>. The generalised Fourier coefficient <a href="#eq-9_1" class="quarto-xref"><span>3.1</span></a> of <span class="math inline">\(g\)</span> with respect to <span class="math inline">\(\phi_n\)</span> is</p>
 <p><span class="math display">\[
-    S_Nf(x) - \frac{f(x^+)+f(x^-)}{2} = \frac{1}{L}\int_0^L g_x(t)\sin\!\left((N+\tfrac{1}{2})\frac{\pi t}{L}\right)\,\mathrm{d}t.
+    \frac{\langle g,\phi_n\rangle}{\|\phi_n\|^2} = \frac{2}{L}\int_0^L g(s)\phi_n(s)\,\mathrm{d}s = 2I_n.
 \]</span></p>
-<p>The integrand is well behaved away from <span class="math inline">\(t = 0\)</span> by inspection, but care needs to be taken near <span class="math inline">\(t = 0\)</span>. Near <span class="math inline">\(t=0\)</span>, <span class="math inline">\(\sin(\tfrac{\pi t}{2L}) \approx \tfrac{\pi t}{2L}\)</span>, which gives</p>
+<p>Bessel’s inequality (<a href="#cor-9_4" class="quarto-xref">Corollary&nbsp;<span>3.1</span></a>) gives for every <span class="math inline">\(N\)</span></p>
 <p><span class="math display">\[
-    \frac{\pi}{L} g_x(t) \approx \frac{f(x + t) - f(x^+) + f(x - t) - f(x^-)}{t}.
+    \sum_{n=0}^N (2I_n)^2\,\|\phi_n\|^2 = 2L\sum_{n=0}^N I_n^2 \leqslant \|g\|^2.
 \]</span></p>
-<p>By the mean value theorem and piecewise smoothness,</p>
-<p><span class="math display">\[
-    \frac{f(x + t) - f(x^+)}{t} \to f'(x^+),
-    \qquad
-    \frac{f(x - t) - f(x^-)}{t}\to -f'(x^-),
-\]</span></p>
-<p>and therefore</p>
-<p><span class="math display">\[
-    \lim_{t \to 0^+} g_x(t) = \frac{L}{\pi}\left(f'(x^+)-f'(x^-)\right).
-\]</span></p>
-<p>Thus the apparent singularity at <span class="math inline">\(t = 0\)</span> is removable, and <span class="math inline">\(g_x\)</span> extends continuously to <span class="math inline">\(t = 0\)</span>. Since <span class="math inline">\(g_x\)</span> is piecewise continuous on <span class="math inline">\([0, L]\)</span>, it follows that <span class="math inline">\(g_x\in L^1([0,L])\)</span>. The Riemann–Lebesgue lemma (<a href="#lem-10_3" class="quarto-xref">Lemma&nbsp;<span>3.1</span></a> below) then implies</p>
-<p><span class="math display">\[
-    \int_0^L g_x(t)\sin(\lambda t)\,\mathrm{d}t \to 0   \qquad \text{as }\lambda\to\infty,
-\]</span></p>
-<p>which yields</p>
-<p><span class="math display">\[
-    S_Nf(x) \to \frac{f(x^+)+f(x^-)}2 \qquad \text{as } N\to\infty.
-\]</span></p>
-<p><span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>Hence the series <span class="math inline">\(\sum I_n^2\)</span> converges, and its terms tend to zero. This shows that <span class="math inline">\(I_N\to 0\)</span>, and by step 4 we have <span class="math inline">\(S_Nf(x)\to 0\)</span> as <span class="math inline">\(N\to\infty\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 </div>
 </div>
-<hr>
-<p><span id="idx-85"></span> <!-- index: Riemann–Lebesgue lemma --></p>
-<div id="lem-10_3" class="lemma theorem">
-<p><span class="theorem-title"><strong>Lemma 3.1 (Riemann–Lebesgue)</strong></span> <br> Let <span class="math inline">\(\int_a^b|g(t)|\,\mathrm{d}t\)</span> be finite (we write <span class="math inline">\(g\in L^1[a,b]\)</span>). Then <span class="math inline">\(\displaystyle \int_a^b g(t)\sin(\lambda t)\,\mathrm{d}t\to 0\)</span> and <span class="math inline">\(\displaystyle \int_a^b g(t)\cos(\lambda t)\,\mathrm{d}t\to 0\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>.</p>
-</div>
-<p><span id="idx-86"></span> <!-- index: $L^1$ norm --></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder ($L^1$ and step functions)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Self-study reminder (<span class="math inline">\(L^1\)</span> and step functions)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>This is the first time we have needed <span class="math inline">\(L^1\)</span> rather than <span class="math inline">\(L^2\)</span>. The <span class="math inline">\(L^1\)</span> norm is built like the <span class="math inline">\(L^2\)</span> norm of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>: a function <span class="math inline">\(g\)</span> on <span class="math inline">\([a,b]\)</span> belongs to <span class="math inline">\(L^1[a,b]\)</span> if <span class="math inline">\(\|g\|_{L^1} = \int_a^b|g(x)|\,\mathrm{d}x\)</span> is finite, just as it belongs to <span class="math inline">\(L^2[a,b]\)</span> if <span class="math inline">\(\|g\|_{L^2} = \left(\int_a^b g^2\,\mathrm{d}x\right)^{1/2}\)</span> is finite. The <span class="math inline">\(L^1\)</span> norm measures total area under <span class="math inline">\(|g|\)</span>, whereas the square of the <span class="math inline">\(L^2\)</span> norm measures total energy.</p>
-<p>On a bounded interval <span class="math inline">\(L^1\)</span> is the weaker requirement: by the Cauchy–Schwarz inequality (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>, whose proof applies unchanged to functions in <span class="math inline">\(L^2[a,b]\)</span>, for which <span class="math inline">\(\langle f,h\rangle\)</span> is finite because <span class="math inline">\(\lvert fh\rvert \leqslant \tfrac12(f^2+h^2)\)</span>) applied to <span class="math inline">\(|g|\)</span> and the constant function <span class="math inline">\(1\)</span>, <span class="math inline">\(\|g\|_{L^1} \leqslant \sqrt{b-a}\,\|g\|_{L^2}\)</span>, so every <span class="math inline">\(L^2\)</span> function on <span class="math inline">\([a,b]\)</span> is automatically <span class="math inline">\(L^1\)</span>. This is why the lemma is stated for <span class="math inline">\(L^1\)</span>: it then applies to more functions, and in particular to every function whose Fourier coefficients we have computed so far.</p>
-<p>The proof below approximates <span class="math inline">\(g\)</span> by a <strong>step function</strong> <span class="math inline">\(s\)</span>, that is, a function which is piecewise constant on finitely many subintervals. We use without proof that <span class="math inline">\(\|g - s\|_{L^1}\)</span> can be made as small as we please. This is the <span class="math inline">\(L^1\)</span> analogue of approximating an area by rectangles, and is proved in any measure theory course. See, <em>e.g.</em>, Royden and Fitzpatrick <span class="citation" data-cites="royden2010real">(<a href="references.html#ref-royden2010real" role="doc-biblioref">Royden and Fitzpatrick 2010, sec. 7.4</a>)</span>.</p>
-</div>
-</div>
-</div>
-<hr>
-<div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of the Riemann–Lebesgue lemma">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Non-examinable proof of the Riemann–Lebesgue lemma
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><strong>Proof.</strong> First let <span class="math inline">\(g\)</span> be a single block, equal to a constant <span class="math inline">\(c\)</span> on <span class="math inline">\([p,q]\)</span> and to <span class="math inline">\(0\)</span> elsewhere. Then</p>
-<p><span class="math display">\[
-    \int g(t)\sin(\lambda t)\,\mathrm{d}t = c\int_p^q\sin(\lambda t)\,\mathrm{d}t = \frac{c}{\lambda}\bigl(\cos(\lambda p)-\cos(\lambda q)\bigr).
-\]</span></p>
-<p>The absolute value of the right-hand side is at most <span class="math inline">\(2|c|/\lambda\)</span>, which tends to zero as <span class="math inline">\(\lambda\to\infty\)</span>. A step function is a finite sum of such blocks, and by linearity of the integral the same conclusion holds for any step function.</p>
-<p>Now let <span class="math inline">\(g\)</span> be any <span class="math inline">\(L^1\)</span> function and let <span class="math inline">\(\varepsilon &gt; 0\)</span>. We choose a step function <span class="math inline">\(s\)</span> with <span class="math inline">\(\|g-s\|_{L^1}&lt;\varepsilon\)</span>. Since <span class="math inline">\(|\sin(\lambda t)| \leqslant 1\)</span>, we have that</p>
-<p><span class="math display">\[
-    \left|\int g(t)\sin(\lambda t)\,\mathrm{d}t\right| \leqslant \left|\int\bigl(g(t)-s(t)\bigr)\sin(\lambda t)\,\mathrm{d}t\right| + \left|\int s(t)\sin(\lambda t)\,\mathrm{d}t\right| \leqslant \varepsilon + \frac{C}{\lambda},
-\]</span></p>
-<p>where the constant <span class="math inline">\(C\)</span> depends on <span class="math inline">\(s\)</span> but not on <span class="math inline">\(\lambda\)</span>. The right-hand side tends to <span class="math inline">\(\varepsilon\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>. Since <span class="math inline">\(\varepsilon\)</span> is arbitrary, the integral on the left tends to zero. The proof for <span class="math inline">\(\cos(\lambda t)\)</span> is the same. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
-</div>
-</div>
-</div>
-<p>For <span class="math inline">\(f\in L^2[-L,L]\)</span> we already know from Bessel’s inequality that <span class="math inline">\(a_n\to 0\)</span> and <span class="math inline">\(b_n\to 0\)</span> as <span class="math inline">\(n\to\infty\)</span>. The Riemann–Lebesgue lemma shows that this is true for every <span class="math inline">\(f\in L^1[-L,L]\)</span>, which on a bounded interval is a larger class.</p>
 <hr>
 <p><span id="idx-87"></span> <!-- index: Gibbs phenomenon --></p>
 </section>
@@ -1141,7 +1018,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </section>
 <section id="l2-convergence-and-completeness" class="level3" data-number="3.2.4">
 <h3 data-number="3.2.4" class="anchored" data-anchor-id="l2-convergence-and-completeness"><span class="header-section-number">3.2.4</span> <span class="math inline">\(L^2\)</span> Convergence and Completeness</h3>
-<p>Our pointwise result, Dirichlet’s theorem, assumes piecewise smoothness. <span class="math inline">\(L^2\)</span> convergence holds under much weaker assumptions, and it is the natural notion for PDE applications.</p>
+<p>Our pointwise result, Dirichlet’s theorem, assumes piecewise smoothness. Convergence in <span class="math inline">\(L^2\)</span> holds under much weaker assumptions, and it is the natural notion for PDE applications.</p>
 <hr>
 <div id="thm-10_5" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3.3 (<span class="math inline">\(L^2\)</span> completeness)</strong></span> <br> The trigonometric system is <strong>complete</strong> in <span class="math inline">\(L^2[-L,L]\)</span>: for every <span class="math inline">\(f\in L^2[-L,L]\)</span>,</p>
@@ -1295,7 +1172,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <p>(<em>Hint</em>: we have <span class="math inline">\(\|1\|_{L^2[0,L]} = \sqrt{L}\)</span>, while <span class="math inline">\(\|\cos\!\left(\frac{n\pi x}{L}\right)\|_{L^2[0,L]} = \sqrt{L/2}\)</span> for <span class="math inline">\(n\geqslant 1\)</span>.)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1304,7 +1181,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>3.2.1</strong> By <a href="#exm-10_7" class="quarto-xref">Example&nbsp;<span>3.3</span></a> we have <span class="math inline">\(a_n = 0\)</span> for all <span class="math inline">\(n\geqslant 0\)</span> and <span class="math inline">\(b_n = \frac{2(-1)^{n+1}}{n}\)</span>. Hence</p>
 <p><span class="math display">\[
@@ -1464,7 +1341,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
       \alpha_1\,y(a) + \alpha_2\,y'(a) = 0, \qquad \beta_1\,y(b) + \beta_2\,y'(b) = 0,
    \tag{3.17}\]</span></span></p>
 <p>with <span class="math inline">\(\alpha_1,\alpha_2,\beta_1,\beta_2\)</span> real, <span class="math inline">\(\alpha_1^2+\alpha_2^2 &gt; 0\)</span> and <span class="math inline">\(\beta_1^2+\beta_2^2 &gt; 0\)</span>,</p></li>
-<li><p><strong>Regularity conditions:</strong> <span class="math inline">\(p, p', q, w\)</span> are real-valued and continuous on <span class="math inline">\([a,b]\)</span>; <span class="math inline">\(p(x)&gt;0\)</span> and <span class="math inline">\(w(x)&gt;0\)</span> on <span class="math inline">\([a,b]\)</span>.</p></li>
+<li><p><strong>Regularity conditions:</strong> the functions <span class="math inline">\(p, p', q, w\)</span> are real-valued and continuous on <span class="math inline">\([a,b]\)</span>; <span class="math inline">\(p(x)&gt;0\)</span> and <span class="math inline">\(w(x)&gt;0\)</span> on <span class="math inline">\([a,b]\)</span>.</p></li>
 </ul>
 <p>A real or complex number <span class="math inline">\(\lambda\)</span> for which <a href="#eq-11_1" class="quarto-xref"><span>3.15</span></a>–<a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a> has a <strong>non-trivial</strong> solution <span class="math inline">\(\phi\not\equiv 0\)</span> is called an <strong>eigenvalue</strong>, and the solution <span class="math inline">\(\phi\)</span> is called an <strong>eigenfunction</strong>. We shall prove in <a href="#thm-11_4" class="quarto-xref">Theorem&nbsp;<span>3.5</span></a> that all eigenvalues are real.</p>
 </div>
@@ -1522,7 +1399,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p>In both cases, the contribution at <span class="math inline">\(x=a\)</span> vanishes. The same argument at <span class="math inline">\(x=b\)</span> (using the <span class="math inline">\(\beta_1,\beta_2\)</span> BC) gives zero. Therefore <span class="math inline">\([p(fg'-f'g)]_a^b = 0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (symmetric matrices and the spectral theorem)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1531,7 +1408,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The self-study box of <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> recalled what an eigenvector is, and noted that for <span class="math inline">\(-y''=\lambda y\)</span> the ‘matrix’ is the operation ‘differentiate twice and change the sign’. Let us continue this analogy, because the main results of this section are theorems which you already know for matrices, now written for functions.</p>
 <p>Recall from linear algebra that a real <span class="math inline">\(n\times n\)</span> matrix <span class="math inline">\(M\)</span> is <strong>symmetric</strong> if <span class="math inline">\(M^{\mathsf{T}} = M\)</span>, which is the same as saying</p>
@@ -1727,7 +1604,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <li><p>Show that <span class="math inline">\(\lambda = 0\)</span> is not an eigenvalue. Show that a negative eigenvalue would satisfy <span class="math inline">\(\tanh(\sqrt{-\lambda}) = -\sqrt{-\lambda}\)</span>, and deduce that there are no negative eigenvalues.</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1736,7 +1613,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>3.3.1</strong></p>
 <ol type="a">
@@ -1744,7 +1621,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <ul>
 <li><span class="math inline">\(-y'' = \lambda y\)</span>, which is of the form <span class="math inline">\(-\left(p(x)y'\right)' + q(x)y = \lambda w(x)y\)</span> where <span class="math inline">\(p(x)=1\)</span>, <span class="math inline">\(q(x)=0\)</span> and <span class="math inline">\(w(x) = 1\)</span>.</li>
 <li>The mixed boundary conditions are <span class="math inline">\(y(0) = 0\)</span>, <span class="math inline">\(y'(L) = 0\)</span> which are of the form <span class="math inline">\(\alpha_1 y(0) + \alpha_2 y'(0) = 0\)</span> with <span class="math inline">\(\alpha_1 = 1\)</span>, <span class="math inline">\(\alpha_2 = 0\)</span> and <span class="math inline">\(\beta_1 y(L) + \beta_2 y'(L) = 0\)</span> with <span class="math inline">\(\beta_1 = 0\)</span> and <span class="math inline">\(\beta_2 = 1\)</span>. We have that <span class="math inline">\(\alpha_1^2 + \alpha_2^2 = 1 &gt; 0\)</span>, <span class="math inline">\(\beta_1^2 + \beta_2^2 = 1 &gt; 0\)</span>.</li>
-<li><span class="math inline">\(p\)</span>, <span class="math inline">\(p'\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(w\)</span> are all constant and therefore continuous on <span class="math inline">\([0, L]\)</span> with <span class="math inline">\(p(x)=1&gt;0\)</span>, <span class="math inline">\(w(x)=1&gt;0\)</span> on <span class="math inline">\([0, L]\)</span>.</li>
+<li>The functions <span class="math inline">\(p\)</span>, <span class="math inline">\(p'\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(w\)</span> are all constant and therefore continuous on <span class="math inline">\([0, L]\)</span> with <span class="math inline">\(p(x)=1&gt;0\)</span>, <span class="math inline">\(w(x)=1&gt;0\)</span> on <span class="math inline">\([0, L]\)</span>.</li>
 </ul>
 <p>Hence the specified problem is a regular Sturm–Liouville problem.</p>
 <p>If <span class="math inline">\(\lambda &gt; 0\)</span> then <span class="math inline">\(-y'' = \lambda y\)</span> implies that <span class="math inline">\(y = A\sin\!\left(\sqrt{\lambda}x\right) + B\cos\!\left(\sqrt{\lambda}x\right)\)</span> for constants <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. The boundary condition <span class="math inline">\(y(0)=0\)</span> forces <span class="math inline">\(B = 0\)</span>. Therefore <span class="math inline">\(y' = A\sqrt{\lambda}\cos\!\left(\sqrt{\lambda}x\right)\)</span>. The second boundary condition <span class="math inline">\(y'(L)=0\)</span> therefore means, for a non-trivial solution (<span class="math inline">\(A \neq 0\)</span>), that</p>
@@ -1779,8 +1656,8 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p>This shows that eigenfunctions for distinct eigenvalues are orthogonal with the weight <span class="math inline">\(w = 1\)</span>.</p></li>
 <li><p>The first and third points of part (a), on the form of the equation and on <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(w\)</span>, hold here as well, but the boundary conditions have changed to Neumann conditions (zero gradient at both endpoints). To verify that this is a regular Sturm–Liouville problem we only need to check that these boundary conditions have the separated form <a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a>.</p>
 <ul>
-<li><span class="math inline">\(y'(0) = 0\)</span> is of the form <span class="math inline">\(\alpha_1 y(0) + \alpha_2 y'(0) = 0\)</span> for <span class="math inline">\(\alpha_1 = 0\)</span>, <span class="math inline">\(\alpha_2 = 1\)</span> and <span class="math inline">\(\alpha_1^2 + \alpha_2^2 = 1&gt;0\)</span>,</li>
-<li><span class="math inline">\(y'(L) = 0\)</span> is of the form <span class="math inline">\(\beta_1 y(L) + \beta_2 y'(L) = 0\)</span> for <span class="math inline">\(\beta_1 = 0\)</span>, <span class="math inline">\(\beta_2 = 1\)</span> and <span class="math inline">\(\beta_1^2 + \beta_2^2 = 1&gt;0\)</span>.</li>
+<li>The condition <span class="math inline">\(y'(0) = 0\)</span> is of the form <span class="math inline">\(\alpha_1 y(0) + \alpha_2 y'(0) = 0\)</span> for <span class="math inline">\(\alpha_1 = 0\)</span>, <span class="math inline">\(\alpha_2 = 1\)</span> and <span class="math inline">\(\alpha_1^2 + \alpha_2^2 = 1&gt;0\)</span>,</li>
+<li>The condition <span class="math inline">\(y'(L) = 0\)</span> is of the form <span class="math inline">\(\beta_1 y(L) + \beta_2 y'(L) = 0\)</span> for <span class="math inline">\(\beta_1 = 0\)</span>, <span class="math inline">\(\beta_2 = 1\)</span> and <span class="math inline">\(\beta_1^2 + \beta_2^2 = 1&gt;0\)</span>.</li>
 </ul>
 <p>Therefore, we still have a regular Sturm–Liouville problem.</p>
 <p>If <span class="math inline">\(\lambda = 0\)</span> then <span class="math inline">\(y'' = 0\)</span> and <span class="math inline">\(y = A + Bx\)</span>. Both boundary conditions give <span class="math inline">\(y' = B = 0\)</span>, and every constant <span class="math inline">\(y = A\)</span> satisfies them. This means that <span class="math inline">\(\lambda = 0\)</span> is an eigenvalue with eigenfunction <span class="math inline">\(y = 1\)</span>.</p>
@@ -1817,7 +1694,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <ul>
 <li>This is of the form <span class="math inline">\(-\left(p(x)y'\right)' + q(x)y = \lambda w(x) y\)</span> where <span class="math inline">\(p(x) = x\)</span>, <span class="math inline">\(q(x) = 0\)</span> and <span class="math inline">\(w(x) = 1/x\)</span>.</li>
 <li>The boundary conditions are of the form <span class="math inline">\(\alpha_1 y(1) + \alpha_2 y'(1) = 0\)</span> with <span class="math inline">\(\alpha_1 = 1\)</span>, <span class="math inline">\(\alpha_2 = 0\)</span> and <span class="math inline">\(\beta_1 y(2) + \beta_2 y'(2) = 0\)</span> with <span class="math inline">\(\beta_1 = 1\)</span>, <span class="math inline">\(\beta_2 = 0\)</span>. We see that <span class="math inline">\(\alpha_1^2 + \alpha_2^2 = 1&gt;0\)</span> and <span class="math inline">\(\beta_1^2 + \beta_2^2 = 1&gt;0\)</span>, as <a href="#def-11_1" class="quarto-xref">Definition&nbsp;<span>3.3</span></a> requires.</li>
-<li><span class="math inline">\(p(x) = x\)</span>, <span class="math inline">\(p'(x) = 1\)</span>, <span class="math inline">\(q(x) = 0\)</span> and <span class="math inline">\(w(x) = 1/x\)</span> are continuous on <span class="math inline">\([1, 2]\)</span> and we have that <span class="math inline">\(p(x) &gt; 0\)</span> and <span class="math inline">\(w(x) &gt; 0\)</span> on <span class="math inline">\([1, 2]\)</span>.</li>
+<li>The functions <span class="math inline">\(p(x) = x\)</span>, <span class="math inline">\(p'(x) = 1\)</span>, <span class="math inline">\(q(x) = 0\)</span> and <span class="math inline">\(w(x) = 1/x\)</span> are continuous on <span class="math inline">\([1, 2]\)</span> and we have that <span class="math inline">\(p(x) &gt; 0\)</span> and <span class="math inline">\(w(x) &gt; 0\)</span> on <span class="math inline">\([1, 2]\)</span>.</li>
 </ul>
 <p>Hence, we have a regular Sturm–Liouville problem. Expanding the derivative in the equation, we have</p>
 <p><span class="math display">\[
@@ -1936,7 +1813,7 @@ Figure&nbsp;3.4: There are infinitely many solutions to <span class="math inline
 </figcaption>
 </figure>
 </div></li>
-<li><p>For <span class="math inline">\(\lambda = 0\)</span> we have that <span class="math inline">\(y(x) = A + Bx\)</span>. <span class="math inline">\(y(0)=0\)</span> forces <span class="math inline">\(A=0\)</span>. Then <span class="math inline">\(y(1) + y'(1) = 2B\)</span>, which is zero only for <span class="math inline">\(B = 0\)</span>, so the only solution is the trivial solution <span class="math inline">\(y(x) = 0\)</span>.</p>
+<li><p>For <span class="math inline">\(\lambda = 0\)</span> we have that <span class="math inline">\(y(x) = A + Bx\)</span>. The condition <span class="math inline">\(y(0)=0\)</span> forces <span class="math inline">\(A=0\)</span>. Then <span class="math inline">\(y(1) + y'(1) = 2B\)</span>, which is zero only for <span class="math inline">\(B = 0\)</span>, so the only solution is the trivial solution <span class="math inline">\(y(x) = 0\)</span>.</p>
 <p>For <span class="math inline">\(\lambda &lt; 0\)</span> the general solution of the ODE is <span class="math inline">\(y(x) = A\cosh\!\left(\sqrt{-\lambda}x\right) + B\sinh\!\left(\sqrt{-\lambda}x\right)\)</span>. The boundary condition <span class="math inline">\(y(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>, and the Robin boundary condition becomes</p>
 <p><span class="math display">\[
     \begin{align*}
@@ -2095,9 +1972,9 @@ Figure&nbsp;3.7: The solution of <a href="#exm-12_2" class="quarto-xref">Example
 <p>and initial condition <span class="math inline">\(u(x, 0) = f(x)\)</span>.</p>
 <p>The eigenvalue problem becomes <span class="math inline">\(X'' + \lambda X = 0\)</span>, subject to <span class="math inline">\(X'(0) = 0\)</span>, <span class="math inline">\(X'(L) = 0\)</span>.</p>
 <ul>
-<li><p><span class="math inline">\(\lambda &lt; 0\)</span>: Take <span class="math inline">\(\lambda = -\mu^2\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>) then <span class="math inline">\(X = A\mathrm{e}^{\mu x} + B\mathrm{e}^{-\mu x}\)</span>. <span class="math inline">\(X'(0) = 0\)</span> requires <span class="math inline">\(\mu(A - B) = 0\)</span> hence <span class="math inline">\(A = B\)</span> and <span class="math inline">\(X = A\left(\mathrm{e}^{\mu x} + \mathrm{e}^{-\mu x}\right) = 2A\cosh(\mu x)\)</span>. However, <span class="math inline">\(X'(L) = 0\)</span> requires <span class="math inline">\(2A\mu\sinh(\mu L)=0\)</span> and the only solution is the trivial solution <span class="math inline">\(X = 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\lambda = 0\)</span>: <span class="math inline">\(X=A + Bx\)</span>. The conditions <span class="math inline">\(X'(0) = B = 0\)</span> and <span class="math inline">\(X'(L) = B = 0\)</span> both require <span class="math inline">\(B = 0\)</span>, while <span class="math inline">\(A\)</span> is arbitrary. We see that <span class="math inline">\(\lambda_0 = 0\)</span> is an eigenvalue. We take <span class="math inline">\(A = 1\)</span>, which gives the constant eigenfunction <span class="math inline">\(X_0 = 1\)</span>.</p></li>
-<li><p><span class="math inline">\(\lambda &gt; 0\)</span>: Take <span class="math inline">\(\lambda = \mu^2\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>) then <span class="math inline">\(X = A\cos(\mu x) + B\sin(\mu x)\)</span>. From <span class="math inline">\(X'(0) = B\mu = 0\)</span>: <span class="math inline">\(B = 0\)</span>. The remaining condition is <span class="math inline">\(X'(L) = -A\mu\sin(\mu L) = 0\)</span>, and for <span class="math inline">\(A \neq 0\)</span>, which we need if <span class="math inline">\(X\)</span> is not to be trivial, this forces <span class="math inline">\(\sin(\mu L) = 0\)</span>, therefore <span class="math inline">\(\mu L=n\pi\)</span>, giving</p></li>
+<li><p>Case <span class="math inline">\(\lambda &lt; 0\)</span>: Take <span class="math inline">\(\lambda = -\mu^2\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>) then <span class="math inline">\(X = A\mathrm{e}^{\mu x} + B\mathrm{e}^{-\mu x}\)</span>. The condition <span class="math inline">\(X'(0) = 0\)</span> requires <span class="math inline">\(\mu(A - B) = 0\)</span> hence <span class="math inline">\(A = B\)</span> and <span class="math inline">\(X = A\left(\mathrm{e}^{\mu x} + \mathrm{e}^{-\mu x}\right) = 2A\cosh(\mu x)\)</span>. However, <span class="math inline">\(X'(L) = 0\)</span> requires <span class="math inline">\(2A\mu\sinh(\mu L)=0\)</span> and the only solution is the trivial solution <span class="math inline">\(X = 0\)</span>.</p></li>
+<li><p>Case <span class="math inline">\(\lambda = 0\)</span>: <span class="math inline">\(X=A + Bx\)</span>. The conditions <span class="math inline">\(X'(0) = B = 0\)</span> and <span class="math inline">\(X'(L) = B = 0\)</span> both require <span class="math inline">\(B = 0\)</span>, while <span class="math inline">\(A\)</span> is arbitrary. We see that <span class="math inline">\(\lambda_0 = 0\)</span> is an eigenvalue. We take <span class="math inline">\(A = 1\)</span>, which gives the constant eigenfunction <span class="math inline">\(X_0 = 1\)</span>.</p></li>
+<li><p>Case <span class="math inline">\(\lambda &gt; 0\)</span>: Take <span class="math inline">\(\lambda = \mu^2\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>) then <span class="math inline">\(X = A\cos(\mu x) + B\sin(\mu x)\)</span>. From <span class="math inline">\(X'(0) = B\mu = 0\)</span>: <span class="math inline">\(B = 0\)</span>. The remaining condition is <span class="math inline">\(X'(L) = -A\mu\sin(\mu L) = 0\)</span>, and for <span class="math inline">\(A \neq 0\)</span>, which we need if <span class="math inline">\(X\)</span> is not to be trivial, this forces <span class="math inline">\(\sin(\mu L) = 0\)</span>, therefore <span class="math inline">\(\mu L=n\pi\)</span>, giving</p></li>
 </ul>
 <p><span id="eq-12_11"><span class="math display">\[
     \lambda_n = \frac{n^2\pi^2}{L^2}, \qquad X_n(x) = \cos\!\left(\frac{n\pi x}{L}\right), \qquad n = 1, 2, \ldots
@@ -2318,7 +2195,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <li><p>Show that the total heat <span class="math inline">\(\int_0^L u\,\mathrm{d}x\)</span> is <strong>not</strong> conserved. Explain physically why.</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -2327,7 +2204,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>3.4.1</strong></p>
 <ol type="a">
@@ -2339,7 +2216,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 \]</span></p>
 <p>The left-hand side of the equation is a function of <span class="math inline">\(t\)</span> alone, and the right-hand side of the equation is a function of <span class="math inline">\(x\)</span> alone. As the equation must hold for all <span class="math inline">\(x\)</span> and <span class="math inline">\(t\)</span> both sides of the equation must be equal to a constant, <span class="math inline">\(-\lambda\)</span>.</p>
 <ul>
-<li><p><span class="math inline">\(\lambda = -\mu^2 &lt; 0\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>): We have that</p>
+<li><p>Case <span class="math inline">\(\lambda = -\mu^2 &lt; 0\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>): We have that</p>
 <p><span class="math display">\[
       X'' = \mu^2 X
       \quad\Rightarrow\quad
@@ -2350,8 +2227,8 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
       X = A\left(\mathrm{e}^{\mu x} - \mathrm{e}^{-\mu x}\right).
   \]</span></p>
 <p>The remaining boundary condition at <span class="math inline">\(x = \pi\)</span> is also the Dirichlet condition <span class="math inline">\(u(\pi, t) = 0\)</span>. Hence we require <span class="math inline">\(A\left(\mathrm{e}^{\mu \pi} - \mathrm{e}^{-\mu \pi}\right) = 0\)</span>, or equivalently <span class="math inline">\(2A\sinh(\mu \pi) = 0\)</span>. The only solution is <span class="math inline">\(A = 0\)</span> and we only have the trivial solution <span class="math inline">\(X = 0\)</span> for <span class="math inline">\(\lambda &lt; 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\lambda = 0\)</span>: Then <span class="math inline">\(X'' = 0\)</span> which gives <span class="math inline">\(X = A + Bx\)</span>. The boundary condition <span class="math inline">\(u(0, t) = 0\)</span> forces <span class="math inline">\(X(0) = 0\)</span> which implies <span class="math inline">\(A = 0\)</span>. The second boundary condition, <span class="math inline">\(u(\pi, t) = 0\)</span> requires <span class="math inline">\(X(\pi) = 0\)</span> and hence we require <span class="math inline">\(B\pi = 0\)</span>. The only solution is <span class="math inline">\(B = 0\)</span> and for <span class="math inline">\(\lambda = 0\)</span> we have only the trivial solution <span class="math inline">\(X = 0\)</span>.</p></li>
-<li><p><span class="math inline">\(\lambda = \mu^2 &gt; 0\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>): We have that</p>
+<li><p>Case <span class="math inline">\(\lambda = 0\)</span>: Then <span class="math inline">\(X'' = 0\)</span> which gives <span class="math inline">\(X = A + Bx\)</span>. The boundary condition <span class="math inline">\(u(0, t) = 0\)</span> forces <span class="math inline">\(X(0) = 0\)</span> which implies <span class="math inline">\(A = 0\)</span>. The second boundary condition, <span class="math inline">\(u(\pi, t) = 0\)</span> requires <span class="math inline">\(X(\pi) = 0\)</span> and hence we require <span class="math inline">\(B\pi = 0\)</span>. The only solution is <span class="math inline">\(B = 0\)</span> and for <span class="math inline">\(\lambda = 0\)</span> we have only the trivial solution <span class="math inline">\(X = 0\)</span>.</p></li>
+<li><p>Case <span class="math inline">\(\lambda = \mu^2 &gt; 0\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>): We have that</p>
 <p><span class="math display">\[
       X'' = -\mu^2 X
       \quad\Rightarrow\quad
@@ -2585,7 +2462,7 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <p>We look for the values of <span class="math inline">\(\lambda\)</span> for which it has a non-trivial solution.</p>
 <ul>
 <li><p>Case <span class="math inline">\(\lambda &lt; 0\)</span>: Take <span class="math inline">\(\lambda = -\mu^2\)</span> where <span class="math inline">\(\mu &gt; 0\)</span>. Then <span class="math inline">\(X'' = \mu^2 X\)</span> which implies <span class="math inline">\(X = A\mathrm{e}^{\mu x} + B\mathrm{e}^{-\mu x}\)</span>. The Dirichlet condition at <span class="math inline">\(x = 0\)</span> forces <span class="math inline">\(A + B = 0\)</span>, hence <span class="math inline">\(X = A\left(\mathrm{e}^{\mu x} - \mathrm{e}^{-\mu x}\right) = 2A\sinh(\mu x)\)</span>. Hence <span class="math inline">\(X' = 2A\mu\cosh(\mu x)\)</span>. We see that the Neumann condition at <span class="math inline">\(x = L\)</span> requires <span class="math inline">\(2A\mu\cosh(\mu L) = 0\)</span> and this can only be satisfied by taking <span class="math inline">\(A = 0\)</span>, hence we have only the trivial solution <span class="math inline">\(X=0\)</span> for negative <span class="math inline">\(\lambda\)</span>.</p></li>
-<li><p>Case <span class="math inline">\(\lambda = 0\)</span>: Then <span class="math inline">\(X'' = 0\)</span> and hence <span class="math inline">\(X = A + Bx\)</span>. <span class="math inline">\(X(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>. It follows that <span class="math inline">\(X'(x) = B\)</span> and hence <span class="math inline">\(X'(L)=0\)</span> forces <span class="math inline">\(B = 0\)</span> and we have only the trivial solution <span class="math inline">\(X = 0\)</span> for <span class="math inline">\(\lambda = 0\)</span>.</p></li>
+<li><p>Case <span class="math inline">\(\lambda = 0\)</span>: Then <span class="math inline">\(X'' = 0\)</span> and hence <span class="math inline">\(X = A + Bx\)</span>. The condition <span class="math inline">\(X(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>. It follows that <span class="math inline">\(X'(x) = B\)</span> and hence <span class="math inline">\(X'(L)=0\)</span> forces <span class="math inline">\(B = 0\)</span> and we have only the trivial solution <span class="math inline">\(X = 0\)</span> for <span class="math inline">\(\lambda = 0\)</span>.</p></li>
 <li><p>Case <span class="math inline">\(\lambda &gt; 0\)</span>: Take <span class="math inline">\(\lambda = \mu^2\)</span> where <span class="math inline">\(\mu &gt; 0\)</span>. Then <span class="math inline">\(X'' = -\mu^2 X\)</span> which implies <span class="math inline">\(X = A\cos(\mu x) + B\sin(\mu x)\)</span>. The Dirichlet condition <span class="math inline">\(X(0) = 0\)</span> gives <span class="math inline">\(A = 0\)</span>. Then <span class="math inline">\(X' = B\mu\cos(\mu x)\)</span>, and the Neumann condition <span class="math inline">\(X'(L) = 0\)</span> gives <span class="math inline">\(B\mu\cos(\mu L) = 0\)</span>. For a non-trivial solution we need <span class="math inline">\(B \neq 0\)</span>, and <span class="math inline">\(\mu &gt; 0\)</span>, so <span class="math inline">\(\cos(\mu L) = 0\)</span>. Therefore <span class="math inline">\(\mu L = n\pi - \tfrac{\pi}{2}\)</span> for positive integers <span class="math inline">\(n\)</span>.</p></li>
 </ul>
 <p>The eigenvalues and eigenfunctions are</p>
@@ -2701,9 +2578,6 @@ Pinchover, Yehuda, and Jacob Rubinstein. 2005. <em>An Introduction to Partial Di
 </div>
 <div id="ref-riley2006methods" class="csl-entry" role="listitem">
 Riley, K. F., M. P. Hobson, and S. J. Bence. 2006. <em>Mathematical Methods for Physics and Engineering</em>. 3rd ed. Cambridge University Press.
-</div>
-<div id="ref-royden2010real" class="csl-entry" role="listitem">
-Royden, H. L., and P. M. Fitzpatrick. 2010. <em>Real Analysis</em>. 4th ed. Prentice Hall.
 </div>
 <div id="ref-strauss2008pde" class="csl-entry" role="listitem">
 Strauss, Walter A. 2008. <em>Partial Differential Equations: An Introduction</em>. 2nd ed. Wiley.

@@ -870,7 +870,7 @@ Figure&nbsp;2.3: The solution to <span class="math inline">\(y' = x^2 + y^2\)</s
 <p>Each Picard step adds one more term of the series, and letting <span class="math inline">\(n \to \infty\)</span> gives <span class="math inline">\(y_n(x) \to \mathrm{e}^x\)</span>, the exact solution. This illustrates Step 2 of the non-examinable existence proof of <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a>. On any bounded interval the uniform convergence of the Picard iterates follows from the convergence of the exponential series, and the successive differences <span class="math inline">\(y_{n+1}(x) - y_n(x) = x^{n+1}/(n+1)!\)</span> have the same form as the bound in <a href="#eq-eq5_4" class="quarto-xref"><span>2.4</span></a>.</p>
 <p><strong>2.1.3</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(f(x, y) = y^3\)</span> is <span class="math inline">\(C^\infty(\mathbb{R}^2)\)</span> (recall that this means all partial derivatives of every order exist and are continuous at every point of the plane) and therefore locally Lipschitz in <span class="math inline">\(y\)</span> there.</p>
+<li><p>The function <span class="math inline">\(f(x, y) = y^3\)</span> is <span class="math inline">\(C^\infty(\mathbb{R}^2)\)</span> (recall that this means all partial derivatives of every order exist and are continuous at every point of the plane) and therefore locally Lipschitz in <span class="math inline">\(y\)</span> there.</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}y}{\mathrm{d}x} = y^3
     \quad\Rightarrow\quad
@@ -893,7 +893,7 @@ Figure&nbsp;2.4: The solution <span class="math inline">\(y = (1-2x)^{-1/2}\)</s
 </figcaption>
 </figure>
 </div></li>
-<li><p><span class="math inline">\(f(x, y) = 1 + y^2\)</span> is <span class="math inline">\(C^\infty(\mathbb{R}^2)\)</span> and hence locally Lipschitz in <span class="math inline">\(y\)</span> there. The ODE is separable, which gives</p>
+<li><p>The function <span class="math inline">\(f(x, y) = 1 + y^2\)</span> is <span class="math inline">\(C^\infty(\mathbb{R}^2)\)</span> and hence locally Lipschitz in <span class="math inline">\(y\)</span> there. The ODE is separable, which gives</p>
 <p><span class="math display">\[
     \int\frac{\mathrm{d}y}{1+y^2} = \int \mathrm{d}x
     \quad\Rightarrow\quad
@@ -910,7 +910,7 @@ Figure&nbsp;2.5: The solution <span class="math inline">\(y = \tan x\)</span> of
 </figcaption>
 </figure>
 </div></li>
-<li><p><span class="math inline">\(f(x, y) = y^2\)</span> is <span class="math inline">\(C^\infty(\mathbb{R}^2)\)</span> and therefore locally Lipschitz in <span class="math inline">\(y\)</span> there.</p>
+<li><p>The function <span class="math inline">\(f(x, y) = y^2\)</span> is <span class="math inline">\(C^\infty(\mathbb{R}^2)\)</span> and therefore locally Lipschitz in <span class="math inline">\(y\)</span> there.</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}y}{\mathrm{d}x} = y^2
     \quad\Rightarrow\quad
@@ -1695,7 +1695,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 \tag{2.20}\]</span></span></p>
 </div>
 <hr>
-<p><strong>Proof.</strong> <span class="math inline">\(\displaystyle \|f\|_{L^2}^2 = \int_a^b f^2(x)\,\mathrm{d}x \leqslant \int_a^b \|f\|_\infty^2\,\mathrm{d}x = (b-a)\|f\|_\infty^2\)</span>. Taking square roots gives the result. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p><strong>Proof.</strong> We have <span class="math inline">\(\displaystyle \|f\|_{L^2}^2 = \int_a^b f^2(x)\,\mathrm{d}x \leqslant \int_a^b \|f\|_\infty^2\,\mathrm{d}x = (b-a)\|f\|_\infty^2\)</span>. Taking square roots gives the result. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <div id="exm-both_norms" class="example theorem">
 <p><span class="theorem-title"><strong>Example 2.6 (Both norms, computed)</strong></span> Let us compute both norms for two functions on <span class="math inline">\([0,1]\)</span>, to see what each one is measuring.</p>
@@ -1751,7 +1751,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <li><strong>Sup norm</strong> <span class="math inline">\(\|f\|_\infty = \sup|f|\)</span> measures worst-case pointwise size.</li>
 <li><strong><span class="math inline">\(L^2\)</span> norm</strong> <span class="math inline">\(\|f\|_{L^2} = (\int f^2)^{1/2}\)</span>, built from the inner product <span class="math inline">\(\langle f,g\rangle = \int fg\)</span>: the natural ‘energy’ norm; positive definiteness relies on continuity of <span class="math inline">\(f\)</span>.</li>
 <li><strong>Cauchy–Schwarz inequality</strong> (proved): <span class="math inline">\(|\langle f,g\rangle| \leqslant \|f\|_{L^2}\|g\|_{L^2}\)</span>; used to prove the <strong>triangle inequality</strong> for <span class="math inline">\(\|\cdot\|_{L^2}\)</span>.</li>
-<li><span class="math inline">\(\|f\|_{L^2} \leqslant \sqrt{b-a}\,\|f\|_\infty\)</span> always (proved); the converse fails: a function can have small <span class="math inline">\(L^2\)</span> norm but arbitrarily large sup norm (a thin spike). A bound on the <span class="math inline">\(L^2\)</span> norm is weaker than a bound on the sup norm.</li>
+<li>The bound <span class="math inline">\(\|f\|_{L^2} \leqslant \sqrt{b-a}\,\|f\|_\infty\)</span> always holds (proved); the converse fails: a function can have small <span class="math inline">\(L^2\)</span> norm but arbitrarily large sup norm (a thin spike). A bound on the <span class="math inline">\(L^2\)</span> norm is weaker than a bound on the sup norm.</li>
 <li>For the heat equation we shall use the <strong><span class="math inline">\(L^2\)</span> energy</strong> <span class="math inline">\(\int u^2\,\mathrm{d}x\)</span> (<a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a>), and for the wave equation the physical energy <span class="math inline">\(\tfrac12\int(u_t^2+c^2u_x^2)\,\mathrm{d}x\)</span> (<a href="Chapter7.html#sec-26" class="quarto-xref"><span>Section 7.2</span></a>).</li>
 </ul>
 <hr>
@@ -1813,7 +1813,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <p>and the triangle inequality, <span class="math inline">\(\|f + g\|_\infty \leqslant \|f\|_\infty + \|g\|_\infty\)</span>, is satisfied.</p>
 <p><strong>2.4.2</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(f(x) = x\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span></p>
+<li><p>Here <span class="math inline">\(f(x) = x\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span></p>
 <p><span class="math display">\[
     \langle f, f \rangle = \int_0^\pi x^2\,\mathrm{d}x = \left[\tfrac{1}{3}x^3\right]_0^\pi = \frac{\pi^3}{3}
     \quad\Rightarrow\quad
@@ -1822,7 +1822,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <p><span class="math display">\[
     \|f\|_\infty = \sup_{x\in[0, \pi]}|x| = \pi.
 \]</span></p></li>
-<li><p><span class="math inline">\(f(x) = \sin(nx)\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span>, <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span></p>
+<li><p>Here <span class="math inline">\(f(x) = \sin(nx)\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span>, <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
         \langle f, f \rangle &amp;= \int_0^\pi \sin^2(nx)\,\mathrm{d}x
@@ -1839,7 +1839,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 \]</span></p>
 <p>attained at <span class="math inline">\(x = \tfrac{\pi}{2n}\)</span>, which lies in <span class="math inline">\([0, \pi]\)</span> for every <span class="math inline">\(n \geqslant 1\)</span>.</p>
 <p>Although <span class="math inline">\(\sin(nx)\)</span> oscillates increasingly rapidly as <span class="math inline">\(n\)</span> grows, both the <span class="math inline">\(L^2\)</span> and sup norms remain constant. The <span class="math inline">\(L^2\)</span> norm measures the overall magnitude (or ‘energy’) of the function, while the sup norm measures only its maximum amplitude. Neither norm is sensitive to the frequency of oscillation.</p></li>
-<li><p><span class="math inline">\(f'(x) = n\cos(nx)\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span>, <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span></p>
+<li><p>Here <span class="math inline">\(f'(x) = n\cos(nx)\)</span> for <span class="math inline">\(x \in [0, \pi]\)</span>, <span class="math inline">\(n \in \mathbb{N}_{&gt;0}\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
         \langle f', f' \rangle  &amp;= \int_0^\pi n^2\cos^2(nx)\,\mathrm{d}x

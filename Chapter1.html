@@ -1112,8 +1112,8 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Recall why an ODE needs extra conditions: the general solution of an <span class="math inline">\(n\)</span>-th order equation has <span class="math inline">\(n\)</span> free constants, and it takes <span class="math inline">\(n\)</span> conditions to pin one down.</p>
-<p><strong>First order.</strong> <span class="math inline">\(y' = 2y\)</span> has general solution <span class="math inline">\(y(t) = C\mathrm{e}^{2t}\)</span>, with one free constant <span class="math inline">\(C\)</span>. One <strong>initial condition</strong>, <span class="math inline">\(y(0) = y_0\)</span>, selects the unique solution <span class="math inline">\(y(t) = y_0\,\mathrm{e}^{2t}\)</span>.</p>
-<p><strong>Second order.</strong> <span class="math inline">\(y'' = -y\)</span> has general solution <span class="math inline">\(y(t) = A\cos t + B\sin t\)</span>, with two free constants <span class="math inline">\(A,B\)</span>. Two conditions are needed, and they can be given in two different ways: as an <strong>initial value problem</strong>, <span class="math inline">\(y(0) = y_0,\; y'(0) = v_0\)</span> (position and velocity at the same instant), or as a <strong>boundary value problem</strong>, <span class="math inline">\(y(0) = a,\; y(\pi/2) = b\)</span> (values prescribed at two different points). Both fix a unique solution, but describe different physical setups.</p>
+<p><strong>First order.</strong> The ODE <span class="math inline">\(y' = 2y\)</span> has general solution <span class="math inline">\(y(t) = C\mathrm{e}^{2t}\)</span>, with one free constant <span class="math inline">\(C\)</span>. One <strong>initial condition</strong>, <span class="math inline">\(y(0) = y_0\)</span>, selects the unique solution <span class="math inline">\(y(t) = y_0\,\mathrm{e}^{2t}\)</span>.</p>
+<p><strong>Second order.</strong> The ODE <span class="math inline">\(y'' = -y\)</span> has general solution <span class="math inline">\(y(t) = A\cos t + B\sin t\)</span>, with two free constants <span class="math inline">\(A,B\)</span>. Two conditions are needed, and they can be given in two different ways: as an <strong>initial value problem</strong>, <span class="math inline">\(y(0) = y_0,\; y'(0) = v_0\)</span> (position and velocity at the same instant), or as a <strong>boundary value problem</strong>, <span class="math inline">\(y(0) = a,\; y(\pi/2) = b\)</span> (values prescribed at two different points). Both fix a unique solution, but describe different physical setups.</p>
 <p>A word of warning about the second form: <em>which</em> two points you choose matters. Had we prescribed <span class="math inline">\(y(0) = a\)</span> and <span class="math inline">\(y(\pi) = b\)</span>, every solution would satisfy <span class="math inline">\(y(\pi) = -A = -y(0)\)</span>, so the problem would have <em>no</em> solution unless <span class="math inline">\(b = -a\)</span>, and <em>infinitely many</em> when <span class="math inline">\(b = -a\)</span>. Boundary value problems can fail to be well-posed in a way that initial value problems for linear ODEs such as these do not, a theme we return to throughout the module.</p>
 </div>
 </div>
@@ -1238,11 +1238,11 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <div class="callout-body-container callout-body">
 <p><strong>1.1.1</strong> All five equations are homogeneous, because <span class="math inline">\(u \equiv 0\)</span> satisfies each of them.</p>
 <ol type="a">
-<li><p><span class="math inline">\(u_{xx} - u_{yy} = 0\)</span> is second order and linear, because the coefficients of <span class="math inline">\(u_{xx}\)</span> and <span class="math inline">\(u_{yy}\)</span> are constants. Whether it is time-dependent or steady-state depends on interpretation: with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> both spatial variables it is steady-state, but if <span class="math inline">\(y\)</span> is read as time it is the wave equation (<span class="math inline">\(u_{yy} = u_{xx}\)</span>) and hence time-dependent.</p></li>
-<li><p><span class="math inline">\(u_t + u^3u_x = 0\)</span> is first order and nonlinear because the coefficient <span class="math inline">\(u^3\)</span> of <span class="math inline">\(u_x\)</span> depends on <span class="math inline">\(u\)</span>. It is time-dependent.</p></li>
-<li><p><span class="math inline">\(u_{tt} + \sin u = 0\)</span> is second order and nonlinear because of the term <span class="math inline">\(\sin u\)</span>. It is time-dependent.</p></li>
-<li><p><span class="math inline">\((1 + u_x^2)u_{yy} - 2u_xu_yu_{xy} + (1 + u_y^2)u_{xx} = 0\)</span> is second order and nonlinear because the coefficients of the second derivatives depend on <span class="math inline">\(u_x\)</span> and <span class="math inline">\(u_y\)</span>. This is the minimal surface equation of <a href="#exm-a2" class="quarto-xref">Example&nbsp;<span>1.2</span></a>, where <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are both spatial variables. It is steady-state.</p></li>
-<li><p><span class="math inline">\(u_t = u_{xx} + u^2\)</span> is second order and nonlinear because of the term <span class="math inline">\(u^2\)</span>. It is time-dependent.</p></li>
+<li><p>The PDE <span class="math inline">\(u_{xx} - u_{yy} = 0\)</span> is second order and linear, because the coefficients of <span class="math inline">\(u_{xx}\)</span> and <span class="math inline">\(u_{yy}\)</span> are constants. Whether it is time-dependent or steady-state depends on interpretation: with <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> both spatial variables it is steady-state, but if <span class="math inline">\(y\)</span> is read as time it is the wave equation (<span class="math inline">\(u_{yy} = u_{xx}\)</span>) and hence time-dependent.</p></li>
+<li><p>The PDE <span class="math inline">\(u_t + u^3u_x = 0\)</span> is first order and nonlinear because the coefficient <span class="math inline">\(u^3\)</span> of <span class="math inline">\(u_x\)</span> depends on <span class="math inline">\(u\)</span>. It is time-dependent.</p></li>
+<li><p>The PDE <span class="math inline">\(u_{tt} + \sin u = 0\)</span> is second order and nonlinear because of the term <span class="math inline">\(\sin u\)</span>. It is time-dependent.</p></li>
+<li><p>The PDE <span class="math inline">\((1 + u_x^2)u_{yy} - 2u_xu_yu_{xy} + (1 + u_y^2)u_{xx} = 0\)</span> is second order and nonlinear because the coefficients of the second derivatives depend on <span class="math inline">\(u_x\)</span> and <span class="math inline">\(u_y\)</span>. This is the minimal surface equation of <a href="#exm-a2" class="quarto-xref">Example&nbsp;<span>1.2</span></a>, where <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are both spatial variables. It is steady-state.</p></li>
+<li><p>The PDE <span class="math inline">\(u_t = u_{xx} + u^2\)</span> is second order and nonlinear because of the term <span class="math inline">\(u^2\)</span>. It is time-dependent.</p></li>
 </ol>
 <p><strong>1.1.2</strong> Following the modelling recipe, we write the conservation law for the thermal energy, whose density is <span class="math inline">\(\rho c_p u\)</span>:</p>
 <p><span class="math display">\[
@@ -2502,7 +2502,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <div class="callout-body-container callout-body">
 <p><strong>1.3.2</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(u_t = -9\sin(3x)\mathrm{e}^{-9t}\)</span>, <span class="math inline">\(u_{xx} = -9\sin(3x)\mathrm{e}^{-9t}\)</span>. Therefore <span class="math inline">\(u_t = u_{xx}\)</span>.</p></li>
+<li><p>We have <span class="math inline">\(u_t = -9\sin(3x)\mathrm{e}^{-9t}\)</span>, <span class="math inline">\(u_{xx} = -9\sin(3x)\mathrm{e}^{-9t}\)</span>. Therefore <span class="math inline">\(u_t = u_{xx}\)</span>.</p></li>
 <li><p>The amplitude of <span class="math inline">\(u\)</span> is <span class="math inline">\(\mathrm{e}^{-9t}\)</span>, so the decay rate is <span class="math inline">\(9\)</span> per unit of time. Let <span class="math inline">\(\tau\)</span> be the time at which <span class="math inline">\(u\)</span> is <span class="math inline">\(1\%\)</span> of its initial value. Then</p>
 <p><span class="math display">\[
     u(x, \tau) = \frac{1}{100}u(x, 0)
@@ -2521,7 +2521,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 </ol>
 <p><strong>1.3.3</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(u_{xx} = \mathrm{e}^{x}\cos y\)</span>, <span class="math inline">\(u_{yy} = -\mathrm{e}^x\cos y\)</span> and hence <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
+<li><p>We have <span class="math inline">\(u_{xx} = \mathrm{e}^{x}\cos y\)</span>, <span class="math inline">\(u_{yy} = -\mathrm{e}^x\cos y\)</span> and hence <span class="math inline">\(\Delta u = 0\)</span>.</p></li>
 <li><p>We have <span class="math inline">\(\displaystyle u_x = \frac{2x}{x^2 + y^2}\)</span>, and by the quotient rule <span class="math inline">\(\displaystyle u_{xx} = \frac{2\left(y^2 - x^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Swapping <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> does not change <span class="math inline">\(u\)</span>, so <span class="math inline">\(\displaystyle u_{yy} = \frac{2\left(x^2 - y^2\right)}{\left(x^2 + y^2\right)^2}\)</span>. Adding these, we see that <span class="math inline">\(\Delta u = 0\)</span> for <span class="math inline">\((x,y)\neq(0,0)\)</span>.</p></li>
 </ol>
 <p><strong>1.3.4</strong></p>
@@ -2653,7 +2653,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```uvvvvzl Discriminant
+```dvwirms Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -2703,9 +2703,9 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <p><strong>Check on the heat, wave and Laplace equations.</strong></p>
 <ul>
-<li><em>Heat equation</em>: <span class="math inline">\(u_t = \kappa u_{xx}\)</span> (with <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>): <span class="math inline">\(A = \kappa\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 0\)</span>. <span class="math inline">\(\mathcal{D} = 0\)</span>: <strong>parabolic</strong>.</li>
-<li><em>Wave equation</em>: <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> (with <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>): <span class="math inline">\(A = c^2\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = -1\)</span>. <span class="math inline">\(\mathcal{D} = 4c^2 &gt; 0\)</span>: <strong>hyperbolic</strong>.</li>
-<li><em>Laplace’s equation</em>: <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span>: <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 1\)</span>. <span class="math inline">\(\mathcal{D} = -4 &lt; 0\)</span>: <strong>elliptic</strong>.</li>
+<li><em>Heat equation</em>: <span class="math inline">\(u_t = \kappa u_{xx}\)</span> (with <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>): <span class="math inline">\(A = \kappa\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 0\)</span>. Hence <span class="math inline">\(\mathcal{D} = 0\)</span>: <strong>parabolic</strong>.</li>
+<li><em>Wave equation</em>: <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> (with <span class="math inline">\(t\)</span> instead of <span class="math inline">\(y\)</span>): <span class="math inline">\(A = c^2\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = -1\)</span>. Hence <span class="math inline">\(\mathcal{D} = 4c^2 &gt; 0\)</span>: <strong>hyperbolic</strong>.</li>
+<li><em>Laplace’s equation</em>: <span class="math inline">\(u_{xx} + u_{yy} = 0\)</span>: <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 1\)</span>. Hence <span class="math inline">\(\mathcal{D} = -4 &lt; 0\)</span>: <strong>elliptic</strong>.</li>
 </ul>
 <hr>
 <div id="exm-41" class="theorem example">
@@ -3055,9 +3055,9 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <div class="callout-body-container callout-body">
 <p><strong>1.4.1</strong></p>
 <ol type="a">
-<li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 4\)</span> and <span class="math inline">\(\mathcal{D} = 0^2 - 4\times1\times4 = -16\)</span>: elliptic at every point. The term <span class="math inline">\(u\)</span> does not affect the type.</p></li>
-<li><p><span class="math inline">\(A = x^2\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = -y^2\)</span> and <span class="math inline">\(\mathcal{D} = 4x^2y^2\)</span>: hyperbolic for <span class="math inline">\(xy \ne 0\)</span> and parabolic on the axes <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, apart from the origin. At the origin <span class="math inline">\(A = B = C = 0\)</span> and the classification does not apply.</p></li>
-<li><p><span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 2\sin x\)</span>, <span class="math inline">\(C = -\cos^2 x\)</span> and <span class="math inline">\(\mathcal{D} = 4\sin^2 x + 4\cos^2 x = 4 &gt; 0\)</span>: hyperbolic for all <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span>.</p></li>
+<li><p>Here <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = 4\)</span> and <span class="math inline">\(\mathcal{D} = 0^2 - 4\times1\times4 = -16\)</span>: elliptic at every point. The term <span class="math inline">\(u\)</span> does not affect the type.</p></li>
+<li><p>Here <span class="math inline">\(A = x^2\)</span>, <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(C = -y^2\)</span> and <span class="math inline">\(\mathcal{D} = 4x^2y^2\)</span>: hyperbolic for <span class="math inline">\(xy \ne 0\)</span> and parabolic on the axes <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(y = 0\)</span>, apart from the origin. At the origin <span class="math inline">\(A = B = C = 0\)</span> and the classification does not apply.</p></li>
+<li><p>Here <span class="math inline">\(A = 1\)</span>, <span class="math inline">\(B = 2\sin x\)</span>, <span class="math inline">\(C = -\cos^2 x\)</span> and <span class="math inline">\(\mathcal{D} = 4\sin^2 x + 4\cos^2 x = 4 &gt; 0\)</span>: hyperbolic for all <span class="math inline">\((x, y)\in\mathbb{R}^2\)</span>.</p></li>
 </ol>
 <p><strong>1.4.2</strong></p>
 <ol type="a">
