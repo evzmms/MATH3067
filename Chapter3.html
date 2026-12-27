@@ -1309,57 +1309,62 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><span class="math display">\[
     \frac{\pi}{2} = 2\sum_{n = 1}^\infty\frac{(-1)^{n+1}}{n}\sin\!\left(\frac{n\pi}{2}\right).
 \]</span></p>
-<p>For even <span class="math inline">\(n\)</span> we have <span class="math inline">\(\sin(n\pi/2) = 0\)</span>, and for odd <span class="math inline">\(n\)</span> we have <span class="math inline">\((-1)^{n+1} = 1\)</span>. Writing the odd numbers as <span class="math inline">\(2n - 1\)</span> and using that <span class="math inline">\(\sin\!\left(\frac{(2n-1)\pi}{2}\right) = \sin\!\left(n\pi - \frac{\pi}{2}\right) = (-1)^{n+1}\)</span>, we have</p>
+<p>For even <span class="math inline">\(n\)</span> we have <span class="math inline">\(\sin(n\pi/2) = 0\)</span>, and only the terms with odd <span class="math inline">\(n\)</span> remain. We write <span class="math inline">\(n = 2k-1\)</span> with <span class="math inline">\(k = 1, 2, 3, \ldots\)</span> Then <span class="math inline">\((-1)^{n+1} = 1\)</span> and</p>
 <p><span class="math display">\[
-    \frac{\pi}{2} = 2\sum_{n = 1}^\infty\frac{1}{2n-1}\sin\!\left(\frac{(2n-1)\pi}{2}\right)= 2\sum_{n = 1}^\infty\frac{(-1)^{n+1}}{2n-1}.
+    \sin\!\left(\frac{n\pi}{2}\right) = \sin\!\left(k\pi - \frac{\pi}{2}\right) = (-1)^{k+1}.
 \]</span></p>
-<p>Hence</p>
+<p>This gives</p>
 <p><span class="math display">\[
-    \sum_{n = 1}^\infty \frac{(-1)^{n+1}}{2n-1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots = \frac{\pi}{4}.
+    \frac{\pi}{2} = 2\sum_{k = 1}^\infty\frac{(-1)^{k+1}}{2k-1}.
 \]</span></p>
-<p><strong>3.2.2</strong> <span class="math inline">\(f(x) = |\sin x|\)</span> is even on <span class="math inline">\([-\pi, \pi]\)</span> and <span class="math inline">\(b_n = 0\)</span> for all <span class="math inline">\(n\)</span>.</p>
+<p>Dividing by <span class="math inline">\(2\)</span>, we get</p>
+<p><span class="math display">\[
+    \frac{\pi}{4} = \sum_{k = 1}^\infty \frac{(-1)^{k+1}}{2k-1} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots
+\]</span></p>
+<p><strong>3.2.2</strong> The function <span class="math inline">\(f(x) = |\sin x|\)</span> is even on <span class="math inline">\([-\pi, \pi]\)</span>, and therefore <span class="math inline">\(b_n = 0\)</span> for all <span class="math inline">\(n\)</span>. The coefficient <span class="math inline">\(a_0\)</span> is</p>
 <p><span class="math display">\[
     a_0 = \frac{1}{\pi}\int_{-\pi}^\pi |\sin x|\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi \sin x\,\mathrm{d}x = \frac{2}{\pi}\left[-\cos x\right]_0^\pi
     = \frac{4}{\pi}.
 \]</span></p>
+<p>For <span class="math inline">\(n \geqslant 1\)</span> we have that</p>
 <p><span class="math display">\[
     a_n = \frac{1}{\pi}\int_{-\pi}^\pi |\sin x|\cos(nx)\,\mathrm{d}x = \frac{2}{\pi} \int_0^\pi \sin x\cos(nx)\,\mathrm{d}x.
 \]</span></p>
-<p>Using the sum-product formula</p>
+<p>For <span class="math inline">\(n = 1\)</span> this gives</p>
 <p><span class="math display">\[
-    \begin{align*}
-        a_n &amp;= \frac{1}{\pi}\int_0^\pi \left\{\sin\left[(n + 1)x\right] - \sin\left[(n - 1)x\right] \right\}\,\mathrm{d}x \\
-            &amp;= \frac{1}{\pi}\left[-\frac{\cos[(n+1)x]}{n+1} + \frac{\cos[(n-1)x]}{n-1}\right]_0^\pi &amp; \quad(n\ne 1) \\[1.5ex]
-            &amp;= \frac{1}{\pi}\left(\frac{(-1)^n}{n+1} - \frac{(-1)^n}{n-1} + \frac{1}{n+1} - \frac{1}{n-1}\right) \\[1.5ex]
-            &amp; = \frac{1 + (-1)^n}{\pi}\left(\frac{1}{n+1} - \frac{1}{n-1}\right) = -\frac{2}{\pi}\frac{\left[1 + (-1)^n\right]}{n^2 - 1}.
-    \end{align*}
-\]</span></p>
-<p>However, we see that we need to treat the case <span class="math inline">\(n = 1\)</span> separately</p>
-<p><span class="math display">\[
-    a_1 = \frac{2}{\pi} \int_0^\pi \sin x\cos(x)\,\mathrm{d}x = \frac{1}{\pi} \int_0^\pi \sin(2x)\,\mathrm{d}x
+    a_1 = \frac{2}{\pi} \int_0^\pi \sin x\cos x\,\mathrm{d}x = \frac{1}{\pi} \int_0^\pi \sin(2x)\,\mathrm{d}x
     = -\frac{1}{2\pi}\left[\cos(2x)\right]_0^\pi = 0.
 \]</span></p>
-<p>The function <span class="math inline">\(|\sin x|\)</span> is <span class="math inline">\(2\pi\)</span>-periodic, continuous and piecewise smooth. By Dirichlet’s theorem (<a href="#thm-10_2" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>) its Fourier series converges to it at every point, and we may write equality here rather than <span class="math inline">\(\sim\)</span>. As <span class="math inline">\(a_0/2 = 2/\pi\)</span> and <span class="math inline">\(a_1 = 0\)</span>, we have that</p>
+<p>Now let <span class="math inline">\(n \geqslant 2\)</span>. By the formula <span class="math inline">\(2\cos A\sin B = \sin(A+B) - \sin(A-B)\)</span> with <span class="math inline">\(A = nx\)</span> and <span class="math inline">\(B = x\)</span></p>
 <p><span class="math display">\[
-    |\sin x| = \frac{2}{\pi}\left[1 - \sum_{n = 2}^\infty \frac{\left[1 + (-1)^n\right]}{n^2 - 1}\cos(nx)\right].
+    \begin{align*}
+        a_n &amp;= \frac{1}{\pi}\int_0^\pi \left\{\sin\left[(n + 1)x\right] - \sin\left[(n - 1)x\right] \right\}\,\mathrm{d}x \\[1.5ex]
+            &amp;= \frac{1}{\pi}\left[-\frac{\cos[(n+1)x]}{n+1} + \frac{\cos[(n-1)x]}{n-1}\right]_0^\pi \\[1.5ex]
+            &amp;= \frac{1}{\pi}\left(\frac{(-1)^n}{n+1} - \frac{(-1)^n}{n-1} + \frac{1}{n+1} - \frac{1}{n-1}\right) \\[1.5ex]
+            &amp;= \frac{1 + (-1)^n}{\pi}\left(\frac{1}{n+1} - \frac{1}{n-1}\right) = -\frac{2}{\pi}\frac{1 + (-1)^n}{n^2 - 1}.
+    \end{align*}
 \]</span></p>
-<p>Noting that only the even terms in the summation are non-zero, we can reindex to give</p>
+<p>For odd <span class="math inline">\(n\)</span> this is zero. For even <span class="math inline">\(n\)</span> we write <span class="math inline">\(n = 2k\)</span> with <span class="math inline">\(k = 1, 2, 3, \ldots\)</span> and get</p>
 <p><span class="math display">\[
-    |\sin x| = \frac{4}{\pi}\left[\frac{1}{2} - \sum_{n = 1}^\infty \frac{\cos(2nx)}{4n^2 - 1}\right].
+    a_{2k} = -\frac{4}{\pi}\frac{1}{4k^2 - 1}.
 \]</span></p>
+<p>As <span class="math inline">\(a_0/2 = 2/\pi\)</span>, the Fourier series is</p>
+<p><span class="math display">\[
+    |\sin x| = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k = 1}^\infty \frac{\cos(2kx)}{4k^2 - 1}.
+\]</span></p>
+<p>We write equality here rather than <span class="math inline">\(\sim\)</span>, because <span class="math inline">\(|\sin x|\)</span> is <span class="math inline">\(2\pi\)</span>-periodic, continuous and piecewise smooth, and by Dirichlet’s theorem (<a href="#thm-10_2" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>) the series converges to it at every point.</p>
 <p>The left-hand side of Parseval’s identity <a href="#eq-10_3" class="quarto-xref"><span>3.11</span></a> is</p>
 <p><span class="math display">\[
     \frac{1}{\pi}\int_{-\pi}^\pi |\sin x|^2\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi \sin^2 x\,\mathrm{d}x = \frac{1}{\pi}\int_0^\pi\left(1 - \cos2x\right)\mathrm{d}x
-    = 1.
+    = 1,
 \]</span></p>
-<p>Hence, by Parseval’s identity (<a href="#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>)</p>
+<p>and its right-hand side is</p>
 <p><span class="math display">\[
-    1 = \frac{a_0^2}{2} + \sum_{n = 1}^\infty a_n^2 = \frac{1}{2}\left(\frac{4}{\pi}\right)^2
-    + \left(\frac{4}{\pi}\right)^2\sum_{n = 1}^\infty \frac{1}{\left(4n^2 - 1\right)^2}.
+    \frac{a_0^2}{2} + \sum_{k = 1}^\infty a_{2k}^2 = \frac{8}{\pi^2} + \frac{16}{\pi^2}\sum_{k = 1}^\infty \frac{1}{\left(4k^2 - 1\right)^2}.
 \]</span></p>
-<p>Hence</p>
+<p>The two sides are equal, which gives</p>
 <p><span class="math display">\[
-    \sum_{n = 1}^\infty \frac{1}{\left(4n^2 - 1\right)^2} = \frac{\pi^2}{16} - \frac{1}{2}.
+    \sum_{k = 1}^\infty \frac{1}{\left(4k^2 - 1\right)^2} = \frac{\pi^2}{16}\left(1 - \frac{8}{\pi^2}\right) = \frac{\pi^2}{16} - \frac{1}{2}.
 \]</span></p>
 <p><strong>3.2.3</strong></p>
 <ol type="a">
@@ -1378,21 +1383,21 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
             \end{cases}
 \]</span></p>
 <p>The series converges to <span class="math inline">\(0\)</span>, the midpoint of the jump, at the three jump points, and to <span class="math inline">\(f(x)\)</span> on the open intervals.</p></li>
-<li><p>We have that</p>
+<li><p>The coefficients in the given series are <span class="math inline">\(a_n = 0\)</span> for all <span class="math inline">\(n\)</span>, <span class="math inline">\(b_{2k+1} = \frac{4}{\pi(2k+1)}\)</span>, and <span class="math inline">\(b_n = 0\)</span> for even <span class="math inline">\(n\)</span>. We also have that</p>
 <p><span class="math display">\[
     \frac{1}{\pi}\int_{-\pi}^\pi |\mathrm{sgn}(x)|^2\,\mathrm{d}x = 2.
 \]</span></p>
-<p>Hence by Parseval’s identity (<a href="#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>)</p>
+<p>By Parseval’s identity (<a href="#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>)</p>
 <p><span class="math display">\[
     2 = \left(\frac{4}{\pi}\right)^2 \sum_{k = 0}^\infty\frac{1}{\left(2k + 1\right)^2}
     \quad\Rightarrow\quad
     \sum_{k = 0}^\infty \frac{1}{\left(2k + 1\right)^2} = \frac{\pi^2}{8}.
 \]</span></p></li>
 </ol>
-<p><strong>3.2.4</strong> Let <span class="math inline">\(f \in L^2[0, L]\)</span> have the given cosine series. We prove Parseval’s identity for it in two ways.</p>
+<p><strong>3.2.4</strong> We prove Parseval’s identity in two ways.</p>
 <ul>
-<li><p><strong>Method 1</strong>: Direct</p>
-<p>On <span class="math inline">\([0, L]\)</span></p>
+<li><p><strong>Method 1</strong>: we use the orthogonality of the cosines on <span class="math inline">\([0,L]\)</span>.</p>
+<p>Here <span class="math inline">\(\|\cdot\|\)</span> is the norm of <span class="math inline">\(L^2[0,L]\)</span>. We first find the squared norms of the functions in the series:</p>
 <p><span class="math display">\[
       \|1\|^2 = \int_0^L 1^2\,\mathrm{d}x = L,
   \]</span></p>
@@ -1400,29 +1405,25 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
       \left\|\cos\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \int_0^L \cos^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x
       = \frac{1}{2}\int_0^L \left[1 + \cos\!\left(\frac{2n\pi x}{L}\right)\right]\,\mathrm{d}x = \frac{L}{2}.
   \]</span></p>
-<p>By <a href="#thm-10_5" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> applied to the even extension of <span class="math inline">\(f\)</span>, the cosine series converges to <span class="math inline">\(f\)</span> in <span class="math inline">\(L^2[0,L]\)</span>, which gives</p>
+<p>Now we consider the partial sum</p>
 <p><span class="math display">\[
-      \|f\|^2 = \left\|\frac{A_0}{2} + \sum_{n=1}^\infty A_n\cos\!\left(\frac{n\pi x}{L}\right)\right\|^2.
+      S_Nf(x) = \frac{A_0}{2} + \sum_{n=1}^N A_n\cos\!\left(\frac{n\pi x}{L}\right).
   \]</span></p>
-<p>For every partial sum the cross terms vanish due to the orthogonality of the basis, and the norms of the partial sums converge to <span class="math inline">\(\|f\|\)</span>. Letting the number of terms tend to infinity, we get</p>
+<p>Its terms are orthogonal to each other on <span class="math inline">\([0,L]\)</span>, and therefore</p>
 <p><span class="math display">\[
-      \|f\|^2 = \|\frac{A_0}{2}\|^2 + \sum_{n = 1}^\infty \left\|A_n\cos\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \frac{L}{4}A_0^2 + \frac{L}{2}\sum_{n=1}^\infty A_n^2.
+      \|S_Nf\|^2 = \frac{A_0^2}{4}\,\|1\|^2 + \sum_{n=1}^N A_n^2\left\|\cos\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \frac{L}{4}A_0^2 + \frac{L}{2}\sum_{n=1}^N A_n^2.
   \]</span></p>
-<p>Multiplying through by <span class="math inline">\(2/L\)</span> we have</p>
+<p>By <a href="#thm-10_5" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> applied to the even extension of <span class="math inline">\(f\)</span>, we have <span class="math inline">\(\|f - S_Nf\| \to 0\)</span> as <span class="math inline">\(N\to\infty\)</span>. By the triangle inequality, <span class="math inline">\(\|S_Nf\| \to \|f\|\)</span>. Letting <span class="math inline">\(N\to\infty\)</span> in the previous formula, we get</p>
 <p><span class="math display">\[
-      \frac{2}{L}\int_0^L|f(x)|^2\,\mathrm{d}x = \tfrac{1}{2}A_0^2 + \sum_{n = 1}^\infty A_n^2.
-  \]</span></p></li>
-<li><p><strong>Method 2</strong>: <span class="math display">\[
-      f(x) \sim \tfrac{1}{2}A_0 + \sum_{n = 1}^\infty A_n\cos\!\left(\frac{n\pi x}{L}\right),
+      \|f\|^2 = \frac{L}{4}A_0^2 + \frac{L}{2}\sum_{n=1}^\infty A_n^2.
   \]</span></p>
-<p>which is the same series as for <span class="math inline">\(f\)</span> extended as an even function onto <span class="math inline">\([-L, L]\)</span>. Hence by Parseval’s identity (<a href="#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>)</p>
+<p>Multiplying by <span class="math inline">\(2/L\)</span> gives the identity.</p></li>
+<li><p><strong>Method 2</strong>: we use Parseval’s identity on <span class="math inline">\([-L,L]\)</span>.</p>
+<p>Let <span class="math inline">\(f_{\text{even}}\)</span> be the even extension of <span class="math inline">\(f\)</span> to <span class="math inline">\([-L,L]\)</span>. Its Fourier coefficients are <span class="math inline">\(a_n = A_n\)</span> and <span class="math inline">\(b_n = 0\)</span>, and Parseval’s identity (<a href="#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) for <span class="math inline">\(f_{\text{even}}\)</span> is</p>
 <p><span class="math display">\[
-      \frac{1}{L}\int_{-L}^L|f(x)|^2\,\mathrm{d}x = \tfrac{1}{2}A_0^2 + \sum_{n = 1}^\infty A_n^2.
+      \frac{1}{L}\int_{-L}^L f_{\text{even}}^2(x)\,\mathrm{d}x = \tfrac{1}{2}A_0^2 + \sum_{n = 1}^\infty A_n^2.
   \]</span></p>
-<p>Since <span class="math inline">\(f\)</span> is even on <span class="math inline">\([-L, L]\)</span>, we have</p>
-<p><span class="math display">\[
-      \frac{2}{L}\int_0^L|f(x)|^2\,\mathrm{d}x = \tfrac{1}{2}A_0^2 + \sum_{n = 1}^\infty A_n^2.
-  \]</span></p></li>
+<p>The function <span class="math inline">\(f_{\text{even}}^2\)</span> is even, and it is equal to <span class="math inline">\(f^2\)</span> on <span class="math inline">\([0,L]\)</span>. The left-hand side is therefore equal to <span class="math inline">\(\frac{2}{L}\int_0^L f^2(x)\,\mathrm{d}x\)</span>, which gives the identity.</p></li>
 </ul>
 </div>
 </div>
@@ -1770,7 +1771,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
         - \frac{L}{\pi(n+m-1)}\sin\!\left(\frac{\pi\left(n + m - 1\right)x}{L}\right)\right]_0^L = 0.
     \end{align*}
 \]</span></p>
-<p>Hence two distinct eigenfunctions for distinct eigenvalues (<span class="math inline">\(n\ne m\)</span>) are orthogonal with the appropriate weight, <span class="math inline">\(w = 1\)</span>.</p></li>
+<p>This shows that eigenfunctions for distinct eigenvalues are orthogonal with the weight <span class="math inline">\(w = 1\)</span>.</p></li>
 <li><p>The first and third points of part (a), on the form of the equation and on <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(w\)</span>, hold here as well, but the boundary conditions have changed to Neumann conditions (zero gradient at both endpoints). To verify that this is a regular Sturm–Liouville problem we only need to check that these boundary conditions have the separated form <a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a>.</p>
 <ul>
 <li><span class="math inline">\(y'(0) = 0\)</span> is of the form <span class="math inline">\(\alpha_1 y(0) + \alpha_2 y'(0) = 0\)</span> for <span class="math inline">\(\alpha_1 = 0\)</span>, <span class="math inline">\(\alpha_2 = 1\)</span> and <span class="math inline">\(\alpha_1^2 + \alpha_2^2 = 1&gt;0\)</span>,</li>
@@ -1806,7 +1807,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
          + \frac{L}{\pi(n+m)}\sin\!\left(\frac{\pi\left(n + m\right)x}{L}\right)\right]_0^L = 0.
      \end{align*}
 \]</span></p>
-<p>Again, two distinct eigenfunctions for distinct eigenvalues (<span class="math inline">\(n\ne m\)</span>) are orthogonal with the appropriate weight, <span class="math inline">\(w = 1\)</span>.</p></li>
+<p>Again, eigenfunctions for distinct eigenvalues are orthogonal with the weight <span class="math inline">\(w = 1\)</span>.</p></li>
 <li><p>The given problem is <span class="math inline">\(-\left(xy'\right)' = \lambda y/x\)</span> on <span class="math inline">\([1, 2]\)</span> with the Dirichlet boundary conditions <span class="math inline">\(y(1) = y(2) = 0\)</span>.</p>
 <ul>
 <li>This is of the form <span class="math inline">\(-\left(p(x)y'\right)' + q(x)y = \lambda w(x) y\)</span> where <span class="math inline">\(p(x) = x\)</span>, <span class="math inline">\(q(x) = 0\)</span> and <span class="math inline">\(w(x) = 1/x\)</span>.</li>
@@ -1826,15 +1827,16 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
     \quad\Rightarrow\quad
     \left[\gamma^2 + \lambda\right]x^{\gamma} = 0.
 \]</span></p>
-<p>If <span class="math inline">\(\lambda&lt;0\)</span> then <span class="math inline">\(y(x) = Ax^{\sqrt{|\lambda|}} + Bx^{-\sqrt{|\lambda|}}\)</span>. The condition <span class="math inline">\(y(1) = 0\)</span> gives <span class="math inline">\(B = -A\)</span>, and then <span class="math inline">\(y(2) = A\left(2^{\sqrt{|\lambda|}} - 2^{-\sqrt{|\lambda|}}\right) = 0\)</span> gives <span class="math inline">\(A = 0\)</span>. Again, the only solution is the trivial solution <span class="math inline">\(y=0\)</span>.</p>
-<p>Thus, we have <span class="math inline">\(\lambda &gt; 0\)</span> and <span class="math inline">\(y(x) = Ax^{\mathrm{i}\sqrt{\lambda}} + Bx^{-\mathrm{i}\sqrt{\lambda}}\)</span>. The first boundary condition <span class="math inline">\(y(1) = 0\)</span> means that <span class="math inline">\(B = -A\)</span>, hence <span class="math inline">\(y(x) = A\left(x^{\mathrm{i}\sqrt{\lambda}} - x^{-\mathrm{i}\sqrt{\lambda}}\right)\)</span>. We can rewrite this as</p>
+<p>As <span class="math inline">\(x^\gamma \neq 0\)</span>, we need <span class="math inline">\(\gamma^2 = -\lambda\)</span>.</p>
+<p>If <span class="math inline">\(\lambda&lt;0\)</span> then <span class="math inline">\(\gamma = \pm\sqrt{|\lambda|}\)</span> and <span class="math inline">\(y(x) = Ax^{\sqrt{|\lambda|}} + Bx^{-\sqrt{|\lambda|}}\)</span>. The condition <span class="math inline">\(y(1) = 0\)</span> gives <span class="math inline">\(B = -A\)</span>, and then <span class="math inline">\(y(2) = A\left(2^{\sqrt{|\lambda|}} - 2^{-\sqrt{|\lambda|}}\right) = 0\)</span> gives <span class="math inline">\(A = 0\)</span>. Again, the only solution is the trivial solution <span class="math inline">\(y=0\)</span>.</p>
+<p>If <span class="math inline">\(\lambda &gt; 0\)</span> then <span class="math inline">\(\gamma = \pm\mathrm{i}\sqrt{\lambda}\)</span> and <span class="math inline">\(y(x) = Ax^{\mathrm{i}\sqrt{\lambda}} + Bx^{-\mathrm{i}\sqrt{\lambda}}\)</span>. The first boundary condition <span class="math inline">\(y(1) = 0\)</span> means that <span class="math inline">\(B = -A\)</span>, hence <span class="math inline">\(y(x) = A\left(x^{\mathrm{i}\sqrt{\lambda}} - x^{-\mathrm{i}\sqrt{\lambda}}\right)\)</span>. We can rewrite this as</p>
 <p><span class="math display">\[
     y(x) = A\left(\mathrm{e}^{\mathrm{i}\sqrt{\lambda}\log x} - \mathrm{e}^{-\mathrm{i}\sqrt{\lambda}\log x}\right)
         = 2A\mathrm{i}\sin\!\left(\sqrt{\lambda}\log x\right).
 \]</span></p>
 <p>For a non-trivial solution (<span class="math inline">\(A \neq 0\)</span>) the second boundary condition gives <span class="math inline">\(\sqrt{\lambda}\log 2 = n\pi\)</span>. Hence we have that the eigenvalues and eigenfunctions are</p>
 <p><span class="math display">\[
-    \lambda_n = \left(\frac{n\pi}{\log 2}\right)^2\in\mathbb{R},
+    \lambda_n = \left(\frac{n\pi}{\log 2}\right)^2,
     \qquad
     y_n(x) = \sin\!\left(\frac{n\pi \log x}{\log 2}\right),
     \qquad
@@ -1857,18 +1859,27 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </ol>
 <p><strong>3.3.2</strong></p>
 <ol type="a">
-<li><p>The boundary term in <a href="#eq-11_5" class="quarto-xref"><span>3.19</span></a> also vanishes for periodic boundary conditions, and the proof of <a href="#thm-11_4" class="quarto-xref">Theorem&nbsp;<span>3.5</span></a> then shows that all eigenvalues are real. For <span class="math inline">\(\lambda = -\mu^2 &lt; 0\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>) the ODE gives <span class="math inline">\(y(x) = A\cosh(\mu x) + B\sinh(\mu x)\)</span>. Since <span class="math inline">\(\cosh\)</span> is even and <span class="math inline">\(\sinh\)</span> is odd, <span class="math inline">\(y(-L) = y(L)\)</span> reads <span class="math inline">\(A\cosh(\mu L) - B\sinh(\mu L) = A\cosh(\mu L) + B\sinh(\mu L)\)</span>, giving <span class="math inline">\(B\sinh(\mu L) = 0\)</span>, while <span class="math inline">\(y'(-L) = y'(L)\)</span> reads <span class="math inline">\(-A\mu\sinh(\mu L) + B\mu\cosh(\mu L) = A\mu\sinh(\mu L) + B\mu\cosh(\mu L)\)</span>, giving <span class="math inline">\(A\sinh(\mu L) = 0\)</span>. As <span class="math inline">\(\mu, L &gt; 0\)</span>, we have <span class="math inline">\(\sinh(\mu L)\neq0\)</span>, hence <span class="math inline">\(A = B = 0\)</span> and there are no negative eigenvalues.</p>
-<p>For <span class="math inline">\(\lambda &gt; 0\)</span> the ODE has solution <span class="math inline">\(y(x) = A\cos\!\left(\sqrt{\lambda}x\right) + B\sin\!\left(\sqrt{\lambda}x\right)\)</span>. Periodicity in <span class="math inline">\(y\)</span> requires <span class="math inline">\(y(-L) = y(L)\)</span></p>
+<li><p>The boundary term in <a href="#eq-11_5" class="quarto-xref"><span>3.19</span></a> also vanishes for periodic boundary conditions, and the proof of <a href="#thm-11_4" class="quarto-xref">Theorem&nbsp;<span>3.5</span></a> then shows that all eigenvalues are real. We consider three cases.</p>
+<ul>
+<li><p>Case <span class="math inline">\(\lambda &lt; 0\)</span>: Take <span class="math inline">\(\lambda = -\mu^2\)</span> where <span class="math inline">\(\mu &gt; 0\)</span>. The ODE gives <span class="math inline">\(y(x) = A\cosh(\mu x) + B\sinh(\mu x)\)</span>. Since <span class="math inline">\(\cosh\)</span> is even and <span class="math inline">\(\sinh\)</span> is odd, the conditions <span class="math inline">\(y(-L) = y(L)\)</span> and <span class="math inline">\(y'(-L) = y'(L)\)</span> are</p>
 <p><span class="math display">\[
-    \Rightarrow\quad A\cos\!\left(\sqrt{\lambda}L\right) - B\sin\!\left(\sqrt{\lambda}L\right)
-    = A\cos\!\left(\sqrt{\lambda}L\right) + B\sin\!\left(\sqrt{\lambda}L\right).
-\]</span></p>
-<p>Hence <span class="math inline">\(2B\sin\!\left(\sqrt{\lambda}L\right) = 0\)</span>. Similarly, periodicity in <span class="math inline">\(y'\)</span> requires <span class="math inline">\(y'(-L) = y'(L)\)</span></p>
+      \begin{align*}
+          A\cosh(\mu L) - B\sinh(\mu L) &amp;= A\cosh(\mu L) + B\sinh(\mu L), \\[1.5ex]
+          -A\mu\sinh(\mu L) + B\mu\cosh(\mu L) &amp;= A\mu\sinh(\mu L) + B\mu\cosh(\mu L).
+      \end{align*}
+  \]</span></p>
+<p>The first condition gives <span class="math inline">\(B\sinh(\mu L) = 0\)</span>, and the second gives <span class="math inline">\(A\sinh(\mu L) = 0\)</span>. As <span class="math inline">\(\mu L &gt; 0\)</span>, we have <span class="math inline">\(\sinh(\mu L) \neq 0\)</span> and hence <span class="math inline">\(A = B = 0\)</span>. There are no negative eigenvalues.</p></li>
+<li><p>Case <span class="math inline">\(\lambda = 0\)</span>: The solution is <span class="math inline">\(y(x) = A + Bx\)</span>, and <span class="math inline">\(y(-L) = y(L)\)</span> gives <span class="math inline">\(B = 0\)</span>. Every constant satisfies both conditions. This means that <span class="math inline">\(\lambda_0 = 0\)</span> is an eigenvalue with the constants as eigenfunctions.</p></li>
+<li><p>Case <span class="math inline">\(\lambda &gt; 0\)</span>: The solution is <span class="math inline">\(y(x) = A\cos\!\left(\sqrt{\lambda}x\right) + B\sin\!\left(\sqrt{\lambda}x\right)\)</span>. The conditions <span class="math inline">\(y(-L) = y(L)\)</span> and <span class="math inline">\(y'(-L) = y'(L)\)</span> are</p>
 <p><span class="math display">\[
-   \Rightarrow\quad A\sqrt{\lambda}\sin\!\left(\sqrt{\lambda}L\right) + B\sqrt{\lambda}\cos\!\left(\sqrt{\lambda}L\right)
-    = -A\sqrt{\lambda}\sin\!\left(\sqrt{\lambda}L\right) + B\sqrt{\lambda}\cos\!\left(\sqrt{\lambda}L\right).
-\]</span></p>
-<p>This requires <span class="math inline">\(2A\sin\!\left(\sqrt{\lambda}L\right) = 0\)</span>. For a non-trivial solution we cannot have <span class="math inline">\(A = B = 0\)</span>, so <span class="math inline">\(\sin\!\left(\sqrt{\lambda}L\right) = 0\)</span>, that is, <span class="math inline">\(\sqrt{\lambda}L = n\pi\)</span> with <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> For these <span class="math inline">\(\lambda\)</span> both conditions hold for all <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. For <span class="math inline">\(\lambda = 0\)</span> the solution is <span class="math inline">\(y(x) = A + Bx\)</span>, and <span class="math inline">\(y(-L) = y(L)\)</span> forces <span class="math inline">\(B = 0\)</span>, and <span class="math inline">\(\lambda_0 = 0\)</span> is an eigenvalue with the constants as eigenfunctions. Hence we have that the eigenvalues and corresponding eigenfunctions are</p>
+      \begin{align*}
+          A\cos\!\left(\sqrt{\lambda}L\right) - B\sin\!\left(\sqrt{\lambda}L\right) &amp;= A\cos\!\left(\sqrt{\lambda}L\right) + B\sin\!\left(\sqrt{\lambda}L\right), \\[1.5ex]
+          A\sqrt{\lambda}\sin\!\left(\sqrt{\lambda}L\right) + B\sqrt{\lambda}\cos\!\left(\sqrt{\lambda}L\right) &amp;= -A\sqrt{\lambda}\sin\!\left(\sqrt{\lambda}L\right) + B\sqrt{\lambda}\cos\!\left(\sqrt{\lambda}L\right).
+      \end{align*}
+  \]</span></p>
+<p>The first condition gives <span class="math inline">\(B\sin\!\left(\sqrt{\lambda}L\right) = 0\)</span>, and the second gives <span class="math inline">\(A\sin\!\left(\sqrt{\lambda}L\right) = 0\)</span>. For a non-trivial solution <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are not both zero, and therefore <span class="math inline">\(\sin\!\left(\sqrt{\lambda}L\right) = 0\)</span>, that is, <span class="math inline">\(\sqrt{\lambda}L = n\pi\)</span> with <span class="math inline">\(n = 1, 2, 3, \ldots\)</span> For these <span class="math inline">\(\lambda\)</span> both conditions hold for all <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>.</p></li>
+</ul>
+<p>The eigenvalues and the corresponding eigenfunctions are</p>
 <p><span class="math display">\[
     \begin{align*}
         \lambda_0 = 0, &amp; \qquad y_0(x) = a_0, \\[1.5ex]
@@ -1876,7 +1887,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
     \end{align*}
 \]</span></p>
 <p>Here <span class="math inline">\(a_0\)</span>, <span class="math inline">\(a_n\)</span> and <span class="math inline">\(b_n\)</span> are arbitrary constants, with <span class="math inline">\(a_0 \neq 0\)</span> and with <span class="math inline">\(a_n\)</span> and <span class="math inline">\(b_n\)</span> not both zero. For <span class="math inline">\(n\geqslant 1\)</span> the cosine and the sine are orthogonal (<a href="#prp-9_2" class="quarto-xref">Proposition&nbsp;<span>3.1</span></a>), hence they are linearly independent and the eigenspace of <span class="math inline">\(\lambda_n\)</span> is two-dimensional. The eigenspace of <span class="math inline">\(\lambda_0 = 0\)</span> consists of the constants and is one-dimensional.</p></li>
-<li><p><a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a> does not apply because the periodic boundary conditions are not separated. Therefore we cannot conclude that eigenvalues are simple. For <span class="math inline">\(n \geqslant 1\)</span>, the eigenvalue <span class="math inline">\(\lambda_n=n^2\pi^2/L^2\)</span> has a two-dimensional eigenspace spanned by <span class="math inline">\(\cos(n\pi x/L)\)</span> and <span class="math inline">\(\sin(n\pi x/L)\)</span>, and simplicity fails. Nevertheless, the trigonometric system <span class="math inline">\(\{1,\cos(n\pi x/L),\sin(n\pi x/L)\}_{n\geqslant 1}\)</span> is complete in <span class="math inline">\(L^2[-L,L]\)</span> by <a href="#thm-10_5" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>. This does not contradict <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a>. The theorem gives only sufficient conditions for completeness and simplicity, so completeness may still hold when its assumptions are not satisfied.</p></li>
+<li><p><a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a> is about separated boundary conditions. The periodic conditions are not separated, because each of them involves both endpoints. The theorem therefore says nothing about this problem, neither that the eigenvalues are simple nor that the eigenfunctions are complete. In this problem the eigenvalues with <span class="math inline">\(n\geqslant 1\)</span> are not simple, while the eigenfunctions are complete in <span class="math inline">\(L^2[-L,L]\)</span> by <a href="#thm-10_5" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a>. Neither of these facts contradicts the theorem.</p></li>
 </ol>
 <p><strong>3.3.3</strong></p>
 <ol type="a">
@@ -1889,7 +1900,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
     \frac{1}{n+1}L &lt; \frac{1}{n}L &lt; \frac{2}{n+1}L &lt; \frac{2}{n}L &lt; \cdots &lt; \frac{n-1}{n}L &lt; \frac{n}{n+1}L.
 \]</span></p>
 <p>The endpoints <span class="math inline">\(0\)</span> and <span class="math inline">\(L\)</span> are zeros of <span class="math inline">\(\phi_n\)</span> as well. Hence between any two consecutive zeros <span class="math inline">\(\frac{i}{n}L\)</span> and <span class="math inline">\(\frac{i+1}{n}L\)</span> of <span class="math inline">\(\phi_n\)</span>, where <span class="math inline">\(i = 0, 1, \ldots, n-1\)</span>, there is exactly one zero of <span class="math inline">\(\phi_{n+1}\)</span>, namely <span class="math inline">\(\frac{i+1}{n+1}L\)</span>.</p></li>
-<li><p>By (a) the zeros of <span class="math inline">\(\phi_n(x)\)</span> in the open interval <span class="math inline">\((0, L)\)</span> are <span class="math inline">\(\frac{i}{n}L\)</span> with <span class="math inline">\(i=1, 2, \ldots, n-1\)</span>, and there are <span class="math inline">\(n-1\)</span> of them, the endpoints themselves being zeros of every eigenfunction.</p></li>
+<li><p>By (a) the zeros of <span class="math inline">\(\phi_n(x)\)</span> in the open interval <span class="math inline">\((0, L)\)</span> are <span class="math inline">\(\frac{i}{n}L\)</span> with <span class="math inline">\(i=1, 2, \ldots, n-1\)</span>, and there are <span class="math inline">\(n-1\)</span> of them. (The endpoints are zeros too, but they are not in the open interval.)</p></li>
 </ol>
 <p><strong>3.3.4</strong></p>
 <ol type="a">
@@ -1921,7 +1932,7 @@ Figure&nbsp;3.4: There are infinitely many solutions to <span class="math inline
 </figure>
 </div></li>
 <li><p>For <span class="math inline">\(\lambda = 0\)</span> we have that <span class="math inline">\(y(x) = A + Bx\)</span>. <span class="math inline">\(y(0)=0\)</span> forces <span class="math inline">\(A=0\)</span>. Then <span class="math inline">\(y(1) + y'(1) = 2B\)</span>, which is zero only for <span class="math inline">\(B = 0\)</span>, so the only solution is the trivial solution <span class="math inline">\(y(x) = 0\)</span>.</p>
-<p>For <span class="math inline">\(\lambda &lt; 0\)</span> the general solution to the governing ODE can be written either explicitly as a sum of exponential functions or as <span class="math inline">\(y(x) = A\cosh\!\left(\sqrt{-\lambda}x\right) + B\sinh\!\left(\sqrt{-\lambda}x\right)\)</span>. The boundary condition <span class="math inline">\(y(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span> and the remaining Robin boundary condition is therefore satisfied if</p>
+<p>For <span class="math inline">\(\lambda &lt; 0\)</span> the general solution of the ODE is <span class="math inline">\(y(x) = A\cosh\!\left(\sqrt{-\lambda}x\right) + B\sinh\!\left(\sqrt{-\lambda}x\right)\)</span>. The boundary condition <span class="math inline">\(y(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>, and the Robin boundary condition becomes</p>
 <p><span class="math display">\[
     \begin{align*}
         &amp; B\sinh\!\left(\sqrt{-\lambda}\right) + B\sqrt{-\lambda}\cosh\!\left(\sqrt{-\lambda}\right) = 0 \\[1.5ex]
@@ -2341,7 +2352,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
       \quad\Rightarrow\quad
       X = A\cos(\mu x) + B\sin(\mu x).
   \]</span></p>
-<p>The boundary condition <span class="math inline">\(u(0, t) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>. The boundary condition <span class="math inline">\(u(\pi, t) = 0\)</span> is satisfied when <span class="math inline">\(B\sin(\mu \pi) = 0\)</span>. Hence we have solutions for <span class="math inline">\(B\ne0\)</span> when <span class="math inline">\(\mu \pi = n\pi\)</span> for positive integers <span class="math inline">\(n\)</span>. Hence we have eigenvalues <span class="math inline">\(\lambda_n\)</span> and eigenfunctions <span class="math inline">\(X_n\)</span> given by</p>
+<p>The boundary condition <span class="math inline">\(u(0, t) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>. The boundary condition <span class="math inline">\(u(\pi, t) = 0\)</span> is satisfied when <span class="math inline">\(B\sin(\mu \pi) = 0\)</span>. For a non-trivial solution we need <span class="math inline">\(B\ne0\)</span>, and therefore <span class="math inline">\(\mu \pi = n\pi\)</span> for a positive integer <span class="math inline">\(n\)</span>. This gives the eigenvalues <span class="math inline">\(\lambda_n\)</span> and the eigenfunctions <span class="math inline">\(X_n\)</span></p>
 <p><span class="math display">\[
       \lambda_n = n^2,
       \qquad
@@ -2367,11 +2378,11 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     u(x, t) = 3\sin(2x)\mathrm{e}^{-4t} - \sin(4x)\mathrm{e}^{-16t}.
 \]</span></p></li>
-<li><p>The governing PDE and boundary conditions are identical to <strong>3.4.1</strong>(a), and the general solution is the same. The only difference is the initial condition which is satisfied by determining the coefficients <span class="math inline">\(b_n\)</span> via</p>
+<li><p>The PDE and the boundary conditions are the same as in (a), and so is the general solution. Only the coefficients <span class="math inline">\(b_n\)</span> are different. They are determined by the new initial condition</p>
 <p><span class="math display">\[
-    u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right).
+    u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right) = x\left(\pi - x\right).
 \]</span></p>
-<p>In this case <span class="math inline">\(\displaystyle u(x, 0) = x\left(\pi - x\right)\)</span>. Using <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> we have that</p>
+<p>By <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> we have that</p>
 <p><span class="math display">\[
     b_n = \frac{4\left(1 - (-1)^n\right)}{\pi n^3}.
 \]</span></p>
@@ -2379,11 +2390,11 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     u(x, t) = \frac{4}{\pi}\sum_{n = 1}^\infty \frac{\left(1 - (-1)^n\right)}{n^3} \sin\!\left(n x\right)\mathrm{e}^{-n^2 t}.
 \]</span></p>
-<p>We can reindex noting that only the odd terms are non-zero. Letting <span class="math inline">\(n = 2k-1\)</span></p>
+<p>Only the terms with odd <span class="math inline">\(n\)</span> are non-zero. Writing <span class="math inline">\(n = 2k-1\)</span>, we get</p>
 <p><span class="math display">\[
     u(x, t) = \frac{8}{\pi}\sum_{k = 1}^\infty \frac{1}{(2k-1)^3} \sin\!\left[(2k-1) x\right]\mathrm{e}^{-(2k-1)^2 t}.
 \]</span></p></li>
-<li><p>As in <strong>3.4.1</strong>(b) we can use the general solution from <strong>3.4.1</strong>(a) needing only to fit the coefficients <span class="math inline">\(b_n\)</span> such that the initial condition is satisfied. In this case we require</p>
+<li><p>As in (b), only the coefficients <span class="math inline">\(b_n\)</span> have to be found. The initial condition is</p>
 <p><span class="math display">\[
     u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi/2, \\ 0 &amp; \pi/2 &lt; x &lt; \pi \end{cases}.
 \]</span></p>
@@ -2391,7 +2402,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     b_n = \frac{2}{\pi}\int_0^{\pi/2} \sin\!\left(nx\right)\,\mathrm{d}x = \frac{2}{n\pi}\left[1 - \cos\!\left(\frac{n\pi}{2}\right)\right].
 \]</span></p>
-<p>We note that <span class="math inline">\(1 - \cos(n\pi/2)\)</span> follows a <span class="math inline">\(1, 2, 1, 0\)</span> pattern, that is, every fourth term is zero and could be left out in a computation. The solution is</p>
+<p>For <span class="math inline">\(n = 1, 2, 3, 4\)</span> the factor <span class="math inline">\(1 - \cos(n\pi/2)\)</span> is equal to <span class="math inline">\(1, 2, 1, 0\)</span>, and then these values repeat. The solution is</p>
 <p><span class="math display">\[
     u(x, t) = \frac{2}{\pi}\sum_{n = 1}^\infty \frac{1 - \cos(n\pi/2)}{n} \sin\!\left(n x\right)\mathrm{e}^{-n^2 t}.
 \]</span></p>
@@ -2502,26 +2513,28 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <p><span class="math display">\[
     u(x, 0) = 1 + 2\cos(3x) = \frac{A_0}{2} + \sum_{n = 1}^\infty A_n \cos(nx).
 \]</span></p>
-<p>Hence, by comparing coefficients, we have that the solution is</p>
+<p>Comparing coefficients, we have <span class="math inline">\(A_0/2 = 1\)</span>, <span class="math inline">\(A_3 = 2\)</span> and <span class="math inline">\(A_n = 0\)</span> for all other <span class="math inline">\(n\)</span>. Hence the solution is</p>
 <p><span class="math display">\[
     u(x, t) = 1 + 2\cos(3x)\mathrm{e}^{-9t}.
 \]</span></p></li>
-<li><p><span class="math display">\[
+<li><p>By (a) the limit is</p>
+<p><span class="math display">\[
     \lim_{t\to\infty} u(x, t) = \lim_{t\to\infty} \left[1 + 2\cos(3x)\mathrm{e}^{-9t}\right] = 1.
 \]</span></p>
+<p>The spatial average of the initial data is</p>
 <p><span class="math display">\[
     \frac{1}{\pi}\int_0^\pi u(x, 0)\,\mathrm{d}x =
     \frac{1}{\pi}\int_0^\pi \left[1 + 2\cos(3x)\right]\,\mathrm{d}x =
     \frac{1}{\pi}\left[x + \tfrac{2}{3}\sin(3x)\right]_0^\pi = 1.
 \]</span></p>
-<p>Hence <span class="math inline">\(\lim_{t\to\infty} u(x, t) = \frac{1}{\pi}\int_0^\pi u(x, 0)\,\mathrm{d}x\)</span>.</p></li>
+<p>The two are equal.</p></li>
 </ol>
 <p><strong>3.4.4</strong></p>
 <p>The boundary conditions are not homogeneous, so, as in <a href="#exm-12_4" class="quarto-xref">Example&nbsp;<span>3.10</span></a>, we write <span class="math inline">\(u(x, t) = v(x) + w(x, t)\)</span>, where <span class="math inline">\(v\)</span> is the steady-state solution.</p>
 <ol type="a">
-<li><p>Let <span class="math inline">\(v(x)\)</span> solve the steady state problem.</p>
+<li><p>The steady state <span class="math inline">\(v(x)\)</span> does not depend on time, and the heat equation gives</p>
 <p><span class="math display">\[
-    0 = v_{xx}
+    v'' = 0
     \quad\Rightarrow\quad
     v = A + Bx.
 \]</span></p>
@@ -2538,7 +2551,7 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <p><span class="math display">\[
     b_1 = 1, \qquad b_2 = -\tfrac{1}{2}, \qquad b_n = 0 \quad (n \geqslant 3).
 \]</span></p></li>
-<li><p>Since <span class="math inline">\(v_t = v_{xx} = 0\)</span>, the function <span class="math inline">\(w = u - v\)</span> solves the heat equation on <span class="math inline">\((0, 1)\)</span>, with <span class="math inline">\(w(0, t) = 1 - v(0) = 0\)</span>, <span class="math inline">\(w(1, t) = 3 - v(1) = 0\)</span> and <span class="math inline">\(w(x, 0) = \tilde f(x)\)</span>. It is given by <a href="#eq-12_8" class="quarto-xref"><span>3.30</span></a> with <span class="math inline">\(\kappa = 1\)</span>, <span class="math inline">\(L = 1\)</span> and the coefficients found in (b)</p>
+<li><p>Since <span class="math inline">\(v_t = 0\)</span> and <span class="math inline">\(v'' = 0\)</span>, the function <span class="math inline">\(w = u - v\)</span> solves the heat equation on <span class="math inline">\((0, 1)\)</span>, with <span class="math inline">\(w(0, t) = 1 - v(0) = 0\)</span>, <span class="math inline">\(w(1, t) = 3 - v(1) = 0\)</span> and <span class="math inline">\(w(x, 0) = \tilde f(x)\)</span>. It is given by <a href="#eq-12_8" class="quarto-xref"><span>3.30</span></a> with <span class="math inline">\(\kappa = 1\)</span>, <span class="math inline">\(L = 1\)</span> and the coefficients found in (b)</p>
 <p><span class="math display">\[
     w(x, t) = \sin(\pi x)\mathrm{e}^{-\pi^2 t} - \tfrac{1}{2}\sin(2\pi x)\mathrm{e}^{-4\pi^2 t}.
 \]</span></p>
@@ -2546,7 +2559,7 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <p><span class="math display">\[
     u(x, t) = v(x) + w(x, t) = 1 + 2x + \sin(\pi x)\mathrm{e}^{-\pi^2 t} - \tfrac{1}{2}\sin(2\pi x)\mathrm{e}^{-4\pi^2 t}.
 \]</span></p>
-<p>Setting <span class="math inline">\(t = 0\)</span> recovers <span class="math inline">\(\tilde f\)</span> and hence <span class="math inline">\(u(x, 0)\)</span>, while <span class="math inline">\(\sin(n\pi x)\)</span> vanishes at <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span> for both <span class="math inline">\(n = 1\)</span> and <span class="math inline">\(n = 2\)</span>, and the boundary conditions <span class="math inline">\(u(0, t) = 1\)</span> and <span class="math inline">\(u(1, t) = 3\)</span> hold for all <span class="math inline">\(t\)</span>. As <span class="math inline">\(t\to\infty\)</span> both exponentials decay and <span class="math inline">\(u \to v(x) = 1 + 2x\)</span>.</p>
+<p>Let us check it. At <span class="math inline">\(t = 0\)</span> we have <span class="math inline">\(w(x,0) = \tilde f(x)\)</span>, and the initial condition holds. At <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span> both sines are zero, and the boundary conditions <span class="math inline">\(u(0, t) = 1\)</span> and <span class="math inline">\(u(1, t) = 3\)</span> hold for all <span class="math inline">\(t\)</span>. As <span class="math inline">\(t\to\infty\)</span> both exponentials tend to zero and <span class="math inline">\(u(x,t) \to v(x) = 1 + 2x\)</span>.</p>
 <p>Let us make two comments. We can write <span class="math inline">\(w = \sin(\pi x)\mathrm{e}^{-\pi^2 t}\left(1 - \cos(\pi x)\mathrm{e}^{-3\pi^2 t}\right)\)</span>, which is positive for <span class="math inline">\(0 &lt; x &lt; 1\)</span> and <span class="math inline">\(t \geqslant 0\)</span>, so between its ends the rod is always hotter than its steady state and approaches it from above. Moreover the <span class="math inline">\(n = 2\)</span> mode decays four times faster than the <span class="math inline">\(n = 1\)</span> mode: its weight relative to the first mode is <span class="math inline">\(\tfrac{1}{2}\mathrm{e}^{-3\pi^2 t}\)</span>, which has fallen below <span class="math inline">\(1\%\)</span> by <span class="math inline">\(t = \log(50)/(3\pi^2) \approx 0.13\)</span>. The initial disturbance <span class="math inline">\(\tilde f\)</span> is not symmetric about <span class="math inline">\(x = 1/2\)</span> (it is larger in the hotter half of the rod), but by this time <span class="math inline">\(w\)</span> is nearly symmetric, because the second mode has almost disappeared. This agrees with what we saw in <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a>: as time goes on, <span class="math inline">\(w\)</span> takes the shape of its slowest mode, and the details of the initial data no longer matter.</p></li>
 </ol>
 <p><strong>3.4.5</strong></p>
@@ -2571,19 +2584,19 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <li><p>Case <span class="math inline">\(\lambda = 0\)</span>: Then <span class="math inline">\(X'' = 0\)</span> and hence <span class="math inline">\(X = A + Bx\)</span>. <span class="math inline">\(X(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span>. It follows that <span class="math inline">\(X'(x) = B\)</span> and hence <span class="math inline">\(X'(L)=0\)</span> forces <span class="math inline">\(B = 0\)</span> and we have only the trivial solution <span class="math inline">\(X = 0\)</span> for <span class="math inline">\(\lambda = 0\)</span>.</p></li>
 <li><p>Case <span class="math inline">\(\lambda &gt; 0\)</span>: Take <span class="math inline">\(\lambda = \mu^2\)</span> where <span class="math inline">\(\mu &gt; 0\)</span>. Then <span class="math inline">\(X'' = -\mu^2 X\)</span> which implies <span class="math inline">\(X = A\cos(\mu x) + B\sin(\mu x)\)</span>. The Dirichlet condition <span class="math inline">\(X(0) = 0\)</span> gives <span class="math inline">\(A = 0\)</span>. Then <span class="math inline">\(X' = B\mu\cos(\mu x)\)</span>, and the Neumann condition <span class="math inline">\(X'(L) = 0\)</span> gives <span class="math inline">\(B\mu\cos(\mu L) = 0\)</span>. For a non-trivial solution we need <span class="math inline">\(B \neq 0\)</span>, and <span class="math inline">\(\mu &gt; 0\)</span>, so <span class="math inline">\(\cos(\mu L) = 0\)</span>. Therefore <span class="math inline">\(\mu L = n\pi - \tfrac{\pi}{2}\)</span> for positive integers <span class="math inline">\(n\)</span>.</p></li>
 </ul>
-<p>The eigenvalues and eigensolutions for the spatial factor are</p>
+<p>The eigenvalues and eigenfunctions are</p>
 <p><span class="math display">\[
     \lambda_n =\frac{1}{L^2}\left(n\pi - \frac{\pi}{2}\right)^2 = \frac{(2n - 1)^2\pi^2}{4L^2},
-    \quad
-    X(x) = \sin\!\left(\frac{(2n - 1)\pi x}{2L}\right)
-    \quad
+    \qquad
+    X_n(x) = \sin\!\left(\frac{(2n - 1)\pi x}{2L}\right),
+    \qquad
     n = 1, 2, 3, \ldots
 \]</span></p></li>
-<li><p>The corresponding time factor is given by</p>
+<li><p>The time factor for the eigenvalue <span class="math inline">\(\lambda_n\)</span> is given by</p>
 <p><span class="math display">\[
-    \dot{T} = -\kappa \lambda T
+    \dot{T} = -\kappa \lambda_n T
     \quad\Rightarrow\quad
-    T = \mathrm{e}^{-\kappa \lambda t}.
+    T = \mathrm{e}^{-\kappa \lambda_n t}.
 \]</span></p>
 <p>Hence, the general solution of the PDE that satisfies the Dirichlet condition at <span class="math inline">\(x = 0\)</span> and the Neumann condition at <span class="math inline">\(x = L\)</span> is</p>
 <p><span class="math display">\[
@@ -2595,7 +2608,7 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
     \sum_{n = 1}^\infty b_n \sin\!\left(\frac{(2n - 1) \pi x}{2L}\right) = u_0,
 \]</span></p>
 <p>on <span class="math inline">\((0, L)\)</span>.</p>
-<p>The eigenfunctions found in (a) come from a regular Sturm–Liouville problem. By <a href="#thm-11_5" class="quarto-xref">Theorem&nbsp;<span>3.6</span></a> they are orthogonal on <span class="math inline">\((0, L)\)</span> and the coefficients are simply the projections <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> of the initial data onto them. The squared norms of the eigenfunctions are</p>
+<p>The eigenfunctions found in (a) come from a regular Sturm–Liouville problem. By <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a> they form a complete orthogonal system, and the coefficients are the projections <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> of the initial data onto them. The squared norms of the eigenfunctions are</p>
 <p><span class="math display">\[
     \int_0^L \sin^2\!\left(\frac{(2n - 1) \pi x}{2L}\right)\,\mathrm{d}x
     = \frac{1}{2}\int_0^L \left\{1 - \cos\!\left(\frac{(2n - 1)\pi x}{L}\right)\right\}\,\mathrm{d}x
@@ -2614,9 +2627,9 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <li><p>The total heat is given by</p>
 <p><span class="math display">\[
     \int_0^L u(x, t)\,\mathrm{d}x
-    = \int_0^L \frac{4u_0}{\pi}\sum_{n = 1}^\infty \frac{1}{2n-1} \sin\!\left(\frac{(2n - 1) \pi x}{2L}\right)\mathrm{e}^{-\kappa (2n - 1)^2 \pi^2 t/(4L^2)} \,\mathrm{d}x
+    = \int_0^L \frac{4u_0}{\pi}\sum_{n = 1}^\infty \frac{1}{2n-1} \sin\!\left(\frac{(2n - 1) \pi x}{2L}\right)\mathrm{e}^{-\kappa (2n - 1)^2 \pi^2 t/(4L^2)} \,\mathrm{d}x.
 \]</span></p>
-<p>Swapping the order of integration and summation (which can be justified for <span class="math inline">\(t&gt;0\)</span> as the exponential factors imply absolute and uniform convergence of the series, so term-by-term integration is valid)</p>
+<p>For <span class="math inline">\(t&gt;0\)</span> the series converges uniformly in <span class="math inline">\(x\)</span> because of the exponential factors, and we may integrate it term by term. This gives</p>
 <p><span class="math display">\[
     \begin{align*}
         \int_0^L u(x, t)\,\mathrm{d}x
@@ -2626,10 +2639,10 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
         \\[1.5ex]
         &amp;= \frac{4u_0}{\pi} \sum_{n = 1}^\infty \frac{1}{2n-1}\left\{\frac{2L}{(2n-1)\pi}\left(1-\cos\!\left(\frac{(2n - 1) \pi}{2}\right)\right) \right\}\mathrm{e}^{-\kappa (2n - 1)^2 \pi^2 t/(4L^2)}
         \\[1.5ex]
-        &amp;= \frac{8Lu_0}{\pi^2} \sum_{n = 1}^\infty \frac{1}{(2n-1)^2}\mathrm{e}^{-\kappa (2n - 1)^2 \pi^2 t/(4L^2)},
+        &amp;= \frac{8Lu_0}{\pi^2} \sum_{n = 1}^\infty \frac{1}{(2n-1)^2}\mathrm{e}^{-\kappa (2n - 1)^2 \pi^2 t/(4L^2)}.
     \end{align*}
 \]</span></p>
-<p>where every term is a strictly decreasing function of <span class="math inline">\(t\)</span>. We see that the total heat is strictly decreasing, and it is not conserved. At <span class="math inline">\(t=0\)</span> the formula gives <span class="math inline">\(L u_0\)</span>, which is the initial total heat, because <span class="math inline">\(\sum_{n=1}^\infty (2n-1)^{-2} = \pi^2/8\)</span> by <a href="#ex-3-2-3">Exercise 3.2.3</a>(b).</p>
+<p>Every term of the last sum is a strictly decreasing function of <span class="math inline">\(t\)</span>. The total heat is therefore strictly decreasing, and it is not conserved. At <span class="math inline">\(t=0\)</span> the formula gives <span class="math inline">\(L u_0\)</span>, which is the initial total heat, because <span class="math inline">\(\sum_{n=1}^\infty (2n-1)^{-2} = \pi^2/8\)</span> by <a href="#ex-3-2-3">Exercise 3.2.3</a>(b).</p>
 <p>Alternatively, we could note that</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}t}\int_0^L u(x, t) \,\mathrm{d}x = \int_0^L u_t\,\mathrm{d}x = \int_0^L \kappa u_{xx} \mathrm{d}x
