@@ -610,8 +610,8 @@ window.Quarto = {
   \]</span></p>
 <p>This series is called the <strong>Fourier sine series</strong> of <span class="math inline">\(f\)</span> on <span class="math inline">\([0,L]\)</span>.</p></li>
 </ul>
-<p>For <span class="math inline">\(0 &lt; x \leqslant L\)</span> both extensions are equal to <span class="math inline">\(f(x)\)</span>. When we need the series only for these <span class="math inline">\(x\)</span>, we write <span class="math inline">\(f(x)\)</span> on the left-hand side in place of <span class="math inline">\(f_{\text{even}}(x)\)</span> or <span class="math inline">\(f_{\text{odd}}(x)\)</span>, as in <a href="#exm-9_5" class="quarto-xref">Example&nbsp;<span>3.1</span></a> below.</p>
-<p><a href="#fig-9_1" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows both extensions of one function. Note that for a continuous <span class="math inline">\(f\)</span> the even extension, continued with period <span class="math inline">\(2L\)</span>, is continuous, while the odd extension, continued in the same way, jumps at <span class="math inline">\(x=0\)</span> unless <span class="math inline">\(f(0)=0\)</span>, and at <span class="math inline">\(x=\pm L\)</span> unless <span class="math inline">\(f(L)=0\)</span>. At these jumps the sine series will converge to the midpoint of the jump rather than to <span class="math inline">\(f\)</span>, and near them we will see the Gibbs overshoot of <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>.</p>
+<p>For <span class="math inline">\(0 &lt; x \leqslant L\)</span> both extensions are equal to <span class="math inline">\(f(x)\)</span>. When we need the series only for these <span class="math inline">\(x\)</span>, we write <span class="math inline">\(f(x)\)</span> on the left-hand side in place of <span class="math inline">\(f_{\text{even}}(x)\)</span> or <span class="math inline">\(f_{\text{odd}}(x)\)</span>, as in <a href="#exm-9_5" class="quarto-xref">Example&nbsp;<span>3.1</span></a> below. The two series are also called <strong>half-range series</strong>, because they use <span class="math inline">\(f\)</span> on half of the interval <span class="math inline">\([-L,L]\)</span> only.</p>
+<p><a href="#fig-9_1" class="quarto-xref">Figure&nbsp;<span>3.1</span></a> shows both extensions of one function. They are continued with period <span class="math inline">\(2L\)</span>, because every term of the two series has this period. For a continuous <span class="math inline">\(f\)</span> the continued even extension is continuous. The continued odd extension jumps at <span class="math inline">\(x=0\)</span> unless <span class="math inline">\(f(0)=0\)</span>, and at <span class="math inline">\(x=\pm L\)</span> unless <span class="math inline">\(f(L)=0\)</span>. At these jumps the sine series will converge to the midpoint of the jump rather than to <span class="math inline">\(f\)</span>, and near them we will see the Gibbs overshoot of <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>.</p>
 <div id="fig-9_1" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-9_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -622,21 +622,21 @@ Figure&nbsp;3.1: The same <span class="math inline">\(f\)</span> on <span class=
 </figcaption>
 </figure>
 </div>
-<p>Which series we use depends on the boundary conditions (BCs) of the PDE problem:</p>
-<ul>
-<li>Dirichlet BCs at both ends (<span class="math inline">\(u=0\)</span> at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=L\)</span>): eigenfunctions are <span class="math inline">\(\sin\!\frac{n\pi x}{L}\)</span> → <strong>sine series</strong>.</li>
-<li>Neumann BCs at both ends (<span class="math inline">\(u_x=0\)</span> at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=L\)</span>): eigenfunctions are <span class="math inline">\(1\)</span> and <span class="math inline">\(\cos\!\frac{n\pi x}{L}\)</span> → <strong>cosine series</strong>.</li>
-<li>Mixed or Robin BCs: the eigenfunctions are problem-specific (see <a href="#sec-11" class="quarto-xref"><span>Section 3.3</span></a>).</li>
-</ul>
-<p>The orthogonality relations on <span class="math inline">\([0,L]\)</span> are obtained from the <span class="math inline">\([-L,L]\)</span> result by noting that each integrand is even, so that <span class="math inline">\(\int_{-L}^L = 2\int_0^L\)</span> (or by direct computation). For all <span class="math inline">\(m,n\geqslant 1\)</span></p>
+<p>Let us now look at orthogonality on <span class="math inline">\([0,L]\)</span>. The product of two sines is an even function, and so is the product of two cosines. Their integrals over <span class="math inline">\([0,L]\)</span> are therefore half of the integrals over <span class="math inline">\([-L,L]\)</span> in <a href="#prp-9_2" class="quarto-xref">Proposition&nbsp;<span>3.1</span></a>. For all <span class="math inline">\(m,n\geqslant 1\)</span></p>
 <p><span id="eq-9_7"><span class="math display">\[
     \begin{align*}
         \int_0^L\sin\!\left(\tfrac{m\pi x}{L}\right)\sin\!\left(\tfrac{n\pi x}{L}\right)\,\mathrm{d}x &amp;= \frac{L}{2}\delta_{mn}, \\[1.5ex]
         \int_0^L\cos\!\left(\tfrac{m\pi x}{L}\right)\cos\!\left(\tfrac{n\pi x}{L}\right)\,\mathrm{d}x &amp;= \frac{L}{2}\delta_{mn}.
     \end{align*}
 \tag{3.7}\]</span></span></p>
-<p>The first of these is the identity <a href="Chapter2.html#eq-8_6" class="quarto-xref"><span>2.19</span></a>, which we quoted in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a> without proof. The proof is given by <a href="#prp-9_2" class="quarto-xref">Proposition&nbsp;<span>3.1</span></a> and the computation above. The cosines are also orthogonal to the constant <span class="math inline">\(1\)</span>, since <span class="math inline">\(\int_0^L\cos\!\left(\tfrac{n\pi x}{L}\right)\mathrm{d}x = 0\)</span> for <span class="math inline">\(n\geqslant 1\)</span>.</p>
+<p>The first of these is the identity <a href="Chapter2.html#eq-8_6" class="quarto-xref"><span>2.19</span></a>, which we quoted in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a> without proof. The cosines are also orthogonal to the constant <span class="math inline">\(1\)</span>, since <span class="math inline">\(\int_0^L\cos\!\left(\tfrac{n\pi x}{L}\right)\mathrm{d}x = 0\)</span> for <span class="math inline">\(n\geqslant 1\)</span>. The sines are not: for example, <span class="math inline">\(\int_0^L\sin\!\left(\tfrac{\pi x}{L}\right)\mathrm{d}x = \tfrac{2L}{\pi}\)</span>. For this reason we expand a function on <span class="math inline">\([0,L]\)</span> either in the sines or in the constant and the cosines, and not in all of them together.</p>
 <p>We can also expand <span class="math inline">\(f\)</span> itself on <span class="math inline">\([0,L]\)</span>, without an extension. By <a href="#eq-9_7" class="quarto-xref"><span>3.7</span></a> the squared norm of each sine and each cosine on <span class="math inline">\([0,L]\)</span> is <span class="math inline">\(L/2\)</span>, and the formula <a href="#eq-9_1" class="quarto-xref"><span>3.1</span></a> gives the factor <span class="math inline">\(1/(L/2) = 2/L\)</span>. The squared norm of the constant <span class="math inline">\(1\)</span> is <span class="math inline">\(L\)</span>, and its coefficient is <span class="math inline">\(\frac{1}{L}\int_0^L f(x)\,\mathrm{d}x = \frac{a_0}{2}\)</span>. These are the same coefficients as above.</p>
+<p>In <a href="#sec-12" class="quarto-xref"><span>Section 3.4</span></a> we shall solve PDEs on <span class="math inline">\([0,L]\)</span> by separation of variables. The boundary conditions (BCs) of the PDE problem then determine the eigenfunctions, and with them the series which we use:</p>
+<ul>
+<li>Dirichlet BCs at both ends (<span class="math inline">\(u=0\)</span> at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=L\)</span>): eigenfunctions are <span class="math inline">\(\sin\!\frac{n\pi x}{L}\)</span> → <strong>sine series</strong>.</li>
+<li>Neumann BCs at both ends (<span class="math inline">\(u_x=0\)</span> at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=L\)</span>): eigenfunctions are <span class="math inline">\(1\)</span> and <span class="math inline">\(\cos\!\frac{n\pi x}{L}\)</span> → <strong>cosine series</strong>.</li>
+<li>Other BCs, for example Dirichlet at one end and Neumann at the other, or Robin: the eigenfunctions are different, and we have to find them for each problem (see <a href="#sec-11" class="quarto-xref"><span>Section 3.3</span></a>).</li>
+</ul>
 <hr>
 <div id="exm-9_5" class="example theorem">
 <p><span class="theorem-title"><strong>Example 3.1</strong></span> Find the Fourier sine series of <span class="math inline">\(f(x) = 1\)</span> on <span class="math inline">\([0,\pi]\)</span>.</p>
@@ -648,7 +648,7 @@ Figure&nbsp;3.1: The same <span class="math inline">\(f\)</span> on <span class=
 <p><span class="math display">\[
     1 \sim \frac{4}{\pi}\sum_{k=0}^\infty\frac{\sin((2k+1)x)}{2k+1} = \frac{4}{\pi}\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right).
 \]</span></p>
-<p>This series converges to <span class="math inline">\(1\)</span> pointwise for <span class="math inline">\(x\in(0,\pi)\)</span> (by Dirichlet’s theorem, <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>), and to <span class="math inline">\(0\)</span> at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=\pi\)</span>, where the odd extension jumps and the series converges to the midpoint of the jump. Parseval’s identity (<a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>) applied to this series gives <span class="math inline">\(\sum_{k=0}^\infty\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}\)</span>.</p>
+<p>At <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=\pi\)</span> every term of the series is zero, and therefore its sum there is <span class="math inline">\(0\)</span> and not <span class="math inline">\(1\)</span>. The value <span class="math inline">\(0\)</span> is the midpoint of the jump of the odd extension. In <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a> we will see that for <span class="math inline">\(0 &lt; x &lt; \pi\)</span> the series converges to <span class="math inline">\(1\)</span>.</p>
 </div>
 <hr>
 </section>
@@ -788,7 +788,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 \]</span></p>
 <p>Substituting this into the previous formula and rearranging, we obtain <span class="math inline">\(\|f - S_Nf\|^2 = \|f\|^2 - \sum_{n=1}^N c_n^2\)</span>.</p></li>
 </ol>
-<p><strong>3.1.3</strong> The Fourier sine series of <span class="math inline">\(x\)</span> on <span class="math inline">\([0, L]\)</span> is given by the odd extension of <span class="math inline">\(x\)</span> over <span class="math inline">\([-L, L]\)</span>. The non-zero coefficients are given by</p>
+<p><strong>3.1.3</strong> The odd extension of <span class="math inline">\(x\)</span> to <span class="math inline">\([-L, L]\)</span> is <span class="math inline">\(x\)</span> itself, and its Fourier series contains only sines, with the coefficients</p>
 <p><span class="math display">\[
     b_n = \frac{1}{L}\int_{-L}^L x\sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x = \frac{2}{L}\int_0^L x\sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x,
 \]</span></p>
@@ -826,9 +826,9 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 \]</span></p>
 <p>Equality follows in the limit as <span class="math inline">\(N\to\infty\)</span> from the well-known Euler solution to the <a href="https://en.wikipedia.org/wiki/Basel_problem">Basel problem</a>, <span class="math inline">\(\sum_{n=1}^\infty 1/n^2 = \pi^2/6\)</span>. (Euler’s evaluation does not use Parseval’s identity. In <a href="#exm-10_7" class="quarto-xref">Example&nbsp;<span>3.3</span></a> we go the other way, from Parseval’s identity to the sum.) With this value of the sum we have</p>
 <p><span class="math display">\[
-    \sum_{n=1}^\infty b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \frac{L^3}{3} = \|x\|^2
+    \sum_{n=1}^\infty b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \frac{L^3}{3} = \|x\|^2.
 \]</span></p>
-<p>and, taking <span class="math inline">\(d_n = c_n\)</span> in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a> (which is <a href="#ex-3-1-2">Exercise 3.1.2</a> with the sines normalised, the norms <span class="math inline">\(\|\sin(n\pi x/L)\|^2\)</span> appearing here because these sines are orthogonal but not orthonormal)</p>
+<p>Finally, we take <span class="math inline">\(d_n = c_n\)</span> in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a>. Here the functions <span class="math inline">\(\phi_n\)</span> are the sines, and the coefficients <span class="math inline">\(c_n\)</span> are the numbers <span class="math inline">\(b_n\)</span>. This gives</p>
 <p><span class="math display">\[
     \|f-S_Nf\|_{L^2}^2 = \|f\|_{L^2}^2 - \sum_{n=1}^{N} b_n^2 \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \to 0,
 \]</span></p>
@@ -902,6 +902,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p>In particular, at every point of continuity of <span class="math inline">\(f\)</span>, the Fourier series converges to <span class="math inline">\(f(x)\)</span>.</p>
 </div>
 <hr>
+<p>If <span class="math inline">\(f\)</span> is given only on <span class="math inline">\([-L,L]\)</span>, we apply the theorem to its <span class="math inline">\(2L\)</span>-periodic extension. At <span class="math inline">\(x = \pm L\)</span> the series then converges to <span class="math inline">\(\tfrac12\left(f(L^-)+f(-L^+)\right)\)</span>. For example, for <span class="math inline">\(f(x) = x\)</span> this is <span class="math inline">\(0\)</span>, although <span class="math inline">\(f\)</span> is continuous on <span class="math inline">\([-L,L]\)</span>.</p>
 <p><span id="idx-84"></span> <!-- index: Dirichlet kernel --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable proof of Dirichlet’s theorem on Fourier convergence">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -933,7 +934,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
     S_Nf(x) = \frac{1}{L}\int_{-L}^L f(t) \left\{\frac{1}{2} + \sum_{n = 1}^N \left[\cos\!\left(\frac{n\pi t}{L}\right)
     \cos\!\left(\frac{n\pi x}{L}\right) + \sin\!\left(\frac{n\pi t}{L}\right) \sin\!\left(\frac{n\pi x}{L}\right)\right]\right\}\,\mathrm{d}t.
 \]</span></p>
-<p>Using the sum-product formula this simplifies to</p>
+<p>By the formula <span class="math inline">\(\cos A\cos B + \sin A\sin B = \cos(A-B)\)</span> this simplifies to</p>
 <p><span class="math display">\[
     S_Nf(x) = \frac{1}{L}\int_{-L}^L f(t) \left\{\frac{1}{2} + \sum_{n = 1}^N \cos\!\left(n\pi\frac{x - t}{L}\right)\right\}\,\mathrm{d}t.
 \]</span></p>
@@ -998,7 +999,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     S_Nf(x) = \frac{1}{L}\int_0^L \left\{f(x + t) + f(x - t)\right\}D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t.
 \]</span></p>
-<p>Using <span class="math inline">\(\frac{1}{L}\int_0^L D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t = \tfrac{1}{2}\)</span> we can subtract like terms from both sides to give</p>
+<p>We multiply <span class="math inline">\(\frac{1}{L}\int_0^L D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t = \tfrac{1}{2}\)</span> by <span class="math inline">\(f(x^+)+f(x^-)\)</span>, which does not depend on <span class="math inline">\(t\)</span>, and subtract the result from the previous formula. This gives</p>
 <p><span class="math display">\[
     S_Nf(x) - \frac{f(x^+)+f(x^-)}{2} = \frac{1}{L}\int_0^L\left[f(x+t)+f(x-t)-f(x^+)-f(x^-)\right]D_N\left(\frac{\pi t}{L}\right)\,\mathrm{d}t.
 \]</span></p>
@@ -1045,7 +1046,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <hr>
 <p><span id="idx-85"></span> <!-- index: Riemann–Lebesgue lemma --></p>
 <div id="lem-10_3" class="lemma theorem">
-<p><span class="theorem-title"><strong>Lemma 3.1 (Riemann–Lebesgue)</strong></span> <br> If <span class="math inline">\(g\in L^1[a,b]\)</span>, then <span class="math inline">\(\displaystyle \int_a^b g(t)\sin(\lambda t)\,\mathrm{d}t\to 0\)</span> and <span class="math inline">\(\displaystyle \int_a^b g(t)\cos(\lambda t)\,\mathrm{d}t\to 0\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>.</p>
+<p><span class="theorem-title"><strong>Lemma 3.1 (Riemann–Lebesgue)</strong></span> <br> Let <span class="math inline">\(\int_a^b|g(t)|\,\mathrm{d}t\)</span> be finite (we write <span class="math inline">\(g\in L^1[a,b]\)</span>). Then <span class="math inline">\(\displaystyle \int_a^b g(t)\sin(\lambda t)\,\mathrm{d}t\to 0\)</span> and <span class="math inline">\(\displaystyle \int_a^b g(t)\cos(\lambda t)\,\mathrm{d}t\to 0\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>.</p>
 </div>
 <p><span id="idx-86"></span> <!-- index: $L^1$ norm --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder ($L^1$ and step functions)">
@@ -1088,11 +1089,11 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     \left|\int g(t)\sin(\lambda t)\,\mathrm{d}t\right| \leqslant \left|\int\bigl(g(t)-s(t)\bigr)\sin(\lambda t)\,\mathrm{d}t\right| + \left|\int s(t)\sin(\lambda t)\,\mathrm{d}t\right| \leqslant \varepsilon + \frac{C}{\lambda},
 \]</span></p>
-<p>where the constant <span class="math inline">\(C\)</span> depends on <span class="math inline">\(s\)</span> but not on <span class="math inline">\(\lambda\)</span>. The right-hand side tends to <span class="math inline">\(\varepsilon\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>. Since <span class="math inline">\(\varepsilon\)</span> is arbitrary, the integral on the left tends to zero. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>where the constant <span class="math inline">\(C\)</span> depends on <span class="math inline">\(s\)</span> but not on <span class="math inline">\(\lambda\)</span>. The right-hand side tends to <span class="math inline">\(\varepsilon\)</span> as <span class="math inline">\(\lambda\to\infty\)</span>. Since <span class="math inline">\(\varepsilon\)</span> is arbitrary, the integral on the left tends to zero. The proof for <span class="math inline">\(\cos(\lambda t)\)</span> is the same. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 </div>
 </div>
-<p>The Riemann–Lebesgue lemma confirms that Fourier coefficients tend to zero: <span class="math inline">\(a_n\to 0\)</span> and <span class="math inline">\(b_n\to 0\)</span> as <span class="math inline">\(n\to\infty\)</span> for any <span class="math inline">\(f\in L^1[-L,L]\)</span>. This is consistent with Bessel’s inequality, which gives the stronger conclusion <span class="math inline">\(\sum a_n^2 &lt; \infty\)</span>, and hence <span class="math inline">\(a_n\to0\)</span> (the terms of a convergent series tend to zero). But Bessel’s inequality assumes <span class="math inline">\(f\in L^2\)</span>, while the lemma needs only <span class="math inline">\(f\in L^1\)</span>, which on a bounded interval is the larger class.</p>
+<p>For <span class="math inline">\(f\in L^2[-L,L]\)</span> we already know from Bessel’s inequality that <span class="math inline">\(a_n\to 0\)</span> and <span class="math inline">\(b_n\to 0\)</span> as <span class="math inline">\(n\to\infty\)</span>. The Riemann–Lebesgue lemma shows that this is true for every <span class="math inline">\(f\in L^1[-L,L]\)</span>, which on a bounded interval is a larger class.</p>
 <hr>
 <p><span id="idx-87"></span> <!-- index: Gibbs phenomenon --></p>
 </section>
@@ -1100,7 +1101,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="the-gibbs-phenomenon"><span class="header-section-number">3.2.3</span> The Gibbs Phenomenon</h3>
 <p>For a piecewise smooth periodic function, Dirichlet’s theorem gives convergence at every point. However, near a <strong>jump discontinuity</strong> the convergence is not uniform, as the next example shows.</p>
 <div id="exm-10_4" class="example theorem">
-<p><span class="theorem-title"><strong>Example 3.2 (Square wave)</strong></span> Let <span class="math inline">\(f(x) = \text{sgn}(x)\)</span> on <span class="math inline">\((-\pi,\pi)\)</span>, extended periodically. The jump discontinuities are at <span class="math inline">\(x = 0, \pm\pi\)</span>. By <a href="#ex-3-1-1b">Exercise 3.1.1(b)</a> its Fourier series is</p>
+<p><span class="theorem-title"><strong>Example 3.2 (Square wave)</strong></span> Let <span class="math inline">\(f(x) = \text{sgn}(x)\)</span> on <span class="math inline">\((-\pi,\pi)\)</span>, extended periodically. The extended function jumps at every multiple of <span class="math inline">\(\pi\)</span>. In <span class="math inline">\([-\pi,\pi]\)</span> these are the points <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = \pm\pi\)</span>. By <a href="#ex-3-1-1b">Exercise 3.1.1(b)</a> its Fourier series is</p>
 <p><span class="math display">\[
     f(x) \sim \frac{4}{\pi}\sum_{k=0}^\infty\frac{\sin((2k+1)x)}{2k+1}.
 \]</span></p>
@@ -1129,7 +1130,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <img src="images/fig10_gibbs.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-10-gibbs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4" class="quarto-xref">Example&nbsp;<span>3.2</span></a>. In (a) the partial sums <span class="math inline">\(S_Nf\)</span> are drawn near the jump at <span class="math inline">\(x = 0\)</span> for <span class="math inline">\(N = 5\)</span>, <span class="math inline">\(15\)</span> and <span class="math inline">\(45\)</span>; the solid horizontal lines are the target values <span class="math inline">\(\pm 1\)</span>, the dashed vertical segment is the jump itself, and the dot on each curve marks the first overshoot, at <span class="math inline">\(x = \pi/(N+1)\)</span>. The overshoot does not shrink to zero as <span class="math inline">\(N\)</span> grows. It moves closer to the jump and narrows. In (b) the height of that first peak is plotted against <span class="math inline">\(N\)</span>: it tends to <span class="math inline">\(\tfrac{2}{\pi}\mathrm{Si}(\pi) \approx 1.179\)</span>, and the overshoot above <span class="math inline">\(f(0^+) = 1\)</span> tends to about <span class="math inline">\(0.179\)</span>, which is <span class="math inline">\(8.95\%\)</span> of the jump of <span class="math inline">\(2\)</span>. This also shows that the convergence is not uniform: no tube about <span class="math inline">\(f\)</span> of half-width smaller than this limit contains all the later partial sums.
+Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4" class="quarto-xref">Example&nbsp;<span>3.2</span></a>. In (a) the partial sums <span class="math inline">\(S_Nf\)</span> are drawn near the jump at <span class="math inline">\(x = 0\)</span> for <span class="math inline">\(N = 5\)</span>, <span class="math inline">\(15\)</span> and <span class="math inline">\(45\)</span>; the solid horizontal lines are the target values <span class="math inline">\(\pm 1\)</span>, the dashed vertical segment is the jump itself, and the dot on each curve marks the first overshoot, at <span class="math inline">\(x = \pi/(N+1)\)</span>. The overshoot does not shrink to zero as <span class="math inline">\(N\)</span> grows. It moves closer to the jump and narrows. In (b) the height of that first peak is plotted against <span class="math inline">\(N\)</span>: it tends to <span class="math inline">\(\tfrac{2}{\pi}\mathrm{Si}(\pi) \approx 1.179\)</span>, and the overshoot above <span class="math inline">\(f(0^+) = 1\)</span> tends to about <span class="math inline">\(0.179\)</span>, which is <span class="math inline">\(8.95\%\)</span> of the jump of <span class="math inline">\(2\)</span>. This also shows that the convergence is not uniform: for every <span class="math inline">\(N\)</span> the first peak is more than <span class="math inline">\(0.17\)</span> above the value <span class="math inline">\(1\)</span> of <span class="math inline">\(f\)</span> there.
 </figcaption>
 </figure>
 </div>
@@ -1160,7 +1161,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 \tag{3.11}\]</span></span></p>
 </div>
 <hr>
-<p><strong>Proof.</strong> By <a href="#thm-9_3" class="quarto-xref">Theorem&nbsp;<span>3.1</span></a> the partial sum <span class="math inline">\(S_Nf\)</span> is the best approximation from the first <span class="math inline">\(N\)</span> modes, and the square of its error is the minimum value in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a>. For the trigonometric system, where <span class="math inline">\(\|1\|^2 = 2L\)</span> and <span class="math inline">\(\|\cos(n\pi x/L)\|^2 = \|\sin(n\pi x/L)\|^2 = L\)</span>, that value is</p>
+<p><strong>Proof.</strong> We use <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a> with <span class="math inline">\(d_n = c_n\)</span> for the <span class="math inline">\(2N+1\)</span> functions <span class="math inline">\(1\)</span>, <span class="math inline">\(\cos(n\pi x/L)\)</span> and <span class="math inline">\(\sin(n\pi x/L)\)</span>, where <span class="math inline">\(n = 1,\ldots,N\)</span>. The coefficient of the function <span class="math inline">\(1\)</span> is <span class="math inline">\(a_0/2\)</span>, and <span class="math inline">\(\|1\|^2 = 2L\)</span>. The other coefficients are <span class="math inline">\(a_n\)</span> and <span class="math inline">\(b_n\)</span>, and <span class="math inline">\(\|\cos(n\pi x/L)\|^2 = \|\sin(n\pi x/L)\|^2 = L\)</span>. This gives</p>
 <p><span class="math display">\[
     \|f - S_Nf\|^2 = \|f\|^2 - \frac{a_0^2L}{2} - L\sum_{n=1}^N(a_n^2+b_n^2).
 \]</span></p>
@@ -1197,8 +1198,13 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><span class="math display">\[
     a_n = \frac{1}{\pi}\int_{-\pi}^\pi x^2\cos(nx)\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi x^2\cos(nx)\,\mathrm{d}x.
 \]</span></p>
-<p>Integrating by parts twice: <span class="math inline">\(\frac{2}{\pi}\left[\frac{x^2\sin(nx)}{n}\right]_0^\pi - \frac{2}{\pi}\cdot\frac{2}{n}\int_0^\pi x\sin(nx)\,\mathrm{d}x
-= 0 - \frac{4}{n\pi}\left[-\frac{x\cos(nx)}{n}+\frac{\sin(nx)}{n^2}\right]_0^\pi = \frac{4(-1)^n}{n^2}.\)</span></p>
+<p>Integrating by parts twice, we get</p>
+<p><span class="math display">\[
+    \begin{align*}
+        a_n &amp;= \frac{2}{\pi}\left[\frac{x^2\sin(nx)}{n}\right]_0^\pi - \frac{4}{n\pi}\int_0^\pi x\sin(nx)\,\mathrm{d}x \\[1.5ex]
+            &amp;= 0 - \frac{4}{n\pi}\left[-\frac{x\cos(nx)}{n}+\frac{\sin(nx)}{n^2}\right]_0^\pi = \frac{4(-1)^n}{n^2}.
+    \end{align*}
+\]</span></p>
 <p>The right side of Parseval’s identity: <span class="math inline">\(\frac{(2\pi^2/3)^2}{2} + \sum_{n=1}^\infty\frac{16}{n^4} = \frac{2\pi^4}{9} + 16\sum_{n=1}^\infty\frac{1}{n^4}\)</span>.</p>
 <p>The left side: <span class="math inline">\(\frac{1}{\pi}\int_{-\pi}^\pi x^4\,\mathrm{d}x = \frac{2\pi^4}{5}\)</span>.</p>
 <p>Therefore <span class="math inline">\(16\sum_{n=1}^\infty\frac{1}{n^4} = \frac{2\pi^4}{5}-\frac{2\pi^4}{9} = 2\pi^4\!\left(\frac{1}{5}-\frac{1}{9}\right) = \frac{8\pi^4}{45}\)</span>, giving</p>
@@ -1219,7 +1225,8 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
       + \frac{1}{n\pi}\int_{-L}^L f'(x)\cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x.
 \tag{3.14}\]</span></span></p>
 <p>Each integration by parts pulls out a factor <span class="math inline">\(1/n\)</span>, <em>provided the boundary term vanishes</em>. The boundary term in <a href="#eq-10_6" class="quarto-xref"><span>3.14</span></a> equals <span class="math inline">\(-\frac{(-1)^n}{n\pi}\left(f(L)-f(-L)\right)\)</span>, which vanishes exactly when <span class="math inline">\(f(L) = f(-L)\)</span>, that is, when the <span class="math inline">\(2L\)</span>-periodic extension of <span class="math inline">\(f\)</span> is continuous. We see that the rate of decay depends on the smoothness of the <em>extension</em>, not just of <span class="math inline">\(f\)</span> on <span class="math inline">\([-L,L]\)</span> (see <a href="#fig-9_1" class="quarto-xref">Figure&nbsp;<span>3.1</span></a>).</p>
-<p>Repeating the argument gives the rule of thumb: if the periodic extension is <span class="math inline">\(r\)</span> times continuously differentiable (<span class="math inline">\(r = 0\)</span> meaning continuous) and its <span class="math inline">\((r+1)\)</span>-th derivative is piecewise smooth, the coefficients decay at least as fast as <span class="math inline">\(1/n^{r+2}\)</span>. Indeed, <span class="math inline">\(r+1\)</span> integrations by parts give the factor <span class="math inline">\(1/n^{r+1}\)</span> and leave the Fourier coefficients of the <span class="math inline">\((r+1)\)</span>-th derivative, which are of order <span class="math inline">\(1/n\)</span> even if this derivative jumps. If the extension of <span class="math inline">\(f\)</span> itself jumps, the coefficients of <span class="math inline">\(f\)</span> in general decay only like <span class="math inline">\(1/n\)</span> (if the jump is inside the interval, we split the integral there before we integrate by parts).</p>
+<p>The same argument gives a rule of thumb. Let us begin with a periodic extension which is piecewise smooth and may jump. We split the integral for <span class="math inline">\(b_n\)</span> at the jumps and integrate by parts on each piece. Every term then contains the factor <span class="math inline">\(1/n\)</span>. Hence the coefficients are at most of order <span class="math inline">\(1/n\)</span>, and if there is a jump, they in general do not decay faster.</p>
+<p>Now let the periodic extension be <span class="math inline">\(r\)</span> times continuously differentiable (<span class="math inline">\(r = 0\)</span> meaning continuous), and let its <span class="math inline">\((r+1)\)</span>-th derivative be piecewise smooth. We integrate by parts <span class="math inline">\(r+1\)</span> times. The boundary terms vanish, because the periodic extension and its first <span class="math inline">\(r\)</span> derivatives are continuous. What remains is a constant times <span class="math inline">\(1/n^{r+1}\)</span> times a Fourier coefficient of the <span class="math inline">\((r+1)\)</span>-th derivative. By the first case, the Fourier coefficients of this derivative are at most of order <span class="math inline">\(1/n\)</span>. The coefficients of <span class="math inline">\(f\)</span> therefore decay at least as fast as <span class="math inline">\(1/n^{r+2}\)</span>.</p>
 <p>The table shows this for the functions of this chapter and, in the last row, for <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> of <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>:</p>
 <table class="caption-top table">
 <colgroup>
@@ -1270,7 +1277,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </section>
 <section id="exercises-for-section-1" class="level3" data-number="3.2.9">
 <h3 data-number="3.2.9" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">3.2.9</span> Exercises for Section</h3>
-<p><strong>3.2.1</strong> Find the Fourier series of <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([-\pi,\pi]\)</span> (<em>i.e.</em>, write out the first several terms). At <span class="math inline">\(x=\pi/2\)</span>, what value does the Fourier series converge to? Verify with Dirichlet’s theorem. Use the resulting series to show <span class="math inline">\(1 - \frac13 + \frac15 - \frac17 + \cdots = \frac{\pi}{4}\)</span> (Leibniz’s formula).</p>
+<p><strong>3.2.1</strong> The Fourier coefficients of <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([-\pi,\pi]\)</span> were found in <a href="#exm-10_7" class="quarto-xref">Example&nbsp;<span>3.3</span></a>. Write down the Fourier series and its first few terms. Use Dirichlet’s theorem to find the value to which the series converges at <span class="math inline">\(x=\pi/2\)</span>. Deduce that <span class="math inline">\(1 - \frac13 + \frac15 - \frac17 + \cdots = \frac{\pi}{4}\)</span> (Leibniz’s formula).</p>
 <p><strong>3.2.2</strong> Find the Fourier series of <span class="math inline">\(f(x) = |\sin x|\)</span> on <span class="math inline">\([-\pi,\pi]\)</span>. (<em>Hint: this function is even, and only cosine terms appear. Note <span class="math inline">\(|\sin x| = \sin x\)</span> for <span class="math inline">\(x\in[0,\pi]\)</span>.</em>) Use Parseval’s identity to evaluate <span class="math inline">\(\sum_{n=1}^\infty\frac{1}{(4n^2-1)^2}\)</span>.</p>
 <p><span id="ex-3-2-3"></span><strong>3.2.3</strong> The <strong>square wave</strong> <span class="math inline">\(f(x) = \text{sgn}(x)\)</span> on <span class="math inline">\((-\pi,\pi)\)</span> (see <a href="#exm-10_4" class="quarto-xref">Example&nbsp;<span>3.2</span></a>) has Fourier series <span class="math inline">\(\frac{4}{\pi}\sum_{k=0}^\infty\frac{\sin((2k+1)x)}{2k+1}\)</span>.</p>
 <ol type="a">
@@ -1278,9 +1285,12 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <li><p>Use Parseval’s identity to evaluate <span class="math inline">\(\sum_{k=0}^\infty\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}\)</span>.</p></li>
 </ol>
 <div id="ex-3-2-4">
-<p><strong>3.2.4</strong> Let <span class="math inline">\(f \in L^2[0,L]\)</span>. For its Fourier cosine series <span class="math inline">\(f(x) \sim \tfrac{1}{2}A_0 + \sum_{n=1}^\infty A_n\cos\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(A_n = \frac{2}{L}\int_0^L f(x)\cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x\)</span>, state and prove the form of Parseval’s identity appropriate for this half-range series.</p>
+<p><strong>3.2.4</strong> Let <span class="math inline">\(f \in L^2[0,L]\)</span>. For its Fourier cosine series <span class="math inline">\(f(x) \sim \tfrac{1}{2}A_0 + \sum_{n=1}^\infty A_n\cos\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(A_n = \frac{2}{L}\int_0^L f(x)\cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x\)</span>, prove Parseval’s identity</p>
+<p><span class="math display">\[
+    \tfrac{1}{2}A_0^2 + \sum_{n=1}^\infty A_n^2 = \frac{2}{L}\int_0^L f^2\,\mathrm{d}x.
+\]</span></p>
 </div>
-<p>(<em>Hint</em>: compute <span class="math inline">\(\|1\|_{L^2[0,L]}\)</span> and <span class="math inline">\(\|\cos\!\left(\frac{n\pi x}{L}\right)\|_{L^2[0,L]}\)</span> for <span class="math inline">\(n\geqslant 1\)</span>: they are not equal. We have <span class="math inline">\(\|1\|_{L^2[0,L]} = \sqrt{L}\)</span>, while <span class="math inline">\(\|\cos\!\left(\frac{n\pi x}{L}\right)\|_{L^2[0,L]} = \sqrt{L/2}\)</span> for <span class="math inline">\(n\geqslant 1\)</span>. This is why the constant term in the series is written as <span class="math inline">\(A_0/2\)</span>. The identity you should arrive at is <span class="math inline">\(\tfrac{1}{2}A_0^2 + \sum_{n=1}^\infty A_n^2 = \frac{2}{L}\int_0^L f^2\,\mathrm{d}x\)</span>.)</p>
+<p>(<em>Hint</em>: we have <span class="math inline">\(\|1\|_{L^2[0,L]} = \sqrt{L}\)</span>, while <span class="math inline">\(\|\cos\!\left(\frac{n\pi x}{L}\right)\|_{L^2[0,L]} = \sqrt{L/2}\)</span> for <span class="math inline">\(n\geqslant 1\)</span>.)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1293,16 +1303,11 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>3.2.1</strong> <span class="math inline">\(f(x) = x\)</span> is odd on <span class="math inline">\([-\pi, \pi]\)</span> and we need only calculate</p>
-<p><span class="math display">\[
-    b_n = \frac{1}{\pi}\int_{-\pi}^\pi x\sin(nx)\,\mathrm{d}x = \frac{1}{\pi}\left\{\left[-x\frac{\cos(nx)}{n}\right]_{-\pi}^\pi +
-    \frac{1}{n}\int_{-\pi}^\pi \cos(nx)\,\mathrm{d}x\right\} = -\frac{2(-1)^n}{n}.
-\]</span></p>
-<p>Hence</p>
+<p><strong>3.2.1</strong> By <a href="#exm-10_7" class="quarto-xref">Example&nbsp;<span>3.3</span></a> we have <span class="math inline">\(a_n = 0\)</span> for all <span class="math inline">\(n\geqslant 0\)</span> and <span class="math inline">\(b_n = \frac{2(-1)^{n+1}}{n}\)</span>. Hence</p>
 <p><span class="math display">\[
     x \sim 2\sum_{n = 1}^\infty\frac{(-1)^{n+1}}{n}\sin(nx) = 2\left\{\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \cdots \right\}
 \]</span></p>
-<p>The function <span class="math inline">\(f(x) = x\)</span> is continuous at <span class="math inline">\(x = \pi/2\)</span>, so Dirichlet’s theorem (<a href="#thm-10_2" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>) tells us that the series converges there to <span class="math inline">\(f(\pi/2) = \pi/2\)</span> itself, and not to the midpoint of a jump. Evaluating at <span class="math inline">\(x = \tfrac{\pi}{2}\)</span> therefore gives</p>
+<p>The <span class="math inline">\(2\pi\)</span>-periodic extension of <span class="math inline">\(f\)</span> is piecewise smooth, and it is continuous at <span class="math inline">\(x = \pi/2\)</span>. By Dirichlet’s theorem (<a href="#thm-10_2" class="quarto-xref">Theorem&nbsp;<span>3.2</span></a>) the series converges there to <span class="math inline">\(f(\pi/2) = \pi/2\)</span>, which gives</p>
 <p><span class="math display">\[
     \frac{\pi}{2} = 2\sum_{n = 1}^\infty\frac{(-1)^{n+1}}{n}\sin\!\left(\frac{n\pi}{2}\right).
 \]</span></p>
@@ -1450,14 +1455,14 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><span id="eq-11_2"><span class="math display">\[
       \mathcal{L}y := -(p(x)y')' + q(x)y,
    \tag{3.16}\]</span></span></p></li>
-<li><p><strong>Separated boundary conditions</strong> at each endpoint:</p>
+<li><p><strong>Separated boundary conditions</strong>, each of which involves only one endpoint:</p>
 <p><span id="eq-11_3"><span class="math display">\[
       \alpha_1\,y(a) + \alpha_2\,y'(a) = 0, \qquad \beta_1\,y(b) + \beta_2\,y'(b) = 0,
    \tag{3.17}\]</span></span></p>
 <p>with <span class="math inline">\(\alpha_1,\alpha_2,\beta_1,\beta_2\)</span> real, <span class="math inline">\(\alpha_1^2+\alpha_2^2 &gt; 0\)</span> and <span class="math inline">\(\beta_1^2+\beta_2^2 &gt; 0\)</span>,</p></li>
 <li><p><strong>Regularity conditions:</strong> <span class="math inline">\(p, p', q, w\)</span> are real-valued and continuous on <span class="math inline">\([a,b]\)</span>; <span class="math inline">\(p(x)&gt;0\)</span> and <span class="math inline">\(w(x)&gt;0\)</span> on <span class="math inline">\([a,b]\)</span>.</p></li>
 </ul>
-<p>A value <span class="math inline">\(\lambda\)</span> for which <a href="#eq-11_1" class="quarto-xref"><span>3.15</span></a>–<a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a> has a <strong>non-trivial</strong> solution <span class="math inline">\(\phi\not\equiv 0\)</span> is called an <strong>eigenvalue</strong>; the corresponding solution <span class="math inline">\(\phi\)</span> is called an <strong>eigenfunction</strong>.</p>
+<p>A real or complex number <span class="math inline">\(\lambda\)</span> for which <a href="#eq-11_1" class="quarto-xref"><span>3.15</span></a>–<a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a> has a <strong>non-trivial</strong> solution <span class="math inline">\(\phi\not\equiv 0\)</span> is called an <strong>eigenvalue</strong>, and the solution <span class="math inline">\(\phi\)</span> is called an <strong>eigenfunction</strong>. We shall prove in <a href="#thm-11_4" class="quarto-xref">Theorem&nbsp;<span>3.5</span></a> that all eigenvalues are real.</p>
 </div>
 <hr>
 <p><span id="idx-90"></span> <!-- index: Weighted inner product --></p>
@@ -1470,7 +1475,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </section>
 <section id="self-adjointness-and-its-consequences" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="self-adjointness-and-its-consequences"><span class="header-section-number">3.3.3</span> Self-Adjointness and Its Consequences</h3>
-<p>The main property of the operator <span class="math inline">\(\mathcal{L}\)</span> is self-adjointness, which we prove by integrating by parts twice.</p>
+<p>The main property of the operator <span class="math inline">\(\mathcal{L}\)</span> is <strong>self-adjointness</strong>: if <span class="math inline">\(f,g\in C^2[a,b]\)</span> satisfy the boundary conditions <a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a>, then the integrals <span class="math inline">\(\int_a^b(\mathcal{L}f)\,g\,\mathrm{d}x\)</span> and <span class="math inline">\(\int_a^b f\,(\mathcal{L}g)\,\mathrm{d}x\)</span> are equal. To prove this, we first find the difference of the two integrals for any <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> by integrating by parts. Then we show that the boundary conditions make this difference zero.</p>
 <hr>
 <p><span id="idx-91"></span> <!-- index: Lagrange's identity --></p>
 <div id="prp-11_2" class="proposition theorem">
@@ -1524,7 +1529,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The self-study box of <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> recalled what an eigenvector is, and noted that for <span class="math inline">\(-y''=\lambda y\)</span> the ‘matrix’ is the operation ‘differentiate twice and change the sign’. Let us continue this analogy, because the main results of this section are theorems which you already know for matrices, now written for functions. (We denote the matrix by <span class="math inline">\(M\)</span> rather than <span class="math inline">\(A\)</span> because <span class="math inline">\(A\)</span> is used for a constant of integration in this section.)</p>
+<p>The self-study box of <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> recalled what an eigenvector is, and noted that for <span class="math inline">\(-y''=\lambda y\)</span> the ‘matrix’ is the operation ‘differentiate twice and change the sign’. Let us continue this analogy, because the main results of this section are theorems which you already know for matrices, now written for functions.</p>
 <p>Recall from linear algebra that a real <span class="math inline">\(n\times n\)</span> matrix <span class="math inline">\(M\)</span> is <strong>symmetric</strong> if <span class="math inline">\(M^{\mathsf{T}} = M\)</span>, which is the same as saying</p>
 <p><span class="math display">\[
     \left(M\mathbfit{v}\right)\cdot\mathbfit{w} = \mathbfit{v}\cdot\left(M\mathbfit{w}\right)
@@ -1553,7 +1558,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(M\)</span> is symmetric</td>
-<td><span class="math inline">\(\tfrac{1}{w}\mathcal{L}\)</span> is self-adjoint for <span class="math inline">\(\langle\cdot,\cdot\rangle_w\)</span>: <span class="math inline">\(\langle\tfrac{1}{w}\mathcal{L}f,g\rangle_w = \int_a^b(\mathcal{L}f)g\,\mathrm{d}x\)</span>, which is <a href="#prp-11_3" class="quarto-xref">Proposition&nbsp;<span>3.3</span></a></td>
+<td><span class="math inline">\(\tfrac{1}{w}\mathcal{L}\)</span> is self-adjoint for <span class="math inline">\(\langle\cdot,\cdot\rangle_w\)</span>, that is, <span class="math inline">\(\langle\tfrac{1}{w}\mathcal{L}f,g\rangle_w = \langle f,\tfrac{1}{w}\mathcal{L}g\rangle_w\)</span> for <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> which satisfy the boundary conditions. The weight cancels in both integrals, and what remains is <a href="#prp-11_3" class="quarto-xref">Proposition&nbsp;<span>3.3</span></a></td>
 </tr>
 <tr class="even">
 <td>eigenvalues are real</td>
@@ -1614,12 +1619,13 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><span class="theorem-title"><strong>Theorem 3.7 (Sturm–Liouville spectral theorem)</strong></span> <br> The regular Sturm–Liouville problem <a href="#eq-11_1" class="quarto-xref"><span>3.15</span></a>–<a href="#eq-11_3" class="quarto-xref"><span>3.17</span></a> has the following properties:</p>
 <ol type="1">
 <li><p><strong>Discrete spectrum:</strong> There are infinitely many eigenvalues, forming a sequence <span class="math inline">\(\lambda_1 &lt; \lambda_2 &lt; \lambda_3 &lt; \cdots \to +\infty\)</span>.</p></li>
-<li><p><strong>Simple eigenvalues:</strong> Each eigenspace is one-dimensional (each eigenvalue has exactly one independent eigenfunction, up to scalar multiple).</p></li>
-<li><p><strong>Completeness:</strong> The eigenfunctions <span class="math inline">\(\{\phi_n\}\)</span> form a <strong>complete orthogonal system</strong> in <span class="math inline">\(L^2_w[a,b]\)</span>, and an orthonormal one after each is divided by its norm <span class="math inline">\(\|\phi_n\|_w\)</span>: for every <span class="math inline">\(f\in L^2_w[a,b]\)</span>,</p>
+<li><p><strong>Simple eigenvalues:</strong> Each eigenspace is one-dimensional (each eigenvalue has only one eigenfunction, up to a constant factor).</p></li>
+<li><p><strong>Completeness:</strong> The eigenfunctions <span class="math inline">\(\{\phi_n\}\)</span> form a <strong>complete orthogonal system</strong> in <span class="math inline">\(L^2_w[a,b]\)</span>. This means that for every <span class="math inline">\(f\in L^2_w[a,b]\)</span></p>
 <p><span class="math display">\[
      f = \sum_{n=1}^\infty c_n\phi_n \quad\text{in }L^2_w, \qquad c_n = \frac{\langle f,\phi_n\rangle_w}{\|\phi_n\|_w^2}
      = \frac{\int_a^b f\phi_n w\,\mathrm{d}x}{\int_a^b\phi_n^2 w\,\mathrm{d}x}.
-\]</span></p></li>
+\]</span></p>
+<p>The series converges to <span class="math inline">\(f\)</span> in the norm <span class="math inline">\(\|\cdot\|_w\)</span>. If we divide each <span class="math inline">\(\phi_n\)</span> by its norm <span class="math inline">\(\|\phi_n\|_w\)</span>, the system becomes orthonormal.</p></li>
 </ol>
 <p>In particular, Parseval’s identity <span class="math inline">\(\|f\|_w^2 = \sum_{n=1}^\infty c_n^2\|\phi_n\|_w^2\)</span> holds.</p>
 </div>
@@ -1658,12 +1664,12 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><span class="math display">\[
     -y'' - y' = \lambda y, \qquad y(0) = y(1) = 0.
 \]</span></p>
-<p>As it stands this is not in the form <a href="#eq-11_2" class="quarto-xref"><span>3.16</span></a>, because of the <span class="math inline">\(y'\)</span> term. To put it in this form, we look for an integrating factor <span class="math inline">\(p\)</span> with <span class="math inline">\((py')' = p(y''+y')\)</span>. Expanding, <span class="math inline">\((py')' = py'' + p'y'\)</span>, so we need <span class="math inline">\(p' = p\)</span>, that is <span class="math inline">\(p = \mathrm{e}^x\)</span>. Multiplying the equation through by <span class="math inline">\(\mathrm{e}^x\)</span> gives</p>
+<p>As it stands this equation is not in the form <a href="#eq-11_1" class="quarto-xref"><span>3.15</span></a>, because of the <span class="math inline">\(y'\)</span> term. To put it in this form, we look for an integrating factor <span class="math inline">\(p\)</span> with <span class="math inline">\((py')' = p(y''+y')\)</span>. Expanding, <span class="math inline">\((py')' = py'' + p'y'\)</span>, so we need <span class="math inline">\(p' = p\)</span>, that is <span class="math inline">\(p = \mathrm{e}^x\)</span>. Multiplying the equation through by <span class="math inline">\(\mathrm{e}^x\)</span> gives</p>
 <p><span class="math display">\[
     -\left(\mathrm{e}^x y'\right)' = \lambda\,\mathrm{e}^x y,
 \]</span></p>
 <p>which is a regular S–L problem with <span class="math inline">\(p(x) = \mathrm{e}^x\)</span>, <span class="math inline">\(q = 0\)</span> and weight <span class="math inline">\(w(x) = \mathrm{e}^x\)</span>. All the regularity conditions hold on <span class="math inline">\([0,1]\)</span>, since <span class="math inline">\(\mathrm{e}^x\)</span> and its derivative are continuous and <span class="math inline">\(\mathrm{e}^x &gt; 0\)</span> there.</p>
-<p>To solve it, substitute <span class="math inline">\(y = \mathrm{e}^{-x/2}u\)</span>, with the exponent <span class="math inline">\(-\tfrac12\)</span> chosen to remove the first-derivative term. Then <span class="math inline">\(y' = \mathrm{e}^{-x/2}(u' - \tfrac{1}{2}u)\)</span> and <span class="math inline">\(y'' = \mathrm{e}^{-x/2}(u'' - u' + \tfrac{1}{4}u)\)</span>, which gives</p>
+<p>To find the eigenvalues, we go back to the original equation and substitute <span class="math inline">\(y = \mathrm{e}^{-x/2}u\)</span>, where the factor <span class="math inline">\(-\tfrac12\)</span> in the exponent is chosen to remove the first-derivative term. Then <span class="math inline">\(y' = \mathrm{e}^{-x/2}(u' - \tfrac{1}{2}u)\)</span> and <span class="math inline">\(y'' = \mathrm{e}^{-x/2}(u'' - u' + \tfrac{1}{4}u)\)</span>, which gives</p>
 <p><span class="math display">\[
     -y'' - y' = -\mathrm{e}^{-x/2}\left(u'' - \tfrac{1}{4}u\right),
 \]</span></p>
@@ -1704,9 +1710,9 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><span id="ex-3-3-2"></span><strong>3.3.2</strong> Consider the <strong>periodic</strong> problem <span class="math inline">\(-y'' = \lambda y\)</span> on <span class="math inline">\([-L,L]\)</span> with <span class="math inline">\(y(-L) = y(L)\)</span> and <span class="math inline">\(y'(-L) = y'(L)\)</span> (periodic BCs). These are <em>not</em> separated BCs, so <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a> does not directly apply.</p>
 <ol type="a">
 <li><p>Find all eigenvalues and eigenfunctions. Show the eigenvalue <span class="math inline">\(\lambda_n = n^2\pi^2/L^2\)</span> has a <strong>two-dimensional</strong> eigenspace for <span class="math inline">\(n\geqslant 1\)</span> (spanned by <span class="math inline">\(\cos\!\left(\frac{n\pi x}{L}\right)\)</span> and <span class="math inline">\(\sin\!\left(\frac{n\pi x}{L}\right)\)</span>), and <span class="math inline">\(\lambda_0 = 0\)</span> has a one-dimensional eigenspace.</p></li>
-<li><p>Although this is not a regular S–L problem, its eigenfunctions are still complete (this is the completeness of the full trigonometric system on <span class="math inline">\([-L,L]\)</span>). Explain why this does not contradict <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a>.</p></li>
+<li><p>By (a) the eigenvalues <span class="math inline">\(\lambda_n\)</span> with <span class="math inline">\(n\geqslant 1\)</span> are not simple, but the eigenfunctions are still complete (they form the full trigonometric system on <span class="math inline">\([-L,L]\)</span>). Explain why this does not contradict <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a>.</p></li>
 </ol>
-<p><strong>3.3.3</strong> The <strong>Sturm oscillation theorem</strong> includes the statement that between any two consecutive zeros of <span class="math inline">\(\phi_n\)</span> (the <span class="math inline">\(n\)</span>-th eigenfunction), there is exactly one zero of <span class="math inline">\(\phi_{n+1}\)</span>. (Sturm’s <em>comparison</em> theorem, which compares two different equations, gives at least one such zero: since <span class="math inline">\(\lambda_{n+1} &gt; \lambda_n\)</span>, the eigenfunction <span class="math inline">\(\phi_{n+1}\)</span> oscillates faster. Counting zeros then gives exactly one, using two further facts: <span class="math inline">\(\phi_n\)</span> and <span class="math inline">\(\phi_{n+1}\)</span> have <span class="math inline">\(n-1\)</span> and <span class="math inline">\(n\)</span> zeros in <span class="math inline">\((a,b)\)</span>, and <span class="math inline">\(\phi_{n+1}\)</span> also has a zero between each endpoint and the nearest zero of <span class="math inline">\(\phi_n\)</span>.) For the standard case <span class="math inline">\(-y''=\lambda y\)</span>, <span class="math inline">\(y(0)=y(L)=0\)</span>:</p>
+<p><strong>3.3.3</strong> Let <span class="math inline">\(\phi_n\)</span> be the <span class="math inline">\(n\)</span>-th eigenfunction of a regular S–L problem. The <strong>Sturm oscillation theorem</strong> says, among other things, that between any two consecutive zeros of <span class="math inline">\(\phi_n\)</span> there is exactly one zero of <span class="math inline">\(\phi_{n+1}\)</span>. For the standard case <span class="math inline">\(-y''=\lambda y\)</span>, <span class="math inline">\(y(0)=y(L)=0\)</span>:</p>
 <ol type="a">
 <li><p>Find the zeros of <span class="math inline">\(\phi_n(x) = \sin(n\pi x/L)\)</span> and verify by inspection that between any two consecutive zeros of <span class="math inline">\(\phi_n\)</span> there is exactly one zero of <span class="math inline">\(\phi_{n+1}\)</span>.</p></li>
 <li><p>Deduce how many zeros in <span class="math inline">\((0,L)\)</span> the <span class="math inline">\(n\)</span>-th eigenfunction has. (The answer is <span class="math inline">\(n-1\)</span>.)</p></li>
@@ -1714,7 +1720,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 <p><strong>3.3.4</strong> For the S–L problem <span class="math inline">\(-y'' = \lambda y\)</span> on <span class="math inline">\([0,1]\)</span> with <span class="math inline">\(y(0)=0\)</span> and <span class="math inline">\(y(1)+y'(1)=0\)</span> (Robin BC at <span class="math inline">\(x=1\)</span>)</p>
 <ol type="a">
 <li><p>Show that the positive eigenvalues satisfy <span class="math inline">\(\tan(\sqrt\lambda) = -\sqrt\lambda\)</span>. Sketch both sides to show infinitely many positive eigenvalues exist.</p></li>
-<li><p>Show there is at most one negative eigenvalue, and find it (or show none exists) by analysing <span class="math inline">\(\tanh(\sqrt{-\lambda}) = -\sqrt{-\lambda}\)</span>.</p></li>
+<li><p>Show that <span class="math inline">\(\lambda = 0\)</span> is not an eigenvalue. Show that a negative eigenvalue would satisfy <span class="math inline">\(\tanh(\sqrt{-\lambda}) = -\sqrt{-\lambda}\)</span>, and deduce that there are no negative eigenvalues.</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
@@ -1915,11 +1921,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave of <a href="#exm-10_4"
 Figure&nbsp;3.4: There are infinitely many solutions to <span class="math inline">\(\tan\!\left(\sqrt{\lambda}\right) = -\sqrt{\lambda}\)</span> and these are indicated by the solid red circles. There is a solution at <span class="math inline">\(\lambda = 0\)</span> (red empty circle), but this does not satisfy the assumption that <span class="math inline">\(\lambda &gt; 0\)</span>.
 </figcaption>
 </figure>
-</div>
-<p><em>Aside, beyond what the question asks.</em> As <span class="math inline">\(n\)</span> grows the roots get closer and closer to the asymptotes of <span class="math inline">\(\tan\)</span>, and we can find how fast this happens. Writing <span class="math inline">\(\sqrt{\lambda_n} = \tfrac{(2n-1)\pi}{2} + \varepsilon\)</span> and using <span class="math inline">\(\tan\!\left(\tfrac{(2n-1)\pi}{2} + \varepsilon\right) = -\cot\varepsilon \approx -1/\varepsilon\)</span> for small <span class="math inline">\(\varepsilon\)</span>, the eigenvalue condition becomes <span class="math inline">\(1/\varepsilon \approx \sqrt{\lambda_n}\)</span>, and for large <span class="math inline">\(n\)</span> the distance between the <span class="math inline">\(n\)</span>-th root and its asymptote is approximately <span class="math inline">\(2/\left[(2n-1)\pi\right]\)</span>. That estimate is only asymptotic, and at <span class="math inline">\(n = 1\)</span> it gives <span class="math inline">\(0.64\)</span> for a true distance of <span class="math inline">\(0.46\)</span>; a closed form with the same large-<span class="math inline">\(n\)</span> behaviour, but accurate to better than <span class="math inline">\(10^{-3}\)</span> even at <span class="math inline">\(n = 1\)</span>, is</p>
-<p><span class="math display">\[
-    \sqrt{\lambda_n} \approx \frac{5\pi}{16}\left(2n - 1\right) + \frac{1}{16}\sqrt{192 + 9\left(2n - 1\right)^2 \pi^2}.
-\]</span></p></li>
+</div></li>
 <li><p>For <span class="math inline">\(\lambda = 0\)</span> we have that <span class="math inline">\(y(x) = A + Bx\)</span>. <span class="math inline">\(y(0)=0\)</span> forces <span class="math inline">\(A=0\)</span>. Then <span class="math inline">\(y(1) + y'(1) = 2B\)</span>, which is zero only for <span class="math inline">\(B = 0\)</span>, so the only solution is the trivial solution <span class="math inline">\(y(x) = 0\)</span>.</p>
 <p>For <span class="math inline">\(\lambda &lt; 0\)</span> the general solution to the governing ODE can be written either explicitly as a sum of exponential functions or as <span class="math inline">\(y(x) = A\cosh\!\left(\sqrt{-\lambda}x\right) + B\sinh\!\left(\sqrt{-\lambda}x\right)\)</span>. The boundary condition <span class="math inline">\(y(0) = 0\)</span> forces <span class="math inline">\(A = 0\)</span> and the remaining Robin boundary condition is therefore satisfied if</p>
 <p><span class="math display">\[
@@ -2024,11 +2026,11 @@ Figure&nbsp;3.6: The first three eigenmodes <a href="#eq-12_7" class="quarto-xre
 <p>At <span class="math inline">\(t=0\)</span> all the exponentials equal <span class="math inline">\(1\)</span> and this argument does not apply. For a general <span class="math inline">\(f\in L^2\)</span> the series at <span class="math inline">\(t=0\)</span> converges to <span class="math inline">\(f\)</span> only in the <span class="math inline">\(L^2\)</span> sense (<a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a>).</p>
 <p>The solution <a href="#eq-12_8" class="quarto-xref"><span>3.30</span></a> with coefficients <a href="#eq-12_9" class="quarto-xref"><span>3.31</span></a> is the <strong>unique</strong> solution to the IBVP <a href="#eq-12_1" class="quarto-xref"><span>3.24</span></a>–<a href="#eq-12_3" class="quarto-xref"><span>3.26</span></a>, where for <span class="math inline">\(f\in L^2\)</span> the initial condition means that <span class="math inline">\(\|u(\cdot,t)-f\|_{L^2}\to0\)</span> as <span class="math inline">\(t\to0^+\)</span>. In <a href="Chapter6.html#sec-23" class="quarto-xref"><span>Section 6.3</span></a> we shall prove that the series satisfies this condition (<a href="./Chapter6.html#rmk-6-3-3">Remark 6.3.3</a>), and we shall prove uniqueness by the energy method (see <a href="Chapter6.html#thm-23_5" class="quarto-xref">Theorem&nbsp;<span>6.8</span></a>).</p>
 <p><span id="idx-99"></span> <!-- index: Sturm–Liouville problem --></p>
-<p><strong>Step 2 in general.</strong> The calculation of the coefficients did not use the fact that the eigenfunctions were sines. Whatever the separated boundary conditions, the spatial problem is a regular Sturm–Liouville problem, <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a> gives a complete orthogonal system <span class="math inline">\(\{\phi_n\}\)</span>, and the coefficients are always the projections of the initial data onto that system</p>
+<p><strong>Step 2 in general.</strong> The first step in <a href="#eq-12_9" class="quarto-xref"><span>3.31</span></a> is the projection of <span class="math inline">\(f\)</span> onto each eigenfunction. It needs only that the eigenfunctions are orthogonal, and not that they are sines. Whatever the separated boundary conditions, the spatial problem is a regular Sturm–Liouville problem, <a href="#thm-11_6" class="quarto-xref">Theorem&nbsp;<span>3.7</span></a> gives a complete orthogonal system <span class="math inline">\(\{\phi_n\}\)</span>, and the coefficients are always the projections of the initial data onto that system</p>
 <p><span id="eq-12_9a"><span class="math display">\[
     c_n = \frac{\langle f,\phi_n\rangle_w}{\|\phi_n\|_w^2}.
 \tag{3.32}\]</span></span></p>
-<p>The steps are always the same: solve the eigenvalue problem given by the boundary conditions, project the initial data onto the eigenfunctions, and multiply each term by the time factor for its eigenvalue. The sine formula <a href="#eq-12_9" class="quarto-xref"><span>3.31</span></a> is <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> with <span class="math inline">\(w\equiv1\)</span>, <span class="math inline">\(\phi_n = \sin(n\pi x/L)\)</span> and <span class="math inline">\(\|\phi_n\|^2 = L/2\)</span>. In <a href="#ex-3-4-5">Exercise 3.4.5</a> we use <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> for a mixed boundary condition, where the eigenfunctions are neither the sines of <a href="#eq-12_5" class="quarto-xref"><span>3.28</span></a> nor the cosines of <a href="#eq-12_11" class="quarto-xref"><span>3.34</span></a> that we are about to meet. We do not need to recognise a standard Fourier series, since <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> gives the coefficients in every case.</p>
+<p>The steps are always the same: solve the eigenvalue problem given by the boundary conditions, project the initial data onto the eigenfunctions, and multiply each term by the time factor for its eigenvalue. The sine formula <a href="#eq-12_9" class="quarto-xref"><span>3.31</span></a> is <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> with <span class="math inline">\(w\equiv1\)</span>, <span class="math inline">\(\phi_n = \sin(n\pi x/L)\)</span> and <span class="math inline">\(\|\phi_n\|^2 = L/2\)</span>. In <a href="#ex-3-4-5">Exercise 3.4.5</a> one end of the rod is held at zero temperature and the other end is insulated. The eigenfunctions are then sines different from those in <a href="#eq-12_5" class="quarto-xref"><span>3.28</span></a>, and <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a> still gives the coefficients.</p>
 <hr>
 <div id="exm-12_1" class="example theorem">
 <p><span class="theorem-title"><strong>Example 3.6</strong></span> Solve <span class="math inline">\(u_t = u_{xx}\)</span> on <span class="math inline">\((0, \pi)\)</span>, <span class="math inline">\(u(0, t) = u(\pi, t) = 0\)</span>, <span class="math inline">\(u(x, 0) = \sin(3x) - \tfrac{1}{2}\sin(5x)\)</span>.</p>
@@ -2161,10 +2163,10 @@ Figure&nbsp;3.8: The insulated rod of <a href="#exm-12_2a" class="quarto-xref">E
     = \frac{2}{cn\pi}\int_0^L g(x)\sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x.
 \tag{3.41}\]</span></span></p>
 <p>Note the main difference from the heat equation: there is no exponential decay. The modes keep oscillating with the same amplitude, and energy is conserved. Each mode needs both initial conditions, <span class="math inline">\(A_n\)</span> coming from <span class="math inline">\(f\)</span> and <span class="math inline">\(B_n\)</span> from <span class="math inline">\(g\)</span>, which is necessary since the wave equation is second-order in time.</p>
-<p>Because there is no decay, we also have to be more careful with term-by-term differentiation. For the heat equation the exponential factors allow it for every <span class="math inline">\(t&gt;0\)</span>, but here there are no such factors. The sum of <a href="#eq-12_17" class="quarto-xref"><span>3.40</span></a> over <span class="math inline">\(n\)</span> can be differentiated twice term by term, and is then a classical solution, if <span class="math inline">\(\sum n^2|A_n|\)</span> and <span class="math inline">\(\sum n^2|B_n|\)</span> converge. This is so when <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are smooth enough and compatible enough with the boundary conditions. For rougher data the series still describes the physically correct motion, but in a weaker sense. For example, a corner in a plucked string is never smoothed away, and the series for the motion of such a string cannot be differentiated twice term by term.</p>
+<p>Because there is no decay, we also have to be more careful with term-by-term differentiation. For the heat equation the exponential factors allow it for every <span class="math inline">\(t&gt;0\)</span>, but here there are no such factors. The sum of <a href="#eq-12_17" class="quarto-xref"><span>3.40</span></a> over <span class="math inline">\(n\)</span> can be differentiated twice term by term, and is then a classical solution, if <span class="math inline">\(\sum n^2|A_n|\)</span> and <span class="math inline">\(\sum n^2|B_n|\)</span> converge. By the rule for the rate of decay in <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a>, this is so when the odd <span class="math inline">\(2L\)</span>-periodic extensions of <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are smooth enough. It is not sufficient that <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> are smooth on <span class="math inline">\([0,L]\)</span>. For rougher data the series still describes the physically correct motion, but in a weaker sense. For example, a corner in a plucked string is never smoothed away, and the series for the motion of such a string cannot be differentiated twice term by term.</p>
 <hr>
 <div id="exm-12_3" class="example theorem">
-<p><span class="theorem-title"><strong>Example 3.9</strong></span> A string of length <span class="math inline">\(L = \pi\)</span> with wave speed <span class="math inline">\(c = 1\)</span> is released from rest (<span class="math inline">\(g = 0\)</span>) from the shape <span class="math inline">\(f(x) = \sin x + \tfrac{1}{3}\sin(3x)\)</span>.</p>
+<p><span class="theorem-title"><strong>Example 3.9</strong></span> A string of length <span class="math inline">\(L = \pi\)</span> with wave speed <span class="math inline">\(c = 1\)</span> is released from rest (<span class="math inline">\(g = 0\)</span>) from the shape <span class="math inline">\(f(x) = \sin x + \tfrac{1}{3}\sin(3x)\)</span>. Find its displacement <span class="math inline">\(u(x,t)\)</span>.</p>
 <p>Since <span class="math inline">\(g = 0\)</span>, we have that <span class="math inline">\(B_n = 0\)</span> for all <span class="math inline">\(n\)</span>. Since <span class="math inline">\(f\)</span> is already a sum of eigenfunctions it follows that</p>
 <p><span class="math display">\[
     A_1 = 1, \quad A_3 = \tfrac13, \quad A_n = 0 \text{ otherwise}.
@@ -2193,7 +2195,7 @@ Figure&nbsp;3.9: The two standing waves of <a href="#exm-12_3" class="quarto-xre
 <section id="non-homogeneous-boundary-conditions" class="level3" data-number="3.4.5">
 <h3 data-number="3.4.5" class="anchored" data-anchor-id="non-homogeneous-boundary-conditions"><span class="header-section-number">3.4.5</span> Non-Homogeneous Boundary Conditions</h3>
 <p><span id="idx-105"></span> <!-- index: Steady state --></p>
-<p>The separation of variables method requires <em>homogeneous</em> boundary conditions (such as <a href="#eq-12_2" class="quarto-xref"><span>3.25</span></a> or <a href="#eq-12_10" class="quarto-xref"><span>3.33</span></a>). Non-homogeneous boundary conditions that do not depend on time can often be reduced to the homogeneous case by subtracting a <strong>steady state</strong>, that is, a solution of the PDE and of the boundary conditions that does not depend on time (see <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>).</p>
+<p>The separation of variables method requires <em>homogeneous</em> boundary conditions (such as <a href="#eq-12_2" class="quarto-xref"><span>3.25</span></a> or <a href="#eq-12_10" class="quarto-xref"><span>3.33</span></a>), because it adds up modes. If every mode is zero at <span class="math inline">\(x=0\)</span>, then their sum is zero there as well. For the condition <span class="math inline">\(u(0,t)=1\)</span> this does not work, since the sum of two functions which are <span class="math inline">\(1\)</span> at <span class="math inline">\(x=0\)</span> is <span class="math inline">\(2\)</span> there. Non-homogeneous boundary conditions that do not depend on time can often be reduced to the homogeneous case by subtracting a <strong>steady state</strong>, that is, a solution of the PDE and of the boundary conditions that does not depend on time (see <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>).</p>
 <div id="exm-12_4" class="example theorem">
 <p><span class="theorem-title"><strong>Example 3.10</strong></span> Solve <span class="math inline">\(u_t = \kappa u_{xx}\)</span> on <span class="math inline">\((0, L)\)</span>, <span class="math inline">\(u(0, t) = T_1\)</span>, <span class="math inline">\(u(L, t) = T_2\)</span>, <span class="math inline">\(u(x, 0)=f(x)\)</span>, where <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span> are constant temperatures (not the time factors <span class="math inline">\(T_n(t)\)</span> used above).</p>
 <p><strong>Step 1: Find the steady state.</strong> A steady-state solution <span class="math inline">\(v(x)\)</span> satisfies <span class="math inline">\(v'' = 0\)</span>, <span class="math inline">\(v(0) = T_1\)</span>, <span class="math inline">\(v(L) = T_2\)</span>, giving</p>
@@ -2209,7 +2211,7 @@ Figure&nbsp;3.9: The two standing waves of <a href="#exm-12_3" class="quarto-xre
 </ul>
 <p>Therefore <span class="math inline">\(w\)</span> satisfies the standard Dirichlet problem with initial data <span class="math inline">\(\tilde f = f - v\)</span>.</p>
 <p><strong>Step 3:</strong> Solve for <span class="math inline">\(w\)</span> using <a href="#eq-12_8" class="quarto-xref"><span>3.30</span></a>–<a href="#eq-12_9" class="quarto-xref"><span>3.31</span></a> with <span class="math inline">\(f\)</span> replaced by <span class="math inline">\(\tilde f\)</span>, then <span class="math inline">\(u = v + w\)</span>.</p>
-<p><a href="#fig-12_5" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> shows an example: a cold rod, <span class="math inline">\(f \equiv 0\)</span>, whose two ends are held at the temperatures <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span> for <span class="math inline">\(t &gt; 0\)</span>. As in <a href="#rmk-3-4-1">Remark 3.4.1</a>, the data are incompatible with the boundary conditions. This is what we expect physically: when the ends are brought to the temperatures <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span> at <span class="math inline">\(t = 0\)</span>, the temperature there jumps.</p>
+<p><a href="#fig-12_5" class="quarto-xref">Figure&nbsp;<span>3.10</span></a> shows an example: a cold rod, <span class="math inline">\(f \equiv 0\)</span>, whose two ends are held at the temperatures <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span> for <span class="math inline">\(t &gt; 0\)</span>. As in <a href="#rmk-3-4-1">Remark 3.4.1</a>, the data are incompatible with the boundary conditions. Physically, the temperature of the ends jumps at <span class="math inline">\(t = 0\)</span> from zero to <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span>.</p>
 <div id="fig-12_5" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-12_5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2220,7 +2222,6 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 </figcaption>
 </figure>
 </div>
-<p>Subtracting a steady state works for any linear PDE whose boundary data do not depend on time, if there is a steady solution which satisfies these boundary conditions.</p>
 </div>
 <p>This technique has two limitations, which do not appear in the example. First, it needs boundary data that do not depend on time. If <span class="math inline">\(T_1\)</span> and <span class="math inline">\(T_2\)</span> are functions of <span class="math inline">\(t\)</span>, then so is <span class="math inline">\(v\)</span>, and <span class="math inline">\(w = u - v\)</span> satisfies <span class="math inline">\(w_t = \kappa w_{xx} - v_t\)</span>, which is a forced problem rather than a homogeneous one. Second, if the PDE contains a source term which depends on time, then the problem for <span class="math inline">\(w\)</span> is again a forced one (a source which does not depend on time can be included in the equation for the steady state). In both cases we can use the method described in the next subsection: we expand the forcing in the eigenfunctions as well, so that each mode satisfies a forced ODE instead of a homogeneous one. This is carried out in <a href="Chapter6.html#sec-24" class="quarto-xref"><span>Section 6.4</span></a> for a source.</p>
 <blockquote class="blockquote">
@@ -2240,7 +2241,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <li><strong>Heat equation:</strong> <span class="math inline">\(c_n'(t) = -\kappa\lambda_n c_n(t)\)</span>, which gives <span class="math inline">\(c_n(t) = c_n(0)\mathrm{e}^{-\kappa\lambda_n t}\)</span>.</li>
 <li><strong>Wave equation</strong> with wave speed <span class="math inline">\(c\)</span>: <span class="math inline">\(c_n''(t) = -c^2\lambda_n c_n(t)\)</span>, and for <span class="math inline">\(\lambda_n &gt; 0\)</span>, with <span class="math inline">\(\omega_n = c\sqrt{\lambda_n}\)</span>, <span class="math inline">\(c_n(t) = A_n\cos\omega_n t + B_n\sin\omega_n t\)</span> (a zero eigenvalue gives <span class="math inline">\(c_n(t) = A_n + B_nt\)</span> instead).</li>
 </ul>
-<p>To see this, take the inner product of the heat equation with a single eigenfunction <span class="math inline">\(\phi_m\)</span>. Every problem in this section has weight <span class="math inline">\(w\equiv1\)</span>, so the plain inner product is already the weighted one of <a href="#eq-12_9a" class="quarto-xref"><span>3.32</span></a>; for a variable-coefficient operator the calculation below is the same with <span class="math inline">\(\langle\cdot,\cdot\rangle_w\)</span> in place of <span class="math inline">\(\langle\cdot,\cdot\rangle\)</span>. On the left, by orthogonality only one term of the sum remains,</p>
+<p>To see this, take the inner product of the heat equation <span class="math inline">\(u_t = \kappa u_{xx}\)</span> with a single eigenfunction <span class="math inline">\(\phi_m\)</span>. On the left, by orthogonality only one term of the sum remains,</p>
 <p><span class="math display">\[
     \langle u_t,\phi_m\rangle = \sum_n c_n'(t)\langle\phi_n,\phi_m\rangle = c_m'(t)\|\phi_m\|^2 .
 \]</span></p>
@@ -2248,7 +2249,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     \langle \kappa u_{xx},\phi_m\rangle = \kappa\langle u,\phi_m''\rangle = -\kappa\lambda_m\langle u,\phi_m\rangle = -\kappa\lambda_m c_m(t)\|\phi_m\|^2 .
 \]</span></p>
-<p>Equating the two gives the modal ODE. For the wave equation the calculation is the same, except that the left side is <span class="math inline">\(c_m''(t)\|\phi_m\|^2\)</span> and <span class="math inline">\(\kappa\)</span> is replaced by <span class="math inline">\(c^2\)</span>. The argument is the one you know from linear algebra: written in an eigenbasis, a coupled linear system splits into scalar equations, one per eigenvector. Here the basis consists of functions, and there are infinitely many scalar equations.</p>
+<p>Equating the two gives the modal ODE. For the wave equation the calculation is the same, except that the left side is <span class="math inline">\(c_m''(t)\|\phi_m\|^2\)</span> and <span class="math inline">\(\kappa\)</span> is replaced by <span class="math inline">\(c^2\)</span>. If the coefficients of the PDE depend on <span class="math inline">\(x\)</span>, we use the weighted inner product <a href="#eq-11_4" class="quarto-xref"><span>3.18</span></a> in the same way. The argument is the one you know from linear algebra: written in an eigenbasis, a coupled linear system splits into scalar equations, one per eigenvector. Here the basis consists of functions, and there are infinitely many scalar equations.</p>
 <p>The initial conditions specify <span class="math inline">\(c_n(0) = B_n\)</span> (heat) or <span class="math inline">\(A_n = c_n(0)\)</span>, <span class="math inline">\(B_n = c_n'(0)/\omega_n\)</span> (wave, <span class="math inline">\(\lambda_n &gt; 0\)</span>). Different initial conditions give different amplitudes <span class="math inline">\(\{B_n\}\)</span> or <span class="math inline">\(\{A_n,B_n\}\)</span>, but each coefficient <span class="math inline">\(c_n(t)\)</span> always satisfies the same ODE.</p>
 <p><span id="idx-106"></span> <!-- index: Spectral decomposition --></p>
 <p>The expansion <span class="math inline">\(u(x,t) = \sum_n c_n(t)\phi_n(x)\)</span> is called the <strong>spectral decomposition</strong> of the solution, and it is used throughout linear PDE theory.</p>
@@ -2388,7 +2389,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi/2, \\ 0 &amp; \pi/2 &lt; x &lt; \pi \end{cases}.
 \]</span></p>
-<p>Therefore, either by extending <span class="math inline">\(u(x, 0)\)</span> over <span class="math inline">\((-\pi, \pi)\)</span> as an odd function or integrating directly</p>
+<p>By <a href="#eq-12_9" class="quarto-xref"><span>3.31</span></a> with <span class="math inline">\(L = \pi\)</span>, the coefficients are</p>
 <p><span class="math display">\[
     b_n = \frac{2}{\pi}\int_0^{\pi/2} \sin\!\left(nx\right)\,\mathrm{d}x = \frac{2}{n\pi}\left[1 - \cos\!\left(\frac{n\pi}{2}\right)\right].
 \]</span></p>
