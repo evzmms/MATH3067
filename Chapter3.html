@@ -546,23 +546,28 @@ window.Quarto = {
 <hr>
 <p><span id="idx-77"></span> <!-- index: Best approximation --></p>
 <div id="thm-9_3" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 3.1 (Best approximation)</strong></span> <br> Let <span class="math inline">\(\{\phi_n\}_{n=1}^N\)</span> be a finite orthogonal family in <span class="math inline">\(L^2[a,b]\)</span>, and let <span class="math inline">\(f\in L^2[a,b]\)</span>. Define <span class="math inline">\(c_n = \langle f,\phi_n\rangle/\|\phi_n\|^2\)</span>. Then among all linear combinations <span class="math inline">\(\sum_{n=1}^N a_n\phi_n\)</span>, with any real numbers <span class="math inline">\(a_n\)</span> (not the cosine coefficients of <a href="#eq-9_3" class="quarto-xref"><span>3.3</span></a>), the one minimising <span class="math inline">\(\|f - \sum_{n=1}^N a_n\phi_n\|_{L^2}^2\)</span> is uniquely given by <span class="math inline">\(a_n = c_n\)</span>.</p>
+<p><span class="theorem-title"><strong>Theorem 3.1 (Best approximation)</strong></span> <br> Let <span class="math inline">\(\{\phi_n\}_{n=1}^N\)</span> be a finite orthogonal family in <span class="math inline">\(L^2[a,b]\)</span>, let <span class="math inline">\(f\in L^2[a,b]\)</span>, and let <span class="math inline">\(c_n\)</span> be the generalised Fourier coefficients <a href="#eq-9_1" class="quarto-xref"><span>3.1</span></a> of <span class="math inline">\(f\)</span>. Then for any real numbers <span class="math inline">\(d_1, \ldots, d_N\)</span></p>
+<p><span class="math display">\[
+    \left\|f - \sum_{n=1}^N c_n\phi_n\right\|_{L^2} \leqslant \left\|f - \sum_{n=1}^N d_n\phi_n\right\|_{L^2},
+\]</span></p>
+<p>with equality only when <span class="math inline">\(d_n = c_n\)</span> for every <span class="math inline">\(n\)</span>.</p>
 </div>
 <hr>
 <p><strong>Proof.</strong> Expand the squared norm using bilinearity of the inner product and orthogonality (<span class="math inline">\(\langle\phi_m,\phi_n\rangle = 0\)</span> for <span class="math inline">\(m \neq n\)</span>)</p>
 <p><span class="math display">\[
-    \left\|f - \sum_{n=1}^N a_n\phi_n\right\|^2 = \|f\|^2 - 2\sum_{n=1}^N a_n\langle f,\phi_n\rangle + \sum_{n=1}^N a_n^2\|\phi_n\|^2.
+    \left\|f - \sum_{n=1}^N d_n\phi_n\right\|^2 = \|f\|^2 - 2\sum_{n=1}^N d_n\langle f,\phi_n\rangle + \sum_{n=1}^N d_n^2\|\phi_n\|^2.
 \]</span></p>
-<p>By orthogonality there are no terms with <span class="math inline">\(a_ma_n\)</span> for <span class="math inline">\(m\neq n\)</span>, so we can complete the square in each <span class="math inline">\(a_n\)</span> separately. We write the definition of <span class="math inline">\(c_n\)</span> as <span class="math inline">\(\langle f,\phi_n\rangle = c_n\|\phi_n\|^2\)</span>, and then the <span class="math inline">\(n\)</span>-th pair of terms becomes</p>
+<p>Note that above there are no terms with <span class="math inline">\(d_md_n\)</span> for <span class="math inline">\(m\neq n\)</span> thanks to orthogonality, which allowed to complete the square in each <span class="math inline">\(d_n\)</span> separately.</p>
+<p>Now we write the definition of <span class="math inline">\(c_n\)</span> as <span class="math inline">\(\langle f,\phi_n\rangle = c_n\|\phi_n\|^2\)</span>, and then the <span class="math inline">\(n\)</span>-th pair of terms becomes</p>
 <p><span class="math display">\[
-    -2a_n\langle f,\phi_n\rangle + a_n^2\|\phi_n\|^2 = \|\phi_n\|^2\left(a_n^2 - 2a_nc_n\right)
-    = \|\phi_n\|^2\left[\left(a_n - c_n\right)^2 - c_n^2\right].
+    -2d_n\langle f,\phi_n\rangle + d_n^2\|\phi_n\|^2 = \|\phi_n\|^2\left(d_n^2 - 2d_nc_n\right)
+    = \|\phi_n\|^2\left[\left(d_n - c_n\right)^2 - c_n^2\right].
 \]</span></p>
 <p>Summing over <span class="math inline">\(n\)</span>,</p>
 <p><span id="eq-9_4"><span class="math display">\[
-    \left\|f - \sum_{n=1}^N a_n\phi_n\right\|^2 = \|f\|^2 - \sum_{n=1}^N c_n^2\|\phi_n\|^2 + \sum_{n=1}^N (a_n - c_n)^2\|\phi_n\|^2.
+    \left\|f - \sum_{n=1}^N d_n\phi_n\right\|^2 = \|f\|^2 - \sum_{n=1}^N c_n^2\|\phi_n\|^2 + \sum_{n=1}^N (d_n - c_n)^2\|\phi_n\|^2.
 \tag{3.4}\]</span></span></p>
-<p>The first two terms are independent of <span class="math inline">\(\{a_n\}\)</span>. The third term is a sum of non-negative quantities, and equals zero exactly when <span class="math inline">\(a_n = c_n\)</span> for every <span class="math inline">\(n\)</span>. The minimum is therefore achieved uniquely at <span class="math inline">\(a_n = c_n\)</span>, with minimum value <span class="math inline">\(\|f\|^2 - \sum_{n=1}^N c_n^2\|\phi_n\|^2\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>The first two terms are independent of <span class="math inline">\(\{d_n\}\)</span>. The third term is a sum of non-negative quantities, and equals zero exactly when <span class="math inline">\(d_n = c_n\)</span> for every <span class="math inline">\(n\)</span>. The minimum of the squared norm is therefore achieved only at <span class="math inline">\(d_n = c_n\)</span>, and it is equal to <span class="math inline">\(\|f\|^2 - \sum_{n=1}^N c_n^2\|\phi_n\|^2\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p>Since the minimum value in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a> is non-negative, we immediately obtain:</p>
 <hr>
@@ -837,7 +842,7 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 <p><span class="math display">\[
     \sum_{n=1}^\infty b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \frac{L^3}{3} = \|x\|^2
 \]</span></p>
-<p>and, taking <span class="math inline">\(a_n = c_n\)</span> in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a> (which is <a href="#ex-3-1-2">Exercise 3.1.2</a> with the sines normalised, the norms <span class="math inline">\(\|\sin(n\pi x/L)\|^2\)</span> appearing here because these sines are orthogonal but not orthonormal)</p>
+<p>and, taking <span class="math inline">\(d_n = c_n\)</span> in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a> (which is <a href="#ex-3-1-2">Exercise 3.1.2</a> with the sines normalised, the norms <span class="math inline">\(\|\sin(n\pi x/L)\|^2\)</span> appearing here because these sines are orthogonal but not orthonormal)</p>
 <p><span class="math display">\[
     \|f-S_Nf\|_{L^2}^2 = \|f\|_{L^2}^2 - \sum_{n=1}^{N} b_n^2 \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \to 0,
 \]</span></p>
