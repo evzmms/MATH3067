@@ -789,64 +789,61 @@ Figure&nbsp;3.2: Fourier series approximations to the functions given in <a href
 \]</span></p>
 <p>Substituting this into the previous formula and rearranging, we obtain <span class="math inline">\(\|f - S_Nf\|^2 = \|f\|^2 - \sum_{n=1}^N c_n^2\)</span>.</p></li>
 </ol>
-<p><strong>3.1.3</strong> The odd extension of <span class="math inline">\(x\)</span> to <span class="math inline">\([-L, L]\)</span> is <span class="math inline">\(x\)</span> itself, and its Fourier series contains only sines, with the coefficients</p>
+<p><strong>3.1.3</strong> <em>Step 1: the series.</em> The odd extension of <span class="math inline">\(x\)</span> to <span class="math inline">\([-L, L]\)</span> is <span class="math inline">\(x\)</span> itself, and its Fourier series contains only sines, with the coefficients</p>
 <p><span class="math display">\[
     b_n = \frac{1}{L}\int_{-L}^L x\sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x = \frac{2}{L}\int_0^L x\sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x,
 \]</span></p>
-<p>as the integrand is even. Hence, by parts</p>
+<p>as the integrand is even. Integrating by parts, we get</p>
 <p><span class="math display">\[
     b_n = \frac{2}{L}\left\{\left[-x\frac{L}{n\pi}\cos\!\left(\frac{n\pi x}{L}\right)\right]_0^L
     + \frac{L}{n\pi}\int_0^L \cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}{x}
     \right\}
-        = \frac{2}{L}\left(-L\frac{L}{n\pi}(-1)^n\right).
+        = \frac{2L(-1)^{n+1}}{n\pi},
 \]</span></p>
-<p>(The remaining integral gives a sine, which is zero at both ends of the interval, and therefore makes no contribution.) The sine series for <span class="math inline">\(f(x) = x\)</span> over <span class="math inline">\([0, L]\)</span> is therefore</p>
+<p>because the last integral is zero. The sine series of <span class="math inline">\(f(x) = x\)</span> on <span class="math inline">\([0, L]\)</span> is therefore</p>
 <p><span class="math display">\[
     x \sim \frac{2L}{\pi}\sum_{n = 1}^\infty\frac{(-1)^{n+1}}{n}\sin\!\left(\frac{n\pi x}{L}\right).
 \]</span></p>
-<p>In the rest of this solution <span class="math inline">\(\|\cdot\|\)</span> is the norm of <span class="math inline">\(L^2[0,L]\)</span>, that is, <span class="math inline">\(\|g\|^2 = \int_0^L g^2(x)\,\mathrm{d}x\)</span>. Bessel’s inequality <a href="#eq-9_5" class="quarto-xref"><span>3.5</span></a> for <span class="math inline">\(f(x) = x\)</span> and the orthogonal family <span class="math inline">\(\{\sin(n\pi x/L)\}_{n=1}^N\)</span> says that</p>
-<p><span class="math display">\[
-    \sum_{n=1}^N b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \leqslant \| x \|^2.
-\]</span></p>
-<p>We have that</p>
+<p><em>Step 2: the norms.</em> In the rest of this solution <span class="math inline">\(\|\cdot\|\)</span> is the norm of <span class="math inline">\(L^2[0,L]\)</span>, that is, <span class="math inline">\(\|g\|^2 = \int_0^L g^2(x)\,\mathrm{d}x\)</span>. We have that</p>
 <p><span class="math display">\[
     \begin{align*}
-        b_n &amp;= \frac{2L(-1)^{n+1}}{n\pi}, \\[1.5ex]
         \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 &amp;= \int_0^L \sin^2\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x
             = \int_0^L\frac{1}{2}\left[1 - \cos\!\left(\frac{2n\pi x}{L}\right)\right]\,\mathrm{d}x = \frac{L}{2}, \\[1.5ex]
         \|x\|^2 &amp;= \int_0^L x^2\,\mathrm{d}x = \left[\tfrac{1}{3}x^3\right]_0^L = \frac{L^3}{3}.
     \end{align*}
 \]</span></p>
-<p>Substituting these into Bessel’s inequality, we get</p>
+<p><em>Step 3: the limit.</em> Bessel’s inequality <a href="#eq-9_5" class="quarto-xref"><span>3.5</span></a> for <span class="math inline">\(f(x) = x\)</span> and the orthogonal family <span class="math inline">\(\{\sin(n\pi x/L)\}_{n=1}^N\)</span> says that</p>
 <p><span class="math display">\[
-    \sum_{n=1}^N \frac{4L^2}{n^2\pi^2}\cdot\frac{L}{2} \leqslant \frac{L^3}{3}
-    \quad\Rightarrow\quad
-    \frac{2L^3}{\pi^2}\sum_{n=1}^N \frac{1}{n^2} \leqslant \frac{L^3}{3}
-    \quad\Rightarrow\quad
-    \sum_{n=1}^N \frac{1}{n^2} \leqslant \frac{\pi^2}{6}.
+    \sum_{n=1}^N b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \leqslant \| x \|^2.
 \]</span></p>
-<p>Equality follows in the limit as <span class="math inline">\(N\to\infty\)</span> from the well-known Euler solution to the <a href="https://en.wikipedia.org/wiki/Basel_problem">Basel problem</a>, <span class="math inline">\(\sum_{n=1}^\infty 1/n^2 = \pi^2/6\)</span>. (Euler’s evaluation does not use Parseval’s identity. In <a href="#exm-10_7" class="quarto-xref">Example&nbsp;<span>3.3</span></a> we go the other way, from Parseval’s identity to the sum.) With this value of the sum we have</p>
+<p>By Steps 1 and 2 the left-hand side is equal to</p>
 <p><span class="math display">\[
-    \sum_{n=1}^\infty b_n^2\left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 = \frac{L^3}{3} = \|x\|^2.
+    \sum_{n=1}^N \frac{4L^2}{n^2\pi^2}\cdot\frac{L}{2} = \frac{2L^3}{\pi^2}\sum_{n=1}^N \frac{1}{n^2}.
 \]</span></p>
-<p>Finally, we take <span class="math inline">\(d_n = c_n\)</span> in <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a>. Here the functions <span class="math inline">\(\phi_n\)</span> are the sines, and the coefficients <span class="math inline">\(c_n\)</span> are the numbers <span class="math inline">\(b_n\)</span>. This gives</p>
+<p>As <span class="math inline">\(N\to\infty\)</span>, by Euler’s sum <span class="math inline">\(\sum_{n=1}^\infty 1/n^2 = \pi^2/6\)</span> (the <a href="https://en.wikipedia.org/wiki/Basel_problem">Basel problem</a>) it tends to</p>
 <p><span class="math display">\[
-    \|f-S_Nf\|^2 = \|f\|^2 - \sum_{n=1}^{N} b_n^2 \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \to 0,
+    \frac{2L^3}{\pi^2}\cdot\frac{\pi^2}{6} = \frac{L^3}{3} = \|x\|^2.
+\]</span></p>
+<p>This means that Bessel’s inequality becomes an equality in the limit. Finally, we use <a href="#eq-9_4" class="quarto-xref"><span>3.4</span></a> with <span class="math inline">\(d_n = c_n\)</span>, where the functions <span class="math inline">\(\phi_n\)</span> are the sines and the coefficients <span class="math inline">\(c_n\)</span> are the numbers <span class="math inline">\(b_n\)</span>. This gives</p>
+<p><span class="math display">\[
+    \|f-S_Nf\|^2 = \|f\|^2 - \sum_{n=1}^{N} b_n^2 \left\|\sin\!\left(\frac{n\pi x}{L}\right)\right\|^2 \to 0
 \]</span></p>
 <p>as <span class="math inline">\(N\to\infty\)</span>.</p>
+<p>(Euler’s evaluation of the sum does not use Parseval’s identity. In <a href="#exm-10_7" class="quarto-xref">Example&nbsp;<span>3.3</span></a> we go the other way, from Parseval’s identity to the sum.)</p>
 <p><strong>3.1.4</strong> We have that on <span class="math inline">\([-L, L]\)</span></p>
 <p><span class="math display">\[
     f(x) = \sum_{n = 1}^N B_n\sin\!\left(\frac{n\pi x}{L}\right).
 \]</span></p>
-<p><span class="math inline">\(f\)</span> is an odd function and the only non-zero coefficients of its Fourier series are the sine coefficients. Calculating directly for <span class="math inline">\(m \leqslant N\)</span></p>
+<p><span class="math inline">\(f\)</span> is an odd function and the only non-zero coefficients of its Fourier series are the sine coefficients. For every <span class="math inline">\(m \geqslant 1\)</span> we have that</p>
 <p><span class="math display">\[
     \begin{align*}
         b_m &amp;= \frac{1}{L}\int_{-L}^L \left[\sum_{n = 1}^N B_n\sin\!\left(\frac{n\pi x}{L}\right)\right]\sin\!\left(\frac{m\pi x}{L}\right)\,\mathrm{d}x \\[1.5ex]
             &amp;= \frac{1}{L} \sum_{n=1}^N B_n \int_{-L}^L \sin\!\left(\frac{n\pi x}{L}\right)\sin\!\left(\frac{m\pi x}{L}\right)\,\mathrm{d}x \\[1.5ex]
-            &amp;= \frac{1}{L} \sum_{n=1}^N B_n \left(L\delta_{mn}\right) = B_m.
+            &amp;= \frac{1}{L} \sum_{n=1}^N B_n \left(L\delta_{mn}\right) = \sum_{n=1}^N B_n \delta_{mn}.
     \end{align*}
 \]</span></p>
-<p>For <span class="math inline">\(m &gt; N\)</span> every term of the sum has <span class="math inline">\(n \leqslant N &lt; m\)</span>, that is, <span class="math inline">\(m\)</span> differs from every index present and orthogonality makes every one of the integrals vanish, giving <span class="math inline">\(b_m = 0\)</span>. Hence the Fourier sine coefficients of <span class="math inline">\(f\)</span> are exactly <span class="math inline">\(B_n\)</span> for <span class="math inline">\(n \leqslant N\)</span> and <span class="math inline">\(0\)</span> for <span class="math inline">\(n &gt; N\)</span>.</p>
+<p>In the last sum <span class="math inline">\(n\)</span> takes the values <span class="math inline">\(1, 2, \ldots, N\)</span>. If <span class="math inline">\(m \leqslant N\)</span>, one of these values is equal to <span class="math inline">\(m\)</span>. Only the term with <span class="math inline">\(n = m\)</span> is not zero, and we get <span class="math inline">\(b_m = B_m\)</span>.</p>
+<p>If <span class="math inline">\(m &gt; N\)</span>, none of these values is equal to <span class="math inline">\(m\)</span>. Then <span class="math inline">\(\delta_{mn} = 0\)</span> in every term of the sum, and we get <span class="math inline">\(b_m = 0\)</span>.</p>
 </div>
 </div>
 </div>
