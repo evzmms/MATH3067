@@ -557,7 +557,7 @@ window.Quarto = {
 <p><span class="math display">\[
     \left\|f - \sum_{n=1}^N d_n\phi_n\right\|^2 = \|f\|^2 - 2\sum_{n=1}^N d_n\langle f,\phi_n\rangle + \sum_{n=1}^N d_n^2\|\phi_n\|^2.
 \]</span></p>
-<p>Note that above there are no terms with <span class="math inline">\(d_md_n\)</span> for <span class="math inline">\(m\neq n\)</span> thanks to orthogonality, which allowed to complete the square in each <span class="math inline">\(d_n\)</span> separately.</p>
+<p>Note that above there are no terms with <span class="math inline">\(d_md_n\)</span> for <span class="math inline">\(m\neq n\)</span> thanks to orthogonality, which allows us to complete the square in each <span class="math inline">\(d_n\)</span> separately.</p>
 <p>Now we write the definition of <span class="math inline">\(c_n\)</span> as <span class="math inline">\(\langle f,\phi_n\rangle = c_n\|\phi_n\|^2\)</span>, and then the <span class="math inline">\(n\)</span>-th pair of terms becomes</p>
 <p><span class="math display">\[
     -2d_n\langle f,\phi_n\rangle + d_n^2\|\phi_n\|^2 = \|\phi_n\|^2\left(d_n^2 - 2d_nc_n\right)
@@ -599,11 +599,11 @@ window.Quarto = {
 </ul>
 <p>The integral of an odd function over <span class="math inline">\([-L,L]\)</span> is zero, and this removes half of the Fourier coefficients of each extension.</p>
 <ul>
-<li><p><strong>Cosine series.</strong> For the even extension the integrand in the formula for <span class="math inline">\(b_n\)</span> is odd, and all <span class="math inline">\(b_n\)</span> are zero. Its Fourier series contains only cosines, and on <span class="math inline">\([0,L]\)</span></p>
+<li><p><strong>Cosine series.</strong> Consider the Fourier series of <span class="math inline">\(f_{\text{even}}\)</span> on <span class="math inline">\([-L,L]\)</span>. In the formula <a href="#eq-9_3" class="quarto-xref"><span>3.3</span></a> for <span class="math inline">\(b_n\)</span> the integrand <span class="math inline">\(f_{\text{even}}(x)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> is odd, hence <span class="math inline">\(b_n = 0\)</span> for all <span class="math inline">\(n\)</span>, and the series contains only the constant and the cosines. The function <span class="math inline">\(f\)</span> is given on <span class="math inline">\([0,L]\)</span>, and there it is equal to <span class="math inline">\(f_{\text{even}}\)</span>. We therefore call this series the Fourier cosine series of <span class="math inline">\(f\)</span> on <span class="math inline">\([0,L]\)</span>:</p>
 <p><span class="math display">\[
       f \sim \frac{a_0}{2} + \sum_{n=1}^\infty a_n\cos\!\left(\frac{n\pi x}{L}\right), \qquad a_n = \frac{2}{L}\int_0^L f(x)\cos\!\left(\frac{n\pi x}{L}\right)\mathrm{d}x.
   \]</span></p></li>
-<li><p><strong>Sine series.</strong> For the odd extension the integrand in the formula for <span class="math inline">\(a_n\)</span> is odd, and all <span class="math inline">\(a_n\)</span> are zero. Its Fourier series contains only sines, and on <span class="math inline">\([0,L]\)</span></p>
+<li><p><strong>Sine series.</strong> Consider now the Fourier series of <span class="math inline">\(f_{\text{odd}}\)</span> on <span class="math inline">\([-L,L]\)</span>. In the formula <a href="#eq-9_3" class="quarto-xref"><span>3.3</span></a> for <span class="math inline">\(a_n\)</span> the integrand <span class="math inline">\(f_{\text{odd}}(x)\cos\!\left(\frac{n\pi x}{L}\right)\)</span> is odd, hence <span class="math inline">\(a_n = 0\)</span> for all <span class="math inline">\(n\)</span>, and the series contains only sines. Since <span class="math inline">\(f_{\text{odd}} = f\)</span> on <span class="math inline">\((0,L]\)</span>, we call it the Fourier sine series of <span class="math inline">\(f\)</span> on <span class="math inline">\([0,L]\)</span>:</p>
 <p><span class="math display">\[
       f \sim \sum_{n=1}^\infty b_n\sin\!\left(\frac{n\pi x}{L}\right), \qquad b_n = \frac{2}{L}\int_0^L f(x)\sin\!\left(\frac{n\pi x}{L}\right)\mathrm{d}x.
   \]</span></p></li>
