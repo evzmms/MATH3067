@@ -1140,7 +1140,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </section>
 <section id="towards-higher-dimensions-1" class="level3" data-number="5.3.6">
 <h3 data-number="5.3.6" class="anchored" data-anchor-id="towards-higher-dimensions-1"><span class="header-section-number">5.3.6</span> Towards Higher Dimensions</h3>
-<p>For <span class="math inline">\(\Omega\subset\mathbb{R}^n\)</span> a bounded domain with sufficiently smooth boundary, and <span class="math inline">\(J[u]=\int_\Omega F(x,u,\nabla u)\,\mathrm{d}x\)</span>, the same first-variation argument, now using the divergence theorem in place of one-dimensional integration by parts, gives the Euler–Lagrange equation</p>
+<p>For <span class="math inline">\(\Omega\subset\mathbb{R}^n\)</span> a bounded domain with sufficiently smooth boundary, and <span class="math inline">\(J[u]=\int_\Omega F(x,u,\nabla u)\,\mathrm{d}x\)</span>, the same first-variation argument, now using the divergence theorem (<a href="./Chapter1.html#ss-divergence">self-study reminder</a> in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>) in place of one-dimensional integration by parts, gives the Euler–Lagrange equation</p>
 <p><span class="math display">\[
     \mathrm{div}\bigl(F_{\nabla u}\bigr) = F_u \quad \text{in }\Omega, \qquad \text{i.e.}, \qquad \sum_{i=1}^n\partial_i\bigl(F_{p_i}\bigr) = F_u,
 \]</span></p>
@@ -1165,7 +1165,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <section id="exercises-for-section-2" class="level3" data-number="5.3.8">
 <h3 data-number="5.3.8" class="anchored" data-anchor-id="exercises-for-section-2"><span class="header-section-number">5.3.8</span> Exercises for Section</h3>
 <p>In these exercises, as is common, <span class="math inline">\(F(x,u,u')\)</span> means <span class="math inline">\(F(x,u,p)\)</span> with <span class="math inline">\(u'\)</span> in the third slot, and <span class="math inline">\(\partial F/\partial u'\)</span> means <span class="math inline">\(F_p\)</span>.</p>
-<p><strong>5.3.1</strong> Derive the Euler–Lagrange equation for <span class="math inline">\(F(x, u, u') = (u')^2\)</span> (no <span class="math inline">\(u\)</span>-dependence), and verify that it reduces to <span class="math inline">\(u'' = 0\)</span> and that its solutions are therefore straight lines.</p>
+<p><strong>5.3.1</strong> Derive the Euler–Lagrange equation (<a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>) for <span class="math inline">\(F(x, u, u') = (u')^2\)</span> (no <span class="math inline">\(u\)</span>-dependence), and verify that it reduces to <span class="math inline">\(u'' = 0\)</span> and that its solutions are therefore straight lines.</p>
 <p><strong>5.3.2</strong> Derive the Euler–Lagrange equation for <span class="math inline">\(F(x, u, u') = \tfrac12(u')^2 + \tfrac12\omega^2u^2 - fu\)</span> (a ‘stiff spring’ energy with forcing), where <span class="math inline">\(\omega&gt;0\)</span> is a constant and <span class="math inline">\(f\)</span> is a given continuous function of <span class="math inline">\(x\)</span>. Show it gives <span class="math inline">\(-u''+\omega^2u = f\)</span>.</p>
 <div id="ex-5-3-3">
 <p><strong>5.3.3</strong> Let <span class="math inline">\(J[u]=\int_0^1(u')^2\,\mathrm{d}x\)</span> over <span class="math inline">\(u(0)=0\)</span>, <span class="math inline">\(u(1)=1\)</span>. Verify directly, by computing <span class="math inline">\(J[u+w]-J[u]\)</span> for arbitrary <span class="math inline">\(w\)</span> with <span class="math inline">\(w(0)=w(1)=0\)</span>, without invoking the Euler–Lagrange theorem, that <span class="math inline">\(u(x) = x\)</span> is the unique minimiser. (<em>This mirrors the proof of <a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>(ii).</em>)</p>
@@ -1360,7 +1360,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p><span class="math display">\[
     -\Delta u = f \text{ in } \Omega, \qquad u=0 \text{ on } \partial\Omega.
 \]</span></p>
-<p>Multiplying by <span class="math inline">\(v\in C_c^\infty(\Omega)\)</span> and using the divergence theorem (the <span class="math inline">\(n\)</span>-dimensional analogue of integration by parts) in place of the one-dimensional argument of <a href="#sec-20_1" class="quarto-xref"><span>Section 5.4.1</span></a> gives the weak formulation, find <span class="math inline">\(u\in H^1_0(\Omega)\)</span> such that</p>
+<p>Multiplying by <span class="math inline">\(v\in C_c^\infty(\Omega)\)</span> and using the divergence theorem (the <span class="math inline">\(n\)</span>-dimensional analogue of integration by parts, recalled in the <a href="./Chapter1.html#ss-divergence">self-study reminder</a> in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>) in place of the one-dimensional argument of <a href="#sec-20_1" class="quarto-xref"><span>Section 5.4.1</span></a> gives the weak formulation, find <span class="math inline">\(u\in H^1_0(\Omega)\)</span> such that</p>
 <p><span id="eq-20_3"><span class="math display">\[
     \int_\Omega\nabla u\cdot\nabla v\,\mathrm{d}x = \int_\Omega fv\,\mathrm{d}x \qquad \text{for all }v\in H^1_0(\Omega),
 \tag{5.14}\]</span></span></p>

@@ -620,7 +620,7 @@ Figure&nbsp;6.1: <strong>(a)</strong> The profile <span class="math inline">\(F(
 <hr>
 <p><strong>Proof</strong>. Since differentiation under the integral sign is justified to any order (the Gaussian factor <span class="math inline">\(\Phi(x-y,t)\)</span> and all its <span class="math inline">\(x\)</span>- and <span class="math inline">\(t\)</span>-derivatives are bounded by integrable functions of <span class="math inline">\(y\)</span>, uniformly for <span class="math inline">\((x,t)\)</span> in every rectangle <span class="math inline">\([-R,R]\times[t_1,t_2]\)</span> with <span class="math inline">\(R &gt; 0\)</span> and <span class="math inline">\(0 &lt; t_1 &lt; t_2\)</span>), the function <span class="math inline">\(u\)</span> defined by <a href="#eq-21_7" class="quarto-xref"><span>6.7</span></a> is smooth for all <span class="math inline">\(t&gt;0\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
-<p>In physical terms, heat conduction instantly ‘rounds off’ corners and jumps in the temperature profile. The wave equation behaves differently: there an initial jump in <span class="math inline">\(f\)</span> propagates as a jump, without any smoothing, as you saw from d’Alembert’s formula in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</p>
+<p>In physical terms, heat conduction instantly ‘rounds off’ corners and jumps in the temperature profile. The wave equation behaves differently: there an initial jump in <span class="math inline">\(f\)</span> propagates as a jump, without any smoothing, as you saw from d’Alembert’s formula (<a href="Chapter1.html#thm-dalembert" class="quarto-xref">Theorem&nbsp;<span>1.1</span></a>) in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</p>
 <hr>
 </section>
 <section id="worked-example" class="level3" data-number="6.1.7">
@@ -1269,7 +1269,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 </section>
 <section id="exponential-decay" class="level3" data-number="6.3.3">
 <h3 data-number="6.3.3" class="anchored" data-anchor-id="exponential-decay"><span class="header-section-number">6.3.3</span> Exponential Decay</h3>
-<p>The energy identity <a href="#eq-23_2" class="quarto-xref"><span>6.14</span></a> gives more than just the sign of <span class="math inline">\(\displaystyle \frac{\mathrm{d}}{\mathrm{d}t}\|u\|_{L^2}^2\)</span>: combined with the Poincaré inequality, it gives an explicit exponential decay rate.</p>
+<p>The energy identity <a href="#eq-23_2" class="quarto-xref"><span>6.14</span></a> gives more than just the sign of <span class="math inline">\(\displaystyle \frac{\mathrm{d}}{\mathrm{d}t}\|u\|_{L^2}^2\)</span>: combined with the Poincaré inequality (<a href="Chapter5.html#thm-18_7" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>), it gives an explicit exponential decay rate.</p>
 <hr>
 <p><span id="idx-186"></span> <!-- index: Exponential decay --></p>
 <div id="thm-23_4" class="theorem">
@@ -1490,7 +1490,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <p><span class="math display">\[
     u(x, t) = \frac{A_0}{2} + \sum_{n = 1}^\infty A_n \cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{e}^{-\kappa n^2\pi^2 t/L^2}.
 \]</span></p>
-<p>We can proceed as in <a href="#ex-6-3-1">Exercise 6.3.1</a> and calculate <span class="math inline">\(\|u\|_{L^2}^2\)</span> directly, or, exploiting Parseval’s identity on <span class="math inline">\([0, L]\)</span></p>
+<p>We can proceed as in <a href="#ex-6-3-1">Exercise 6.3.1</a> and calculate <span class="math inline">\(\|u\|_{L^2}^2\)</span> directly, or, exploiting Parseval’s identity on <span class="math inline">\([0, L]\)</span> (see <a href="./Chapter3.html#ex-3-2-4">Exercise 3.2.4</a>)</p>
 <p><span class="math display">\[
     \|u(\cdot, t)\|_{L^2}^2 = E(t) = \frac{A_0^2L}{4} + \frac{L}{2}\sum_{n = 1}^\infty A_n^2\mathrm{e}^{-2\kappa n^2 \pi^2 t/L^2}.
 \]</span></p>
@@ -1515,7 +1515,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}t}\|u\|_{L^2}^2 = - 2\kappa\|u_x\|_{L^2}^2 - 2c\|u\|_{L^2}^2.
 \]</span></p></li>
-<li><p>It follows from the Poincaré inequality that</p>
+<li><p>It follows from the Poincaré inequality (<a href="Chapter5.html#thm-18_7" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>) that</p>
 <p><span class="math display">\[
     \|u\|_{L^2} \leqslant \frac{L}{\pi}\|u_x\|_{L^2}
     \quad\Rightarrow\quad
