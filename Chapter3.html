@@ -1220,7 +1220,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave. In (a) the partial su
 \tag{3.12}\]</span></span></p>
 <p>subject to boundary conditions at <span class="math inline">\(x=a\)</span> and <span class="math inline">\(x=b\)</span>. Here <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(w\)</span> are given functions, determined by the coefficients of the PDE, and <span class="math inline">\(\lambda\)</span> is a number which we have to find together with the solution <span class="math inline">\(y\)</span>. When <span class="math inline">\(p=1\)</span>, <span class="math inline">\(q=0\)</span>, <span class="math inline">\(w=1\)</span>, this reduces to <span class="math inline">\(-y'' = \lambda y\)</span>, the problem which we solved in <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> when we separated the variables in the heat equation. The eigenfunctions there were the sines, and we proved in <a href="#sec-9" class="quarto-xref"><span>Section 3.1</span></a> that they are orthogonal. But for a rod of non-uniform conductivity, a string of variable density, or any other physical system with <span class="math inline">\(x\)</span>-dependent coefficients, <a href="#eq-11_1" class="quarto-xref"><span>3.12</span></a> arises with <span class="math inline">\(p\)</span>, <span class="math inline">\(q\)</span> and <span class="math inline">\(w\)</span> that are not all constant. For example, separating <span class="math inline">\(u = X(x)T(t)\)</span> in the equation <span class="math inline">\(\rho c_p u_t = (k(x)u_x)_x\)</span> of <a href="./Chapter1.html#ex-1-1-3">Exercise 1.1.3</a> gives <span class="math inline">\(-(kX')' = \lambda\rho c_p X\)</span>, which is <a href="#eq-11_1" class="quarto-xref"><span>3.12</span></a> with <span class="math inline">\(p = k\)</span>, <span class="math inline">\(q = 0\)</span> and <span class="math inline">\(w = \rho c_p\)</span>.</p>
 <p>Does the theory of <a href="#sec-9" class="quarto-xref"><span>Section 3.1</span></a> and <a href="#sec-10" class="quarto-xref"><span>Section 3.2</span></a> (orthogonality, best approximation, and Parseval’s identity) still work in this general setting? Yes, for the regular problems defined below. Sturm–Liouville theory shows that the eigenfunctions of <a href="#eq-11_1" class="quarto-xref"><span>3.12</span></a> form a complete system, orthogonal with respect to a weighted inner product, and that every <span class="math inline">\(L^2\)</span> function can be expanded in terms of them.</p>
-<p>We need this for solving PDEs. In <a href="#sec-12" class="quarto-xref"><span>Section 3.4</span></a> we shall separate the variables in the heat and wave equations. To satisfy the initial conditions, we then have to write the initial data as a series of eigenfunctions, and the eigenfunctions depend on the boundary conditions. For example, in <a href="#ex-3-4-5">Exercise 3.4.5</a> one end of a rod is held at zero temperature and the other end is insulated, and the eigenfunctions are not the sines of <a href="#sec-9" class="quarto-xref"><span>Section 3.1</span></a>. Sturm–Liouville theory guarantees that the initial temperature can still be expanded in them, and we do not have to prove this again for each problem. We shall also use expansions in eigenfunctions to construct weak solutions in <a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> and to solve the Laplace equation in a rectangle in <a href="Chapter8.html#sec-27_5" class="quarto-xref"><span>Section 8.1.5</span></a>.</p>
+<p>We need this for solving PDEs. In <a href="#sec-12" class="quarto-xref"><span>Section 3.4</span></a> we shall separate the variables in the heat and wave equations. To satisfy the initial conditions, we then have to write the initial data as a series of eigenfunctions, and the eigenfunctions depend on the boundary conditions. For example, in <a href="#ex-3-4-4">Exercise 3.4.4</a> one end of a rod is held at zero temperature and the other end is insulated, and the eigenfunctions are not the sines of <a href="#sec-9" class="quarto-xref"><span>Section 3.1</span></a>. Sturm–Liouville theory guarantees that the initial temperature can still be expanded in them, and we do not have to prove this again for each problem. We shall also use expansions in eigenfunctions to construct weak solutions in <a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> and to solve the Laplace equation in a rectangle in <a href="Chapter8.html#sec-27_5" class="quarto-xref"><span>Section 8.1.5</span></a>.</p>
 <hr>
 </section>
 <section id="the-regular-sturmliouville-problem" class="level3" data-number="3.3.2">
@@ -1810,7 +1810,7 @@ Figure&nbsp;3.6: The first three eigenmodes <a href="#eq-12_7" class="quarto-xre
 <p><span id="eq-12_9a"><span class="math display">\[
     c_n = \frac{\langle f,\phi_n\rangle_w}{\|\phi_n\|_w^2}.
 \tag{3.29}\]</span></span></p>
-<p>The steps are always the same: solve the eigenvalue problem given by the boundary conditions, project the initial data onto the eigenfunctions, and multiply each term by the time factor for its eigenvalue. The sine formula <a href="#eq-12_9" class="quarto-xref"><span>3.28</span></a> is <a href="#eq-12_9a" class="quarto-xref"><span>3.29</span></a> with <span class="math inline">\(w\equiv1\)</span>, <span class="math inline">\(\phi_n = \sin(n\pi x/L)\)</span> and <span class="math inline">\(\|\phi_n\|^2 = L/2\)</span>. In <a href="#ex-3-4-5">Exercise 3.4.5</a> one end of the rod is held at zero temperature and the other end is insulated. The eigenfunctions are then sines different from those in <a href="#eq-12_5" class="quarto-xref"><span>3.25</span></a>, and <a href="#eq-12_9a" class="quarto-xref"><span>3.29</span></a> still gives the coefficients.</p>
+<p>The steps are always the same: solve the eigenvalue problem given by the boundary conditions, project the initial data onto the eigenfunctions, and multiply each term by the time factor for its eigenvalue. The sine formula <a href="#eq-12_9" class="quarto-xref"><span>3.28</span></a> is <a href="#eq-12_9a" class="quarto-xref"><span>3.29</span></a> with <span class="math inline">\(w\equiv1\)</span>, <span class="math inline">\(\phi_n = \sin(n\pi x/L)\)</span> and <span class="math inline">\(\|\phi_n\|^2 = L/2\)</span>. In <a href="#ex-3-4-4">Exercise 3.4.4</a> one end of the rod is held at zero temperature and the other end is insulated. The eigenfunctions are then sines different from those in <a href="#eq-12_5" class="quarto-xref"><span>3.25</span></a>, and <a href="#eq-12_9a" class="quarto-xref"><span>3.29</span></a> still gives the coefficients.</p>
 <hr>
 <div id="exm-12_2" class="example theorem">
 <p><span class="theorem-title"><strong>Example 3.5</strong></span> Solve <span class="math inline">\(u_t = \kappa u_{xx}\)</span> on <span class="math inline">\((0, L)\)</span>, subject to the boundary conditions <span class="math inline">\(u(0, t) = u(L, t) = 0\)</span>, and the initial condition <span class="math inline">\(u(x, 0) = u_0\)</span> (constant initial temperature).</p>
@@ -2048,26 +2048,16 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><strong>3.4.1</strong> Solve the heat IBVP <span class="math inline">\(u_t = u_{xx}\)</span> on <span class="math inline">\((0,\pi)\)</span>, <span class="math inline">\(u(0,t)=u(\pi,t)=0\)</span>, for each initial condition:</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = 3\sin(2x) - \sin(4x)\)</span></p></li>
-<li><p><span class="math inline">\(u(x,0) = x(\pi-x)\)</span> (<em>Hint: the Fourier sine coefficients of <span class="math inline">\(x(\pi-x)\)</span> were computed in <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> in <a href="Chapter1.html#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</em>)</p></li>
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi/2, \\ 0 &amp; \pi/2 &lt; x &lt; \pi \end{cases}\)</span></p></li>
 </ol>
-<p><strong>3.4.2</strong> Solve the wave IBVP <span class="math inline">\(u_{tt} = 4u_{xx}\)</span> on <span class="math inline">\((0,\pi)\)</span>, <span class="math inline">\(u(0,t)=u(\pi,t)=0\)</span>, for each pair of initial conditions</p>
-<ol type="a">
-<li><p><span class="math inline">\(u(x,0) = \sin x\)</span>, <span class="math inline">\(u_t(x,0) = 2\sin(2x)\)</span></p></li>
-<li><p><span class="math inline">\(u(x,0) = 0\)</span>, <span class="math inline">\(u_t(x,0) = \sin^3 x\)</span> (<em>Hint: use <span class="math inline">\(\sin^3 x = \frac{3}{4}\sin x - \frac{1}{4}\sin(3x)\)</span>, proved by expanding <span class="math inline">\(\sin^3 x\)</span> using Euler’s formula or double-angle identities.</em>)</p></li>
-</ol>
-<p><strong>3.4.3</strong> Solve the heat equation <span class="math inline">\(u_t = u_{xx}\)</span> on <span class="math inline">\((0,\pi)\)</span> with <strong>Neumann</strong> boundary conditions <span class="math inline">\(u_x(0,t)=u_x(\pi,t)=0\)</span> and initial condition <span class="math inline">\(u(x,0) = 1 + 2\cos(3x)\)</span>.</p>
-<ol type="a">
-<li><p>Write down the solution.</p></li>
-<li><p>Find <span class="math inline">\(\lim_{t\to\infty}u(x,t)\)</span> and verify it equals <span class="math inline">\(\frac{1}{\pi}\int_0^\pi u(x,0)\,\mathrm{d}x\)</span> (the spatial average of the initial data).</p></li>
-</ol>
-<p><strong>3.4.4</strong> Solve the heat equation <span class="math inline">\(u_t = u_{xx}\)</span> on <span class="math inline">\((0,1)\)</span> with boundary conditions <span class="math inline">\(u(0,t)=1\)</span>, <span class="math inline">\(u(1,t)=3\)</span>, and initial condition <span class="math inline">\(u(x,0)=1 + 2x + \sin(\pi x)\left(1 - \cos(\pi x)\right)\)</span>.</p>
+<p><strong>3.4.2</strong> Solve the wave IBVP <span class="math inline">\(u_{tt} = 4u_{xx}\)</span> on <span class="math inline">\((0,\pi)\)</span>, <span class="math inline">\(u(0,t)=u(\pi,t)=0\)</span>, with the initial conditions <span class="math inline">\(u(x,0) = \sin x\)</span> and <span class="math inline">\(u_t(x,0) = 2\sin(2x)\)</span>.</p>
+<p><strong>3.4.3</strong> Solve the heat equation <span class="math inline">\(u_t = u_{xx}\)</span> on <span class="math inline">\((0,1)\)</span> with boundary conditions <span class="math inline">\(u(0,t)=1\)</span>, <span class="math inline">\(u(1,t)=3\)</span>, and initial condition <span class="math inline">\(u(x,0)=1 + 2x + \sin(\pi x)\left(1 - \cos(\pi x)\right)\)</span>.</p>
 <ol type="a">
 <li><p>Find the steady-state solution <span class="math inline">\(v(x)\)</span>.</p></li>
 <li><p>Compute <span class="math inline">\(\tilde f(x) = u(x,0)-v(x)\)</span> and find the Fourier sine series of <span class="math inline">\(\tilde f\)</span> on <span class="math inline">\((0,1)\)</span>. (<em>Hint: use the double-angle formula <span class="math inline">\(\sin(2\theta) = 2\sin\theta\cos\theta\)</span> to write <span class="math inline">\(\tilde f\)</span> as a combination of <span class="math inline">\(\sin(\pi x)\)</span> and <span class="math inline">\(\sin(2\pi x)\)</span>; no integration is required.</em>)</p></li>
 <li><p>Let <span class="math inline">\(w = u - v\)</span>. Find <span class="math inline">\(w\)</span> and write down the complete solution <span class="math inline">\(u = v + w\)</span>.</p></li>
 </ol>
-<p><span id="ex-3-4-5"></span><strong>3.4.5</strong> A rod of length <span class="math inline">\(L\)</span> has thermal diffusivity <span class="math inline">\(\kappa\)</span>, initial temperature <span class="math inline">\(u_0&gt;0\)</span> (uniform), and boundary conditions <span class="math inline">\(u(0,t) = 0\)</span>, <span class="math inline">\(u_x(L,t) = 0\)</span> (one end fixed at zero temperature, one end insulated).</p>
+<p><span id="ex-3-4-4"></span><strong>3.4.4</strong> A rod of length <span class="math inline">\(L\)</span> has thermal diffusivity <span class="math inline">\(\kappa\)</span>, initial temperature <span class="math inline">\(u_0&gt;0\)</span> (uniform), and boundary conditions <span class="math inline">\(u(0,t) = 0\)</span>, <span class="math inline">\(u_x(L,t) = 0\)</span> (one end fixed at zero temperature, one end insulated).</p>
 <ol type="a">
 <li><p>Find the eigenvalue problem for the spatial factor and solve it. (<em>Hint: the BCs are mixed: they are neither pure Dirichlet nor pure Neumann. The eigenfunctions are sines, but not the sines <span class="math inline">\(\sin(n\pi x/L)\)</span> of the Dirichlet problem.</em>)</p></li>
 <li><p>Determine the solution of the problem.</p></li>
@@ -2139,23 +2129,7 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     u(x, t) = 3\sin(2x)\mathrm{e}^{-4t} - \sin(4x)\mathrm{e}^{-16t}.
 \]</span></p></li>
-<li><p>The PDE and the boundary conditions are the same as in (a), and so is the general solution. Only the coefficients <span class="math inline">\(b_n\)</span> are different. They are determined by the new initial condition</p>
-<p><span class="math display">\[
-    u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right) = x\left(\pi - x\right).
-\]</span></p>
-<p>By <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a> we have that</p>
-<p><span class="math display">\[
-    b_n = \frac{4\left(1 - (-1)^n\right)}{\pi n^3}.
-\]</span></p>
-<p>The solution is therefore</p>
-<p><span class="math display">\[
-    u(x, t) = \frac{4}{\pi}\sum_{n = 1}^\infty \frac{\left(1 - (-1)^n\right)}{n^3} \sin\!\left(n x\right)\mathrm{e}^{-n^2 t}.
-\]</span></p>
-<p>Only the terms with odd <span class="math inline">\(n\)</span> are non-zero. Writing <span class="math inline">\(n = 2k-1\)</span>, we get</p>
-<p><span class="math display">\[
-    u(x, t) = \frac{8}{\pi}\sum_{k = 1}^\infty \frac{1}{(2k-1)^3} \sin\!\left[(2k-1) x\right]\mathrm{e}^{-(2k-1)^2 t}.
-\]</span></p></li>
-<li><p>As in (b), only the coefficients <span class="math inline">\(b_n\)</span> have to be found. The initial condition is</p>
+<li><p>The PDE and the boundary conditions are the same as in (a), and so is the general solution. Only the coefficients <span class="math inline">\(b_n\)</span> have to be found. The initial condition is</p>
 <p><span class="math display">\[
     u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi/2, \\ 0 &amp; \pi/2 &lt; x &lt; \pi \end{cases}.
 \]</span></p>
@@ -2174,14 +2148,13 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <img src="images/q12_1c.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-12_6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.11: Exercise 3.4.1(c): the solution at a sequence of times between <span class="math inline">\(t = 0\)</span> and <span class="math inline">\(t = \tfrac14\)</span>, the arrow showing the direction of increasing <span class="math inline">\(t\)</span>. The initial step (red, its jump dashed) is smoothed at once. Every profile with <span class="math inline">\(t &gt; 0\)</span> is continuous and vanishes at both ends, and the solution decays to zero.
+Figure&nbsp;3.11: Exercise 3.4.1(b): the solution at a sequence of times between <span class="math inline">\(t = 0\)</span> and <span class="math inline">\(t = \tfrac14\)</span>, the arrow showing the direction of increasing <span class="math inline">\(t\)</span>. The initial step (red, its jump dashed) is smoothed at once. Every profile with <span class="math inline">\(t &gt; 0\)</span> is continuous and vanishes at both ends, and the solution decays to zero.
 </figcaption>
 </figure>
 </div></li>
 </ol>
 <p><strong>3.4.2</strong></p>
-<ol type="a">
-<li><p>For <span class="math inline">\(u_{tt} = 4u_{xx}\)</span> we try a separable solution of the form <span class="math inline">\(u(x, t) = X(x)T(t)\)</span>. Substituting in</p>
+<p>For <span class="math inline">\(u_{tt} = 4u_{xx}\)</span> we try a separable solution of the form <span class="math inline">\(u(x, t) = X(x)T(t)\)</span>. Substituting in</p>
 <p><span class="math display">\[
     X\ddot{T} = 4X''T
     \quad\Rightarrow\quad
@@ -2221,76 +2194,8 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <p>Hence the solution is</p>
 <p><span class="math display">\[
     u(x, t) = \sin(x)\cos(2t) + \tfrac{1}{2}\sin(2x)\sin(4t).
-\]</span></p></li>
-<li><p>The PDE and the boundary conditions have not changed, so the general solution is the same as in <strong>3.4.2</strong>(a)</p>
-<p><span class="math display">\[
-    u(x, t) = \sum_{n = 1}^\infty \sin(nx)\left[A_n\cos(2nt) + B_n\sin(2nt)\right].
 \]</span></p>
-<p>We need to find <span class="math inline">\(A_n\)</span> and <span class="math inline">\(B_n\)</span> from the new initial conditions. The first one gives</p>
-<p><span class="math display">\[  u(x, 0) = 0
-    \quad\Rightarrow\quad
-    \sum_{n = 1}^\infty A_n\sin(nx) = 0
-    \quad\Rightarrow\quad
-    A_n = 0 \ \forall n.
-\]</span></p>
-<p>Differentiating the series in <span class="math inline">\(t\)</span>, now with <span class="math inline">\(A_n = 0\)</span>, we have</p>
-<p><span class="math display">\[
-    u_t(x, t) = \sum_{n = 1}^\infty \sin(nx)\left[2B_n n\cos(2nt)\right]
-    \quad\Rightarrow\quad
-    u_t(x, 0) = \sum_{n = 1}^\infty 2B_n n\sin(nx).
-\]</span></p>
-<p>From the hint we have that</p>
-<p><span class="math display">\[
-    u_t(x, 0) = \sin^3x = \tfrac{3}{4}\sin x - \tfrac{1}{4}\sin(3x),
-\]</span></p>
-<p>and by matching coefficients <span class="math inline">\(B_1 = \tfrac{3}{8}\)</span>, <span class="math inline">\(B_3 = -\tfrac{1}{24}\)</span> and <span class="math inline">\(B_n = 0\)</span> otherwise. Hence, the solution is</p>
-<p><span class="math display">\[
-    u(x, t) = \tfrac{3}{8}\sin(x)\sin(2t) - \tfrac{1}{24}\sin(3x)\sin(6t).
-\]</span></p></li>
-</ol>
 <p><strong>3.4.3</strong></p>
-<ol type="a">
-<li><p>We try a separable solution of the form <span class="math inline">\(u(x, t) = X(x)T(t)\)</span>. As in <strong>3.4.1</strong>, the PDE gives</p>
-<p><span class="math display">\[
-    \frac{\dot{T}}{T} = \frac{X''}{X} = -\lambda
-\]</span></p>
-<p>for a constant <span class="math inline">\(\lambda\)</span>, and the boundary conditions <span class="math inline">\(u_x(0, t) = u_x(\pi, t) = 0\)</span> give <span class="math inline">\(X'(0) = X'(\pi) = 0\)</span>.</p>
-<ul>
-<li><p>Case <span class="math inline">\(\lambda &lt; 0\)</span>: Take <span class="math inline">\(\lambda = -\mu^2\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>), which gives <span class="math inline">\(X = A\mathrm{e}^{\mu x} + B\mathrm{e}^{-\mu x}\)</span> and <span class="math inline">\(X'(x) = A\mu\mathrm{e}^{\mu x} - B\mu\mathrm{e}^{-\mu x}\)</span>. The boundary condition <span class="math inline">\(X'(0) = 0\)</span> gives <span class="math inline">\(A = B\)</span>, and <span class="math inline">\(X'(x) = A\mu\left(\mathrm{e}^{\mu x} - \mathrm{e}^{-\mu x}\right)\)</span>. The boundary condition <span class="math inline">\(X'(\pi)=0\)</span> gives <span class="math inline">\(A\mu\left(\mathrm{e}^{\mu \pi} - \mathrm{e}^{-\mu \pi}\right) = 0\)</span>. Since <span class="math inline">\(\mu &gt; 0\)</span> we have that <span class="math inline">\(\mathrm{e}^{\mu \pi} \neq \mathrm{e}^{-\mu \pi}\)</span>, therefore <span class="math inline">\(A = B = 0\)</span> and we have only the trivial solution <span class="math inline">\(X = 0\)</span>.</p></li>
-<li><p>Case <span class="math inline">\(\lambda = 0\)</span>: <span class="math inline">\(X = A + Bx\)</span> and <span class="math inline">\(X'(x) = B\)</span>. Both boundary conditions give <span class="math inline">\(B=0\)</span>, and <span class="math inline">\(A\)</span> is arbitrary. Taking <span class="math inline">\(A = 1\)</span>, we have the eigenfunction <span class="math inline">\(X_0(x) = 1\)</span> with eigenvalue <span class="math inline">\(\lambda_0 = 0\)</span>.</p></li>
-<li><p>Case <span class="math inline">\(\lambda &gt; 0\)</span>: Take <span class="math inline">\(\lambda = \mu^2\)</span> (<span class="math inline">\(\mu &gt; 0\)</span>), which gives <span class="math inline">\(X = A\cos(\mu x) + B\sin(\mu x)\)</span> and hence <span class="math inline">\(X'(x) = -A\mu\sin(\mu x) + B\mu\cos(\mu x)\)</span>. Thus <span class="math inline">\(X'(0) = 0\)</span> forces <span class="math inline">\(B = 0\)</span>. Then <span class="math inline">\(X'(\pi) = -A\mu\sin(\mu\pi) = 0\)</span>, and for a non-trivial solution we need <span class="math inline">\(A\ne 0\)</span>, so <span class="math inline">\(\mu = n\)</span> for a positive integer <span class="math inline">\(n\)</span>. Hence the eigenvalues are <span class="math inline">\(\lambda_n = n^2\)</span> with eigenfunctions <span class="math inline">\(X_n(x) = \cos(nx)\)</span>, <span class="math inline">\(n = 1, 2, \ldots\)</span>.</p></li>
-</ul>
-<p>The corresponding time solutions are given by</p>
-<p><span class="math display">\[
-    \frac{\dot{T}}{T} = -\lambda
-    \quad\Rightarrow\quad
-    T = \mathrm{e}^{-\lambda t}.
-\]</span></p>
-<p>This is <span class="math inline">\(1\)</span> for <span class="math inline">\(\lambda_0 = 0\)</span> and <span class="math inline">\(\mathrm{e}^{-n^2 t}\)</span> for <span class="math inline">\(\lambda_n = n^2\)</span>. By the superposition principle, and writing the constant term as <span class="math inline">\(A_0/2\)</span> as in <a href="#eq-12_12" class="quarto-xref"><span>3.32</span></a>, the general solution is</p>
-<p><span class="math display">\[
-    u(x, t) = \frac{A_0}{2} + \sum_{n = 1}^\infty A_n \cos(nx) \mathrm{e}^{-n^2 t}.
-\]</span></p>
-<p>The initial condition is</p>
-<p><span class="math display">\[
-    u(x, 0) = 1 + 2\cos(3x) = \frac{A_0}{2} + \sum_{n = 1}^\infty A_n \cos(nx).
-\]</span></p>
-<p>Comparing coefficients, we have <span class="math inline">\(A_0/2 = 1\)</span>, <span class="math inline">\(A_3 = 2\)</span> and <span class="math inline">\(A_n = 0\)</span> for all other <span class="math inline">\(n\)</span>. Hence the solution is</p>
-<p><span class="math display">\[
-    u(x, t) = 1 + 2\cos(3x)\mathrm{e}^{-9t}.
-\]</span></p></li>
-<li><p>By (a) the limit is</p>
-<p><span class="math display">\[
-    \lim_{t\to\infty} u(x, t) = \lim_{t\to\infty} \left[1 + 2\cos(3x)\mathrm{e}^{-9t}\right] = 1.
-\]</span></p>
-<p>The spatial average of the initial data is</p>
-<p><span class="math display">\[
-    \frac{1}{\pi}\int_0^\pi u(x, 0)\,\mathrm{d}x =
-    \frac{1}{\pi}\int_0^\pi \left[1 + 2\cos(3x)\right]\,\mathrm{d}x =
-    \frac{1}{\pi}\left[x + \tfrac{2}{3}\sin(3x)\right]_0^\pi = 1.
-\]</span></p>
-<p>The two are equal.</p></li>
-</ol>
-<p><strong>3.4.4</strong></p>
 <p>The boundary conditions are not homogeneous, so, as in <a href="#exm-12_4" class="quarto-xref">Example&nbsp;<span>3.8</span></a>, we write <span class="math inline">\(u(x, t) = v(x) + w(x, t)\)</span>, where <span class="math inline">\(v\)</span> is the steady-state solution.</p>
 <ol type="a">
 <li><p>The steady state <span class="math inline">\(v(x)\)</span> does not depend on time, and the heat equation gives</p>
@@ -2322,7 +2227,7 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 \]</span></p>
 <p>Let us check it. At <span class="math inline">\(t = 0\)</span> we have <span class="math inline">\(w(x,0) = \tilde f(x)\)</span>, and the initial condition holds. At <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span> both sines are zero, and the boundary conditions <span class="math inline">\(u(0, t) = 1\)</span> and <span class="math inline">\(u(1, t) = 3\)</span> hold for all <span class="math inline">\(t\)</span>. As <span class="math inline">\(t\to\infty\)</span> both exponentials tend to zero and <span class="math inline">\(u(x,t) \to v(x) = 1 + 2x\)</span>.</p></li>
 </ol>
-<p><strong>3.4.5</strong></p>
+<p><strong>3.4.4</strong></p>
 <ol type="a">
 <li><p>The temperature in the rod is modelled by the heat equation <span class="math inline">\(u_t = \kappa u_{xx}\)</span> on <span class="math inline">\((0, L)\)</span>. We try a separable solution of the form <span class="math inline">\(u(x, t) = X(x)T(t)\)</span>. Substituting into the governing PDE</p>
 <p><span class="math display">\[
@@ -2422,7 +2327,7 @@ Hence, there are only trivial solutions for negative and zero values of <span cl
 <img src="images/q12_5.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-12_7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;3.12: Exercise 3.4.5 with <span class="math inline">\(\kappa = 1\)</span>, <span class="math inline">\(L = 1\)</span> and <span class="math inline">\(u_0 = 1\)</span>: the solution at a sequence of times between <span class="math inline">\(t = 0\)</span> and <span class="math inline">\(t = \tfrac12\)</span>, the arrow showing the direction of increasing <span class="math inline">\(t\)</span>. The uniform initial temperature is drawn in red, and the dashed red line marks the insulated end <span class="math inline">\(x = L\)</span>. Every profile with <span class="math inline">\(t &gt; 0\)</span> vanishes at the heat sink <span class="math inline">\(x = 0\)</span> and has zero slope at the insulated end <span class="math inline">\(x = L\)</span>, and the area under the profiles, which is the total heat, decreases to zero.
+Figure&nbsp;3.12: Exercise 3.4.4 with <span class="math inline">\(\kappa = 1\)</span>, <span class="math inline">\(L = 1\)</span> and <span class="math inline">\(u_0 = 1\)</span>: the solution at a sequence of times between <span class="math inline">\(t = 0\)</span> and <span class="math inline">\(t = \tfrac12\)</span>, the arrow showing the direction of increasing <span class="math inline">\(t\)</span>. The uniform initial temperature is drawn in red, and the dashed red line marks the insulated end <span class="math inline">\(x = L\)</span>. Every profile with <span class="math inline">\(t &gt; 0\)</span> vanishes at the heat sink <span class="math inline">\(x = 0\)</span> and has zero slope at the insulated end <span class="math inline">\(x = L\)</span>, and the area under the profiles, which is the total heat, decreases to zero.
 </figcaption>
 </figure>
 </div></li>
