@@ -816,7 +816,7 @@ Figure&nbsp;2.2: Two of the infinitely many solutions of <span class="math inlin
     1 - \frac{1}{y(x)} \geqslant x, \quad\text{that is,}\quad y(x) \geqslant \frac{1}{1 - x} \quad\text{for}~0 &lt; x &lt; 1,
 \]</span></p>
 <p>as long as the solution exists. The right-hand side is the solution of <span class="math inline">\(y' = y^2\)</span>, <span class="math inline">\(y(0) = 1\)</span>, from <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>. It tends to infinity as <span class="math inline">\(x \to 1^-\)</span>, and <span class="math inline">\(y\)</span> cannot stay bounded up to <span class="math inline">\(x = 1\)</span>. As long as <span class="math inline">\(y\)</span> stays bounded, we can continue the solution by applying <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> again. Hence <span class="math inline">\(y\)</span> blows up at some <span class="math inline">\(x \leqslant 1\)</span>.</p>
-<p><em>Aside, beyond anything this question asks for.</em> The solution here does indeed become singular, at <span class="math inline">\(x = -2.22\)</span> and <span class="math inline">\(x = 0.97\)</span>, but confirming that means writing it in terms of <a href="https://en.wikipedia.org/wiki/Bessel_function">Bessel functions</a> of order <span class="math inline">\(\pm\tfrac{1}{4}\)</span>. <em>You are not expected to know what Bessel functions are</em>, and nothing in this module depends on them; the link is there purely in case you are curious about where those two numbers come from.</p></li>
+<p><em>Aside, beyond anything this question asks for.</em> The solution here does indeed become singular, at <span class="math inline">\(x \approx -2.22\)</span> and <span class="math inline">\(x \approx 0.97\)</span>. These points can be found from an explicit formula for the solution, which uses <a href="https://en.wikipedia.org/wiki/Bessel_function">Bessel functions</a> of order <span class="math inline">\(\pm\tfrac{1}{4}\)</span>. <em>You are not expected to know what Bessel functions are</em>, and nothing in this module depends on them; the link is there purely in case you are curious about where those two numbers come from.</p></li>
 </ol>
 <div id="fig-q5_1b" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -824,7 +824,7 @@ Figure&nbsp;2.2: Two of the infinitely many solutions of <span class="math inlin
 <img src="images/q5_1b.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-q5_1b-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;2.3: The solution to <span class="math inline">\(y' = x^2 + y^2\)</span>, <span class="math inline">\(y(0) = 1\)</span> is unique in a neighbourhood of <span class="math inline">\(x = 0\)</span>. However, the solution becomes singular at <span class="math inline">\(x = -2.22\)</span> and <span class="math inline">\(x = 0.97\)</span>, and no solution exists on all of <span class="math inline">\(\mathbb{R}\)</span>: it is existence, not uniqueness, that fails here.
+Figure&nbsp;2.3: The solution to <span class="math inline">\(y' = x^2 + y^2\)</span>, <span class="math inline">\(y(0) = 1\)</span> is unique in a neighbourhood of <span class="math inline">\(x = 0\)</span>. However, the solution becomes singular at <span class="math inline">\(x \approx -2.22\)</span> and <span class="math inline">\(x \approx 0.97\)</span>, and no solution exists on all of <span class="math inline">\(\mathbb{R}\)</span>: it is existence, not uniqueness, that fails here.
 </figcaption>
 </figure>
 </div>
@@ -1146,7 +1146,7 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 <li><p>Compute the exact dependence of the solution on <span class="math inline">\(y_0\)</span>, and compare with the bound from <a href="#thm-6_4" class="quarto-xref">Theorem&nbsp;<span>2.4</span></a>.</p></li>
 </ol>
 <div id="ex-2-2-4">
-<p><strong>2.2.4</strong> A differential form of Gronwall’s inequality states: if <span class="math inline">\(u \geqslant 0\)</span> is differentiable, <span class="math inline">\(\beta \geqslant 0\)</span> is continuous, <span class="math inline">\(\alpha \geqslant 0\)</span> is constant, and <span class="math inline">\(u'(t) \leqslant \beta(t)u(t)\)</span> for all <span class="math inline">\(t\)</span> with <span class="math inline">\(u(0) = \alpha\)</span>, then <span class="math inline">\(u(t) \leqslant \alpha\exp(\int_0^t\beta\,\mathrm{d}s)\)</span>. For continuous <span class="math inline">\(u'\)</span>, derive this from <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> by integrating the differential inequality from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span>. (<em>The result is in fact true without any of the sign assumptions, by the same argument that proves</em> <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a><em>; the route asked for here needs them, because</em> <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> <em>does.</em>)</p>
+<p><strong>2.2.4</strong> Let <span class="math inline">\(u \geqslant 0\)</span> be differentiable and let <span class="math inline">\(\beta \geqslant 0\)</span> be continuous on <span class="math inline">\([0,T]\)</span>, and denote <span class="math inline">\(\alpha = u(0)\)</span>. A differential form of Gronwall’s inequality states: if <span class="math inline">\(u'(t) \leqslant \beta(t)u(t)\)</span> for all <span class="math inline">\(t \in [0,T]\)</span>, then <span class="math inline">\(u(t) \leqslant \alpha\exp(\int_0^t\beta\,\mathrm{d}s)\)</span> for all <span class="math inline">\(t \in [0,T]\)</span>. For continuous <span class="math inline">\(u'\)</span>, derive this from <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> by integrating the differential inequality from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span>. (<em>The result is in fact true without any of the sign assumptions, by the same argument that proves</em> <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a><em>; the route asked for here needs them, because</em> <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> <em>does.</em>)</p>
 </div>
 <p><strong>2.2.5</strong> Suppose <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> both satisfy the assumptions of <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a>, with the <em>same</em> Lipschitz constant <span class="math inline">\(L\)</span>, but possibly <span class="math inline">\(f \neq g\)</span>. Let <span class="math inline">\(y\)</span> solve <span class="math inline">\(y' = f(x,y)\)</span>, <span class="math inline">\(y(x_0) = y_0\)</span>, and <span class="math inline">\(z\)</span> solve <span class="math inline">\(z' = g(x,z)\)</span>, <span class="math inline">\(z(x_0) = y_0\)</span> (same initial data, different right-hand sides). Suppose that the graphs of <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> lie in the rectangle <span class="math inline">\(R\)</span> of <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a>, and that <span class="math inline">\(|f(x, w) - g(x, w)| \leqslant \eta\)</span> for all <span class="math inline">\((x, w) \in R\)</span>. Show that</p>
 <p><span class="math display">\[
@@ -1172,18 +1172,10 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
     |f(x, y_1) - f(x, y_2)| = |-y_1 + y_2| = 1\cdot|y_1 - y_2|,
 \]</span></p>
 <p>that is, the continuous function <span class="math inline">\(f\)</span> is Lipschitz continuous in <span class="math inline">\(y\)</span> with Lipschitz constant <span class="math inline">\(L = 1\)</span> on every rectangle, and we can apply <a href="#thm-6_4" class="quarto-xref">Theorem&nbsp;<span>2.4</span></a> on every interval around <span class="math inline">\(x_0 = 0\)</span>.</p>
-<p>The solution to the IVP follows from</p>
+<p>The ODE <span class="math inline">\(y' = -y\)</span> is linear. By <a href="#thm-5_6" class="quarto-xref">Theorem&nbsp;<span>2.2</span></a> with <span class="math inline">\(p = 1\)</span> and <span class="math inline">\(q = 0\)</span>, its solution with <span class="math inline">\(y(0) = y_0\)</span> is <span class="math inline">\(y(x) = y_0\mathrm{e}^{-x}\)</span>. For the two given initial values we get</p>
 <p><span class="math display">\[
-    -\frac{1}{y}\frac{\mathrm{d}y}{\mathrm{d}x} = 1
-    \quad\Rightarrow\quad
-    -\log y = x + c
-    \quad\Rightarrow\quad
-    y = \mathrm{e}^{-(x + c)} = A\mathrm{e}^{-x},
-\]</span></p>
-<p>for some constant <span class="math inline">\(A\)</span>. Applying the initial condition we have</p>
-<p><span class="math display">\[
-    y(x) = 1\cdot\mathrm{e}^{-x} = \mathrm{e}^{-x},
-    \quad\text{similarly}\quad
+    y(x) = \mathrm{e}^{-x}
+    \quad\text{and}\quad
     z(x) = \left(1 + \varepsilon\right)\mathrm{e}^{-x}.
 \]</span></p>
 <p>Hence</p>
@@ -1222,11 +1214,11 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 \]</span></p>
 <p>which is sharp at <span class="math inline">\(x = 0\)</span>. Since <span class="math inline">\(\sin x \leqslant |x|\)</span>, the exact difference does lie inside the bound, but the estimate is very conservative: <span class="math inline">\(\mathrm{e}^{\sin x}\)</span> is bounded, but <span class="math inline">\(\mathrm{e}^{|x|}\)</span> grows without bound.</p></li>
 </ol>
-<p><strong>2.2.4</strong> We are given that <span class="math inline">\(u'(t) \leqslant \beta(t)u(t)\)</span> for all <span class="math inline">\(t\)</span> and that <span class="math inline">\(u(0) = \alpha\)</span>, with <span class="math inline">\(u\)</span>, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\alpha\)</span> all non-negative, so that <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> will be available at the end. Integrating the inequality for <span class="math inline">\(u'\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> gives</p>
+<p><strong>2.2.4</strong> We are given that <span class="math inline">\(u'(t) \leqslant \beta(t)u(t)\)</span> for all <span class="math inline">\(t \in [0,T]\)</span> and that <span class="math inline">\(u(0) = \alpha\)</span>, with <span class="math inline">\(u\)</span>, <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\alpha\)</span> all non-negative, so that <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a> will be available at the end. Integrating the inequality for <span class="math inline">\(u'\)</span> from <span class="math inline">\(0\)</span> to <span class="math inline">\(t\)</span> gives</p>
 <p><span class="math display">\[
     \int_0^t u'(s)\,\mathrm{d}s \leqslant \int_0^t \beta(s)u(s)\,\mathrm{d}s,
 \]</span></p>
-<p>for all <span class="math inline">\(t\)</span>. This is where we use the continuity of <span class="math inline">\(u'\)</span>: a continuous function can be integrated, and by the fundamental theorem of calculus the left-hand side equals <span class="math inline">\(u(t) - u(0)\)</span>. It follows that</p>
+<p>for all <span class="math inline">\(t \in [0,T]\)</span>. This is where we use the continuity of <span class="math inline">\(u'\)</span>: a continuous function can be integrated, and by the fundamental theorem of calculus the left-hand side equals <span class="math inline">\(u(t) - u(0)\)</span>. It follows that</p>
 <p><span class="math display">\[
     u(t) - u(0) \leqslant \int_0^t \beta(s)u(s)\,\mathrm{d}s
     \quad\Rightarrow\quad
@@ -1234,7 +1226,7 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 \]</span></p>
 <p>Hence, by <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a>,</p>
 <p><span class="math display">\[
-    u(t) \leqslant \alpha \exp\left\{\int_0^t \beta(s)\,\mathrm{d}s\right\}.
+    u(t) \leqslant \alpha \exp\left\{\int_0^t \beta(s)\,\mathrm{d}s\right\} \qquad \text{for all } t \in [0,T].
 \]</span></p>
 <p>The continuity of <span class="math inline">\(u'\)</span> makes the proof simpler, because we only have to integrate the inequality and apply <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a>. If <span class="math inline">\(u'\)</span> is not continuous, we may not be able to integrate it, and we would have to repeat the argument with the integrating factor from the proof of <a href="#thm-gronwall" class="quarto-xref">Theorem&nbsp;<span>2.3</span></a>.</p>
 <p><strong>2.2.5</strong> Let <span class="math inline">\(u(x) = y(x) - z(x)\)</span> with <span class="math inline">\(u(x_0) = y_0 - y_0 = 0\)</span>. Then</p>
@@ -1495,7 +1487,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p><span class="math display">\[
     |\dot\theta| \leqslant \sqrt{[\dot\theta(0)]^2 + 2\omega^2\left(1 - \cos\theta(0)\right)}.
 \]</span></p>
-<p>The energy does not give a bound on <span class="math inline">\(\theta\)</span> for every solution, because <span class="math inline">\(\theta\)</span> enters <span class="math inline">\(E\)</span> only through <span class="math inline">\(\cos\theta\)</span>, which is bounded. There are two main cases.</p>
+<p>The energy does not give a bound on <span class="math inline">\(\theta\)</span> for every solution, because <span class="math inline">\(\theta\)</span> enters <span class="math inline">\(E\)</span> only through <span class="math inline">\(\cos\theta\)</span>, which is bounded. There are three cases.</p>
 <p>If <span class="math inline">\(E &gt; \omega^2\)</span>, then</p>
 <p><span class="math display">\[
     \dot\theta^2 = 2E + 2\omega^2\cos\theta \geqslant 2\left(E - \omega^2\right) &gt; 0.
@@ -1505,7 +1497,8 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p><span class="math display">\[
     \omega^2\cos\theta = \tfrac{1}{2}\dot\theta^2 - E \geqslant -E &gt; -\omega^2.
 \]</span></p>
-<p>Hence <span class="math inline">\(\cos\theta\)</span> is never equal to <span class="math inline">\(-1\)</span>, and <span class="math inline">\(\theta\)</span> stays between two neighbouring odd multiples of <span class="math inline">\(\pi\)</span>. This means that <span class="math inline">\(\theta\)</span> is bounded. The pendulum swings back and forth about its lowest position, or hangs there at rest if <span class="math inline">\(E = -\omega^2\)</span>.</p></li>
+<p>Hence <span class="math inline">\(\cos\theta\)</span> is never equal to <span class="math inline">\(-1\)</span>, and <span class="math inline">\(\theta\)</span> stays between two neighbouring odd multiples of <span class="math inline">\(\pi\)</span>. This means that <span class="math inline">\(\theta\)</span> is bounded. The pendulum swings back and forth about its lowest position, or hangs there at rest if <span class="math inline">\(E = -\omega^2\)</span>.</p>
+<p>If <span class="math inline">\(E = \omega^2\)</span>, the pendulum either stands at rest in the upright position or approaches this position as <span class="math inline">\(t \to \infty\)</span>. Here <span class="math inline">\(\theta\)</span> is bounded as well.</p></li>
 <li><p>The energy method uses only the equation and not a formula for its solutions. When we multiply the ODE by <span class="math inline">\(\dot\theta\)</span>, both terms are derivatives, <span class="math inline">\(\dot\theta\ddot\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(\tfrac{1}{2}\dot\theta^2\right)\)</span> and <span class="math inline">\(\omega^2\dot\theta\sin\theta = \frac{\mathrm{d}}{\mathrm{d}t}\left(-\omega^2\cos\theta\right)\)</span>, although the equation is nonlinear. Hence <span class="math inline">\(E\)</span> is constant for every solution.</p></li>
 </ol>
 <p><strong>2.3.4</strong> Suppose we have two solutions, <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> that satisfy</p>
@@ -1769,7 +1762,7 @@ Figure&nbsp;2.10: The spike <span class="math inline">\(f_n\)</span> of <a href=
 <div id="ex-2-4-3">
 <p><strong>2.4.3</strong> Construct your own example (different from <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>) of a sequence of continuous functions <span class="math inline">\(g_n\)</span> on <span class="math inline">\([0, 1]\)</span> with <span class="math inline">\(\|g_n\|_{L^2} \to 0\)</span> but <span class="math inline">\(\|g_n\|_\infty \geqslant 1\)</span> for all <span class="math inline">\(n\)</span>. (<em>Try varying the width and height of the spike independently.</em>)</p>
 </div>
-<p><strong>2.4.4</strong> Show that, conversely to <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>, it is <strong>not</strong> possible to have <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> while <span class="math inline">\(\|f_n\|_{L^2} \not\to 0\)</span>, for <span class="math inline">\(f_n\)</span> on a fixed bounded interval <span class="math inline">\([a,b]\)</span>. (<em>Use <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>.</em>) Which of the two statements <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n\|_{L^2} \to 0\)</span> is the stronger one?</p>
+<p><strong>2.4.4</strong> Show that, conversely to <a href="#exm-8_6" class="quarto-xref">Example&nbsp;<span>2.7</span></a>, it is <strong>not</strong> possible to have <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> while <span class="math inline">\(\|f_n\|_{L^2} \not\to 0\)</span>, for continuous functions <span class="math inline">\(f_n\)</span> on a fixed bounded interval <span class="math inline">\([a,b]\)</span>. (<em>Use <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a>.</em>) Which of the two statements <span class="math inline">\(\|f_n\|_\infty \to 0\)</span> and <span class="math inline">\(\|f_n\|_{L^2} \to 0\)</span> is the stronger one?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1896,7 +1889,7 @@ Figure&nbsp;2.11: The functions <span class="math inline">\(g_1\)</span>, <span 
 </figure>
 </div>
 </center>
-<p><strong>2.4.4</strong> As <span class="math inline">\(0 \leqslant \|f_n\|_{L^2}\)</span> for all <span class="math inline">\(f_n:[a, b]\to\mathbb{R}\)</span> it follows from <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a> that</p>
+<p><strong>2.4.4</strong> By <a href="#prp-8_5" class="quarto-xref">Proposition&nbsp;<span>2.4</span></a> we have for every <span class="math inline">\(n\)</span></p>
 <p><span class="math display">\[
     0 \leqslant \|f_n\|_{L^2} \leqslant \sqrt{b - a}\|f_n\|_\infty.
 \]</span></p>
