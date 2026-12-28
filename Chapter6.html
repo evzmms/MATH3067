@@ -903,7 +903,7 @@ Figure&nbsp;6.1: <strong>(a)</strong> The profile <span class="math inline">\(F(
     \end{align*}
 \]</span></p>
 <p>Taking the imaginary part, <span class="math inline">\(u(x, t) = \mathrm{Im}\,U(x, t) = \mathrm{e}^{-\kappa\omega^2 t}\sin(\omega x)\)</span>.</p>
-<p><strong>Verify</strong>: <span class="math inline">\(u(x, 0) = 1\cdot\sin(\omega x)\)</span> and the initial condition is satisfied. We also have <span class="math inline">\(u_{xx} = -\omega^2 u\)</span>, and <span class="math inline">\(u_t = -\kappa \omega^2 u\)</span>, hence <span class="math inline">\(u_t = \kappa u_{xx}\)</span> and the governing PDE is satisfied.</p>
+<p><strong>Verify</strong>: <span class="math inline">\(u(x, 0) = 1\cdot\sin(\omega x)\)</span> and the initial condition is satisfied. We also have <span class="math inline">\(u_{xx} = -\omega^2 u\)</span> and <span class="math inline">\(u_t = -\kappa \omega^2 u\)</span>, hence <span class="math inline">\(u_t = \kappa u_{xx}\)</span> and the governing PDE is satisfied.</p>
 <p>The peaks and troughs of heat do not travel along the rod; they remain stationary, but the heat equilibrates in time.</p>
 </div>
 </div>
@@ -945,7 +945,7 @@ Figure&nbsp;6.1: <strong>(a)</strong> The profile <span class="math inline">\(F(
 \tag{6.11}\]</span></span></p>
 <p><strong>Step 2 (maximum of <span class="math inline">\(v\)</span> is on <span class="math inline">\(\Gamma_T\)</span>)</strong>. Since <span class="math inline">\(v\in C(\overline{Q_T})\)</span> and <span class="math inline">\(\overline{Q_T}\)</span> is closed and bounded, <span class="math inline">\(v\)</span> attains its maximum at some point <span class="math inline">\((x^*, t^*)\in\overline{Q_T}\)</span>. We show <span class="math inline">\((x^*, t^*)\in\Gamma_T\)</span> by ruling out the alternatives.</p>
 <ul>
-<li><p><strong>Case 1</strong>: <span class="math inline">\((x^*, t^*)\in(0, L)\times(0, T)\)</span>, an interior point. The top face <span class="math inline">\(t = T\)</span> belongs to <span class="math inline">\(Q_T\)</span> as well, and is left to Case 2.</p>
+<li><p><strong>Case 1</strong>: <span class="math inline">\((x^*, t^*)\in(0, L)\times(0, T)\)</span>, an interior point. The top face <span class="math inline">\(t = T\)</span> belongs to <span class="math inline">\(Q_T\)</span> as well and is left to Case 2.</p>
 <p>At an interior maximum the standard calculus conditions give <span class="math inline">\(v_t(x^*, t^*) = 0\)</span> and <span class="math inline">\(v_{xx}(x^*, t^*) \leqslant 0\)</span> (spatial concavity). Since <span class="math inline">\(\kappa&gt;0\)</span>, <span class="math inline">\(v_t - \kappa v_{xx} = -\kappa v_{xx} \geqslant 0\)</span>, contradicting <a href="#eq-22_3" class="quarto-xref"><span>6.11</span></a>.</p></li>
 <li><p><strong>Case 2</strong>: <span class="math inline">\((x^*, t^*) = (x_0, T)\)</span> for some <span class="math inline">\(x_0\in(0, L)\)</span> (on the top face, not included in <span class="math inline">\(\Gamma_T\)</span>).</p>
 <p>At a spatial maximum in <span class="math inline">\(x\)</span>: <span class="math inline">\(v_{xx}(x_0, T) \leqslant 0\)</span>. Since <span class="math inline">\(v(x_0,t)\leqslant v(x_0,T)\)</span> for <span class="math inline">\(t&lt;T\)</span>, the backward difference quotients <span class="math inline">\(\bigl(v(x_0,T)-v(x_0,t)\bigr)/(T-t)\)</span> are non-negative, and <span class="math inline">\(v_t(x_0, T) \geqslant 0\)</span>. Therefore <span class="math inline">\(v_t - \kappa v_{xx} \geqslant 0\)</span>, again contradicting <a href="#eq-22_3" class="quarto-xref"><span>6.11</span></a>. This argument used only earlier times <span class="math inline">\(t&lt;T\)</span>, which is why the top face can be left out of <span class="math inline">\(\Gamma_T\)</span>. On the base there are no earlier times, and on the walls the condition <span class="math inline">\(v_{xx}\leqslant0\)</span> is not available, so the argument does not rule out a maximum there, and those parts stay in <span class="math inline">\(\Gamma_T\)</span>.</p></li>
@@ -1363,7 +1363,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <tr class="even">
 <td>Required regularity of <span class="math inline">\(f\)</span></td>
 <td><span class="math inline">\(f\in L^2\)</span></td>
-<td><span class="math inline">\(f\)</span> continuous, and equal to the boundary values at the two corners</td>
+<td><span class="math inline">\(f\)</span> continuous and equal to the boundary values at the two corners</td>
 </tr>
 <tr class="odd">
 <td>Time behaviour of error</td>
@@ -1390,7 +1390,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <ul>
 <li><p><strong><span class="math inline">\(L^2\)</span> energy identity</strong> (proved): <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\|u\|_{L^2}^2 = -2\kappa\|u_x\|_{L^2}^2\)</span>. Proved by multiplying the heat equation by <span class="math inline">\(2u\)</span> and integrating by parts, the direct PDE analogue of the damped-oscillator energy calculation of <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>.</p></li>
 <li><p><strong>Uniqueness</strong> (proved via energy): zero initial energy + dissipation <span class="math inline">\(\Rightarrow\)</span> zero energy forever <span class="math inline">\(\Rightarrow\)</span> difference of two solutions is identically zero. The same argument as in <a href="Chapter2.html#sec-7" class="quarto-xref"><span>Section 2.3</span></a>.</p></li>
-<li><p><strong>Exponential decay</strong> (proved): <span class="math inline">\(\|u(\cdot,t)\|_{L^2}\leqslant \mathrm{e}^{-\kappa\pi^2t/L^2}\|f\|_{L^2}\)</span>. Proved by combining the energy identity with the Poincaré inequality (<a href="Chapter5.html#sec-18" class="quarto-xref"><span>Section 5.2</span></a>), then using an integrating factor, as in the proof of Gronwall’s inequality (<a href="Chapter2.html#sec-6" class="quarto-xref"><span>Section 2.2</span></a>). The rate <span class="math inline">\(\kappa\pi^2/L^2\)</span> is sharp, and is achieved by the first Fourier mode.</p></li>
+<li><p><strong>Exponential decay</strong> (proved): <span class="math inline">\(\|u(\cdot,t)\|_{L^2}\leqslant \mathrm{e}^{-\kappa\pi^2t/L^2}\|f\|_{L^2}\)</span>. Proved by combining the energy identity with the Poincaré inequality (<a href="Chapter5.html#sec-18" class="quarto-xref"><span>Section 5.2</span></a>), then using an integrating factor, as in the proof of Gronwall’s inequality (<a href="Chapter2.html#sec-6" class="quarto-xref"><span>Section 2.2</span></a>). The rate <span class="math inline">\(\kappa\pi^2/L^2\)</span> is sharp and is achieved by the first Fourier mode.</p></li>
 <li><p><strong><span class="math inline">\(L^2\)</span> well-posedness</strong>: uniqueness, and continuous dependence with errors decaying exponentially; with existence from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, the problem is well-posed in <span class="math inline">\(L^2\)</span>.</p></li>
 </ul>
 <hr>
@@ -1832,7 +1832,7 @@ Figure&nbsp;6.4: The solution of Exercise 6.4.3, which has <span class="math inl
 <p><span class="math display">\[
     u(x, t) - u_\infty(x) = -\sum_{n = 1}^N g_n^0\frac{\mathrm{e}^{-\kappa\lambda_n t}}{\kappa \lambda_n}\sin\!\left(\frac{n\pi x}{L}\right).
 \]</span></p>
-<p>The functions <span class="math inline">\(\sin(n\pi x/L)\)</span> are orthogonal on <span class="math inline">\((0, L)\)</span>, each with squared norm <span class="math inline">\(L/2\)</span>, so <span class="math inline">\(\|g\|_{L^2}^2 = \frac{L}{2}\sum_{n = 1}^N \left(g_n^0\right)^2\)</span>. In the same way, and with <span class="math inline">\(\lambda_n \geqslant \lambda_1\)</span> in the second line,</p>
+<p>The functions <span class="math inline">\(\sin(n\pi x/L)\)</span> are orthogonal on <span class="math inline">\((0, L)\)</span>, each with squared norm <span class="math inline">\(L/2\)</span>, so <span class="math inline">\(\|g\|_{L^2}^2 = \frac{L}{2}\sum_{n = 1}^N \left(g_n^0\right)^2\)</span>. In the same way and with <span class="math inline">\(\lambda_n \geqslant \lambda_1\)</span> in the second line,</p>
 <p><span class="math display">\[
     \begin{align*}
     \|u(\cdot, t) - u_\infty\|_{L^2}^2

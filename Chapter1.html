@@ -1196,7 +1196,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <section id="summary-of-section" class="level3" data-number="1.1.7">
 <h3 data-number="1.1.7" class="anchored" data-anchor-id="summary-of-section"><span class="header-section-number">1.1.7</span> Summary of Section</h3>
 <ul>
-<li>A PDE is an equation relating a function and its partial derivatives. It is classified by its order, and by whether it is linear or nonlinear, time-dependent or steady-state, homogeneous or inhomogeneous.</li>
+<li>A PDE is an equation relating a function and its partial derivatives. It is classified by its order and by whether it is linear or nonlinear, time-dependent or steady-state, homogeneous or inhomogeneous.</li>
 <li>Most physical PDEs arise from <span class="math inline">\(u_t + \nabla\cdot\mathbfit{J} = f\)</span> (conservation law) combined with a constitutive relation for the flux <span class="math inline">\(\mathbfit{J}\)</span>.</li>
 <li>The transport equation (<span class="math inline">\(J = cu\)</span>) and the heat equation (<span class="math inline">\(\mathbfit{J} = -k\nabla u\)</span>, Fourier’s law) arise this way. The wave equation comes from Newton’s second law for a small element of string.</li>
 <li>Laplace’s equation <span class="math inline">\(\Delta u = 0\)</span> governs equilibrium: steady heat without sources, electrostatics in a charge-free region, irrotational incompressible flow.</li>
@@ -2087,7 +2087,7 @@ u_{tt} - c^2u_{xx} = 0
     \frac{\partial}{\partial t}\big(U_\xi\big) &amp;= c\,U_{\xi\xi} - c\,U_{\xi\eta}, &amp;
     \frac{\partial}{\partial t}\big(U_\eta\big) &amp;= c\,U_{\eta\xi} - c\,U_{\eta\eta}.
 \end{align*}\]</span></p>
-<p>Differentiating <span class="math inline">\(u_x = U_\xi + U_\eta\)</span> with respect to <span class="math inline">\(x\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span> (equality of mixed partial derivatives),</p>
+<p>Differentiating <span class="math inline">\(u_x = U_\xi + U_\eta\)</span> with respect to <span class="math inline">\(x\)</span> and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span> (equality of mixed partial derivatives),</p>
 <p><span class="math display">\[
     u_{xx} = \left(U_{\xi\xi} + U_{\xi\eta}\right) + \left(U_{\xi\eta} + U_{\eta\eta}\right) = U_{\xi\xi} + 2U_{\xi\eta} + U_{\eta\eta}.
 \]</span></p>
@@ -2647,7 +2647,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```mqogcjs Discriminant
+```otatxxr Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -3070,7 +3070,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = 3U_\xi + U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
-<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span> and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
     \frac{\partial}{\partial x}\big(U_\xi\big) = 3U_{\xi\xi} + U_{\xi\eta}, \qquad
     \frac{\partial}{\partial x}\big(U_\eta\big) = 3U_{\xi\eta} + U_{\eta\eta}, \qquad
@@ -3122,7 +3122,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = -U_\xi + U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
-<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span> and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
     \frac{\partial}{\partial x}\big(U_\xi\big) = -U_{\xi\xi} + U_{\xi\eta}, \qquad
     \frac{\partial}{\partial x}\big(U_\eta\big) = -U_{\xi\eta} + U_{\eta\eta}, \qquad
@@ -3159,7 +3159,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p><span class="math display">\[
     u_x = U_\xi\,\xi_x + U_\eta\,\eta_x = -U_\xi + 2U_\eta, \qquad u_y = U_\xi\,\xi_y + U_\eta\,\eta_y = U_\xi.
 \]</span></p>
-<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span>, and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
+<p>Applying the same chain rule to the functions <span class="math inline">\(U_\xi\)</span> and <span class="math inline">\(U_\eta\)</span> of <span class="math inline">\((\xi,\eta)\)</span> and using <span class="math inline">\(U_{\eta\xi} = U_{\xi\eta}\)</span>,</p>
 <p><span class="math display">\[
     \frac{\partial}{\partial x}\big(U_\xi\big) = -U_{\xi\xi} + 2U_{\xi\eta}, \qquad
     \frac{\partial}{\partial x}\big(U_\eta\big) = -U_{\xi\eta} + 2U_{\eta\eta}, \qquad
