@@ -444,6 +444,33 @@ window.Quarto = {
 <hr>
 <p>The main difference from the linear case is that the coefficient functions <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> on the left side can depend on <span class="math inline">\(u\)</span> itself. The characteristic direction <span class="math inline">\((a, b)\)</span> at a point <span class="math inline">\((x, y)\)</span> is then not known until we know <span class="math inline">\(u(x, y)\)</span>, and the characteristics and the solution must be found simultaneously.</p>
 <p>Geometrically, think of the solution as a surface <span class="math inline">\(u = u(x, y)\)</span> in <span class="math inline">\((x, y, u)\)</span> space. The vector <span class="math inline">\((u_x, u_y, -1)\)</span> is normal to this surface, and the PDE says that <span class="math inline">\((a, b, c)\cdot(u_x, u_y, -1) = 0\)</span>, <em>i.e.</em>, the vector <span class="math inline">\((a, b, c)\)</span> is tangent to the surface at each of its points.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (normal to a surface)">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Self-study reminder (normal to a surface)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Take a smooth surface <span class="math inline">\(u = u(x, y)\)</span> and a point <span class="math inline">\((x, y, u(x, y))\)</span> on it. If we change only <span class="math inline">\(x\)</span>, the point moves along a curve on the surface. If we change only <span class="math inline">\(y\)</span>, it moves along another such curve. Differentiating <span class="math inline">\((x, y, u(x, y))\)</span> with respect to <span class="math inline">\(x\)</span> and with respect to <span class="math inline">\(y\)</span>, we find the tangent vectors of these two curves,</p>
+<p><span class="math display">\[
+    (1, 0, u_x) \qquad \text{and} \qquad (0, 1, u_y).
+\]</span></p>
+<p>These two vectors span the tangent plane of the surface at this point. A vector is <strong>normal</strong> to the surface if it is perpendicular to the tangent plane. The vector <span class="math inline">\((u_x, u_y, -1)\)</span> is normal, because its dot products with both tangent vectors are zero,</p>
+<p><span class="math display">\[
+    \begin{aligned}
+    (1, 0, u_x)\cdot(u_x, u_y, -1) &amp;= u_x - u_x = 0, \\
+    (0, 1, u_y)\cdot(u_x, u_y, -1) &amp;= u_y - u_y = 0.
+    \end{aligned}
+\]</span></p>
+<p>Conversely, every vector whose dot product with the normal <span class="math inline">\((u_x, u_y, -1)\)</span> is zero lies in the tangent plane, <em>i.e.</em>, it is tangent to the surface.</p>
+</div>
+</div>
+</div>
 <p>The characteristic equations below describe curves in three dimensions which follow this vector, and the surface is built from such curves. In the linear case we could find the projection (shadow) of such a curve on the <span class="math inline">\((x, y)\)</span> plane without knowing <span class="math inline">\(u\)</span>, and now we cannot. <a href="#fig-13_1" class="quarto-xref">Figure&nbsp;<span>4.1</span></a> shows the picture.</p>
 <div id="fig-13_1" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -521,7 +548,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 </div>
 <hr>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (implicit function theorem)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -530,7 +557,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The implicit function theorem tells us when the smooth solution assumed in <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a> exists. It says that a relation <span class="math inline">\(F(u; x, t) = 0\)</span> determines <span class="math inline">\(u\)</span> as a smooth function of <span class="math inline">\((x, t)\)</span> near a point, provided <span class="math inline">\(F\)</span> is <span class="math inline">\(C^1\)</span> there and <span class="math inline">\(\partial F/\partial u \neq 0\)</span> at that point. Here</p>
 <p><span class="math display">\[
@@ -587,7 +614,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 <div id="exm-13_3" class="example theorem">
 <p><span class="theorem-title"><strong>Example 4.1 (Global solution: expanding characteristics)</strong></span> Solve <span class="math inline">\(u_t + uu_x = 0\)</span>, <span class="math inline">\(u(x,0) = x\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -596,7 +623,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The characteristic through <span class="math inline">\((x_0, 0)\)</span> is <span class="math inline">\(x = x_0 + x_0\,t = x_0(1 + t)\)</span>. Since <span class="math inline">\(f'(x_0) = 1 &gt; 0\)</span> for all <span class="math inline">\(x_0\)</span>, the characteristics spread apart as <span class="math inline">\(t\)</span> increases. They meet only at <span class="math inline">\(t = -1\)</span>, where <span class="math inline">\(x = 0\)</span> for every <span class="math inline">\(x_0\)</span>, and the solution is valid for all <span class="math inline">\(t &gt; -1\)</span>.</p>
 <p>Inverting we have that <span class="math inline">\(x_0 = x/(1+t)\)</span>. Hence, the solution is</p>
@@ -626,7 +653,7 @@ Figure&nbsp;4.2: <strong>(a)</strong> The characteristics of <a href="#exm-13_3"
     f(x) = u(x,0) = \begin{cases} 1 &amp; x \leqslant 0, \\ 1-x &amp; 0 &lt; x &lt; 1, \\ 0 &amp; x \geqslant 1. \end{cases}
 \]</span></p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -635,7 +662,7 @@ Figure&nbsp;4.2: <strong>(a)</strong> The characteristics of <a href="#exm-13_3"
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The three regions of initial data produce three families of characteristics.</p>
 <ul>
@@ -667,7 +694,7 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 <div id="exm-13_5" class="example theorem">
 <p><span class="theorem-title"><strong>Example 4.3 (Characteristic speed <span class="math inline">\(a(u) = u^2\)</span>)</strong></span> Solve <span class="math inline">\(u_t + u^2\,u_x = 0\)</span>, <span class="math inline">\(u(x,0) = x\)</span> for <span class="math inline">\(x \geqslant 0\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solution">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -676,7 +703,7 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>This PDE is quasilinear with <span class="math inline">\(a(u) = u^2\)</span> (speed depends quadratically on <span class="math inline">\(u\)</span>). The characteristic equations are</p>
 <p><span class="math display">\[
@@ -772,7 +799,7 @@ Figure&nbsp;4.4: <strong>(a)</strong> The characteristics <span class="math inli
 <li><p>if <span class="math inline">\(f'\)</span> attains a negative minimum at <span class="math inline">\(x_0\)</span>, then <span class="math inline">\(u_x \to -\infty\)</span> along the characteristic from <span class="math inline">\(x_0\)</span> as <span class="math inline">\(t \to t^\star=-1/f'(x_0)\)</span> from below. Why is this the first such blow-up?</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -781,7 +808,7 @@ Figure&nbsp;4.4: <strong>(a)</strong> The characteristics <span class="math inli
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>4.1.1</strong></p>
 <ol type="a">
@@ -974,7 +1001,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p>Suppose <span class="math inline">\(u\)</span> is piecewise smooth, solves the PDE where it is smooth, satisfies <a href="#eq-14_2" class="quarto-xref"><span>4.10</span></a> on every interval <span class="math inline">\([a, b]\)</span>, and has a discontinuity (shock) at position <span class="math inline">\(x = s(t)\)</span>. The shock separates a left state <span class="math inline">\(u_L = u(s(t)^-, t)\)</span> from a right state <span class="math inline">\(u_R = u(s(t)^+, t)\)</span>. (Here <span class="math inline">\(s(t)\)</span> is the position of the shock, not the parameter along a characteristic as in <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>, and <span class="math inline">\(\dot s = \mathrm{d}s/\mathrm{d}t\)</span> is the speed of the shock.)</p>
 <p><span id="ss-14_1"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (differentiating an integral with a moving limit)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -983,7 +1010,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The derivation below differentiates <span class="math inline">\(\int_a^{s(t)} u(x,t)\,\mathrm{d}x\)</span> with respect to <span class="math inline">\(t\)</span>, and both the integrand and the upper limit depend on <span class="math inline">\(t\)</span>. The rule that covers this is</p>
 <p><span class="math display">\[
@@ -1137,7 +1164,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <h3 data-number="4.2.5" class="anchored" data-anchor-id="traffic-flow-the-lighthillwhithamrichards-model"><span class="header-section-number">4.2.5</span> Traffic Flow: the Lighthill–Whitham–Richards Model</h3>
 <p>The traffic model below applies the theory of this section. It is not examinable and will not be covered in lectures in detail.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable example: the LWR traffic model">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1146,7 +1173,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The simplest continuum model of traffic flow (LWR model) is the conservation law</p>
 <p><span id="eq-14_6"><span class="math display">\[
@@ -1218,7 +1245,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 0 &amp; x &lt; 0, \\ -1 &amp; x &gt; 0 \end{cases}\)</span></p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1227,7 +1254,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>4.2.1</strong></p>
 <ol type="a">
@@ -1432,7 +1459,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </blockquote>
 <p><span id="idx-152"></span> <!-- index: Completeness --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (Cauchy sequences and completeness)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1441,7 +1468,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>A sequence <span class="math inline">\((f_n)\)</span> in a normed space is a <strong>Cauchy sequence</strong> if <span class="math inline">\(\|f_m - f_n\| \to 0\)</span> as <span class="math inline">\(m, n \to \infty\)</span>, so that its terms eventually get arbitrarily close to one another. The space is <strong>complete</strong> if every Cauchy sequence in it converges to a limit <em>which lies in the space</em>. This is the definition you already know for sequences of real numbers, with a norm in place of the modulus, and it has the same catch: <span class="math inline">\(\mathbb{Q}\)</span> is not complete, because a sequence of rationals can be Cauchy and converge to <span class="math inline">\(\sqrt{2}\)</span>.</p>
 <p>Note that this is a different use of the word from the one you met in <a href="Chapter3.html#thm-10_5" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> and in <a href="Chapter3.html#sec-11" class="quarto-xref"><span>Section 3.3</span></a>, where a complete orthogonal system meant that there were enough trigonometric functions, or eigenfunctions, to expand any function in <span class="math inline">\(L^2\)</span>. There completeness is a property of a family inside a space; here it is a property of the space itself.</p>
@@ -1535,7 +1562,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <li><p>Conclude that <span class="math inline">\(C^0[0,1]\)</span> equipped with the <span class="math inline">\(L^2\)</span> norm is not complete. (<em>This is why the theory of <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> is built on <span class="math inline">\(L^2\)</span> and not on <span class="math inline">\(C^0\)</span>.</em>)</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1544,7 +1571,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>4.3.1</strong> We have that <span class="math inline">\(u(x, t) = H(x - ct)\)</span> where <span class="math inline">\(H\)</span> is the Heaviside function. Hence</p>
 <p><span class="math display">\[
