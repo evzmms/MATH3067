@@ -762,11 +762,11 @@ window.Quarto = {
 <li>Write the conservation law: <span class="math inline">\(u_t + \nabla\cdot\mathbfit{J} = f\)</span>.</li>
 <li>Add a constitutive relation expressing <span class="math inline">\(\mathbfit{J}\)</span> in terms of <span class="math inline">\(u\)</span>.</li>
 <li>Substitute to obtain the PDE.</li>
-<li>Specify the domain <span class="math inline">\(\Omega\)</span>, initial condition, and boundary conditions.</li>
+<li>Specify the domain <span class="math inline">\(\Omega\)</span> and the initial and boundary conditions which the problem needs.</li>
 </ol>
 </div>
 </div>
-<p>Step 4 is as important as the others. The PDE alone is underdetermined: it has infinitely many solutions. Initial and boundary conditions select the physically relevant one.</p>
+<p>Step 4 is as important as the others. The PDE alone is underdetermined: it has infinitely many solutions. The conditions in Step 4 select the physically relevant one.</p>
 <hr>
 <p><span id="idx-11"></span> <!-- index: Transport equation --></p>
 </section>
@@ -1059,7 +1059,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <p><span class="math display">\[
     \nabla\cdot\mathbfit{E} = \frac{\rho_e}{\varepsilon_0}, \qquad \nabla\times\mathbfit{E} = \mathbf{0},
 \]</span></p>
-<p>where <span class="math inline">\(\rho_e\)</span> is the charge density and <span class="math inline">\(\varepsilon_0\)</span> is the permittivity of free space. Since the curl of <span class="math inline">\(\mathbfit{E}\)</span> is zero, the field is conservative: there exists a scalar <em>electrostatic potential</em> <span class="math inline">\(\phi\)</span> such that <span class="math inline">\(\mathbfit{E} = -\nabla\phi\)</span>.</p>
+<p>where <span class="math inline">\(\rho_e\)</span> is the charge density and <span class="math inline">\(\varepsilon_0\)</span> is the permittivity of free space. We assume that the region is <strong>simply connected</strong>, meaning that every closed curve in it can be shrunk to a point without leaving the region. Since the curl of <span class="math inline">\(\mathbfit{E}\)</span> is zero, the field is then conservative: there exists a scalar <em>electrostatic potential</em> <span class="math inline">\(\phi\)</span> such that <span class="math inline">\(\mathbfit{E} = -\nabla\phi\)</span>.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (a curl-free field is a gradient)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1091,14 +1091,14 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <li><strong>Incompressible</strong>: <span class="math inline">\(\nabla\cdot\mathbfit{v} = 0\)</span> (volume is conserved),</li>
 <li><strong>Irrotational</strong>: <span class="math inline">\(\nabla\times\mathbfit{v} = \mathbf{0}\)</span> (no local spinning).</li>
 </ul>
-<p>Then <span class="math inline">\(\mathbfit{v} = \nabla\phi\)</span> for a <strong>velocity potential</strong> <span class="math inline">\(\phi\)</span>, and incompressibility gives <span class="math inline">\(\Delta\phi = 0\)</span>. This is the foundation of classical <strong>potential flow</strong> theory in fluid mechanics, widely used in aerodynamics before the importance of viscosity was fully understood.</p>
+<p>If the region is simply connected, then <span class="math inline">\(\mathbfit{v} = \nabla\phi\)</span> for a <strong>velocity potential</strong> <span class="math inline">\(\phi\)</span>, and incompressibility gives <span class="math inline">\(\Delta\phi = 0\)</span>. This is the foundation of classical <strong>potential flow</strong> theory in fluid mechanics, widely used in aerodynamics before the importance of viscosity was fully understood.</p>
 <p><strong>Summary.</strong> Laplace’s equation appears in all of these settings for the same reason: at equilibrium and in the absence of sources, most diffusive or potential-based physical quantities satisfy <span class="math inline">\(\Delta u = 0\)</span>. The boundary conditions then determine which harmonic function is the physically relevant one.</p>
 <hr>
 </section>
 </section>
 <section id="initial-and-boundary-conditions" class="level3" data-number="1.1.5">
 <h3 data-number="1.1.5" class="anchored" data-anchor-id="initial-and-boundary-conditions"><span class="header-section-number">1.1.5</span> Initial and Boundary Conditions</h3>
-<p>A PDE alone does not determine a unique solution. It must be supplemented by <strong>initial conditions</strong> (specifying the state at <span class="math inline">\(t = 0\)</span>) and <strong>boundary conditions</strong> (specifying behaviour at the spatial boundary <span class="math inline">\(\partial\Omega\)</span>). You learned this in Core and in some related Year 2 modules (if you took them) in the case of ODEs. Please revise if you forgot this.</p>
+<p>A PDE alone does not determine a unique solution. Depending on the equation and the domain, we also prescribe <strong>initial conditions</strong> (specifying the state at <span class="math inline">\(t = 0\)</span>), <strong>boundary conditions</strong> (specifying behaviour at the spatial boundary <span class="math inline">\(\partial\Omega\)</span>), or both. You learned this in Core and in some related Year 2 modules (if you took them) in the case of ODEs. Please revise if you forgot this.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (initial and boundary conditions for ODEs)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1188,7 +1188,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <p><span class="math display">\[
     \tilde{u}_n(x,t) - u_n(x,t) = \varepsilon\,\mathrm{e}^{-n^2(t-T)}\sin(nx).
 \]</span></p>
-<p>At time <span class="math inline">\(t = 0\)</span>, this equals <span class="math inline">\(\varepsilon \mathrm{e}^{n^2T}\sin(nx)\)</span>, which is <em>enormous</em> for large <span class="math inline">\(n\)</span>. If we observe an error of size <span class="math inline">\(\varepsilon\)</span> at time <span class="math inline">\(T\)</span>, it may therefore correspond to an initial error as large as <span class="math inline">\(\varepsilon \mathrm{e}^{n^2T}\)</span>, which blows up as <span class="math inline">\(n \to \infty\)</span>. High-frequency errors in the initial data decay by the factor <span class="math inline">\(\mathrm{e}^{-n^2T}\)</span> by time <span class="math inline">\(T\)</span>, so they are completely undetectable in the final data, yet we must recover them accurately to solve backwards. Hence the backwards problem is unstable.</p>
+<p>At time <span class="math inline">\(t = 0\)</span>, this equals <span class="math inline">\(\varepsilon \mathrm{e}^{n^2T}\sin(nx)\)</span>, which is <em>enormous</em> for large <span class="math inline">\(n\)</span>. If we observe an error of size <span class="math inline">\(\varepsilon\)</span> at time <span class="math inline">\(T\)</span>, it may therefore correspond to an initial error as large as <span class="math inline">\(\varepsilon \mathrm{e}^{n^2T}\)</span>, which blows up as <span class="math inline">\(n \to \infty\)</span>. High-frequency errors in the initial data decay by the factor <span class="math inline">\(\mathrm{e}^{-n^2T}\)</span> by time <span class="math inline">\(T\)</span>. However precise our measurement at time <span class="math inline">\(T\)</span> is, for large enough <span class="math inline">\(n\)</span> these errors are too small to be measured, yet we must recover them accurately to solve backwards. Hence the backwards problem is unstable.</p>
 </div>
 <p>This matters in practice. Recovering past climate states from current ocean temperatures, or reconstructing a heat source from temperature measurements, requires special regularisation techniques for this reason.</p>
 <hr>
@@ -1317,7 +1317,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <img src="images/eikonal_combined.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-eikonal-eq-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.6: A solution of the eikonal equation <span class="math inline">\(u(x, y) = \mathrm{dist}((x, y), \varGamma)\)</span> where <span class="math inline">\(\varGamma = \left\{(x, y)|y = f(x)\right\}\)</span>, <span class="math inline">\(f(x) = \tfrac{100}{9}x^3 - \tfrac{50}{3}x^2 + 7x - \tfrac{1}{5}\)</span>. We have <span class="math inline">\(|\nabla u|^2=1\)</span> at every point where <span class="math inline">\(\nabla u\)</span> exists. The gradient <span class="math inline">\(\nabla u\)</span> is not defined on <span class="math inline">\(\varGamma\)</span> itself, nor on the medial axis (dashed), which consists of points having more than one closest point on <span class="math inline">\(\varGamma\)</span>.
+Figure&nbsp;1.6: A solution of the eikonal equation <span class="math inline">\(u(x, y) = \mathrm{dist}((x, y), \varGamma)\)</span> where <span class="math inline">\(\varGamma = \left\{(x, y)|y = f(x)\right\}\)</span>, <span class="math inline">\(f(x) = \tfrac{100}{9}x^3 - \tfrac{50}{3}x^2 + 7x - \tfrac{1}{5}\)</span>. We have <span class="math inline">\(|\nabla u|^2=1\)</span> at every point where <span class="math inline">\(\nabla u\)</span> exists. The gradient <span class="math inline">\(\nabla u\)</span> is not defined on <span class="math inline">\(\varGamma\)</span> itself, nor on the medial axis (shown in red), which consists of points having more than one closest point on <span class="math inline">\(\varGamma\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1551,7 +1551,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 </div>
 <hr>
 <p>The method of characteristics starts a characteristic from each point of <span class="math inline">\(\varGamma\)</span>, using the data there as the initial value. The characteristics then sweep out a region of the plane where <span class="math inline">\(u\)</span> is determined.</p>
-<p>For this to work, one condition is needed: the characteristic through each point of <span class="math inline">\(\varGamma\)</span> must not be tangent to <span class="math inline">\(\varGamma\)</span>.</p>
+<p>To make sure that this works near <span class="math inline">\(\varGamma\)</span>, we impose one condition: the characteristic through each point of <span class="math inline">\(\varGamma\)</span> must not be tangent to <span class="math inline">\(\varGamma\)</span>.</p>
 <hr>
 <div id="def-a6" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.6 (Transversality)</strong></span> The Cauchy problem is <strong>non-characteristic</strong> (or <strong>transversal</strong>) at <span class="math inline">\((x_0, y_0) \in \varGamma\)</span> if the characteristic direction <span class="math inline">\((a(x_0,y_0),\, b(x_0,y_0))\)</span> is non-zero and not tangent to <span class="math inline">\(\varGamma\)</span> at that point.</p>
@@ -1627,7 +1627,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 <li><strong>Characteristics</strong> are curves along which the PDE reduces to an ODE; <span class="math inline">\(u\)</span> is constant along characteristics of <span class="math inline">\(u_t + cu_x = 0\)</span>.</li>
 <li>For <span class="math inline">\(a u_x + b u_y = cu + d\)</span>: characteristic equations <span class="math inline">\(\mathrm{d}x/\mathrm{d}s = a\)</span>, <span class="math inline">\(\mathrm{d}y/\mathrm{d}s = b\)</span>; the ODE along each characteristic is <span class="math inline">\(\mathrm{d}u/\mathrm{d}s = cu + d\)</span>.</li>
 <li><strong>Method of characteristics</strong>: solve characteristic ODEs → solve ODE for <span class="math inline">\(u\)</span> → invert parametrisation.</li>
-<li><strong>Transversality condition</strong>: initial data must be prescribed on a non-characteristic curve; data along a characteristic give no solution or infinitely many.</li>
+<li><strong>Transversality condition</strong>: the characteristics are not tangent to the curve on which the data are prescribed. If this curve is itself a characteristic, there is either no solution or infinitely many.</li>
 </ul>
 <hr>
 </section>
@@ -1645,7 +1645,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 <li><p>Prescribe <span class="math inline">\(u(x,0) = x^2\)</span> for <span class="math inline">\(x &gt; 0\)</span>. Find the solution and state its domain.</p></li>
 <li><p>Prescribe <span class="math inline">\(u(x,0) = x\)</span> for <span class="math inline">\(x &gt; 0\)</span>. Find the unique solution on its maximal domain.</p></li>
 </ol>
-<p><strong>1.2.3</strong> Consider <span class="math inline">\(u_t + xu_x = 0\)</span>, <span class="math inline">\(u(x,0) = f(x)\)</span>.</p>
+<p><strong>1.2.3</strong> Consider <span class="math inline">\(u_t + xu_x = 0\)</span>, <span class="math inline">\(u(x,0) = f(x)\)</span>, where <span class="math inline">\(f\)</span> is continuously differentiable.</p>
 <ol type="a">
 <li><p>Show the characteristics are the curves <span class="math inline">\(x\mathrm{e}^{-t} = \mathrm{const}\)</span>.</p></li>
 <li><p>Solve for <span class="math inline">\(u(x,t)\)</span>.</p></li>
@@ -1925,7 +1925,7 @@ u_t = \kappa u_{xx},
 <ul>
 <li><p><strong>Exponential decay</strong>. The decay rate of the <span class="math inline">\(n\)</span>-th mode is <span class="math inline">\(\kappa n^2\pi^2/L^2\)</span>, which grows quadratically in <span class="math inline">\(n\)</span>. High-frequency modes decay much faster than low-frequency ones. Physically this means that fine spatial structure is smoothed out quickly; the broad, low-frequency shape of the temperature profile persists longest.</p></li>
 <li><p><strong>Irreversibility</strong>. Replacing <span class="math inline">\(t\)</span> by <span class="math inline">\(-t\)</span> gives <span class="math inline">\(\mathrm{e}^{+\kappa n^2\pi^2 t/L^2}\)</span>, which for every <span class="math inline">\(t &gt; 0\)</span> grows without bound as <span class="math inline">\(n\)</span> increases. This is why the heat equation cannot be solved backwards in time in a stable way, as we saw in <a href="#exm-a6" class="quarto-xref">Example&nbsp;<span>1.6</span></a>.</p></li>
-<li><p><strong>Instant smoothing</strong>. A general solution is the superposition <span class="math inline">\(u = \sum_n a_n u_n\)</span>. Even if the coefficients <span class="math inline">\(a_n\)</span> decay only slowly (as when the initial data are rough), for any <span class="math inline">\(t &gt; 0\)</span> the factor <span class="math inline">\(\mathrm{e}^{-\kappa n^2\pi^2 t/L^2}\)</span> decays faster than any power of <span class="math inline">\(n\)</span> (faster than <span class="math inline">\(1/n^{10}\)</span>, for example). Differentiating the series <span class="math inline">\(k\)</span> times in <span class="math inline">\(x\)</span> multiplies the <span class="math inline">\(n\)</span>-th term by at most <span class="math inline">\((n\pi/L)^k\)</span>, and the exponential factor decays faster than this grows. Therefore the differentiated series converges for every <span class="math inline">\(k\)</span>, and the solution is infinitely differentiable for every <span class="math inline">\(t &gt; 0\)</span>, even if the initial data are rough (we justify the differentiation term by term in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>).</p></li>
+<li><p><strong>Instant smoothing</strong>. A general solution is the superposition <span class="math inline">\(u = \sum_n b_n u_n\)</span>. Even if the coefficients <span class="math inline">\(b_n\)</span> decay only slowly (as when the initial data are rough), for any <span class="math inline">\(t &gt; 0\)</span> the factor <span class="math inline">\(\mathrm{e}^{-\kappa n^2\pi^2 t/L^2}\)</span> decays faster than any power of <span class="math inline">\(n\)</span> (faster than <span class="math inline">\(1/n^{10}\)</span>, for example). Differentiating the series <span class="math inline">\(k\)</span> times in <span class="math inline">\(x\)</span> multiplies the <span class="math inline">\(n\)</span>-th term by at most <span class="math inline">\((n\pi/L)^k\)</span>, and the exponential factor decays faster than this grows. Therefore the differentiated series converges for every <span class="math inline">\(k\)</span>, and the solution is infinitely differentiable for every <span class="math inline">\(t &gt; 0\)</span>, even if the initial data are rough (we justify the differentiation term by term in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>).</p></li>
 <li><p><strong>Diffusion time and the role of <span class="math inline">\(L\)</span> and <span class="math inline">\(\kappa\)</span></strong>. The slowest-decaying mode (<span class="math inline">\(n=1\)</span>) has decay rate <span class="math inline">\(\kappa\pi^2/L^2\)</span>. The characteristic time for heat to diffuse across the rod is therefore <span class="math inline">\(t_1 = L^2/(\kappa\pi^2)\)</span>, consistent with the dimensional estimate <span class="math inline">\(t \sim L^2/\kappa\)</span> from <a href="#sec-1" class="quarto-xref"><span>Section 1.1</span></a>.</p></li>
 </ul>
 <hr>
@@ -1933,15 +1933,15 @@ u_t = \kappa u_{xx},
 <p><span class="theorem-title"><strong>Example 1.11 (Explicit solution)</strong></span> Take <span class="math inline">\(L = \pi\)</span>, <span class="math inline">\(\kappa = 1\)</span>, and initial temperature <span class="math inline">\(f(x) = x(\pi-x)\)</span>.</p>
 <p>Each eigenmode <span class="math inline">\(u_n(x,t) = \sin(nx)\,\mathrm{e}^{-n^2 t}\)</span> already solves the heat equation and vanishes at <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = \pi\)</span>. Since the equation is linear, any superposition</p>
 <p><span class="math display">\[
-    u(x,t) = \sum_{n=1}^\infty a_n \sin(nx)\,\mathrm{e}^{-n^2 t}
+    u(x,t) = \sum_{n=1}^\infty b_n \sin(nx)\,\mathrm{e}^{-n^2 t}
 \]</span></p>
-<p>is again a solution satisfying those boundary conditions, whatever the constants <span class="math inline">\(a_n\)</span> are, as long as the series converges and can be differentiated term by term (for <span class="math inline">\(t &gt; 0\)</span> it can whenever the <span class="math inline">\(a_n\)</span> are bounded). It remains to satisfy the initial condition. Setting <span class="math inline">\(t = 0\)</span> gives</p>
+<p>is again a solution satisfying those boundary conditions, whatever the constants <span class="math inline">\(b_n\)</span> are, as long as the series converges and can be differentiated term by term (for <span class="math inline">\(t &gt; 0\)</span> it can whenever the <span class="math inline">\(b_n\)</span> are bounded). It remains to satisfy the initial condition. Setting <span class="math inline">\(t = 0\)</span> gives</p>
 <p><span class="math display">\[
-    u(x,0) = \sum_{n=1}^\infty a_n \sin(nx),
+    u(x,0) = \sum_{n=1}^\infty b_n \sin(nx),
 \]</span></p>
-<p>and this must equal the prescribed <span class="math inline">\(f(x)\)</span> on <span class="math inline">\((0,\pi)\)</span>. We therefore need to write <span class="math inline">\(f\)</span> as a sine series, and the coefficients <span class="math inline">\(a_n\)</span> are the <strong>Fourier sine coefficients</strong> of <span class="math inline">\(f\)</span>:</p>
+<p>and this must equal the prescribed <span class="math inline">\(f(x)\)</span> on <span class="math inline">\((0,\pi)\)</span>. We therefore need to write <span class="math inline">\(f\)</span> as a sine series, and the coefficients <span class="math inline">\(b_n\)</span> are the <strong>Fourier sine coefficients</strong> of <span class="math inline">\(f\)</span>:</p>
 <p><span class="math display">\[
-    a_n = \frac{2}{\pi}\int_0^\pi f(x)\sin(nx)\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi x(\pi-x)\sin(nx)\,\mathrm{d}x.
+    b_n = \frac{2}{\pi}\int_0^\pi f(x)\sin(nx)\,\mathrm{d}x = \frac{2}{\pi}\int_0^\pi x(\pi-x)\sin(nx)\,\mathrm{d}x.
 \]</span></p>
 <div id="fourier-series" class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (Fourier series)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-20-contents" aria-controls="callout-20" aria-expanded="false" aria-label="Toggle callout">
@@ -1988,8 +1988,8 @@ u_t = \kappa u_{xx},
 <p><span class="math display">\[
     \frac{2}{n^2}\left[\frac{-\cos(nx)}{n}\right]_0^\pi = \frac{2}{n^3}[-\cos(n\pi)+\cos(0)] = \frac{2}{n^3}[1-(-1)^n].
 \]</span></p>
-<p>Therefore <span class="math inline">\(\displaystyle a_n = \frac{2}{\pi}\cdot\frac{2(1-(-1)^n)}{n^3} = \frac{4(1-(-1)^n)}{\pi n^3}\)</span>.</p>
-<p>For odd <span class="math inline">\(n\)</span>, <span class="math inline">\(\displaystyle a_n = \frac{8}{\pi n^3}\)</span>. For even <span class="math inline">\(n\)</span>, <span class="math inline">\(a_n = 0\)</span>. Hence, the solution is</p>
+<p>Therefore <span class="math inline">\(\displaystyle b_n = \frac{2}{\pi}\cdot\frac{2(1-(-1)^n)}{n^3} = \frac{4(1-(-1)^n)}{\pi n^3}\)</span>.</p>
+<p>For odd <span class="math inline">\(n\)</span>, <span class="math inline">\(\displaystyle b_n = \frac{8}{\pi n^3}\)</span>. For even <span class="math inline">\(n\)</span>, <span class="math inline">\(b_n = 0\)</span>. Hence, the solution is</p>
 <p><span class="math display">\[
     u(x,t) = \frac{8}{\pi}\sum_{n = 0}^\infty\frac{\sin((2n + 1)x)}{(2n + 1)^3}\,\mathrm{e}^{-(2n + 1)^2 t}.
 \]</span></p>
@@ -2196,7 +2196,7 @@ T'' = -c^2\lambda T ,
 <h4 data-number="1.3.5.1" class="anchored" data-anchor-id="the-mean-value-property-and-the-maximum-principle"><span class="header-section-number">1.3.5.1</span> The mean value property and the maximum principle</h4>
 <p>Laplace’s equation <span class="math display">\[
 \Delta u = 0
-\]</span> has no time variable. It describes equilibrium, where nothing changes with time. Unlike the heat and wave equations, Laplace’s equation has no direction of ‘propagation’: every point is influenced by every boundary point.</p>
+\]</span> has no time variable. It describes equilibrium, where nothing changes with time. Unlike the heat and wave equations, Laplace’s equation has no direction of ‘propagation’: the value of the solution at each point inside the domain depends on the data on the whole boundary.</p>
 <p>The next theorem is a basic property of harmonic functions. We prove it, in two dimensions, in <a href="Chapter8.html#sec-28" class="quarto-xref"><span>Section 8.2</span></a>. <span id="idx-28"></span> <!-- index: Mean Value Property --></p>
 <div id="thm-mvp" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 1.2 (Mean Value Property)</strong></span> If <span class="math inline">\(u\)</span> is a harmonic function in <span class="math inline">\(\Omega\)</span> then</p>
@@ -2298,7 +2298,7 @@ R = c_1r^n + c_2r^{-n}.
 <tr class="even">
 <td>Prototype modes</td>
 <td><span class="math inline">\(\mathrm{e}^{-\kappa n^2t}\sin(nx)\)</span></td>
-<td><span class="math inline">\(\cos(\omega_n t)\sin(nx)\)</span></td>
+<td><span class="math inline">\(\cos(cnt)\sin(nx)\)</span></td>
 <td><span class="math inline">\(r^n\cos(n\theta)\)</span></td>
 </tr>
 <tr class="odd">
@@ -2416,17 +2416,11 @@ R = c_1r^n + c_2r^{-n}.
     u(x, t) = \frac{\cos(x + ct) + \cos(x - ct)}{2} + \frac{\cos(x - ct) - \cos(x + ct)}{2} = \cos(x - ct).
 \]</span></p>
 <p>Verify: <span class="math inline">\(u_{tt} = -c^2\cos(x - ct) = c^2u_{xx}\)</span>, <span class="math inline">\(u(x, 0) = \cos x\)</span> and <span class="math inline">\(u_t(x, 0) = c\sin x\)</span>, as required. Here the initial displacement and velocity are arranged so that the left-moving part cancels exactly, leaving a single wave travelling to the right.</p></li>
-<li><p>To use d’Alembert’s formula, we write the initial condition in terms of the <a href="https://en.wikipedia.org/wiki/Heaviside_step_function">Heaviside function</a>, which is given by</p>
+<li><p>The initial displacement is <span class="math inline">\(f(x) = \mathbf{1}_{|x|&lt;1}\)</span>, and the initial velocity is zero. By d’Alembert’s formula</p>
 <p><span class="math display">\[
-    H(x) := \left\{\begin{array}{ll} 1, &amp; x \geqslant 0, \\ 0, &amp; x &lt; 0. \end{array}\right.
+    u(x, t) = \tfrac{1}{2}\left(\mathbf{1}_{|x + ct|&lt;1} + \mathbf{1}_{|x - ct|&lt;1}\right).
 \]</span></p>
-<p>We have that <span class="math inline">\(H(x + 1) = 1\)</span> for <span class="math inline">\(x \geqslant -1\)</span> and <span class="math inline">\(H(x - 1) = 1\)</span> for <span class="math inline">\(x \geqslant 1\)</span>. Therefore, except at the single point <span class="math inline">\(x = -1\)</span>, the initial condition is</p>
-<p><span class="math display">\[
-    u(x, 0) = H(x + 1) - H(x - 1).
-\]</span></p>
-<p>Since <span class="math inline">\(u_t(x, 0) = 0\)</span>, d’Alembert’s formula gives</p>
-<p><span class="math inline">\(u(x, t) = \tfrac{1}{2}\left\{H(x + ct + 1) - H(x + ct - 1) + H(x - ct + 1) - H(x - ct - 1)\right\}\)</span>.</p>
-<p>In the curly brackets the first two terms together give <span class="math inline">\(1\)</span> for <span class="math inline">\(-1 \leqslant x + ct &lt; 1\)</span> and <span class="math inline">\(0\)</span> otherwise. This is a pulse of width <span class="math inline">\(2\)</span> centred at <span class="math inline">\(x = -ct\)</span>. In the same way, the last two terms give a pulse of width <span class="math inline">\(2\)</span> centred at <span class="math inline">\(x = ct\)</span>. At each time <span class="math inline">\(u\)</span> is the sum of two half-height rectangular pulses, one moving left and one moving right. For <span class="math inline">\(ct \geqslant 1\)</span> they no longer overlap. <a href="#fig-dalembert-pulse" class="quarto-xref">Figure&nbsp;<span>1.12</span></a> shows this splitting at <span class="math inline">\(t = \tfrac{1}{2}, 1, \tfrac{3}{2}\)</span> (with <span class="math inline">\(c = 1\)</span>). Since the initial displacement <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span> is not continuous, let alone <span class="math inline">\(C^2\)</span>, this is a weak solution in the sense of <a href="#rmk-1-3-1">Remark 1.3.1</a>. The solution jumps across the four lines <span class="math inline">\(x = \pm 1 \pm ct\)</span> and is not differentiable there. Away from these lines it is constant near every point and satisfies the wave equation, and <span class="math inline">\(u_t(x, 0) = 0\)</span> for <span class="math inline">\(|x| \neq 1\)</span>. At <span class="math inline">\(t = 0\)</span> the formula gives back <span class="math inline">\(H(x + 1) - H(x - 1)\)</span>.</p>
+<p>The first term is <span class="math inline">\(\tfrac{1}{2}\)</span> for <span class="math inline">\(-1 &lt; x + ct &lt; 1\)</span> and <span class="math inline">\(0\)</span> otherwise. This is a pulse of width <span class="math inline">\(2\)</span> and height <span class="math inline">\(\tfrac{1}{2}\)</span> centred at <span class="math inline">\(x = -ct\)</span>. In the same way, the second term is a pulse of width <span class="math inline">\(2\)</span> and height <span class="math inline">\(\tfrac{1}{2}\)</span> centred at <span class="math inline">\(x = ct\)</span>. At each time <span class="math inline">\(u\)</span> is the sum of these two rectangular pulses, one moving left and one moving right. For <span class="math inline">\(ct \geqslant 1\)</span> they no longer overlap. <a href="#fig-dalembert-pulse" class="quarto-xref">Figure&nbsp;<span>1.12</span></a> shows this splitting at <span class="math inline">\(t = \tfrac{1}{2}, 1, \tfrac{3}{2}\)</span> (with <span class="math inline">\(c = 1\)</span>). Since the initial displacement <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span> is not continuous, let alone <span class="math inline">\(C^2\)</span>, this is a weak solution in the sense of <a href="#rmk-1-3-1">Remark 1.3.1</a>. The solution jumps across the four lines <span class="math inline">\(x = \pm 1 \pm ct\)</span> and is not differentiable there. Away from these lines it is constant near every point and satisfies the wave equation, and <span class="math inline">\(u_t(x, 0) = 0\)</span> for <span class="math inline">\(|x| \neq 1\)</span>. At <span class="math inline">\(t = 0\)</span> the formula gives back <span class="math inline">\(\mathbf{1}_{|x|&lt;1}\)</span>.</p>
 <div id="fig-dalembert-pulse" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -2653,7 +2647,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```kxflhrt Discriminant
+```ggbunjv Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -2788,8 +2782,8 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <p>In both cases, <span class="math inline">\(A \neq 0\)</span> and <span class="math inline">\(A = 0\)</span>, the sign of <span class="math inline">\(\mathcal{D}\)</span> decides how many families of real characteristics there are. This also explains what we saw in <a href="#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</p>
 <ul>
 <li><strong>Hyperbolic</strong> (<span class="math inline">\(\mathcal{D} &gt; 0\)</span>): two distinct real characteristic directions, meaning that there are two families of characteristic curves. For the wave equation these are <span class="math inline">\(x \pm ct = \mathrm{const}\)</span>. Signals travel along them at speed <span class="math inline">\(c\)</span>, and so do discontinuities in the data.</li>
-<li><strong>Parabolic</strong> (<span class="math inline">\(\mathcal{D} = 0\)</span>): one repeated real characteristic direction, meaning that there is one family of characteristic curves. For the heat equation these are the time levels <span class="math inline">\(t = \mathrm{const}\)</span>, so a disturbance reaches every <span class="math inline">\(x\)</span> at the same instant. This is the infinite speed of propagation in the summary table of <a href="#sec-3" class="quarto-xref"><span>Section 1.3</span></a>.</li>
-<li><strong>Elliptic</strong> (<span class="math inline">\(\mathcal{D} &lt; 0\)</span>): a pair of complex-conjugate roots, meaning that there are no real characteristic curves along which discontinuities could travel. The solution of Laplace’s equation has no discontinuities inside the domain, and at each point it depends on the data at every boundary point.</li>
+<li><strong>Parabolic</strong> (<span class="math inline">\(\mathcal{D} = 0\)</span>): one repeated real characteristic direction, meaning that there is one family of characteristic curves. For the heat equation these are the time levels <span class="math inline">\(t = \mathrm{const}\)</span>. This fits with the infinite speed of propagation in the summary table of <a href="#sec-3" class="quarto-xref"><span>Section 1.3</span></a>: on the whole line, a continuous perturbation which is non-negative and not identically zero is felt everywhere at every positive time.</li>
+<li><strong>Elliptic</strong> (<span class="math inline">\(\mathcal{D} &lt; 0\)</span>): a pair of complex-conjugate roots, meaning that there are no real characteristic curves along which discontinuities could travel. The solution of Laplace’s equation has no discontinuities inside the domain, and its value at each point depends on the data on the whole boundary.</li>
 </ul>
 <hr>
 </section>
