@@ -2171,9 +2171,17 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     u(x, 0) = \sum_{n = 1}^\infty b_n \sin\!\left(n x\right) = \begin{cases} 1 &amp; 0 &lt; x &lt; \pi/2, \\ 0 &amp; \pi/2 &lt; x &lt; \pi \end{cases}.
 \]</span></p>
-<p>By <a href="#eq-12_9" class="quarto-xref"><span>3.28</span></a> with <span class="math inline">\(L = \pi\)</span>, the coefficients are</p>
+<p>The interval is <span class="math inline">\((0,\pi)\)</span>, that is, <span class="math inline">\(L = \pi\)</span>, and by <a href="#eq-12_9" class="quarto-xref"><span>3.28</span></a> the coefficients are</p>
 <p><span class="math display">\[
-    b_n = \frac{2}{\pi}\int_0^{\pi/2} \sin\!\left(nx\right)\,\mathrm{d}x = \frac{2}{n\pi}\left[1 - \cos\!\left(\frac{n\pi}{2}\right)\right].
+    b_n = \frac{2}{\pi}\int_0^{\pi} u(x,0)\sin\!\left(nx\right)\,\mathrm{d}x.
+\]</span></p>
+<p>We split this integral at <span class="math inline">\(x = \pi/2\)</span>, where <span class="math inline">\(u(x,0)\)</span> jumps from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span>:</p>
+<p><span class="math display">\[
+    b_n = \frac{2}{\pi}\int_0^{\pi/2} 1\cdot\sin\!\left(nx\right)\,\mathrm{d}x + \frac{2}{\pi}\int_{\pi/2}^{\pi} 0\cdot\sin\!\left(nx\right)\,\mathrm{d}x.
+\]</span></p>
+<p>The second integral is zero, and the first one gives</p>
+<p><span class="math display">\[
+    b_n = \frac{2}{n\pi}\left[1 - \cos\!\left(\frac{n\pi}{2}\right)\right].
 \]</span></p>
 <p>For <span class="math inline">\(n = 1, 2, 3, 4\)</span> the factor <span class="math inline">\(1 - \cos(n\pi/2)\)</span> is equal to <span class="math inline">\(1, 2, 1, 0\)</span>, and then these values repeat. The solution is</p>
 <p><span class="math display">\[
