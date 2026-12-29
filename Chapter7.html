@@ -360,7 +360,7 @@ window.Quarto = {
   <li><a href="#dalemberts-formula" id="toc-dalemberts-formula" class="nav-link" data-scroll-target="#dalemberts-formula"><span class="header-section-number">7.1.3</span> d’Alembert’s Formula</a></li>
   <li><a href="#domain-of-dependence-and-range-of-influence" id="toc-domain-of-dependence-and-range-of-influence" class="nav-link" data-scroll-target="#domain-of-dependence-and-range-of-influence"><span class="header-section-number">7.1.4</span> Domain of Dependence and Range of Influence</a></li>
   <li><a href="#worked-examples" id="toc-worked-examples" class="nav-link" data-scroll-target="#worked-examples"><span class="header-section-number">7.1.5</span> Worked Examples</a></li>
-  <li><a href="#the-semi-infinite-string-reflection" id="toc-the-semi-infinite-string-reflection" class="nav-link" data-scroll-target="#the-semi-infinite-string-reflection"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</a></li>
+  <li><a href="#sec-25_5" id="toc-sec-25_5" class="nav-link" data-scroll-target="#sec-25_5"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</a></li>
   <li><a href="#summary-of-section" id="toc-summary-of-section" class="nav-link" data-scroll-target="#summary-of-section"><span class="header-section-number">7.1.7</span> Summary of Section</a></li>
   <li><a href="#exercises-for-section" id="toc-exercises-for-section" class="nav-link" data-scroll-target="#exercises-for-section"><span class="header-section-number">7.1.8</span> Exercises for Section</a></li>
   </ul></li>
@@ -528,8 +528,8 @@ window.Quarto = {
 </div>
 <hr>
 </section>
-<section id="the-semi-infinite-string-reflection" class="level3" data-number="7.1.6">
-<h3 data-number="7.1.6" class="anchored" data-anchor-id="the-semi-infinite-string-reflection"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</h3>
+<section id="sec-25_5" class="level3" data-number="7.1.6">
+<h3 data-number="7.1.6" class="anchored" data-anchor-id="sec-25_5"><span class="header-section-number">7.1.6</span> The Semi-Infinite String: Reflection</h3>
 <p>For the semi-infinite string <span class="math inline">\(x \geqslant 0\)</span> with a fixed endpoint <span class="math inline">\(u(0, t) = 0\)</span>, the solution still has the form <a href="#eq-25_5" class="quarto-xref"><span>7.3</span></a>, because the derivation of this form used only the equation, and the same derivation works for <span class="math inline">\(x \geqslant 0\)</span> too. But <span class="math inline">\(F\)</span> and <span class="math inline">\(G\)</span> are now constrained by the boundary condition. Evaluating <span class="math inline">\(u = F(x + ct) + G(x - ct)\)</span> at <span class="math inline">\(x = 0\)</span> gives</p>
 <p><span class="math display">\[
     F(ct) + G(-ct) = 0 \qquad \text{for all } t \geqslant 0,
@@ -678,11 +678,11 @@ Figure&nbsp;7.1: The solution of <a href="#ex-7-1-1">Exercise 7.1.1</a>(c), with
 </figcaption>
 </figure>
 </div>
-<p><strong>7.1.2</strong> We have that</p>
+<p><strong>7.1.2</strong> By <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a></p>
 <p><span class="math display">\[
     u(x, t) = \frac{f(x + ct) + f(x - ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,\mathrm{d}s.
 \]</span></p>
-<p>Differentiating with respect to <span class="math inline">\(t\)</span></p>
+<p>We differentiate with respect to <span class="math inline">\(t\)</span>, as in the verification of <a href="#thm-25_2" class="quarto-xref">Theorem&nbsp;<span>7.1</span></a>,</p>
 <p><span class="math display">\[
     \begin{align*}
         u_t(x, t) &amp;= \frac{cf'(x + ct) - cf'(x - ct)}{2}
@@ -691,7 +691,7 @@ Figure&nbsp;7.1: The solution of <a href="#ex-7-1-1">Exercise 7.1.1</a>(c), with
                 &amp;= c\frac{f'(x + ct) - f'(x - ct)}{2} + \frac{g(x + ct) + g(x - ct)}{2},
     \end{align*}
 \]</span></p>
-<p>by the Leibniz rule (recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>). At <span class="math inline">\(t = 0\)</span> the integral in <span class="math inline">\(u\)</span> is zero and the two terms with <span class="math inline">\(f'\)</span> in <span class="math inline">\(u_t\)</span> cancel, so <span class="math inline">\(u(x, 0) = f(x)\)</span> and <span class="math inline">\(u_t(x, 0) = g(x)\)</span>, which are the initial conditions. Differentiating again</p>
+<p>by the Leibniz rule (recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>). We checked the initial conditions in the same verification. Differentiating again</p>
 <p><span class="math display">\[
     u_{tt} = c^2\frac{f''(x + ct) + f''(x - ct)}{2} +   c\frac{g'(x + ct) - g'(x - ct)}{2}.
 \]</span></p>
@@ -709,7 +709,7 @@ Figure&nbsp;7.1: The solution of <a href="#ex-7-1-1">Exercise 7.1.1</a>(c), with
     u_{xx} = \frac{f''(x + ct) + f''(x - ct)}{2} + \frac{g'(x + ct) - g'(x - ct)}{2c} = \frac{u_{tt}}{c^2},
 \]</span></p>
 <p>hence <span class="math inline">\(u\)</span> satisfies <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span>. We have that <span class="math inline">\(f''\)</span> and <span class="math inline">\(g'\)</span> exist as, by assumption, <span class="math inline">\(f\in C^2\)</span> and <span class="math inline">\(g\in C^1\)</span>.</p>
-<p><strong>7.1.3</strong> D’Alembert’s formula gives</p>
+<p><strong>7.1.3</strong> D’Alembert’s formula <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a> gives</p>
 <p><span class="math display">\[
    u(x, t) = \frac{f(x + ct) + f(x - ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,\mathrm{d}s.
 \]</span></p>
@@ -737,7 +737,7 @@ Figure&nbsp;7.2: <strong>(a)</strong> The range of influence (blue) is the regio
 </figcaption>
 </figure>
 </div>
-<p><strong>7.1.4</strong> If <span class="math inline">\(g(x) = 0\)</span> then</p>
+<p><strong>7.1.4</strong> If <span class="math inline">\(g(x) = 0\)</span> then, by <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a>,</p>
 <p><span class="math display">\[
     u(x, t) = \frac{f(x + ct) + f(x - ct)}{2}.
 \]</span></p>
@@ -767,7 +767,7 @@ Figure&nbsp;7.2: <strong>(a)</strong> The range of influence (blue) is the regio
 \]</span></p>
 <p>satisfies <span class="math inline">\(u(x, 0) = f_\mathrm{odd}(x) = f(x)\)</span> on <span class="math inline">\(x &gt; 0\)</span> (and <span class="math inline">\(u(0, 0)=0\)</span>), the initial condition. Differentiating, <span class="math inline">\(u_t(x, t) = \tfrac{c}{2}[f_\mathrm{odd}'(x + ct) - f_\mathrm{odd}'(x - ct)]\)</span>, and <span class="math inline">\(u_t(x, 0) = 0\)</span>, the second initial condition. We also have that <span class="math inline">\(u(0, t) = (f_\mathrm{odd}(ct)
 +f_\mathrm{odd}(-ct))/2 = 0\)</span>, <em>i.e.</em>, the boundary condition at <span class="math inline">\(x = 0\)</span> is satisfied for all <span class="math inline">\(t &gt; 0\)</span>. As <span class="math inline">\(u\)</span> is of the form of d’Alembert’s formula, <span class="math inline">\(u\)</span> also satisfies <span class="math inline">\(u_{tt} = c^2 u_{xx}\)</span> by the same argument as in <a href="#ex-7-1-2">Exercise 7.1.2</a>, since <span class="math inline">\(f_\mathrm{odd}\)</span> is <span class="math inline">\(C^2\)</span> when <span class="math inline">\(f(0) = f''(0) = 0\)</span>, as the question assumes. To see this, note that away from <span class="math inline">\(0\)</span> the function <span class="math inline">\(f_\mathrm{odd}'\)</span> is the even extension of <span class="math inline">\(f'\)</span>, which is continuous at <span class="math inline">\(0\)</span> whatever the value of <span class="math inline">\(f'(0)\)</span>. But <span class="math inline">\(f_\mathrm{odd}\)</span> and <span class="math inline">\(f_\mathrm{odd}''\)</span> are the odd extensions of <span class="math inline">\(f\)</span> and <span class="math inline">\(f''\)</span>, and these are continuous at <span class="math inline">\(0\)</span> exactly when <span class="math inline">\(f(0) = 0\)</span> and <span class="math inline">\(f''(0) = 0\)</span>. When both hold, the difference quotients at <span class="math inline">\(0\)</span> give <span class="math inline">\(f_\mathrm{odd}'(0) = f'(0)\)</span> and <span class="math inline">\(f_\mathrm{odd}''(0) = 0\)</span>, and <span class="math inline">\(f_\mathrm{odd}\)</span> is <span class="math inline">\(C^2\)</span> there too.</p>
-<p>Physically, the end <span class="math inline">\(x = 0\)</span> of the string is held fixed. The wave <span class="math inline">\(\tfrac{1}{2}f_\mathrm{odd}(x + ct)\)</span> travels to the left and has the value <span class="math inline">\(\tfrac{1}{2}f(ct)\)</span> at <span class="math inline">\(x = 0\)</span>. The end stays at rest only if the wave <span class="math inline">\(\tfrac{1}{2}f_\mathrm{odd}(x - ct)\)</span>, which travels to the right, has the value <span class="math inline">\(-\tfrac{1}{2}f(ct)\)</span> there, that is <span class="math inline">\(f_\mathrm{odd}(-ct) = -f(ct)\)</span> for all <span class="math inline">\(t &gt; 0\)</span>. The reflected wave is the incoming wave with the opposite sign.</p>
+<p>Physically, the end <span class="math inline">\(x = 0\)</span> of the string is held fixed. The wave <span class="math inline">\(\tfrac{1}{2}f_\mathrm{odd}(x + ct)\)</span> travels to the left and has the value <span class="math inline">\(\tfrac{1}{2}f(ct)\)</span> at <span class="math inline">\(x = 0\)</span>. The end stays at rest only if the wave <span class="math inline">\(\tfrac{1}{2}f_\mathrm{odd}(x - ct)\)</span>, which travels to the right, has the value <span class="math inline">\(-\tfrac{1}{2}f(ct)\)</span> there, that is <span class="math inline">\(f_\mathrm{odd}(-ct) = -f(ct)\)</span> for all <span class="math inline">\(t &gt; 0\)</span>. The reflected wave is the incoming wave with the opposite sign, as we found in <a href="#sec-25_5" class="quarto-xref"><span>Section 7.1.6</span></a>.</p>
 </div>
 </div>
 </div>
@@ -930,7 +930,7 @@ Figure&nbsp;7.2: <strong>(a)</strong> The range of influence (blue) is the regio
 <p><span class="math display">\[
     e = \frac14\Bigl[(u_t+cu_x)^2+(u_t-cu_x)^2\Bigr].
 \]</span></p>
-<p>Now recall from <a href="#sec-25" class="quarto-xref"><span>Section 7.1</span></a> that the general solution of the wave equation is</p>
+<p>Now recall the general solution <a href="#eq-25_5" class="quarto-xref"><span>7.3</span></a> of the wave equation from <a href="#sec-25" class="quarto-xref"><span>Section 7.1</span></a></p>
 <p><span class="math display">\[
     u(x, t) = F(x + ct) + G(x - ct).
 \]</span></p>
@@ -970,14 +970,13 @@ Figure&nbsp;7.3: <strong>(a)</strong> The energy density <span class="math inlin
 <section id="exercises-for-section-1" class="level3" data-number="7.2.7">
 <h3 data-number="7.2.7" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">7.2.7</span> Exercises for Section</h3>
 <p><strong>7.2.1</strong> Let <span class="math inline">\(n\)</span> be a positive integer and <span class="math inline">\(u(x,t) = \sin(n\pi x/L)\cos(n\pi ct/L)\)</span> (a standing wave, from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>). Compute <span class="math inline">\(E(t)\)</span> explicitly using <a href="#eq-26_1" class="quarto-xref"><span>7.7</span></a>, and verify that <span class="math inline">\(\dot E = 0\)</span> directly, <em>i.e.</em>, confirm the energy is constant without using <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>.</p>
-<p><strong>7.2.2</strong> A string on <span class="math inline">\([0, L]\)</span> has initial displacement <span class="math inline">\(\displaystyle f(x)=\sin\!\left(\frac{\pi x}{L}\right)\)</span> and initial velocity <span class="math inline">\(\displaystyle g(x)=\frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right)\)</span> (homogeneous Dirichlet BCs; note <span class="math inline">\(g\)</span> is taken as a sine so that <span class="math inline">\(g(0) = g(L) = 0\)</span>, compatible with the boundary conditions). Write down the solution (from <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>) and compute <span class="math inline">\(E(0)\)</span>. Then verify <span class="math inline">\(E(t) = E(0)\)</span> at time <span class="math inline">\(t = L/(2c)\)</span>.</p>
-<p><strong>7.2.3</strong> For the wave equation on <span class="math inline">\((0, L)\)</span> with homogeneous Dirichlet BCs and initial data <span class="math inline">\((f, g)\)</span>, the <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> solution is <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span>. Show directly from this series that</p>
+<p><strong>7.2.2</strong> For the wave equation on <span class="math inline">\((0, L)\)</span> with homogeneous Dirichlet BCs and initial data <span class="math inline">\((f, g)\)</span>, the <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> solution is <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span>. Show directly from this series that</p>
 <p><span class="math display">\[
     E(t) = \frac{L}{4}\sum_{n=1}^\infty\omega_n^2\left(A_n^2 + B_n^2\right),
 \]</span></p>
 <p>independent of <span class="math inline">\(t\)</span>. You may differentiate and integrate the series term by term.</p>
 <p>(<strong>Hint</strong>: compute <span class="math inline">\(\int_0^L u_t^2\,\mathrm{d}x\)</span> and <span class="math inline">\(\int_0^L u_x^2\,\mathrm{d}x\)</span> separately from the Fourier series, using orthogonality of <span class="math inline">\(\{\sin(n\pi x/L)\}\)</span> and <span class="math inline">\(\{\cos(n\pi x/L)\}\)</span> on <span class="math inline">\([0, L]\)</span>; the time-dependent cross terms cancel between the kinetic and potential parts after using <span class="math inline">\(c^2(n\pi/L)^2 = \omega_n^2\)</span>.)</p>
-<p><strong>7.2.4</strong> (Damped wave equation.) Consider <span class="math inline">\(u_{tt} + \gamma u_t = c^2 u_{xx}\)</span> (<span class="math inline">\(\gamma&gt;0\)</span>) with homogeneous Dirichlet BCs. Show</p>
+<p><strong>7.2.3</strong> (Damped wave equation.) Consider <span class="math inline">\(u_{tt} + \gamma u_t = c^2 u_{xx}\)</span> (<span class="math inline">\(\gamma&gt;0\)</span>) with homogeneous Dirichlet BCs. Show</p>
 <ol type="a">
 <li><p><span class="math inline">\(\dot E = -\gamma\int_0^L u_t^2\,\mathrm{d}x \leqslant 0\)</span> (use the multiplier method of <a href="#rmk-7-2-1">Remark 7.2.1</a>).</p></li>
 <li><p>Deduce <span class="math inline">\(E(t)\leqslant E(0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>, with strict inequality for <span class="math inline">\(t &gt; 0\)</span> unless <span class="math inline">\(u_t \equiv 0\)</span> on <span class="math inline">\((0, L)\times(0, t)\)</span>.</p></li>
@@ -1011,72 +1010,7 @@ Figure&nbsp;7.3: <strong>(a)</strong> The energy density <span class="math inlin
     \end{align*}
 \]</span></p>
 <p>Hence, <span class="math inline">\(E\)</span> is independent of time and <span class="math inline">\(\dot{E} = 0\)</span>.</p>
-<p><strong>7.2.2</strong> The data contain only the mode <span class="math inline">\(n = 1\)</span> of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, for which <span class="math inline">\(\omega_1 = \pi c/L\)</span>. The initial displacement gives <span class="math inline">\(A_1 = 1\)</span>, and the initial velocity gives <span class="math inline">\(\omega_1 B_1 = \pi c/L\)</span>, that is <span class="math inline">\(B_1 = 1\)</span>. The solution is</p>
-<p><span class="math display">\[
-    u(x, t) = \sin\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right) + \cos\!\left(\frac{\pi ct}{L}\right)\right].
-\]</span></p>
-<p>Hence <span class="math inline">\(\displaystyle u(x, 0) = \sin\!\left(\frac{\pi x}{L}\right) = f(x)\)</span> and <span class="math inline">\(\displaystyle u_t(x, 0) = \frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right) = g(x)\)</span>. Differentiating,</p>
-<p><span class="math display">\[
-    u_x(x, t) = \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right) + \cos\!\left(\frac{\pi ct}{L}\right)\right]
-    \quad\Rightarrow\quad
-    u_x(x, 0) = \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right)
-\]</span></p>
-<p>and therefore</p>
-<p><span class="math display">\[
-    \begin{align*}
-        E(0) &amp;= \frac{1}{2}\int_0^L \left(u_t^2(x, 0) + c^2u_x^2(x, 0)\right)\,\mathrm{d}x \\[1.5ex]
-            &amp;=   \frac{1}{2}\int_0^L \left(\frac{\pi c}{L}\right)^2\left[
-                    \sin^2\!\left(\frac{\pi x}{L}\right) + \cos^2\!\left(\frac{\pi x}{L}\right)\right]\,\mathrm{d}x \\[1.5ex]
-            &amp;= \frac{L}{2}\left(\frac{\pi c}{L}\right)^2 = \frac{\pi^2c^2}{2L}.
-    \end{align*}
-\]</span></p>
-<ul>
-<li><p><strong>Method 1</strong>: We have that</p>
-<p><span class="math display">\[
-      \begin{align*}
-          u_x(x, t) &amp;= \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right)
-              + \cos\!\left(\frac{\pi ct}{L}\right)\right], \\[1.5ex]
-          u_t(x, t) &amp;= \frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right)\left[\cos\!\left(\frac{\pi ct}{L}\right)
-              - \sin\!\left(\frac{\pi ct}{L}\right)\right].
-      \end{align*}
-  \]</span></p>
-<p>Therefore, at <span class="math inline">\(t = L/(2c)\)</span></p>
-<p><span class="math display">\[
-      u_x = \frac{\pi}{L}\cos\!\left(\frac{\pi x}{L}\right), \quad
-      u_t = -\frac{\pi c}{L}\sin\!\left(\frac{\pi x}{L}\right).
-  \]</span></p>
-<p>The energy at this time is</p>
-<p><span class="math display">\[
-      E\left(\frac{L}{2c}\right) = \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L \left[\sin^2\!\left(\frac{\pi x}{L}\right)
-          + \cos^2\!\left(\frac{\pi x}{L}\right)\right]\,\mathrm{d}x
-      = \frac{\pi^2 c^2}{2L}.
-  \]</span></p>
-<p>We see that <span class="math inline">\(E(0) = E(L/(2c))\)</span>.</p></li>
-<li><p><strong>Method 2</strong>: More generally</p>
-<p><span class="math display">\[
-      \begin{align*}
-          E(t) &amp;= \frac{1}{2}\int_0^L \left(u_t^2 + c^2u_x^2\right)\,\mathrm{d}x \\[1.5ex]
-              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
-              \cos^2\!\left(\frac{\pi x}{L}\right)\left[\sin\!\left(\frac{\pi ct}{L}\right)
-              + \cos\!\left(\frac{\pi ct}{L}\right)\right]^2 \right. \\[1.5ex] &amp;\left.\hspace{100pt} +
-              \sin^2\!\left(\frac{\pi x}{L}\right)\left[\cos\!\left(\frac{\pi ct}{L}\right)
-              - \sin\!\left(\frac{\pi ct}{L}\right)\right]^2\right\}\,\mathrm{d}x \\[1.5ex]
-              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
-              \cos^2\!\left(\frac{\pi x}{L}\right)\left[1 + \sin\!\left(\frac{2\pi c t}{L}\right)\right] \right. \\[1.5ex] &amp;\left.\hspace{100pt} +
-              \sin^2\!\left(\frac{\pi x}{L}\right)\left[1 - \sin\!\left(\frac{2\pi c t}{L}\right)\right]\right\}\,\mathrm{d}x \\[1.5ex]
-              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
-                  1 + \left[\cos^2\!\left(\frac{\pi x}{L}\right)
-                  - \sin^2\!\left(\frac{\pi x}{L}\right)\right]\sin\!\left(\frac{2\pi c t}{L}\right)\right\}\,\mathrm{d}x \\[1.5ex]
-              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\int_0^L\left\{
-                  1 + \cos\!\left(\frac{2\pi x}{L}\right)\sin\!\left(\frac{2\pi c t}{L}\right)\right\}\,\mathrm{d}x \\[1.5ex]
-              &amp;= \frac{1}{2}\left(\frac{\pi c}{L}\right)^2\left\{L
-                  + \sin\!\left(\frac{2\pi c t}{L}\right)\int_0^L\cos\!\left(\frac{2\pi x}{L}\right)\,\mathrm{d}x\right\} \\[1.5ex]    
-              &amp;= \frac{\pi^2 c^2}{2L}.
-      \end{align*}
-  \]</span></p>
-<p>Hence, <span class="math inline">\(E(t) = E(0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span>.</p></li>
-</ul>
-<p><strong>7.2.3</strong> Given <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span> it follows that</p>
+<p><strong>7.2.2</strong> Given <span class="math inline">\(u(x,t)=\sum_{n=1}^\infty(A_n\cos\omega_n t+B_n\sin\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> with <span class="math inline">\(\omega_n=n\pi c/L\)</span> it follows that</p>
 <p><span class="math display">\[
     \begin{align*}
         u_t &amp;= \sum_{n=1}^\infty(-A_n\omega_n \sin\omega_n t + B_n\omega_n\cos\omega_n t)\sin\!\left(\frac{n\pi x}{L}\right) \\[1.5ex]
@@ -1121,7 +1055,7 @@ Figure&nbsp;7.3: <strong>(a)</strong> The energy density <span class="math inlin
     \end{align*}
 \]</span></p>
 <p>as the cross terms in the summation cancel. We observe that <span class="math inline">\(E(t)\)</span> is constant.</p>
-<p><strong>7.2.4</strong></p>
+<p><strong>7.2.3</strong></p>
 <ol type="a">
 <li><p>The damped wave equation is</p>
 <p><span class="math display">\[
@@ -1131,7 +1065,7 @@ Figure&nbsp;7.3: <strong>(a)</strong> The energy density <span class="math inlin
 <p><span class="math display">\[
     \int_0^L u_tu_{tt}\,\mathrm{d}x - \int_0^L c^2u_t u_{xx}\,\mathrm{d}x = -\gamma\int_0^L u_t^2\,\mathrm{d}x.
 \]</span></p>
-<p>Therefore, by parts on the second integral</p>
+<p>Therefore, by parts on the second integral, as in the proof of <a href="#thm-26_1" class="quarto-xref">Theorem&nbsp;<span>7.2</span></a>,</p>
 <p><span class="math display">\[
     \int_0^L u_tu_{tt}\,\mathrm{d}x - c^2\bigl[u_tu_x\bigr]_0^L + \int_0^L c^2u_{tx} u_x\,\mathrm{d}x = -\gamma\int_0^L u_t^2\,\mathrm{d}x.
 \]</span></p>

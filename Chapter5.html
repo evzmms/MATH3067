@@ -601,7 +601,7 @@ window.Quarto = {
             &amp; = -\int_0^1\phi\,\mathrm{d}x = -\int_{-1}^1 H(x)\,\phi(x)\,\mathrm{d}x,
     \end{align*}
 \]</span></p>
-<p>using <span class="math inline">\(\phi(1)=0\)</span> as before. Therefore <span class="math inline">\((x_+)' = H(x)\)</span> weakly. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>where the integral over <span class="math inline">\((0, 1)\)</span> is the second piece in <a href="#exm-17_7" class="quarto-xref">Example&nbsp;<span>5.1</span></a>. Therefore <span class="math inline">\((x_+)' = H(x)\)</span> weakly. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
 </section>
@@ -646,7 +646,7 @@ window.Quarto = {
 <section id="exercises-for-section" class="level3" data-number="5.1.7">
 <h3 data-number="5.1.7" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">5.1.7</span> Exercises for Section</h3>
 <p><strong>5.1.1</strong> Compute the weak derivative of <span class="math inline">\(u(x) = x|x|\)</span> on <span class="math inline">\((-1,1)\)</span> directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>, and verify your answer agrees with the classical derivative computed by differentiating <span class="math inline">\(u(x) = x^2\)</span> for <span class="math inline">\(x \geqslant 0\)</span> and <span class="math inline">\(u(x) = -x^2\)</span> for <span class="math inline">\(x&lt;0\)</span> separately.</p>
-<p><strong>5.1.2</strong> Let <span class="math inline">\(u(x) = \max\{1-|x|,0\}\)</span> (the ‘tent function’) on <span class="math inline">\((-2,2)\)</span>. Compute the weak derivative directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a> (split the integral into the appropriate pieces).</p>
+<p><strong>5.1.2</strong> Let <span class="math inline">\(u(x) = \max\{1-|x|,0\}\)</span> (the ‘tent function’ of <a href="Chapter1.html#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>) on <span class="math inline">\((-2,2)\)</span>. Compute the weak derivative directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a> (split the integral into the appropriate pieces).</p>
 <p><strong>5.1.3</strong> Show that <span class="math inline">\(u(x)=\mathrm{sgn}(x)\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1,1)\)</span>.</p>
 <p>(<strong>Hint</strong>: write <span class="math inline">\(\mathrm{sgn}(x)=2H(x)-1\)</span> and use <a href="#prp-17_10" class="quarto-xref">Proposition&nbsp;<span>5.3</span></a>.)</p>
 <!-- **5.1.6** ★ Generalise @prp-17_10: show that if $u:(a,b)\to\mathbb{R}$ is monotonic and has a jump discontinuity at some interior point $c\in(a,b)$ 
@@ -1147,7 +1147,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <div id="ex-5-3-2">
 <p><strong>5.3.2</strong> Let <span class="math inline">\(J[u]=\int_0^1(u')^2\,\mathrm{d}x\)</span> over <span class="math inline">\(u(0)=0\)</span>, <span class="math inline">\(u(1)=1\)</span>. Verify directly, by computing <span class="math inline">\(J[u+w]-J[u]\)</span> for arbitrary <span class="math inline">\(w\)</span> with <span class="math inline">\(w(0)=w(1)=0\)</span>, without invoking the Euler–Lagrange theorem, that <span class="math inline">\(u(x) = x\)</span> is the unique minimiser. (<em>This mirrors the proof of <a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>(ii).</em>)</p>
 </div>
-<p><strong>5.3.3</strong> Using Dirichlet’s principle (<a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>), find the explicit minimiser of <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span> over <span class="math inline">\(u(0)=u(1)=0\)</span>, by solving the corresponding boundary value problem <span class="math inline">\(-u'' = 1\)</span>.</p>
+<p><span id="ex-5-3-3"></span><strong>5.3.3</strong> Using Dirichlet’s principle (<a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>), find the explicit minimiser of <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span> over <span class="math inline">\(u(0)=u(1)=0\)</span>, by solving the corresponding boundary value problem <span class="math inline">\(-u'' = 1\)</span>.</p>
 <p><strong>5.3.4</strong> Find the natural boundary condition at <span class="math inline">\(x = 1\)</span> for the functional <span class="math inline">\(J[u]=\int_0^1\bigl[\tfrac12(u')^2 + hu^2\bigr]\,\mathrm{d}x\)</span> (<span class="math inline">\(h&gt;0\)</span> constant), with <span class="math inline">\(u(0)=0\)</span> fixed and <span class="math inline">\(u(1)\)</span> free. Explain why the extra term <span class="math inline">\(hu^2\)</span> does not affect the natural boundary condition.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -1161,7 +1161,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>5.3.1</strong> Given <span class="math inline">\(F(x, u, u') = \tfrac12(u')^2 + \tfrac12\omega^2u^2 - fu\)</span> the Euler–Lagrange equation is</p>
+<p><strong>5.3.1</strong> Given <span class="math inline">\(F(x, u, u') = \tfrac12(u')^2 + \tfrac12\omega^2u^2 - fu\)</span> the Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> is</p>
 <p><span class="math display">\[
     \frac{\partial F}{\partial u} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial u'}\right)
     \quad\Rightarrow\quad
@@ -1178,7 +1178,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 \]</span></p>
 <p>using <span class="math inline">\(w(0) = w(1) = 0\)</span>.</p>
 <p>Every <span class="math inline">\(v\in C^1[0, 1]\)</span> with <span class="math inline">\(v(0) = 0\)</span> and <span class="math inline">\(v(1) = 1\)</span> can be written as <span class="math inline">\(v = u + w\)</span> with such a <span class="math inline">\(w\)</span>, which gives <span class="math inline">\(J[v] = J[u] + \int_0^1 w'^2\,\mathrm{d}x \geqslant J[u]\)</span>. Equality holds only if <span class="math inline">\(w'\equiv0\)</span>, because <span class="math inline">\(w'^2\)</span> is continuous and non-negative. Then <span class="math inline">\(w\)</span> is constant, and since <span class="math inline">\(w(0) = 0\)</span> we have that <span class="math inline">\(w \equiv 0\)</span> and <span class="math inline">\(v = u\)</span>. Hence <span class="math inline">\(u(x)=x\)</span> is the unique minimiser.</p>
-<p><strong>5.3.3</strong> Given <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span>, the Euler–Lagrange equation is</p>
+<p><strong>5.3.3</strong> Given <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span>, which is the functional of <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.4</span></a> with <span class="math inline">\(f = 1\)</span>, the Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> is</p>
 <p><span class="math display">\[
     \frac{\partial F}{\partial u} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial u'}\right)
     \quad\Rightarrow\quad
@@ -1187,7 +1187,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
     -u'' = 1.
 \]</span></p>
 <p>Hence <span class="math inline">\(u = -\tfrac12 x^2 + Ax + B\)</span>, for constants <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Fitting <span class="math inline">\(u(0) = 0\)</span> gives <span class="math inline">\(B=0\)</span> and then <span class="math inline">\(u(1) = 0\)</span> forces <span class="math inline">\(A = \tfrac12\)</span>. Hence <span class="math inline">\(u(x) = \tfrac12 x\left(1 - x\right)\)</span>. Since this <span class="math inline">\(u\)</span> is <span class="math inline">\(C^2\)</span> and solves <span class="math inline">\(-u''=1\)</span>, <span class="math inline">\(u(0)=u(1)=0\)</span>, <a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>(ii) shows that it is the unique minimiser.</p>
-<p><strong>5.3.4</strong> The natural boundary condition is <span class="math inline">\(\displaystyle \left. \frac{\partial F}{\partial u'}\right|_{x = 1} = 0\)</span> which in this case is <span class="math inline">\(u'(1)=0\)</span>.</p>
+<p><strong>5.3.4</strong> The natural boundary condition <a href="#eq-19_2" class="quarto-xref"><span>5.11</span></a> is <span class="math inline">\(\displaystyle \left. \frac{\partial F}{\partial u'}\right|_{x = 1} = 0\)</span> which in this case is <span class="math inline">\(u'(1)=0\)</span>.</p>
 <p>The extra <span class="math inline">\(hu^2\)</span> does not affect the natural boundary condition because <span class="math inline">\(F_p\)</span> is independent of this term.</p>
 </div>
 </div>
@@ -1398,7 +1398,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>5.4.1</strong> Since <span class="math inline">\(f = 1\)</span> is continuous, the weak solution is a classical solution by <a href="#thm-20_6" class="quarto-xref">Theorem&nbsp;<span>5.8</span></a>. Integrating <span class="math inline">\(-u'' = 1\)</span> twice and using <span class="math inline">\(u(0) = u(\pi) = 0\)</span>, we have that the only classical solution is <span class="math inline">\(u = \tfrac12x(\pi - x)\)</span>, so this must be the sum of the series that we now calculate. Let us check it directly: <span class="math inline">\(u'' = -1\)</span>, <em>i.e.</em>, <span class="math inline">\(-u'' = 1\)</span>, and <span class="math inline">\(u(0) = u(\pi) = 0\)</span>.</p>
+<p><strong>5.4.1</strong> Since <span class="math inline">\(f = 1\)</span> is continuous, the weak solution is a classical solution by <a href="#thm-20_6" class="quarto-xref">Theorem&nbsp;<span>5.8</span></a>. We solved the same equation on <span class="math inline">\((0, 1)\)</span> in <a href="#ex-5-3-3">Exercise 5.3.3</a>. Integrating <span class="math inline">\(-u'' = 1\)</span> twice and using <span class="math inline">\(u(0) = u(\pi) = 0\)</span>, we have that the only classical solution is <span class="math inline">\(u = \tfrac12x(\pi - x)\)</span>, so this must be the sum of the series that we now calculate. Let us check it directly: <span class="math inline">\(u'' = -1\)</span>, <em>i.e.</em>, <span class="math inline">\(-u'' = 1\)</span>, and <span class="math inline">\(u(0) = u(\pi) = 0\)</span>.</p>
 <p>Using <a href="#eq-20_2" class="quarto-xref"><span>5.13</span></a></p>
 <p><span class="math display">\[
     u(x) = \sum_{n = 1}^\infty B_n \sin\!\left(nx\right), \qquad B_n = \frac{2}{\pi n^2}\int_0^\pi 1\cdot\sin\!\left(nx\right)\,\mathrm{d}x.
@@ -1463,7 +1463,7 @@ $$
 Hence, $-u'' = 1$.
 
 ::: -->
-<p>The weak solution is unique (<a href="#thm-20_2" class="quarto-xref">Theorem&nbsp;<span>5.6</span></a>). Therefore the sum of this series is the solution which we found by integration</p>
+<p>The weak solution is unique (<a href="#thm-20_2" class="quarto-xref">Theorem&nbsp;<span>5.6</span></a>). Therefore the sum of this series is the solution which we found by integration (it is half of the sine series of <span class="math inline">\(x(\pi - x)\)</span> in <a href="Chapter1.html#exm-l31" class="quarto-xref">Example&nbsp;<span>1.11</span></a>)</p>
 <p><span class="math display">\[
     \frac{2}{\pi}\sum_{n = 1}^\infty \frac{1 - (-1)^n}{n^3}\sin(nx) = \tfrac12x(\pi - x), \qquad 0\leqslant x\leqslant\pi.
 \]</span></p>
@@ -1477,7 +1477,7 @@ Hence, $-u'' = 1$.
 \]</span></p>
 <p>Therefore the weak (Fourier series) solution is <span class="math inline">\(u(x) = \left(\frac{L}{\pi}\right)^2\sin\!\left(\frac{\pi x}{L}\right)\)</span>.</p>
 <p>Differentiating twice gives <span class="math inline">\(-u'' = \sin\!\left(\frac{\pi x}{L}\right)\)</span>.</p>
-<p><strong>5.4.3</strong> Given <span class="math inline">\(u \in H_0^1(0, L)\)</span>, for any <span class="math inline">\(v \in H_0^1(0, L)\)</span> and <span class="math inline">\(\varepsilon \in \mathbb{R}\)</span> let</p>
+<p><strong>5.4.3</strong> Given <span class="math inline">\(u \in H_0^1(0, L)\)</span>, for any <span class="math inline">\(v \in H_0^1(0, L)\)</span> and <span class="math inline">\(\varepsilon \in \mathbb{R}\)</span> let, as in the proof of <a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>,</p>
 <p><span class="math display">\[
     j(\varepsilon) = J[u + \varepsilon v].
 \]</span></p>
