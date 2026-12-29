@@ -896,8 +896,8 @@ Figure&nbsp;1.2: A solution of the two-dimensional heat equation with insulated 
 <p><strong>Physical setting.</strong> A thin elastic string is stretched along the <span class="math inline">\(x\)</span>-axis under tension <span class="math inline">\(T &gt; 0\)</span> and has linear density <span class="math inline">\(\rho &gt; 0\)</span> (mass per unit length). The string can vibrate in the transverse (<span class="math inline">\(y\)</span>) direction. Let <span class="math inline">\(u(x,t)\)</span> be the transverse displacement from equilibrium.</p>
 <p>We make two modelling assumptions:</p>
 <ol type="1">
-<li><strong>Small displacements:</strong> <span class="math inline">\(|u_x| \ll 1\)</span> everywhere. The string makes only small angles with the <span class="math inline">\(x\)</span>-axis.</li>
-<li><strong>Inextensibility:</strong> the string does not stretch, so the tension <span class="math inline">\(T\)</span> remains approximately constant along its length.</li>
+<li><strong>Small slopes:</strong> <span class="math inline">\(|u_x| \ll 1\)</span> everywhere. The string makes only small angles with the <span class="math inline">\(x\)</span>-axis.</li>
+<li><strong>Constant tension:</strong> when the slopes are small, the length of the string hardly changes, and we assume that the tension <span class="math inline">\(T\)</span> is the same at every point and at all times.</li>
 </ol>
 <div id="fig-wave-eq-derivation" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
@@ -911,7 +911,7 @@ Figure&nbsp;1.3: The tension <span class="math inline">\(T\)</span> acts tangent
 </div>
 <p><strong>Forces on a small element.</strong> Consider the string element occupying <span class="math inline">\([x, x+\delta x]\)</span> at time <span class="math inline">\(t\)</span>. The tension <span class="math inline">\(T\)</span> acts tangentially at each endpoint.</p>
 <p>At position <span class="math inline">\(x\)</span>, the tension pulls the element to the left at angle <span class="math inline">\(\theta(x,t)\)</span> below horizontal. At position <span class="math inline">\(x + \delta x\)</span>, the tension pulls the element to the right at angle <span class="math inline">\(\theta(x+\delta x, t)\)</span> above horizontal.</p>
-<p>Here <span class="math inline">\(\tan\theta = u_x\)</span>, so <span class="math inline">\(\theta \approx u_x\)</span> for small displacements.</p>
+<p>Here <span class="math inline">\(\tan\theta = u_x\)</span>, so <span class="math inline">\(\theta \approx u_x\)</span> for small slopes.</p>
 <p><em>Horizontal forces.</em> The horizontal components are <span class="math inline">\(T\cos\theta(x+\delta x)\)</span> to the right and <span class="math inline">\(T\cos\theta(x)\)</span> to the left. For small <span class="math inline">\(\theta\)</span> we have <span class="math inline">\(\cos\theta \approx 1\)</span>, and the horizontal components are both approximately <span class="math inline">\(T\)</span>. By Taylor’s theorem their difference is approximately <span class="math inline">\(T(\cos\theta)_x\,\delta x = -T\sin\theta\,\theta_x\,\delta x\)</span>, and <span class="math inline">\(\theta \approx u_x\)</span> turns this into <span class="math inline">\(-Tu_xu_{xx}\,\delta x\)</span>. This is smaller than the vertical force found below by the small factor <span class="math inline">\(u_x\)</span>. To leading order, <strong>horizontal forces balance</strong>: the element does not accelerate horizontally. This is consistent with our assumption of transverse-only motion.</p>
 <p><em>Vertical forces.</em> The vertical component of tension at <span class="math inline">\(x + \delta x\)</span> is <span class="math inline">\(+T\sin\theta(x+\delta x, t) \approx Tu_x(x+\delta x, t)\)</span> (upward). The vertical component at <span class="math inline">\(x\)</span> is <span class="math inline">\(-T\sin\theta(x,t) \approx -Tu_x(x,t)\)</span> (downward). The net upward vertical force on the element is:</p>
 <p><span class="math display">\[F_{\text{vert}} = Tu_x(x+\delta x, t) - Tu_x(x, t) = T\frac{\partial u_x}{\partial x}\,\delta x + O((\delta x)^2) = Tu_{xx}(x,t)\,\delta x + O((\delta x)^2).\]</span></p>
@@ -1558,7 +1558,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 <p><span class="theorem-title"><strong>Definition 1.6 (Transversality)</strong></span> The Cauchy problem is <strong>non-characteristic</strong> (or <strong>transversal</strong>) at <span class="math inline">\((x_0, y_0) \in \varGamma\)</span> if the characteristic direction <span class="math inline">\((a(x_0,y_0),\, b(x_0,y_0))\)</span> is non-zero and not tangent to <span class="math inline">\(\varGamma\)</span> at that point.</p>
 </div>
 <hr>
-<p>If <span class="math inline">\(\varGamma\)</span> is itself a characteristic, as in <a href="#exm-ex2-5" class="quarto-xref">Example&nbsp;<span>1.9</span></a> below, the transversality condition fails at every point of <span class="math inline">\(\varGamma\)</span>. Since the PDE already constrains <span class="math inline">\(u\)</span> along characteristics, prescribing data along <span class="math inline">\(\varGamma\)</span> is then either redundant (infinitely many solutions) or contradictory (no solution).</p>
+<p>If <span class="math inline">\(\varGamma\)</span> is itself a characteristic, as in <a href="#exm-ex2-5" class="quarto-xref">Example&nbsp;<span>1.9</span></a> below, the transversality condition fails at every point of <span class="math inline">\(\varGamma\)</span>. Since the PDE already constrains <span class="math inline">\(u\)</span> along characteristics, near a point of <span class="math inline">\(\varGamma\)</span> the data are then either redundant (infinitely many solutions) or contradictory (no solution).</p>
 <hr>
 <div id="exm-ex2-5" class="theorem example">
 <p><span class="theorem-title"><strong>Example 1.9 (Characteristic data: failure)</strong></span> Consider the first-order linear PDE</p>
@@ -1618,7 +1618,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 <p><span class="math display">\[
     \frac{\mathrm{d}x}{\mathrm{d}s} = a(x,y,u), \qquad \frac{\mathrm{d}y}{\mathrm{d}s} = b(x,y,u), \qquad \frac{\mathrm{d}u}{\mathrm{d}s} = c(x,y,u).
 \]</span></p>
-<p>All three equations are coupled and must be solved simultaneously. The characteristic directions depend on <span class="math inline">\(u\)</span> and cannot be computed in advance. One consequence is that characteristics can intersect in finite time, even for smooth initial data, producing multi-valued ‘solutions’, the precursor to <strong>shock waves</strong>. We return to this in <a href="Chapter4.html#sec-13" class="quarto-xref"><span>Section 4.1</span></a> and <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>.</p>
+<p>In general, these three equations are coupled. When <span class="math inline">\(a\)</span> or <span class="math inline">\(b\)</span> depends on <span class="math inline">\(u\)</span>, the characteristic directions depend on the solution, and we have to find the characteristics and <span class="math inline">\(u\)</span> together. One consequence is that characteristics can intersect in finite time, even for smooth initial data, producing multi-valued ‘solutions’, the precursor to <strong>shock waves</strong>. We return to this in <a href="Chapter4.html#sec-13" class="quarto-xref"><span>Section 4.1</span></a> and <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>.</p>
 <hr>
 </section>
 <section id="summary-of-section-1" class="level3" data-number="1.2.7">
@@ -1628,7 +1628,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 <li><strong>Characteristics</strong> are curves along which the PDE reduces to an ODE; <span class="math inline">\(u\)</span> is constant along characteristics of <span class="math inline">\(u_t + cu_x = 0\)</span>.</li>
 <li>For <span class="math inline">\(a u_x + b u_y = cu + d\)</span>: characteristic equations <span class="math inline">\(\mathrm{d}x/\mathrm{d}s = a\)</span>, <span class="math inline">\(\mathrm{d}y/\mathrm{d}s = b\)</span>; the ODE along each characteristic is <span class="math inline">\(\mathrm{d}u/\mathrm{d}s = cu + d\)</span>.</li>
 <li><strong>Method of characteristics</strong>: solve characteristic ODEs → solve ODE for <span class="math inline">\(u\)</span> → invert parametrisation.</li>
-<li><strong>Transversality condition</strong>: the characteristics are not tangent to the curve on which the data are prescribed. If this curve is itself a characteristic, there is either no solution or infinitely many.</li>
+<li><strong>Transversality condition</strong>: the characteristics are not tangent to the curve on which the data are prescribed. If this curve is itself a characteristic, then near a point of the curve there is either no solution or infinitely many.</li>
 </ul>
 <hr>
 </section>
@@ -2428,7 +2428,7 @@ R = c_1r^n + c_2r^{-n}.
 <img src="images/ex3_2d_pulses.png" class="img-fluid quarto-figure quarto-figure-center figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dalembert-pulse-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.12: Exercise 1.3.1(c) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin; by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
+Figure&nbsp;1.12: Exercise 1.3.1(c) with <span class="math inline">\(c = 1\)</span>. The blue profile, shaded beneath, is the solution: the sum of the two half-height pulses <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x + ct| &lt; 1}\)</span> and <span class="math inline">\(\tfrac{1}{2}\mathbf{1}_{|x - ct| &lt; 1}\)</span>. At <span class="math inline">\(t = \tfrac{1}{2}\)</span> the pulses still overlap on <span class="math inline">\(|x| &lt; \tfrac{1}{2}\)</span>, where the two halves (the faint red lines in the first panel) add back to <span class="math inline">\(1\)</span>; at <span class="math inline">\(t = 1\)</span> they just touch at the origin (at the single point <span class="math inline">\(x = 0\)</span> the formula then gives <span class="math inline">\(0\)</span>, which is not drawn); by <span class="math inline">\(t = \tfrac{3}{2}\)</span> they have separated. The area under the profile is <span class="math inline">\(2\)</span> at every time.
 </figcaption>
 </figure>
 </div></li>
@@ -2648,7 +2648,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```jpynied Discriminant
+```uoxqgmo Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
