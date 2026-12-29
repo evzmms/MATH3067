@@ -2648,7 +2648,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```acssuud Discriminant
+```hxfuacm Discriminant
 ``` -->
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
@@ -2730,7 +2730,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 \]</span></p>
 <p>where <span class="math inline">\(V(S,t)\)</span> is the option value, <span class="math inline">\(S\)</span> is the stock price, <span class="math inline">\(\sigma &gt; 0\)</span> is volatility, and <span class="math inline">\(r\)</span> is the risk-free rate. The independent variables are <span class="math inline">\(S\)</span> and <span class="math inline">\(t\)</span>, which take the place of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.<br>
 To classify the Black–Scholes equation we see that <span class="math inline">\(A = \frac{1}{2}\sigma^2 S^2\)</span>, <span class="math inline">\(B = 0\)</span> and <span class="math inline">\(C = 0\)</span>, which gives <span class="math inline">\(\mathcal{D} = 0\)</span>. For <span class="math inline">\(S &gt; 0\)</span> the coefficient <span class="math inline">\(A\)</span> is not zero, so the equation is parabolic there.</p>
-<p>This is not surprising, because the Black–Scholes model is based on Brownian motion (a stochastic diffusion process). The payoff <span class="math inline">\(V(S,T)\)</span> is given at the expiry date <span class="math inline">\(T\)</span>, and we look for <span class="math inline">\(V\)</span> at earlier times. With the time to expiry <span class="math inline">\(\tau = T - t\)</span> the equation becomes <span class="math inline">\(V_\tau = \tfrac12\sigma^2S^2V_{SS} + rSV_S - rV\)</span>, and the payoff is now the initial condition at <span class="math inline">\(\tau = 0\)</span>. The problem is therefore well-posed, unlike the backwards heat problem of <a href="#exm-a6" class="quarto-xref">Example&nbsp;<span>1.6</span></a>. A further change of variables gives the standard heat equation.</p>
+<p>This is not surprising, because the Black–Scholes model is based on Brownian motion (a stochastic diffusion process). The payoff <span class="math inline">\(V(S,T)\)</span> is given at the expiry date <span class="math inline">\(T\)</span>, and we look for <span class="math inline">\(V\)</span> at earlier times. With the time to expiry <span class="math inline">\(\tau = T - t\)</span> the equation becomes <span class="math inline">\(V_\tau = \tfrac12\sigma^2S^2V_{SS} + rSV_S - rV\)</span>, and the payoff is now the initial condition at <span class="math inline">\(\tau = 0\)</span>. The problem is therefore well-posed (<a href="#def-a2" class="quarto-xref">Definition&nbsp;<span>1.2</span></a>), unlike the backwards heat problem of <a href="#exm-a6" class="quarto-xref">Example&nbsp;<span>1.6</span></a>. A further change of variables gives the standard heat equation.</p>
 </div>
 <hr>
 </section>
@@ -3013,7 +3013,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 </section>
 <section id="exercises-for-section-3" class="level3" data-number="1.4.6">
 <h3 data-number="1.4.6" class="anchored" data-anchor-id="exercises-for-section-3"><span class="header-section-number">1.4.6</span> Exercises for Section</h3>
-<p><strong>1.4.1</strong> Classify each PDE at every point (or describe how the classification depends on position).</p>
+<p><strong>1.4.1</strong> Classify each PDE (<a href="#def-classification" class="quarto-xref">Definition&nbsp;<span>1.9</span></a>) at every point (or describe how the classification depends on position).</p>
 <ol type="a">
 <li><p><span class="math inline">\(u_{xx} + 4u_{yy} + u = 0\)</span></p></li>
 <li><p><span class="math inline">\(x^2 u_{xx} - y^2 u_{yy} = 0\)</span></p></li>
