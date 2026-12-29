@@ -564,13 +564,26 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The implicit function theorem tells us when the smooth solution assumed in <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a> exists. It says that a relation <span class="math inline">\(F(u; x, t) = 0\)</span> determines <span class="math inline">\(u\)</span> as a smooth function of <span class="math inline">\((x, t)\)</span> near a point, provided <span class="math inline">\(F\)</span> is <span class="math inline">\(C^1\)</span> there and <span class="math inline">\(\partial F/\partial u \neq 0\)</span> at that point. Here</p>
+<p>The implicit function theorem gives a condition under which an equation can be solved for one of its variables. We state it for an equation <span class="math inline">\(F(u; x, t) = 0\)</span>, which we want to solve for <span class="math inline">\(u\)</span>.</p>
+<p><strong>Theorem.</strong> Let <span class="math inline">\(F\)</span> be a continuously differentiable function of <span class="math inline">\((u, x, t)\)</span> near a point <span class="math inline">\((u_0, x_0, t_0)\)</span>, and let</p>
+<p><span class="math display">\[
+    F(u_0; x_0, t_0) = 0
+    \qquad\text{and}\qquad
+    \frac{\partial F}{\partial u}(u_0; x_0, t_0) \neq 0.
+\]</span></p>
+<p>Then for every <span class="math inline">\((x, t)\)</span> sufficiently close to <span class="math inline">\((x_0, t_0)\)</span> the equation <span class="math inline">\(F(u; x, t) = 0\)</span> has exactly one solution <span class="math inline">\(u = u(x, t)\)</span> close to <span class="math inline">\(u_0\)</span>. The function <span class="math inline">\(u(x, t)\)</span> is continuously differentiable, and <span class="math inline">\(u(x_0, t_0) = u_0\)</span>.</p>
+<p>A proof may be found in Rudin <span class="citation" data-cites="rudin1976principles">(<a href="references.html#ref-rudin1976principles" role="doc-biblioref">Rudin 1976</a>, ch.&nbsp;9)</span>.</p>
+<p>We apply the theorem to equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a>. Here</p>
 <p><span class="math display">\[
     F(u; x, t) = u - f(x - ut),
-    \qquad\text{so}\qquad
-    \frac{\partial F}{\partial u} = 1 + t\,f'(x - ut).
+    \qquad
+    \frac{\partial F}{\partial u}(u; x, t) = 1 + t\,f'(x - ut),
 \]</span></p>
-<p>Suppose that a value <span class="math inline">\(u\)</span> satisfies <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> at a point <span class="math inline">\((x, t)\)</span>, and that <span class="math inline">\(1 + t\,f'(x - ut) \neq 0\)</span> there. Then, by the theorem, equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> has a smooth solution near <span class="math inline">\((x, t)\)</span>, as assumed in <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a>.</p>
+<p>and <span class="math inline">\(F\)</span> is continuously differentiable because <span class="math inline">\(f \in C^1(\mathbb{R})\)</span>. Suppose that the value <span class="math inline">\(u_0\)</span> satisfies <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> at the point <span class="math inline">\((x_0, t_0)\)</span>, and that</p>
+<p><span class="math display">\[
+    1 + t_0\,f'(x_0 - u_0 t_0) \neq 0.
+\]</span></p>
+<p>Then, by the theorem, equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> has a continuously differentiable solution <span class="math inline">\(u(x, t)\)</span> near <span class="math inline">\((x_0, t_0)\)</span> with <span class="math inline">\(u(x_0, t_0) = u_0\)</span>. This is the smooth solution assumed in <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a>.</p>
 <p>The expression <span class="math inline">\(1 + t\,f'(x - ut)\)</span> is also the denominator in the proof below. After the proof we look at when it becomes zero.</p>
 </div>
 </div>
@@ -1876,6 +1889,9 @@ Olver, Peter J. 2014. <em>Introduction to Partial Differential Equations</em>. U
 </div>
 <div id="ref-pinchover2005pde" class="csl-entry" role="listitem">
 Pinchover, Yehuda, and Jacob Rubinstein. 2005. <em>An Introduction to Partial Differential Equations</em>. Cambridge University Press.
+</div>
+<div id="ref-rudin1976principles" class="csl-entry" role="listitem">
+Rudin, Walter. 1976. <em>Principles of Mathematical Analysis</em>. 3rd ed. McGraw-Hill.
 </div>
 <div id="ref-strauss2008pde" class="csl-entry" role="listitem">
 Strauss, Walter A. 2008. <em>Partial Differential Equations: An Introduction</em>. 2nd ed. Wiley.
