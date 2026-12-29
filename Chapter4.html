@@ -361,7 +361,7 @@ window.Quarto = {
   <li><a href="#summary-of-section" id="toc-summary-of-section" class="nav-link" data-scroll-target="#summary-of-section"><span class="header-section-number">4.1.4</span> Summary of Section</a></li>
   <li><a href="#exercises-for-section" id="toc-exercises-for-section" class="nav-link" data-scroll-target="#exercises-for-section"><span class="header-section-number">4.1.5</span> Exercises for Section</a></li>
   </ul></li>
-  <li><a href="#sec-14" id="toc-sec-14" class="nav-link" data-scroll-target="#sec-14"><span class="header-section-number">4.2</span> Shocks, Rankine–Hugoniot, and Traffic Flow</a>
+  <li><a href="#sec-14" id="toc-sec-14" class="nav-link" data-scroll-target="#sec-14"><span class="header-section-number">4.2</span> Shocks and the Rankine–Hugoniot Condition</a>
   <ul class="collapse">
   <li><a href="#when-characteristics-cross" id="toc-when-characteristics-cross" class="nav-link" data-scroll-target="#when-characteristics-cross"><span class="header-section-number">4.2.1</span> When Characteristics Cross</a></li>
   <li><a href="#the-integral-conservation-law" id="toc-the-integral-conservation-law" class="nav-link" data-scroll-target="#the-integral-conservation-law"><span class="header-section-number">4.2.2</span> The Integral Conservation Law</a></li>
@@ -766,15 +766,6 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 <li><p>Solve it with the initial data <span class="math inline">\(u(x,0) = x\)</span> for <span class="math inline">\(x \geqslant 0\)</span>, and show that the solution is valid for all <span class="math inline">\(t &gt; 0\)</span>.</p></li>
 <li><p>Let now <span class="math inline">\(u(x,0) = x\)</span> for all <span class="math inline">\(x \in \mathbb{R}\)</span>. Show that there is no classical solution on the whole line on any time interval <span class="math inline">\(0 &lt; t &lt; T\)</span>.</p></li>
 </ol>
-<p><strong>4.1.4</strong> For <span class="math inline">\(u_t + uu_x = 0\)</span> with <span class="math inline">\(u(x,0) = f(x)\)</span>, show from the implicit equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> that</p>
-<p><span class="math display">\[
-    u_x(x,t) = \frac{f'(x_0)}{1 + t\,f'(x_0)}
-\]</span></p>
-<p>where <span class="math inline">\(x_0 = x - u(x,t)\,t\)</span>. Deduce that</p>
-<ol type="i">
-<li><p>if <span class="math inline">\(f' \geqslant 0\)</span> everywhere, then along each characteristic the gradient <span class="math inline">\(u_x\)</span> stays bounded by its initial value <span class="math inline">\(f'(x_0)\)</span> for all <span class="math inline">\(t \geqslant 0\)</span> and never blows up;</p></li>
-<li><p>if <span class="math inline">\(f'\)</span> attains a negative minimum at <span class="math inline">\(x_0\)</span>, then <span class="math inline">\(u_x \to -\infty\)</span> along the characteristic from <span class="math inline">\(x_0\)</span> as <span class="math inline">\(t \to t^\star=-1/f'(x_0)\)</span> from below. Why is this the first such blow-up?</p></li>
-</ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -865,7 +856,7 @@ Figure&nbsp;4.4: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span class="math display">\[
     u(x, t) = \frac{-1 + \sqrt{1+4xt}}{2t}.
 \]</span></p>
-<p>As <span class="math inline">\(t \to 0\)</span>, we have <span class="math inline">\(\sqrt{1+4xt} = 1 + 2xt + O(t^2)\)</span> and hence <span class="math inline">\(u(x,t) \to x\)</span>, the initial condition.</p>
+<p>For fixed <span class="math inline">\(x\)</span>, by Taylor’s theorem <span class="math inline">\(\sqrt{1+4xt} = 1 + 2xt + O(t^2)\)</span> as <span class="math inline">\(t \to 0\)</span>. Hence <span class="math inline">\(u(x,t) \to x\)</span>, which is the initial condition.</p>
 <p>To show that the solution does not break, we use <a href="#rmk-4-1-1">Remark 4.1.1</a>. Here the speed of the characteristic is <span class="math inline">\(A(x_0) = x_0^2\)</span>, and <span class="math inline">\(A'(x_0) = 2x_0 \geqslant 0\)</span> for all <span class="math inline">\(x_0 \geqslant 0\)</span>. Therefore no two characteristics meet for <span class="math inline">\(t &gt; 0\)</span> (see <a href="#fig-13_4" class="quarto-xref">Figure&nbsp;<span>4.5</span></a>), and the solution is valid for all <span class="math inline">\(t &gt; 0\)</span>.</p></li>
 <li><p>The characteristic which starts at <span class="math inline">\(x_0\)</span> still has speed <span class="math inline">\(x_0^2\)</span>, and for <span class="math inline">\(x_0 &lt; 0\)</span> this speed decreases with <span class="math inline">\(x_0\)</span>. By <a href="#rmk-4-1-1">Remark 4.1.1</a>, two characteristics with <span class="math inline">\(x_0 &lt; x_0' &lt; 0\)</span> meet at the time</p>
 <p><span class="math display">\[
@@ -884,19 +875,6 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 </figcaption>
 </figure>
 </div>
-<p><strong>4.1.4</strong> Along the characteristic from <span class="math inline">\(x_0\)</span> we have <span class="math inline">\(u = f(x_0)\)</span>, and hence <span class="math inline">\(x_0 = x - f(x_0)t = x - ut\)</span>. Differentiating <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> partially with respect to <span class="math inline">\(x\)</span></p>
-<p><span class="math display">\[
-    u_x = f'(x - ut)\left(1 - u_xt\right)
-    \quad\Rightarrow\quad
-    \left(1 + f'(x - ut)t\right)u_x = f'(x - ut)
-    \quad\Rightarrow\quad
-    u_x = \frac{f'(x_0)}{1 + t f'(x_0)},
-\]</span></p>
-<p>using <span class="math inline">\(x_0 = x - ut\)</span>.</p>
-<ol type="i">
-<li><p>If <span class="math inline">\(f'(x_0) \geqslant 0\)</span> for all <span class="math inline">\(x_0\)</span> then <span class="math inline">\(u_x\)</span> is a nonincreasing function of <span class="math inline">\(t\)</span> along each characteristic. We have <span class="math inline">\(0 \leqslant u_x \leqslant f'(x_0)\)</span> (since <span class="math inline">\(1+t f'(x_0)\geqslant 1\)</span>) and <span class="math inline">\(u_x\)</span> remains bounded for all <span class="math inline">\(t \geqslant 0\)</span>.</p></li>
-<li><p>Let <span class="math inline">\(f'(x_0)=\min f'&lt;0\)</span>. Along this characteristic the numerator is fixed and negative, and the denominator tends to zero from above as <span class="math inline">\(t\to t^\star=-1/f'(x_0)\)</span> from below. Hence <span class="math inline">\(u_x\to-\infty\)</span>. For every starting point <span class="math inline">\(x_1\)</span> and every <span class="math inline">\(0\leqslant t&lt;t^\star\)</span>, <span class="math inline">\(1+t f'(x_1)\geqslant 1+t f'(x_0)&gt;0\)</span>, so no characteristic has an earlier gradient blow-up.</p></li>
-</ol>
 </div>
 </div>
 </div>
@@ -904,7 +882,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 </section>
 </section>
 <section id="sec-14" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="sec-14"><span class="header-section-number">4.2</span> Shocks, Rankine–Hugoniot, and Traffic Flow</h2>
+<h2 data-number="4.2" class="anchored" data-anchor-id="sec-14"><span class="header-section-number">4.2</span> Shocks and the Rankine–Hugoniot Condition</h2>
 <section id="when-characteristics-cross" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="when-characteristics-cross"><span class="header-section-number">4.2.1</span> When Characteristics Cross</h3>
 <p>In <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a> we saw that when the initial profile has a decreasing region (<span class="math inline">\(f' &lt; 0\)</span>), the characteristics in that region have different speeds, and the faster characteristics on the left catch up with the slower ones on the right. Therefore they must cross.</p>
