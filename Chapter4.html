@@ -922,8 +922,17 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span class="math display">\[
     u_t + \left(\frac{u^2}{2}\right)_x = 0,
 \]</span></p>
-<p>a <strong>conservative form</strong>, with <strong>flux</strong> <span class="math inline">\(F(u) = u^2/2\)</span>. Since <span class="math inline">\(F(u)_x = F'(u)\,u_x\)</span>, this is the same equation as <span class="math inline">\(u_t + F'(u)\,u_x = 0\)</span>, which is the form used throughout <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>: the characteristic speed written <span class="math inline">\(a(u)\)</span> there is <span class="math inline">\(F'(u)\)</span> here, and the flux is an antiderivative of the characteristic speed. For Burgers’ equation <span class="math inline">\(F'(u) = u\)</span>, as in <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>.</p>
-<p>For any conservation law <span class="math inline">\(u_t + F(u)_x = 0\)</span> with a smooth flux <span class="math inline">\(F\)</span>, the corresponding integral conservation law for an interval <span class="math inline">\([a, b]\)</span> (here <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are the ends of the interval, not the coefficients of <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>) is</p>
+<p>because the chain rule gives <span class="math inline">\(\left(\frac{u^2}{2}\right)_x = uu_x\)</span>. This is called the <strong>conservative form</strong> of Burgers’ equation, and <span class="math inline">\(F(u) = u^2/2\)</span> is its <strong>flux</strong>.</p>
+<p>More generally, let us consider a conservation law with a smooth flux <span class="math inline">\(F\)</span>,</p>
+<p><span class="math display">\[
+    u_t + F(u)_x = 0.
+\]</span></p>
+<p>If <span class="math inline">\(u\)</span> is smooth, then by the chain rule <span class="math inline">\(F(u)_x = F'(u)\,u_x\)</span>, and the conservation law becomes</p>
+<p><span class="math display">\[
+    u_t + F'(u)\,u_x = 0.
+\]</span></p>
+<p>This is the equation <span class="math inline">\(u_t + a(u)u_x = 0\)</span> from <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a> with <span class="math inline">\(a(u) = F'(u)\)</span>. Hence the characteristic speed is <span class="math inline">\(F'(u)\)</span>. For Burgers’ equation it is <span class="math inline">\(F'(u) = u\)</span>.</p>
+<p>The integral form of the conservation law <span class="math inline">\(u_t + F(u)_x = 0\)</span> for an interval <span class="math inline">\([a, b]\)</span> (here <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are the ends of the interval, not the coefficients of <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>) is</p>
 <p><span id="eq-14_2"><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}t}\int_a^b u(x,t)\,\mathrm{d}x = F(u(a,t)) - F(u(b,t)).
 \tag{4.9}\]</span></span></p>
