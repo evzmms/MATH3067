@@ -654,8 +654,8 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The characteristic through <span class="math inline">\((x_0, 0)\)</span> is <span class="math inline">\(x = x_0 + x_0\,t = x_0(1 + t)\)</span>. Since <span class="math inline">\(f'(x_0) = 1 &gt; 0\)</span> for all <span class="math inline">\(x_0\)</span>, the characteristics spread apart as <span class="math inline">\(t\)</span> increases. They meet only at <span class="math inline">\(t = -1\)</span>, where <span class="math inline">\(x = 0\)</span> for every <span class="math inline">\(x_0\)</span>, and the solution is valid for all <span class="math inline">\(t &gt; -1\)</span>.</p>
-<p>Inverting we have that <span class="math inline">\(x_0 = x/(1+t)\)</span>. Hence, the solution is</p>
+<p>We found the characteristics of Burgers’ equation in <a href="#eq-13_6" class="quarto-xref"><span>4.6</span></a>. Here <span class="math inline">\(f(x_0) = x_0\)</span>, and the characteristic through <span class="math inline">\((x_0, 0)\)</span> is <span class="math inline">\(x = x_0 + x_0\,t = x_0(1 + t)\)</span>. Since <span class="math inline">\(f'(x_0) = 1 &gt; 0\)</span> for all <span class="math inline">\(x_0\)</span>, the characteristics spread apart as <span class="math inline">\(t\)</span> increases. They meet only at <span class="math inline">\(t = -1\)</span>, where <span class="math inline">\(x = 0\)</span> for every <span class="math inline">\(x_0\)</span>, and the solution is valid for all <span class="math inline">\(t &gt; -1\)</span>.</p>
+<p>Inverting we have that <span class="math inline">\(x_0 = x/(1+t)\)</span>. By <a href="#eq-13_5" class="quarto-xref"><span>4.5</span></a>, the solution is</p>
 <p><span class="math display">\[
     u(x,t) = f(x_0) = \frac{x}{1+t}, \qquad t &gt; -1.
 \]</span></p>
@@ -670,7 +670,7 @@ Figure&nbsp;4.2: <strong>(a)</strong> The characteristics of <a href="#exm-13_3"
 </figcaption>
 </figure>
 </div>
-<p><strong>Interpretation</strong>: The profile <span class="math inline">\(u = x/(1+t)\)</span> is a linear ramp whose slope <span class="math inline">\(1/(1+t)\)</span> decays as <span class="math inline">\(t\)</span> grows. Characteristics radiate outward from the point <span class="math inline">\((0, -1)\)</span>; the profile flattens uniformly without any steepening. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p><span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 </div>
 </div>
@@ -693,7 +693,7 @@ Figure&nbsp;4.2: <strong>(a)</strong> The characteristics of <a href="#exm-13_3"
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The three regions of initial data produce three families of characteristics.</p>
+<p>By <a href="#eq-13_6" class="quarto-xref"><span>4.6</span></a>, the three regions of initial data produce three families of characteristics <span class="math inline">\(x = x_0 + f(x_0)\,t\)</span>.</p>
 <ul>
 <li><strong>Left region (<span class="math inline">\(x_0 \leqslant 0\)</span>)</strong>: <span class="math inline">\(f(x_0)=1\)</span>, characteristic <span class="math inline">\(x = x_0+t\)</span>. These are lines of slope 1 filling <span class="math inline">\(\{x \leqslant t\}\)</span>.</li>
 <li><strong>Ramp region (<span class="math inline">\(0 &lt; x_0 &lt; 1\)</span>)</strong>: <span class="math inline">\(f(x_0)=1-x_0 \in (0,1)\)</span>, characteristic <span class="math inline">\(x = x_0 + (1-x_0)t = x_0(1-t)+t\)</span>. Inverting: <span class="math inline">\(x_0 = (x-t)/(1-t)\)</span>, which gives <span class="math inline">\(u = 1-x_0 = (1-x)/(1-t)\)</span>.</li>
@@ -714,7 +714,7 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 </figcaption>
 </figure>
 </div>
-<p><strong>Observation</strong>: The ramp region has <span class="math inline">\(f'(x_0) = -1\)</span> for all <span class="math inline">\(0 &lt; x_0 &lt; 1\)</span>. The breaking time is <span class="math inline">\(t^\star = -1/(-1) = 1\)</span>. As <span class="math inline">\(t \to 1^-\)</span>, the denominator <span class="math inline">\(1-t \to 0\)</span> and <span class="math inline">\(u_x = -1/(1-t) \to -\infty\)</span>, the gradient blows up and a shock forms, that is, a jump discontinuity in <span class="math inline">\(u\)</span>. We resolve this in <a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p><strong>Observation</strong>: The ramp region has <span class="math inline">\(f'(x_0) = -1\)</span> for all <span class="math inline">\(0 &lt; x_0 &lt; 1\)</span>. By <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>, the breaking time is <span class="math inline">\(t^\star = -1/(-1) = 1\)</span>. As <span class="math inline">\(t \to 1^-\)</span>, the denominator <span class="math inline">\(1-t \to 0\)</span> and <span class="math inline">\(u_x = -1/(1-t) \to -\infty\)</span>, the gradient blows up and a shock forms, that is, a jump discontinuity in <span class="math inline">\(u\)</span>. We resolve this in <a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 </div>
 </div>
@@ -790,15 +790,7 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 <div class="callout-body-container callout-body">
 <p><strong>4.1.1</strong></p>
 <ol type="a">
-<li><p>The characteristic equations are</p>
-<p><span class="math display">\[
-    \frac{\mathrm{d}x}{\mathrm{d}s} = u,
-    \qquad
-    \frac{\mathrm{d}t}{\mathrm{d}s} = 1,
-    \qquad
-    \frac{\mathrm{d}u}{\mathrm{d}s} = 0.
-\]</span></p>
-<p>We wish to apply initial conditions on <span class="math inline">\(t = 0\)</span>, and we solve <span class="math inline">\(\dot{t} = 1\)</span> taking the constant of integration to be zero such that <span class="math inline">\(t = s\)</span>. Next, <span class="math inline">\(\dot{u} = 0\)</span> implies that <span class="math inline">\(u(x(t), t) = u_0\)</span> is constant along a characteristic. Finally <span class="math inline">\(\dot{x} = u = u_0\)</span> gives <span class="math inline">\(x = x_0 + u_0 t\)</span> for <span class="math inline">\(x_0 \in \mathbb{R}\)</span>. As <span class="math inline">\(u_0 = f(x_0)\)</span> and <span class="math inline">\(f(x) = \mathrm{e}^{-x}\)</span>, the characteristics are therefore</p>
+<li><p>By <a href="#eq-13_6" class="quarto-xref"><span>4.6</span></a> with <span class="math inline">\(f(x) = \mathrm{e}^{-x}\)</span>, the characteristics are</p>
 <p><span class="math display">\[
     (x(t), t) = \left(x_0 + t\mathrm{e}^{-x_0}, t\right).
 \]</span></p>
@@ -812,7 +804,7 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 \]</span></p>
 <p>However, <span class="math inline">\(f'(x_0) = -\mathrm{e}^{-x_0} &lt; 0\)</span> for all <span class="math inline">\(x_0 \in \mathbb{R}\)</span>. Along the characteristic from <span class="math inline">\(x_0\)</span> the denominator <span class="math inline">\(1 + tf'(x_0)\)</span> vanishes at <span class="math inline">\(t = \tfrac{1}{\mathrm{e}^{-x_0}} = \mathrm{e}^{x_0}\)</span>, which tends to zero as <span class="math inline">\(x_0\to-\infty\)</span>, <em>i.e.</em>, <span class="math inline">\(t^\star = 0\)</span>. At <span class="math inline">\(t=0\)</span> the solution is smooth, since <span class="math inline">\(\mathrm{e}^{-x}\in C^1(\mathbb{R})\)</span>.</p>
 <p>Let now <span class="math inline">\(t &gt; 0\)</span>. The derivative of <span class="math inline">\(x = x_0 + t\mathrm{e}^{-x_0}\)</span> with respect to <span class="math inline">\(x_0\)</span> is <span class="math inline">\(1 - t\mathrm{e}^{-x_0}\)</span>. It is negative for <span class="math inline">\(x_0 &lt; \log t\)</span> and positive for <span class="math inline">\(x_0 &gt; \log t\)</span>. Therefore <span class="math inline">\(x\)</span> has its minimum at <span class="math inline">\(x_0 = \log t\)</span>, and this minimum is <span class="math inline">\(1 + \log t\)</span>. Every point with <span class="math inline">\(x &gt; 1 + \log t\)</span> is then reached by two characteristics, which carry different values of <span class="math inline">\(u\)</span>. Hence the implicit solution is not valid as a smooth solution for any <span class="math inline">\(t &gt; 0\)</span>.</p></li>
-<li><p>The characteristic equations are as in part (a), and <span class="math inline">\(u = f(x_0)\)</span> is constant along <span class="math inline">\(x = x_0 + f(x_0)t\)</span>. With <span class="math inline">\(f(x) = \sin x \in C^1(\mathbb{R})\)</span> the characteristics are therefore</p>
+<li><p>Here <span class="math inline">\(f(x) = \sin x \in C^1(\mathbb{R})\)</span>, and by <a href="#eq-13_6" class="quarto-xref"><span>4.6</span></a> the characteristics are</p>
 <p><span class="math display">\[
     (x(t), t) = \left(x_0 + t\sin x_0,\ t\right),
 \]</span></p>
@@ -820,7 +812,7 @@ Figure&nbsp;4.3: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span class="math display">\[
     f'(x_0) = \cos x_0.
 \]</span></p>
-<p>The most negative value of <span class="math inline">\(f'(x_0)\)</span> occurs for <span class="math inline">\(x_0 = (2n+1)\pi\)</span>, <span class="math inline">\(n\in\mathbb{Z}\)</span> where we have that <span class="math inline">\(-1/f'(x_0) = 1\)</span> and the solution is smooth only for <span class="math inline">\(t &lt; 1\)</span>.</p></li>
+<p>The smallest value of <span class="math inline">\(f'(x_0)\)</span> is <span class="math inline">\(-1\)</span>, and it is attained at <span class="math inline">\(x_0 = (2n+1)\pi\)</span>, <span class="math inline">\(n\in\mathbb{Z}\)</span>. By <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>, the breaking time is <span class="math inline">\(t^\star = 1\)</span>, and the solution is smooth for <span class="math inline">\(0 \leqslant t &lt; 1\)</span> (see <a href="#fig-q13_1c" class="quarto-xref">Figure&nbsp;<span>4.4</span></a>).</p></li>
 </ol>
 <div id="fig-q13_1c" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -841,7 +833,7 @@ Figure&nbsp;4.4: <strong>(a)</strong> The characteristics <span class="math inli
     \frac{\mathrm{d}u}{\mathrm{d}s} = u^2.
 \]</span></p>
 <p>The equations are de-coupled and can be solved independently. The equation <span class="math inline">\(\dot{y} = y\)</span> implies that <span class="math inline">\(y = \mathrm{e}^s\)</span> where the constant of integration has been chosen such that the initial data curve <span class="math inline">\(\varGamma: y = 1\)</span> coincides with <span class="math inline">\(s = 0\)</span>. Similarly, <span class="math inline">\(\dot{x} = x\)</span> implies <span class="math inline">\(x = x_0\mathrm{e}^s\)</span>, where <span class="math inline">\(x_0\)</span> is the value of <span class="math inline">\(x\)</span> at <span class="math inline">\(s = 0\)</span>.</p>
-<p>The characteristics are given by <span class="math inline">\(y = \frac{x}{x_0}\)</span>, a fan of rays from the origin that do not cross in the region <span class="math inline">\((x, y) \in (0, \infty)^2\)</span>.</p>
+<p>The projections of the characteristics on the <span class="math inline">\((x, y)\)</span> plane are the lines <span class="math inline">\(y = x/x_0\)</span>, a fan of rays from the origin that do not cross in the region <span class="math inline">\((x, y) \in (0, \infty)^2\)</span>.</p>
 <p>Finally, writing <span class="math inline">\(u_0\)</span> for the value of <span class="math inline">\(u\)</span> at <span class="math inline">\(s = 0\)</span>, we have</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}u}{\mathrm{d}s} = u^2
@@ -852,7 +844,7 @@ Figure&nbsp;4.4: <strong>(a)</strong> The characteristics <span class="math inli
     \quad\Rightarrow\quad
     u = \frac{u_0}{1 - u_0 s}.
 \]</span></p>
-<p>We have that <span class="math inline">\(u = x\)</span> on <span class="math inline">\(y = 1\)</span>, giving <span class="math inline">\(u(0) = u_0 = x_0\)</span> and, hence, using <span class="math inline">\(x_0 = x/y\)</span> and <span class="math inline">\(s = \log y\)</span> we have that</p>
+<p>At <span class="math inline">\(s = 0\)</span> we have <span class="math inline">\(y = 1\)</span> and <span class="math inline">\(x = x_0\)</span>, and the data <span class="math inline">\(u(x, 1) = x\)</span> give <span class="math inline">\(u_0 = x_0\)</span>. Using <span class="math inline">\(x_0 = x/y\)</span> and <span class="math inline">\(s = \log y\)</span>, we obtain</p>
 <p><span class="math display">\[
     u(x, y) = \frac{x/y}{1 - xs/y} = \frac{x}{y - x\log y}.
 \]</span></p>
@@ -917,7 +909,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <section id="when-characteristics-cross" class="level3" data-number="4.2.1">
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="when-characteristics-cross"><span class="header-section-number">4.2.1</span> When Characteristics Cross</h3>
 <p>In <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a> we saw that when the initial profile has a decreasing region (<span class="math inline">\(f' &lt; 0\)</span>), the characteristics in that region have different slopes, and the faster characteristics on the left catch up with the slower ones on the right. Therefore they must cross.</p>
-<p>When two characteristics carry different values of <span class="math inline">\(u\)</span> and they meet, the solution becomes <strong>multi-valued</strong> at the crossing point. The formula <span class="math inline">\(u = f(x_0)\)</span> gives two different values at the same <span class="math inline">\((x, t)\)</span>. No classical (single-valued, differentiable) solution can exist beyond this point.</p>
+<p>When two characteristics carry different values of <span class="math inline">\(u\)</span> and they meet, the solution becomes <strong>multi-valued</strong> at the crossing point. The formula <span class="math inline">\(u = f(x_0)\)</span> gives two different values at the same <span class="math inline">\((x, t)\)</span>. A classical solution has only one value at each point. Therefore it cannot exist once characteristics with different values of <span class="math inline">\(u\)</span> have met.</p>
 <p><span id="idx-120"></span> <!-- index: Shock --></p>
 <p>What happens physically is that a <strong>shock</strong> forms, that is, a discontinuity of <span class="math inline">\(u\)</span> which moves along a curve in the <span class="math inline">\((x,t)\)</span> plane. This happens, for example, when a sound wave steepens into a sonic boom, when cars brake and a traffic jam forms, and when a water wave breaks and spills.</p>
 <hr>
@@ -927,10 +919,10 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p>In <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a> we found the breaking time <span class="math inline">\(t^\star\)</span> (see <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>), the time up to which the classical solution exists. If <span class="math inline">\(f' \geqslant 0\)</span> everywhere, then <span class="math inline">\(t^\star = +\infty\)</span> and the classical solution is globally valid. Let us now look at what happens at <span class="math inline">\(t = t^\star\)</span> in an example.</p>
 <hr>
 <div id="exm-14_1" class="example theorem">
-<p><span class="theorem-title"><strong>Example 4.3</strong></span> For <span class="math inline">\(f(x) = \sin x\)</span> we have that <span class="math inline">\(f'(x) = \cos x\)</span>, <span class="math inline">\(\min f' = -1\)</span> (attained at every <span class="math inline">\(x_0 = (2n+1)\pi\)</span>, <span class="math inline">\(n \in \mathbb{Z}\)</span>) and hence <span class="math inline">\(t^\star = 1\)</span>.</p>
-<p>Let us look at the point <span class="math inline">\(x_0 = \pi\)</span>. The characteristics are <span class="math inline">\(x = x_0 + t\sin x_0\)</span>, and the derivative of <span class="math inline">\(x\)</span> with respect to <span class="math inline">\(x_0\)</span> is <span class="math inline">\(1 + t\cos x_0\)</span>.</p>
-<p>At <span class="math inline">\(t = 1\)</span> this derivative is <span class="math inline">\(1 + \cos x_0\)</span>. It is zero at <span class="math inline">\(x_0 = \pi\)</span> and positive at every other point near it. Therefore <span class="math inline">\(x\)</span> is still a strictly increasing function of <span class="math inline">\(x_0\)</span>, and no two characteristics have met yet. The profile is continuous and single-valued and has no jump. But its gradient becomes infinite at <span class="math inline">\(x = \pi\)</span>, because along the characteristic from <span class="math inline">\(x_0 = \pi\)</span> we have <span class="math inline">\(u_x = -1/(1 - t) \to -\infty\)</span> as <span class="math inline">\(t \to 1^-\)</span>.</p>
-<p>For <span class="math inline">\(t &gt; 1\)</span> the derivative <span class="math inline">\(1 + t\cos x_0\)</span> is negative near <span class="math inline">\(x_0 = \pi\)</span>. This means that <span class="math inline">\(x\)</span> is no longer an increasing function of <span class="math inline">\(x_0\)</span>. The characteristics cross, and there is a shock. It stays at <span class="math inline">\(x = \pi\)</span>, because the data are odd about this point.</p>
+<p><span class="theorem-title"><strong>Example 4.3</strong></span> Let the initial data for Burgers’ equation be <span class="math inline">\(f(x) = \sin x\)</span>. Then <span class="math inline">\(f'(x) = \cos x\)</span>, and its minimum <span class="math inline">\(-1\)</span> is attained at every <span class="math inline">\(x_0 = (2n+1)\pi\)</span>, <span class="math inline">\(n \in \mathbb{Z}\)</span>. By <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>, the breaking time is <span class="math inline">\(t^\star = 1\)</span>.</p>
+<p>Let us look at the point <span class="math inline">\(x_0 = \pi\)</span>. The characteristics are <span class="math inline">\(x = x_0 + t\sin x_0\)</span>. As in <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>, we use the derivative of <span class="math inline">\(x\)</span> with respect to <span class="math inline">\(x_0\)</span>, which is <span class="math inline">\(1 + t\cos x_0\)</span>: the characteristics do not meet as long as <span class="math inline">\(x\)</span> increases with <span class="math inline">\(x_0\)</span>.</p>
+<p>At <span class="math inline">\(t = 1\)</span> this derivative is <span class="math inline">\(1 + \cos x_0\)</span>. It is zero at <span class="math inline">\(x_0 = \pi\)</span> and positive at every other point near it. Therefore <span class="math inline">\(x\)</span> is still a strictly increasing function of <span class="math inline">\(x_0\)</span>, and no two characteristics have met yet. The profile is continuous and single-valued and has no jump. But its gradient becomes infinite at <span class="math inline">\(x = \pi\)</span>, because along the characteristic from <span class="math inline">\(x_0 = \pi\)</span> the formula for <span class="math inline">\(u_x\)</span> in the proof of <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a> gives <span class="math inline">\(u_x = -1/(1 - t) \to -\infty\)</span> as <span class="math inline">\(t \to 1^-\)</span>.</p>
+<p>For <span class="math inline">\(t &gt; 1\)</span> the derivative <span class="math inline">\(1 + t\cos x_0\)</span> is negative near <span class="math inline">\(x_0 = \pi\)</span>. This means that <span class="math inline">\(x\)</span> is no longer an increasing function of <span class="math inline">\(x_0\)</span>. The characteristics cross, and there is a shock. It stays at <span class="math inline">\(x = \pi\)</span>. Indeed, the data are odd about this point, that is, <span class="math inline">\(\sin(\pi + y) = -\sin(\pi - y)\)</span>. The values of <span class="math inline">\(u\)</span> on the two sides of the shock are therefore opposite, and we shall see in <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> that a shock between opposite values does not move.</p>
 <p>The same happens at every point <span class="math inline">\(x_0 = (2n+1)\pi\)</span>.</p>
 </div>
 <hr>
@@ -939,7 +931,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 </section>
 <section id="the-integral-conservation-law" class="level3" data-number="4.2.2">
 <h3 data-number="4.2.2" class="anchored" data-anchor-id="the-integral-conservation-law"><span class="header-section-number">4.2.2</span> The Integral Conservation Law</h3>
-<p>Let the initial data be bounded. After the time <span class="math inline">\(t^\star\)</span> characteristics cross and the classical solution no longer exists, but the physical process continues, with a shock. We therefore need to allow solutions which are discontinuous.</p>
+<p>After the breaking time <span class="math inline">\(t^\star\)</span> characteristics cross and there is no classical solution, but the physical process continues. For bounded initial data it continues with a shock. (For unbounded data the solution itself can become infinite at <span class="math inline">\(t^\star\)</span>, see <a href="#ex-4-2-1">Exercise 4.2.1</a>(a).) We therefore need to allow solutions which are discontinuous.</p>
 <p>To do this, we return to the <strong>integral form</strong> of the conservation law, from which we derived PDEs in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>. Burgers’ equation <span class="math inline">\(u_t + uu_x = 0\)</span> can be written as</p>
 <p><span class="math display">\[
     u_t + \left(\frac{u^2}{2}\right)_x = 0,
@@ -988,11 +980,17 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span class="math display">\[
     \int_a^{s(t)} u_t\,\mathrm{d}x + u_L\,\dot s + \int_{s(t)}^b u_t\,\mathrm{d}x - u_R\,\dot s = F(u(a,t)) - F(u(b,t)).
 \]</span></p>
-<p>In the smooth regions, <span class="math inline">\(u_t = -F(u)_x\)</span>, and the integrals contribute <span class="math inline">\(-[F(u)]_a^{s^-}\)</span> and <span class="math inline">\(-[F(u)]_{s^+}^b\)</span> respectively. Substituting and writing <span class="math inline">\(u(a)\)</span> for <span class="math inline">\(u(a,t)\)</span> and <span class="math inline">\(u(b)\)</span> for <span class="math inline">\(u(b,t)\)</span>, we get</p>
+<p>On each side of the shock <span class="math inline">\(u\)</span> is smooth and <span class="math inline">\(u_t = -F(u)_x\)</span>. By the fundamental theorem of calculus</p>
 <p><span class="math display">\[
-    \bigl(F(u(a)) - F(u_L)\bigr) + u_L\dot s + \bigl(F(u_R) - F(u(b))\bigr) - u_R\dot s = F(u(a)) - F(u(b)).
+    \int_a^{s(t)} u_t\,\mathrm{d}x = F(u(a,t)) - F(u_L),
+    \qquad
+    \int_{s(t)}^b u_t\,\mathrm{d}x = F(u_R) - F(u(b,t)).
 \]</span></p>
-<p>Cancelling <span class="math inline">\(F(u(a))\)</span> and <span class="math inline">\(F(u(b))\)</span></p>
+<p>We substitute this into the previous equation</p>
+<p><span class="math display">\[
+    F(u(a,t)) - F(u_L) + u_L\dot s + F(u_R) - F(u(b,t)) - u_R\dot s = F(u(a,t)) - F(u(b,t)).
+\]</span></p>
+<p>Cancelling <span class="math inline">\(F(u(a,t))\)</span> and <span class="math inline">\(F(u(b,t))\)</span></p>
 <p><span class="math display">\[
     -F(u_L) + u_L\dot s + F(u_R) - u_R\dot s = 0 \quad\Rightarrow\quad (u_L - u_R)\dot s = F(u_L) - F(u_R).
 \]</span></p>
@@ -1009,10 +1007,13 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span id="eq-14_4"><span class="math display">\[
     \dot s = \frac{u_L^2/2 - u_R^2/2}{u_L - u_R} = \frac{(u_L - u_R)(u_L + u_R)/2}{u_L - u_R} = \frac{u_L + u_R}{2}.
 \tag{4.11}\]</span></span></p>
-<p>The shock speed for Burgers is the <strong>arithmetic mean</strong> of the two states.</p>
+<p>The shock speed for Burgers’ equation is the <strong>arithmetic mean</strong> of the two states.</p>
 <p>The choice of conservative form matters here. For example, <span class="math inline">\((u^2/2)_t + (u^3/3)_x = 0\)</span> is <span class="math inline">\(u\)</span> times Burgers’ equation, so every smooth solution of Burgers’ equation satisfies it. The derivation above, applied to this equation, gives <span class="math inline">\(\dot s = [u^3/3]/[u^2/2]\)</span> if <span class="math inline">\(u_L^2 \neq u_R^2\)</span>. For <span class="math inline">\(u_L = 2\)</span> and <span class="math inline">\(u_R = 0\)</span> this is <span class="math inline">\(\tfrac43\)</span>, while <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> gives <span class="math inline">\(1\)</span>. The speed of a shock therefore depends on which quantity is conserved, and this has to come from the physics.</p>
 <p>Two things about <a href="#eq-14_3" class="quarto-xref"><span>4.10</span></a> are easy to miss. First, <span class="math inline">\(u_L\)</span> and <span class="math inline">\(u_R\)</span> are the values <em>at the shock</em>, <span class="math inline">\(u(s(t)^-,t)\)</span> and <span class="math inline">\(u(s(t)^+,t)\)</span>. In general they change as the shock moves, and <a href="#eq-14_3" class="quarto-xref"><span>4.10</span></a> is then a differential equation for <span class="math inline">\(s(t)\)</span> rather than a formula for a number. Second, when the two states stay constant, as they do for step data, the equation integrates to the straight line <span class="math inline">\(s(t) = s(0) + \dot s\,t\)</span>. The shocks of <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a> and of the red-light problem below are of that kind.</p>
-<p>We can now continue the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a> beyond <span class="math inline">\(t = 1\)</span>. At <span class="math inline">\(t = 1\)</span> its profile is a jump from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span> at <span class="math inline">\(x = 1\)</span>. By <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> this jump moves with speed <span class="math inline">\(\tfrac12\)</span>, and for <span class="math inline">\(t \geqslant 1\)</span> it is at <span class="math inline">\(s(t) = 1 + \tfrac12(t - 1) = \tfrac12(1 + t)\)</span>. The solution for <span class="math inline">\(t \geqslant 1\)</span> is therefore <span class="math inline">\(u = 1\)</span> for <span class="math inline">\(x &lt; \tfrac12(1 + t)\)</span> and <span class="math inline">\(u = 0\)</span> for <span class="math inline">\(x &gt; \tfrac12(1 + t)\)</span>.</p>
+<p>We can now continue the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a> beyond <span class="math inline">\(t = 1\)</span>. At <span class="math inline">\(t = 1\)</span> its profile is a jump from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span> at <span class="math inline">\(x = 1\)</span>. By <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> this jump moves with speed <span class="math inline">\(\tfrac12\)</span>, and for <span class="math inline">\(t \geqslant 1\)</span> it is at <span class="math inline">\(s(t) = 1 + \tfrac12(t - 1) = \tfrac12(1 + t)\)</span>. Therefore the solution for <span class="math inline">\(t \geqslant 1\)</span> is</p>
+<p><span class="math display">\[
+    u(x,t) = \begin{cases} 1 &amp; x &lt; \tfrac12(1 + t), \\ 0 &amp; x &gt; \tfrac12(1 + t). \end{cases}
+\]</span></p>
 <hr>
 <div id="exm-14_3" class="example theorem">
 <p><span class="theorem-title"><strong>Example 4.4 (Step data: shock)</strong></span> Solve <span class="math inline">\(u_t + uu_x = 0\)</span> with</p>
@@ -1020,11 +1021,11 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
     u(x,0) = \begin{cases} 2 &amp; x &lt; 0, \\ 0 &amp; x &gt; 0. \end{cases}
 \]</span></p>
 <p>Since <span class="math inline">\(u_L = 2 &gt; u_R = 0\)</span>, the characteristics from the left (slope <span class="math inline">\(\mathrm{d}x/\mathrm{d}t = 2\)</span>) overtake those from the right (slope <span class="math inline">\(\mathrm{d}x/\mathrm{d}t = 0\)</span>). A shock forms immediately at <span class="math inline">\(t = 0^+\)</span>.</p>
-<p>By the Rankine–Hugoniot condition <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> <span class="math inline">\(\dot s = (2+0)/2 = 1\)</span>, <em>i.e.</em>, the shock travels at speed 1 and <span class="math inline">\(s(t) = t\)</span>. The solution is</p>
+<p>The Rankine–Hugoniot condition <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> gives <span class="math inline">\(\dot s = (2+0)/2 = 1\)</span>, <em>i.e.</em>, the shock travels at speed 1 and <span class="math inline">\(s(t) = t\)</span>. The solution is</p>
 <p><span class="math display">\[
     u(x,t) = \begin{cases} 2 &amp; x &lt; t, \\ 0 &amp; x &gt; t. \end{cases}
 \]</span></p>
-<p><strong>Verification</strong>: The total “mass” <span class="math inline">\(\int_a^b u\,\mathrm{d}x\)</span> changes at rate <span class="math inline">\(F(u(a)) - F(u(b)) = 2^2/2 - 0 = 2\)</span> if the shock is between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. The mass is <span class="math inline">\(2(s(t) - a) = 2(t-a)\)</span>, so <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}[2(t-a)] = 2\)</span>.</p>
+<p><strong>Verification</strong>: Let us check the integral conservation law <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a>. If the shock is between <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>, then <span class="math inline">\(\int_a^b u\,\mathrm{d}x = 2(t - a)\)</span>, and its derivative with respect to <span class="math inline">\(t\)</span> is <span class="math inline">\(2\)</span>. The right-hand side is <span class="math inline">\(F(2) - F(0) = 2^2/2 - 0 = 2\)</span>, the same number. If the shock is outside <span class="math inline">\([a, b]\)</span>, then <span class="math inline">\(u\)</span> is constant on <span class="math inline">\([a, b]\)</span> and both sides are zero.</p>
 <div id="fig-14_1" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-14_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -1059,14 +1060,14 @@ Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, 
 </figure>
 </div>
 <p>In the language of <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>, this problem is not well-posed (<a href="Chapter1.html#def-a2" class="quarto-xref">Definition&nbsp;<span>1.2</span></a>). With discontinuous solutions allowed there is a solution, but we have lost uniqueness, because the jump drawn in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> and the continuous fan constructed in <a href="#exm-14_5" class="quarto-xref">Example&nbsp;<span>4.5</span></a> below solve the same initial value problem and both satisfy <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a>. We need a condition that selects one of these solutions.</p>
-<p>For a flux whose second derivative has one sign, as for Burgers’ equation and the traffic flux below, we use the following condition.</p>
+<p>For a flux whose second derivative has one sign, as for Burgers’ equation and the traffic flux below, we use the following condition. Its name comes from gas dynamics, where it corresponds to the law that the entropy of a gas does not decrease when the gas passes through a shock.</p>
 <hr>
 <div id="def-14_4" class="definition theorem">
 <p><span class="theorem-title"><strong>Definition 4.2 (Lax entropy condition)</strong></span> A shock connecting left state <span class="math inline">\(u_L\)</span> to right state <span class="math inline">\(u_R\)</span> is <strong>entropy admissible</strong> if</p>
 <p><span id="eq-14_5"><span class="math display">\[
     F'(u_L) &gt; \dot s &gt; F'(u_R).
 \tag{4.12}\]</span></span></p>
-<p>The geometrical interpretation is that the characteristics run <em>into</em> the shock from both sides, as in <a href="#fig-14_3" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>(a).</p>
+<p>Here <span class="math inline">\(F'(u_L)\)</span> and <span class="math inline">\(F'(u_R)\)</span> are the speeds of the characteristics on the left and on the right of the shock. The condition says that the characteristics on the left are faster than the shock and those on the right are slower. Geometrically, the characteristics run <em>into</em> the shock from both sides, as in <a href="#fig-14_3" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>(a).</p>
 </div>
 <div id="fig-14_3" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1079,7 +1080,7 @@ Figure&nbsp;4.8: The entropy condition in the <span class="math inline">\((x,t)\
 </figure>
 </div>
 <hr>
-<p>For Burgers (<span class="math inline">\(F'(u) = u\)</span>), condition <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> reads <span class="math inline">\(u_L &gt; \dot s &gt; u_R\)</span>. The admissible shock requires <span class="math inline">\(u_L &gt; u_R\)</span>: the left state must be larger than the right state (compression). Conversely, if <span class="math inline">\(u_L &gt; u_R\)</span>, then <span class="math inline">\(\dot s\)</span>, the mean of the two, lies strictly between them, and <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> holds. The reverse configuration <span class="math inline">\(u_L &lt; u_R\)</span> (expansion) does not produce a shock.</p>
+<p>For Burgers’ equation <span class="math inline">\(F'(u) = u\)</span>, and condition <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> reads <span class="math inline">\(u_L &gt; \dot s &gt; u_R\)</span>. The admissible shock requires <span class="math inline">\(u_L &gt; u_R\)</span>: the left state must be larger than the right state (compression). Conversely, if <span class="math inline">\(u_L &gt; u_R\)</span>, then <span class="math inline">\(\dot s\)</span>, the mean of the two, lies strictly between them, and <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> holds. The reverse configuration <span class="math inline">\(u_L &lt; u_R\)</span> (expansion) does not produce a shock.</p>
 <p><strong>Checking <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a></strong>: <span class="math inline">\(u_L = 2 &gt; \dot s = 1 &gt; u_R = 0\)</span> and therefore the shock is admissible. In the same way, <span class="math inline">\(1 &gt; \tfrac12 &gt; 0\)</span> for the shock which continues the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>.</p>
 <p><strong>The reverse step</strong>: <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span>, <span class="math inline">\(\dot s = 1\)</span>. The Lax entropy condition requires <span class="math inline">\(0 &gt; 1 &gt; 2\)</span>, which fails. The “shock” is inadmissible.</p>
 <hr>
@@ -1087,7 +1088,7 @@ Figure&nbsp;4.8: The entropy condition in the <span class="math inline">\((x,t)\
 </section>
 <section id="rarefaction-waves" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="rarefaction-waves"><span class="header-section-number">4.2.4</span> Rarefaction Waves</h3>
-<p>When the entropy condition fails (expansion case, <span class="math inline">\(u_L &lt; u_R\)</span> for Burgers), the correct physical solution is a <strong>rarefaction wave</strong>, a continuous fan of characteristics emanating from the initial discontinuity.</p>
+<p>When the entropy condition fails (expansion case, <span class="math inline">\(u_L &lt; u_R\)</span> for Burgers’ equation), the correct physical solution is a <strong>rarefaction wave</strong>, a continuous fan of characteristics emanating from the initial discontinuity.</p>
 <hr>
 <div id="exm-14_5" class="example theorem">
 <p><span class="theorem-title"><strong>Example 4.5 (Step data: rarefaction)</strong></span> Solve <span class="math inline">\(u_t + uu_x = 0\)</span> with</p>
@@ -1181,26 +1182,24 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <ul>
 <li>When <span class="math inline">\(f' &lt; 0\)</span> somewhere, characteristics converge and the classical solution exists only up to the <strong>breaking time</strong> <span class="math inline">\(t^\star = -1/\inf_x f'(x)\)</span> (derived from the blow-up of <span class="math inline">\(u_x\)</span>).</li>
 <li>For bounded data, characteristics cross for <span class="math inline">\(t&gt;t^\star\)</span>, producing shocks that satisfy the integral conservation law.</li>
-<li>The <strong>Rankine–Hugoniot condition</strong> <span class="math inline">\(\dot s = [F]/[u]\)</span> (derived from the integral law) determines the shock speed. For Burgers: <span class="math inline">\(\dot s = (u_L+u_R)/2\)</span>.</li>
+<li>The <strong>Rankine–Hugoniot condition</strong> <span class="math inline">\(\dot s = [F]/[u]\)</span> (derived from the integral law) determines the shock speed. For Burgers’ equation <span class="math inline">\(\dot s = (u_L+u_R)/2\)</span>.</li>
 <li>The <strong>Lax entropy condition</strong> <span class="math inline">\(F'(u_L) &gt; \dot s &gt; F'(u_R)\)</span> selects the physically admissible shock (characteristics run into the shock from both sides). We need this condition for uniqueness, because the integral conservation law on its own can have more than one solution with the same data.</li>
-<li>For Burgers, when <span class="math inline">\(u_L &lt; u_R\)</span> (expansion), the correct solution is a <strong>rarefaction wave</strong>, a continuous centred fan, not a shock. For another flux we have to check the Lax condition, not the sign of <span class="math inline">\(u_L - u_R\)</span>. For example, in the green-light problem the solution is a rarefaction wave although <span class="math inline">\(u_L &gt; u_R\)</span>.</li>
+<li>For Burgers’ equation with <span class="math inline">\(u_L &lt; u_R\)</span> (expansion), the correct solution is a <strong>rarefaction wave</strong>, a continuous centred fan, not a shock. For another flux we have to check the Lax condition, not the sign of <span class="math inline">\(u_L - u_R\)</span>. For example, in the green-light problem the solution is a rarefaction wave although <span class="math inline">\(u_L &gt; u_R\)</span>.</li>
 <li>The <strong>LWR traffic model</strong> (non-examinable) illustrates all of this: red-light produces a backward-moving shock (jam grows upstream); green-light produces a rarefaction (jam clears in a fan).</li>
 </ul>
 <hr>
 </section>
 <section id="exercises-for-section-1" class="level3" data-number="4.2.7">
 <h3 data-number="4.2.7" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">4.2.7</span> Exercises for Section</h3>
-<p><strong>4.2.1</strong> For each initial condition, find the breaking time <span class="math inline">\(t^\star\)</span> (see <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>) for Burgers’ equation <span class="math inline">\(u_t + uu_x = 0\)</span>, and describe qualitatively what happens at <span class="math inline">\(t = t^\star\)</span>.</p>
+<p><span id="ex-4-2-1"></span><strong>4.2.1</strong> For each initial condition, find the breaking time <span class="math inline">\(t^\star\)</span> (see <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>) for Burgers’ equation <span class="math inline">\(u_t + uu_x = 0\)</span>, and describe qualitatively what happens at <span class="math inline">\(t = t^\star\)</span>.</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = -x\)</span> (for <span class="math inline">\(x \in \mathbb{R}\)</span>)</p></li>
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 3 &amp; x &lt; 0, \\ 3-2x &amp; 0 \leqslant x \leqslant 1, \\ 1 &amp; x &gt; 1 \end{cases}\)</span></p></li>
-<li><p><span class="math inline">\(u(x,0) = \sin x\)</span> (for <span class="math inline">\(x \in \mathbb{R}\)</span>). This revisits <a href="#exm-14_1" class="quarto-xref">Example&nbsp;<span>4.3</span></a>: confirm its breaking time, and show that the profile breaks at every point <span class="math inline">\(x = (2n+1)\pi\)</span> at the same instant.</p></li>
 </ol>
 <p><strong>4.2.2</strong> Apply the Rankine–Hugoniot condition (<a href="#thm-14_2" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a>) to find the shock speed for Burgers’ equation <span class="math inline">\(u_t + uu_x = 0\)</span> with each step initial condition, and check the Lax entropy condition (<a href="#def-14_4" class="quarto-xref">Definition&nbsp;<span>4.2</span></a>). For cases where the entropy condition fails, give instead the correct rarefaction solution.</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 3 &amp; x &lt; 0, \\ 1 &amp; x &gt; 0 \end{cases}\)</span></p></li>
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} -1 &amp; x &lt; 0, \\ 1 &amp; x &gt; 0 \end{cases}\)</span></p></li>
-<li><p><span class="math inline">\(u(x,0) = \begin{cases} 0 &amp; x &lt; 0, \\ -1 &amp; x &gt; 0 \end{cases}\)</span></p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
@@ -1235,7 +1234,10 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 \]</span></p>
 <p>where <span class="math inline">\(f\)</span> is not differentiable at the two corners <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span>. Hence <span class="math inline">\(\min\{f'(x)\} = -2\)</span> and the breaking time is <span class="math inline">\(t^\star = \frac{-1}{-2} = \frac{1}{2}\)</span>. The profile is a ramp that moves in the positive <span class="math inline">\(x\)</span>-direction. The top of the ramp moves with velocity 3, and the bottom with velocity 1, so the top of the ramp is catching the bottom and the ramp becomes steeper in the process. At <span class="math inline">\(t = \frac{1}{2}\)</span> the top of the ramp has moved to a horizontal position <span class="math inline">\(x = 0 + 3\times\frac{1}{2} = \frac{3}{2}\)</span> and the bottom of the ramp has moved to a horizontal position <span class="math inline">\(x = 1 + 1\times\frac{1}{2} = \frac{3}{2}\)</span>, <em>i.e.</em>, the ramp is vertical.</p>
 <p><a href="#fig-q14_1b" class="quarto-xref">Figure&nbsp;<span>4.10</span></a> draws the steepening.</p>
-<p>On the ramp the characteristics are <span class="math inline">\(x = x_0 + (3 - 2x_0)t = x_0(1 - 2t) + 3t\)</span>, which gives <span class="math inline">\(x_0 = (x - 3t)/(1 - 2t)\)</span> and <span class="math inline">\(u = 3 - 2x_0 = (3 - 2x)/(1 - 2t)\)</span>. Hence, for <span class="math inline">\(0 \leqslant t &lt; \tfrac12\)</span> the solution is <span class="math inline">\(u(x, t) = \begin{cases} 3 &amp; x &lt; 3t, \\[1.5ex] \dfrac{3 - 2x}{1 - 2t} &amp; 3t \leqslant x \leqslant 1 + t, \\[1.5ex] 1 &amp; x &gt; 1 + t \end{cases}\)</span>.</p></li>
+<p>On the ramp the characteristics are <span class="math inline">\(x = x_0 + (3 - 2x_0)t = x_0(1 - 2t) + 3t\)</span>, which gives <span class="math inline">\(x_0 = (x - 3t)/(1 - 2t)\)</span> and <span class="math inline">\(u = 3 - 2x_0 = (3 - 2x)/(1 - 2t)\)</span>. Hence, for <span class="math inline">\(0 \leqslant t &lt; \tfrac12\)</span> the solution is</p>
+<p><span class="math display">\[
+    u(x, t) = \begin{cases} 3 &amp; x &lt; 3t, \\[1.5ex] \dfrac{3 - 2x}{1 - 2t} &amp; 3t \leqslant x \leqslant 1 + t, \\[1.5ex] 1 &amp; x &gt; 1 + t. \end{cases}
+\]</span></p></li>
 </ol>
 <div id="fig-q14_1b" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1247,10 +1249,6 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 </figcaption>
 </figure>
 </div>
-<ol start="3" type="a">
-<li><p>Here <span class="math inline">\(f(x) = \sin x\)</span>, <span class="math inline">\(f'(x) = \cos x\)</span> and <span class="math inline">\(\min\{f'(x)\} = -1\)</span>, giving the breaking time <span class="math inline">\(t^\star = \frac{-1}{-1} = 1\)</span> as claimed in <a href="#exm-14_1" class="quarto-xref">Example&nbsp;<span>4.3</span></a>.</p>
-<p>The minimum is attained at every <span class="math inline">\(x_0 = (2n+1)\pi\)</span>, <span class="math inline">\(n \in \mathbb{Z}\)</span>. Since <span class="math inline">\(f((2n+1)\pi) = 0\)</span>, each of these characteristics is vertical, <span class="math inline">\(x = x_0\)</span>, and along it <span class="math inline">\(u_x = \dfrac{f'(x_0)}{1 + tf'(x_0)} = \dfrac{-1}{1 - t} \to -\infty\)</span> as <span class="math inline">\(t \to 1^-\)</span>. The profile breaks at every one of the points <span class="math inline">\(x = (2n+1)\pi\)</span> at the same instant <span class="math inline">\(t = 1\)</span>: its tangent becomes vertical there. <a href="#fig-q13_1c" class="quarto-xref">Figure&nbsp;<span>4.4</span></a> in the solution to <a href="#ex-4-1-1">Exercise 4.1.1</a>(b) shows this.</p></li>
-</ol>
 <p><strong>4.2.2</strong></p>
 <ol type="a">
 <li><p>We have that</p>
@@ -1285,14 +1283,6 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 <p><span class="math display">\[
     u(x, t) = \begin{cases} -1 &amp; x &lt; -t, \\ \dfrac{x}{t} &amp; -t \leqslant x \leqslant t, \\ 1 &amp; x &gt; t. \end{cases}
 \]</span></p></li>
-<li><p>This is essentially the same behaviour as part (a) but with <span class="math inline">\(u_L = 0\)</span> and <span class="math inline">\(u_R = -1\)</span>, giving a shock speed</p>
-<p><span class="math display">\[
-    \dot{s} = \frac{0 - 1}{2} = -\frac{1}{2}.
-\]</span></p>
-<p>Here <span class="math inline">\(0 &gt; -\tfrac{1}{2} &gt; -1\)</span>, <em>i.e.</em>, <span class="math inline">\(F'(u_L) &gt; \dot{s} &gt; F'(u_R)\)</span>, and the shock is admissible by the Lax entropy condition. Hence, the solution is</p>
-<p><span class="math display">\[
-    u(x, t) = \begin{cases} 0 &amp; x &lt; -t/2, \\ -1 &amp; x &gt; -t/2. \end{cases}
-\]</span></p></li>
 </ol>
 </div>
 </div>
@@ -1304,7 +1294,7 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 <h2 data-number="4.3" class="anchored" data-anchor-id="sec-15"><span class="header-section-number">4.3</span> Why Classical Solutions Are Not Enough</h2>
 <section id="what-we-have-been-assuming" class="level3" data-number="4.3.1">
 <h3 data-number="4.3.1" class="anchored" data-anchor-id="what-we-have-been-assuming"><span class="header-section-number">4.3.1</span> What we have been assuming</h3>
-<p>In <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>–<a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a>, the solutions we computed or discussed were, apart from a few such as the weak solutions of <a href="./Chapter1.html#rmk-1-3-1">Remark 1.3.1</a>, either smooth (continuously differentiable to whatever order the PDE requires) or explicitly constructed to handle a specific discontinuity (as in <a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a>). The implicit assumption when we write <span class="math inline">\(u_t + F(u)_x = 0\)</span> and interpret it pointwise is that <span class="math inline">\(u\)</span> is sufficiently differentiable for all the required derivatives to exist.</p>
+<p>Almost all solutions in <a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>–<a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a> were smooth: they had all the continuous derivatives which the equation requires. The main exceptions were the weak solutions of <a href="./Chapter1.html#rmk-1-3-1">Remark 1.3.1</a> and, in this chapter, the solutions with corners and shocks. When we write <span class="math inline">\(u_t + F(u)_x = 0\)</span> and ask that it holds at every point, we assume that the derivatives <span class="math inline">\(u_t\)</span> and <span class="math inline">\(F(u)_x\)</span> exist at every point.</p>
 <hr>
 <p><span id="idx-129"></span> <!-- index: Classical solution --></p>
 <div id="def-15_1" class="definition theorem">
@@ -1434,7 +1424,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </div>
 </div>
 <p>Before answering this question, we have to choose the space of functions in which we look for a solution. We would like to construct the solution as a limit of smooth approximations, and this limit has to lie in the same space. The space therefore has to be complete.</p>
-<p>Continuous functions are the obvious candidates, but the space <span class="math inline">\(C^0[a,b]\)</span> of continuous functions on <span class="math inline">\([a,b]\)</span> is not complete with respect to the <span class="math inline">\(L^2\)</span> norm. In <a href="#ex-4-3-8">Exercise 4.3.8</a> we will see a sequence of continuous functions which is a Cauchy sequence in this norm, but whose limit is a step function.</p>
+<p>Continuous functions are the obvious candidates, but the space <span class="math inline">\(C^0[a,b]\)</span> of continuous functions on <span class="math inline">\([a,b]\)</span> is not complete with respect to the <span class="math inline">\(L^2\)</span> norm. In <a href="#ex-4-3-5">Exercise 4.3.5</a> we will see a sequence of continuous functions which is a Cauchy sequence in this norm, but whose limit is a step function.</p>
 <p>The space <span class="math inline">\(L^2\)</span> contains functions with jumps and corners, and it <em>is</em> complete. We state the completeness of <span class="math inline">\(L^2\)</span> in <a href="Chapter5.html#sec-18" class="quarto-xref"><span>Section 5.2</span></a>, where we first need it.</p>
 <p>The answer, which <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> work out for a model elliptic problem with rough data, is <strong>yes</strong>, and it requires</p>
 <ul>
@@ -1479,33 +1469,8 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <li><p>Check whether <span class="math inline">\(u\)</span> satisfies the weak form <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C^\infty_c(-1,1)\)</span>, the smooth functions with compact support in <span class="math inline">\((-1,1)\)</span>. Compute <span class="math inline">\(\int_{-1}^1 u\phi''\,\mathrm{d}x\)</span> by parts, and decide.</p></li>
 <li><p>The distributional derivative <span class="math inline">\(u''\)</span> is defined by its action on test functions, <span class="math inline">\(\phi\mapsto\int u\,\phi''\,\mathrm{d}x\)</span>. Write <span class="math inline">\(\delta_0\)</span> for the Dirac delta at <span class="math inline">\(0\)</span>: the rule <span class="math inline">\(\phi \mapsto \phi(0)\)</span>, often written <span class="math inline">\(\int \phi\,\delta_0\,\mathrm{d}x\)</span> although <span class="math inline">\(\delta_0\)</span> is not a function. What is <span class="math inline">\(u''\)</span> in this sense, and which equation does <span class="math inline">\(u = |x|\)</span> solve, if not <span class="math inline">\(-u'' = 0\)</span>?</p></li>
 </ol>
-<hr>
-<p><em>The remaining exercises use the <span class="math inline">\(L^2\)</span> inner product and norm (<a href="Chapter2.html#def-8_2" class="quarto-xref">Definition&nbsp;<span>2.4</span></a>) you built in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a> and Parseval’s identity (<a href="Chapter3.html#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) from <a href="Chapter3.html#sec-10" class="quarto-xref"><span>Section 3.2</span></a>. They show how <span class="math inline">\(L^2\)</span> convergence differs from pointwise convergence and why <span class="math inline">\(C^0\)</span> is not the right space in which to look for solutions. We need two notions of convergence in <span class="math inline">\(L^2\)</span>. We say <span class="math inline">\(f_n \to f\)</span> <strong>strongly</strong> in <span class="math inline">\(L^2\)</span> when <span class="math inline">\(\|f_n - f\|_{L^2} \to 0\)</span>, and <span class="math inline">\(f_n \rightharpoonup f\)</span> <strong>weakly</strong> when <span class="math inline">\(\langle f_n, h\rangle \to \langle f, h\rangle\)</span> for every <span class="math inline">\(h \in L^2\)</span>. Strong convergence implies weak convergence, by the Cauchy–Schwarz inequality (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>); <a href="#ex-4-3-6">Exercise 4.3.6</a> shows that the converse fails.</em></p>
-<p><strong>4.3.5</strong> For each sequence <span class="math inline">\((f_n)\)</span> on <span class="math inline">\([0,1]\)</span>, determine:</p>
-<ul>
-<li>whether <span class="math inline">\(f_n \to 0\)</span> in <span class="math inline">\(L^2\)</span> (compute <span class="math inline">\(\|f_n\|_{L^2}\)</span>),</li>
-<li>whether <span class="math inline">\(f_n(x) \to 0\)</span> pointwise at every <span class="math inline">\(x \in [0,1]\)</span>.</li>
-</ul>
-<ol type="a">
-<li><p><span class="math inline">\(f_n(x) = x^n\)</span></p></li>
-<li><p><span class="math inline">\(f_n(x) = \begin{cases} \sqrt{n} &amp; 0 \leqslant x \leqslant 1/n, \\ 0 &amp; 1/n &lt; x \leqslant 1 \end{cases}\)</span></p></li>
-<li><p><span class="math inline">\(f_n(x) = \begin{cases} n &amp; (k-1)/n &lt; x &lt; k/n \text{ for odd } k \text{ in } 1 \leqslant k \leqslant n, \\ 0 &amp; \text{otherwise} \end{cases}\)</span> (a sequence of alternating steps)</p></li>
-<li><p><span class="math inline">\(f_n(x) = n^{1/3}\,\mathbf{1}_{[0, 1/n^2]}(x)\)</span>, where <span class="math inline">\(\mathbf{1}_I\)</span> is equal to <span class="math inline">\(1\)</span> on the interval <span class="math inline">\(I\)</span> and to <span class="math inline">\(0\)</span> elsewhere</p></li>
-</ol>
-<p><span id="ex-4-3-6"></span><strong>4.3.6</strong> Show that <span class="math inline">\(\sin(n\pi x)\)</span> on <span class="math inline">\([0,1]\)</span>:</p>
-<ol type="a">
-<li><p>Does NOT converge to zero in <span class="math inline">\(L^2[0,1]\)</span> (compute <span class="math inline">\(\|\sin(n\pi x)\|_{L^2}\)</span>).</p></li>
-<li><p>DOES satisfy <span class="math inline">\(\langle\sin(n\pi x), g\rangle \to 0\)</span> for any <span class="math inline">\(g \in L^2[0,1]\)</span>. (<em>Use Parseval’s identity (<a href="Chapter3.html#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>): the Fourier coefficients of any <span class="math inline">\(L^2\)</span> function tend to zero.</em>)</p></li>
-<li><p>Conclude that <span class="math inline">\(\sin(n\pi x)\)</span> converges <em>weakly</em> but not <em>strongly</em> to zero in <span class="math inline">\(L^2[0,1]\)</span>. (<em>As <span class="math inline">\(n\)</span> grows the function oscillates faster and faster. Its norm does not change, but its inner product with any fixed <span class="math inline">\(g\)</span> tends to zero.</em>)</p></li>
-</ol>
-<p><strong>4.3.7</strong> The sequence of “sliding bumps” <span class="math inline">\(g_n = \mathbf{1}_{[k/m,(k+1)/m]}\)</span>, equal to <span class="math inline">\(1\)</span> on the interval <span class="math inline">\([k/m,(k+1)/m]\)</span> and to <span class="math inline">\(0\)</span> elsewhere, with <span class="math inline">\(n\)</span> indexed by pairs <span class="math inline">\((m,k)\)</span> with <span class="math inline">\(0 \leqslant k &lt; m\)</span> and ordered as <span class="math inline">\((1,0),(2,0),(2,1),(3,0),(3,1),(3,2),\ldots\)</span>, converges to zero in <span class="math inline">\(L^2[0,1]\)</span> but at no point of <span class="math inline">\([0,1]\)</span> does it converge pointwise.</p>
-<ol type="a">
-<li><p>Verify <span class="math inline">\(\|g_n\|_{L^2}^2 = 1/m \to 0\)</span> as <span class="math inline">\(m\to\infty\)</span>.</p></li>
-<li><p>For any fixed <span class="math inline">\(x_0\in[0,1]\)</span>, argue that <span class="math inline">\(g_n(x_0) = 1\)</span> for infinitely many <span class="math inline">\(n\)</span> (whenever <span class="math inline">\(x_0\)</span> falls in the <span class="math inline">\(n\)</span>-th bump), and that <span class="math inline">\(g_n(x_0) = 0\)</span> for infinitely many <span class="math inline">\(n\)</span> as well. Hence <span class="math inline">\(g_n(x_0)\)</span> does not converge.</p></li>
-<li><p>What does this tell you about the relationship between <span class="math inline">\(L^2\)</span> convergence and pointwise convergence?</p></li>
-</ol>
-<div id="ex-4-3-8">
-<p><strong>4.3.8</strong> (<span class="math inline">\(C^0\)</span> is not complete in the <span class="math inline">\(L^2\)</span> norm.) For <span class="math inline">\(n \geqslant 2\)</span>, define the continuous, piecewise linear “ramp” functions on <span class="math inline">\([0,1]\)</span></p>
+<div id="ex-4-3-5">
+<p><strong>4.3.5</strong> (<span class="math inline">\(C^0\)</span> is not complete in the <span class="math inline">\(L^2\)</span> norm, see <a href="Chapter2.html#def-8_2" class="quarto-xref">Definition&nbsp;<span>2.4</span></a>.) For <span class="math inline">\(n \geqslant 2\)</span>, define the continuous, piecewise linear “ramp” functions on <span class="math inline">\([0,1]\)</span></p>
 </div>
 <p><span class="math display">\[
     f_n(x) = \begin{cases}
@@ -1658,128 +1623,6 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <p><em>Aside, beyond what the question asks.</em> Multiplying <span class="math inline">\(u\)</span> by <span class="math inline">\(-\tfrac12\)</span> in this computation, we see that <span class="math inline">\(-\tfrac12|x|\)</span> solves <span class="math inline">\(-u'' = \delta_0\)</span>, <em>i.e.</em>, it is a fundamental solution of <span class="math inline">\(-\partial_{xx}\)</span> on the line (see <a href="Chapter8.html#def-30_2" class="quarto-xref">Definition&nbsp;<span>8.3</span></a>).</p></li>
 </ol>
 <p><strong>4.3.5</strong></p>
-<ol type="a">
-<li><p><span class="math inline">\(f_n(x) = x^n\)</span></p>
-<p><span class="math display">\[
-    \|f_n\|_{L^2} = \left\{\int_0^1 x^{2n}\,\mathrm{d}x\right\}^{1/2} = \left\{\left[\frac{x^{2n+1}}{2n+1}\right]_0^1\right\}^{1/2} = \frac{1}{\left(2n+1\right)^{1/2}}.
-\]</span></p>
-<p>Therefore <span class="math inline">\(\|f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>, that is, <span class="math inline">\(f_n \to 0\)</span> in <span class="math inline">\(L^2[0,1]\)</span>. However, although <span class="math inline">\(f_n(x)\to0\)</span> for all <span class="math inline">\(x\in[0, 1)\)</span>, we have that <span class="math inline">\(f_n(1) = 1\)</span> which does not tend to zero.</p></li>
-<li><p><span class="math inline">\(\displaystyle f_n(x) = \begin{cases} \sqrt{n} &amp; 0 \leqslant x \leqslant 1/n, \\ 0 &amp; 1/n &lt; x \leqslant 1 \end{cases}\)</span></p>
-<p><span class="math display">\[
-    \|f_n\|_{L^2} = \left\{\int_0^{1/n}n\,\mathrm{d}x\right\}^{1/2} = 1 \not\to 0.
-\]</span></p>
-<p>Hence <span class="math inline">\(f_n\)</span> does not converge to <span class="math inline">\(0\)</span> in <span class="math inline">\(L^2[0,1]\)</span>. For any <span class="math inline">\(x\in(0, 1]\)</span> we have that <span class="math inline">\(f_n(x)\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>, but <span class="math inline">\(f_n(0) = n^{1/2}\not\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p></li>
-<li><p><span class="math inline">\(f_n(x) = \begin{cases} n &amp; (k-1)/n &lt; x &lt; k/n \text{ for odd } k \text{ in } 1 \leqslant k \leqslant n, \\ 0 &amp; \text{otherwise} \end{cases}\)</span></p>
-<p>There are <span class="math inline">\((n+1)/2\)</span> odd numbers <span class="math inline">\(k\)</span> in <span class="math inline">\(1 \leqslant k \leqslant n\)</span> if <span class="math inline">\(n\)</span> is odd, and <span class="math inline">\(n/2\)</span> if <span class="math inline">\(n\)</span> is even. Each of them gives an interval of length <span class="math inline">\(1/n\)</span> on which <span class="math inline">\(f_n^2 = n^2\)</span>, and</p>
-<p><span class="math display">\[
-    \|f_n\|_{L^2} = \begin{cases}
-    \left\{n^2\cdot\frac{1}{n}\cdot\frac{n+1}{2}\right\}^{1/2} = \left\{\frac{n(n+1)}{2}\right\}^{1/2} &amp; n \text{ odd}, \\[1.5ex]
-    \left\{n^2\cdot\frac{1}{n}\cdot\frac{n}{2}\right\}^{1/2} = \left\{\frac{n^2}{2}\right\}^{1/2} &amp; n \text{ even}
-    \end{cases}
-\]</span></p>
-<p>Hence <span class="math inline">\(\|f_n\|_{L^2}\to\infty\)</span> as <span class="math inline">\(n\to\infty\)</span>, and <span class="math inline">\(f_n\)</span> does not converge to <span class="math inline">\(0\)</span> in <span class="math inline">\(L^2[0,1]\)</span>; its norm is not even bounded. Let <span class="math inline">\(x\in(0, 1)\)</span>. The numbers <span class="math inline">\(x, 2x, 3x, \ldots\)</span> increase in steps of length <span class="math inline">\(x &lt; 1\)</span>, so each of the intervals <span class="math inline">\((k-1, k)\)</span> with <span class="math inline">\(k = 1, 2, \ldots\)</span> contains at least one of them. If <span class="math inline">\(nx\)</span> lies in <span class="math inline">\((k-1, k)\)</span>, then <span class="math inline">\(f_n(x) = n\)</span> for odd <span class="math inline">\(k\)</span> and <span class="math inline">\(f_n(x) = 0\)</span> for even <span class="math inline">\(k\)</span>. Both happen for infinitely many <span class="math inline">\(n\)</span>, and <span class="math inline">\(f_n(x)\)</span> does not converge. At <span class="math inline">\(x = \tfrac12\)</span>, for example, <span class="math inline">\(f_n(\tfrac12) = 0\)</span> for every even <span class="math inline">\(n\)</span> and <span class="math inline">\(f_n(\tfrac12) = n\)</span> for every <span class="math inline">\(n = 4j+1\)</span>. At the endpoints <span class="math inline">\(f_n(0) = f_n(1) = 0\)</span> for every <span class="math inline">\(n\)</span>. We see that <span class="math inline">\(f_n(x)\to0\)</span> only at <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span>.</p></li>
-<li><p><span class="math inline">\(f_n(x) = n^{1/3}\,\mathbf{1}_{[0, 1/n^2]}(x)\)</span></p>
-<p><span class="math display">\[
-    \|f_n\|_{L^2} = \left\{\int_0^{1/n^2}n^{2/3}\,\mathrm{d}x\right\}^{1/2} = \frac{1}{n^{2/3}}.
-\]</span></p>
-<p>Therefore <span class="math inline">\(f_n\to0\)</span> in <span class="math inline">\(L^2[0, 1]\)</span>. For any <span class="math inline">\(x\in(0, 1]\)</span>, <span class="math inline">\(f_n(x)\to0\)</span> as <span class="math inline">\(n\to \infty\)</span>, but <span class="math inline">\(f_n(0) = n^{1/3}\to\infty\)</span> as <span class="math inline">\(n\to\infty\)</span>.</p></li>
-</ol>
-<p><strong>4.3.6</strong></p>
-<ol type="a">
-<li><p>The <span class="math inline">\(L^2\)</span> norm is</p>
-<p><span class="math display">\[
-    \|\sin(n\pi x)\|_{L^2} = \left\{\int_0^1 \sin^2\!\left(n\pi x\right)\,\mathrm{d}x\right\}^{1/2}
-    = \left\{\int_0^1\tfrac{1}{2}\left[1 - \cos\!\left(2n\pi x\right)\right]\,\mathrm{d}x\right\}^{1/2} = \frac{1}{\sqrt{2}}.
-\]</span></p>
-<p>Since <span class="math inline">\(\|\sin(n\pi x)\|_{L^2} \ne 0\)</span> and does not tend to zero as <span class="math inline">\(n\to \infty\)</span>, we have that <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> does not converge to zero in <span class="math inline">\(L^2[0, 1]\)</span>.</p></li>
-<li><p>Given <span class="math inline">\(g \in L^2[0, 1]\)</span> we can consider the odd extension, <span class="math inline">\(G\)</span>, over <span class="math inline">\([-1, 1]\)</span> defined by</p>
-<p><span class="math display">\[
-    G(x) = \begin{cases} -g(-x) &amp; -1 \leqslant x &lt; 0, \\ g(x) &amp; 0 &lt; x \leqslant 1 \end{cases}
-\]</span></p>
-<p>We have that</p>
-<p><span class="math display">\[
-    G(x) \sim \sum_{m = 1}^\infty b_m \sin\!\left(m\pi x\right),
-    \qquad
-    b_m = \int_{-1}^1 G(x)\sin\!\left(m\pi x\right)\,\mathrm{d}x,
-\]</span></p>
-<p>the normalisation being the one for which <span class="math inline">\(\int_{-1}^1 \sin^2\!\left(m\pi x\right)\,\mathrm{d}x = 1\)</span>. Since <span class="math inline">\(G\)</span> is odd and <span class="math inline">\(\sin(n\pi x)\)</span> is odd, their product <span class="math inline">\(G(x)\sin\!\left(n\pi x\right)\)</span> is even, and therefore</p>
-<p><span class="math display">\[
-    \begin{align*}
-        \langle \sin\!\left(n\pi x\right), g \rangle &amp;= \int_0^1 g(x)\sin\!\left(n\pi x\right)\,\mathrm{d}x \\[1.5ex]
-        &amp; = \frac{1}{2}\int_{-1}^1 G(x)\sin\!\left(n\pi x\right)\,\mathrm{d}x = \frac{b_n}{2}.
-    \end{align*}
-\]</span></p>
-<p>By Parseval’s identity (<a href="Chapter3.html#thm-10_6" class="quarto-xref">Theorem&nbsp;<span>3.4</span></a>) the sum <span class="math inline">\(\sum_{n=1}^\infty b_n^2 = \int_{-1}^1 G^2(x)\,\mathrm{d}x = 2\|g\|_{L^2}^2\)</span> is finite, so <span class="math inline">\(b_n\to0\)</span>, because the terms of a convergent series tend to zero. Hence <span class="math inline">\(\langle \sin\!\left(n \pi x\right), g \rangle \to 0\)</span> for any <span class="math inline">\(g\in L^2[0,1]\)</span>.</p></li>
-<li><p>By (b) <span class="math inline">\(\langle \sin\!\left(n \pi x\right), g \rangle \to 0\)</span> for any <span class="math inline">\(g\in L^2[0, 1]\)</span>. By the definition of weak convergence, <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> converges weakly to zero, <span class="math inline">\(\sin\!\left(n\pi x\right) \rightharpoonup 0\)</span>.</p>
-<p>By (a) <span class="math inline">\(\|\sin(n\pi x) - 0\|_{L^2} = 1/\sqrt{2}\)</span>, independently of <span class="math inline">\(n\)</span>, hence <span class="math inline">\(\sin\!\left(n\pi x\right)\)</span> does not converge strongly to 0.</p></li>
-</ol>
-<p><strong>4.3.7</strong> The sequence <span class="math inline">\(\{g_n(x)\}\)</span> is defined by</p>
-<div style="text-align: center;">
-<div style="display: inline-block;">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;"><span class="math inline">\(n\)</span></th>
-<th style="text-align: center;"><span class="math inline">\((m,k)\)</span></th>
-<th style="text-align: center;"><span class="math inline">\(g_n(x)\)</span></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
-<td style="text-align: center;"><span class="math inline">\((1,0)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{1}_{[0,1]}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
-<td style="text-align: center;"><span class="math inline">\((2,0)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{1}_{[0,\tfrac{1}{2}]}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
-<td style="text-align: center;"><span class="math inline">\((2,1)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{1}_{[\tfrac{1}{2},1]}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
-<td style="text-align: center;"><span class="math inline">\((3,0)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{1}_{[0,\tfrac{1}{3}]}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
-<td style="text-align: center;"><span class="math inline">\((3,1)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{1}_{[\tfrac{1}{3},\tfrac{2}{3}]}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
-<td style="text-align: center;"><span class="math inline">\((3,2)\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\mathbf{1}_{[\tfrac{2}{3},1]}\)</span></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
-<td style="text-align: center;"><span class="math inline">\(\vdots\)</span></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<style>
-table td, table th {
-  padding: 6px 15px !important;
-}
-</style>
-<ol type="a">
-<li><p><span class="math display">\[
-     \|g_n\|_{L^2}^2 = \int_0^1 g_n^2(x)\,\mathrm{d}x = \int_{k/m}^{(k+1)/m} 1^2\,\mathrm{d}x = \frac{1}{m}.
-\]</span></p>
-<p>We see that <span class="math inline">\(\|g_n\|_{L^2}^2\to0\)</span> as <span class="math inline">\(m\to\infty\)</span>.</p></li>
-<li><p>For <span class="math inline">\(x_0\in[0,1)\)</span> and any <span class="math inline">\(m\in\mathbb{N}\)</span>, let <span class="math inline">\(k = \lfloor m x_0\rfloor\)</span>, the largest integer not exceeding <span class="math inline">\(m x_0\)</span>. It follows that for every <span class="math inline">\(m\in\mathbb{N}\)</span> there exists a <span class="math inline">\(k\)</span> such that <span class="math inline">\(x_0\in[k/m,(k+1)/m]\)</span>. Hence, for any <span class="math inline">\(x_0 \in [0, 1)\)</span> there are infinitely many <span class="math inline">\(n\)</span> that satisfy <span class="math inline">\(g_n(x_0) = 1\)</span>.<br>
-However, <span class="math inline">\(x_0\)</span> lies in at most two of the <span class="math inline">\(m\)</span> intervals, so for every <span class="math inline">\(m \geqslant 3\)</span> there is at least one interval that does not contain it, and therefore <span class="math inline">\(g_n(x_0) = 0\)</span> for infinitely many <span class="math inline">\(n\)</span> as well. Taking the two together, <span class="math inline">\(g_n(x_0)\)</span> does not converge.</p>
-<p>If <span class="math inline">\(x_0 = 1\)</span>, then <span class="math inline">\(1\in[(m-1)/m,1]\)</span> for every <span class="math inline">\(m\)</span>, and again <span class="math inline">\(g_n(1)=1\)</span> for infinitely many <span class="math inline">\(n\)</span>, while <span class="math inline">\(g_n(1) = 0\)</span> for every bump with <span class="math inline">\(k &lt; m-1\)</span>, that is, also for infinitely many <span class="math inline">\(n\)</span>. This means that <span class="math inline">\(g_n(1)\)</span> does not converge either.</p></li>
-<li><p>By (a), <span class="math inline">\(\|g_n - 0\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>, <em>i.e.</em>, <span class="math inline">\(g_n\)</span> converges strongly to 0 in <span class="math inline">\(L^2[0,1]\)</span>, but by (b), <span class="math inline">\(g_n(x)\)</span> does not converge for <em>any</em> <span class="math inline">\(x\in[0, 1]\)</span>. This shows that convergence in <span class="math inline">\(L^2\)</span> does not imply pointwise convergence, not even at a single point.</p></li>
-</ol>
-<p><strong>4.3.8</strong></p>
 <ol type="a">
 <li><p>We are given</p>
 <p><span class="math display">\[
