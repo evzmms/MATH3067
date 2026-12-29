@@ -546,7 +546,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 <p><span id="eq-13_7"><span class="math display">\[
     \boxed{u(x,t) = f(x - u(x,t)\,t).}
 \tag{4.7}\]</span></span></p>
-<p>This is an <strong>implicit equation</strong> for <span class="math inline">\(u\)</span> as a function of <span class="math inline">\((x, t)\)</span> since <span class="math inline">\(u\)</span> appears on both sides. Wherever exactly one characteristic arrives at <span class="math inline">\((x, t)\)</span>, equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> determines <span class="math inline">\(u\)</span> there as the value of <span class="math inline">\(f\)</span> at the foot <span class="math inline">\(x_0 = x - ut\)</span> of this characteristic.</p>
+<p>This is an <strong>implicit equation</strong> for <span class="math inline">\(u\)</span> as a function of <span class="math inline">\((x, t)\)</span> since <span class="math inline">\(u\)</span> appears on both sides. Wherever exactly one characteristic arrives at <span class="math inline">\((x, t)\)</span>, equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> determines <span class="math inline">\(u\)</span> there as the value of <span class="math inline">\(f\)</span> at the starting point <span class="math inline">\(x_0 = x - ut\)</span> of this characteristic.</p>
 <hr>
 <div id="prp-13_2" class="proposition theorem">
 <p><span class="theorem-title"><strong>Proposition 4.1</strong></span> If <span class="math inline">\(f \in C^1(\mathbb{R})\)</span> and the implicit equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> has a smooth solution <span class="math inline">\(u = u(x, t)\)</span> in a neighbourhood of <span class="math inline">\((x, t)\)</span>, then <span class="math inline">\(u\)</span> satisfies Burgers’ equation <a href="#eq-13_3" class="quarto-xref"><span>4.3</span></a> there.</p>
@@ -568,9 +568,10 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 <p><span class="math display">\[
     F(u; x, t) = u - f(x - ut),
     \qquad\text{so}\qquad
-    \frac{\partial F}{\partial u} = 1 + t\,f'(x - ut),
+    \frac{\partial F}{\partial u} = 1 + t\,f'(x - ut).
 \]</span></p>
-<p>which is the quantity in the denominators of the proof below, and again in the paragraph after it. Near every point where <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> holds and this quantity is not zero, there is a smooth solution as assumed in <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a>, and this is why the expression appears throughout the rest of the section.</p>
+<p>Suppose that a value <span class="math inline">\(u\)</span> satisfies <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> at a point <span class="math inline">\((x, t)\)</span>, and that <span class="math inline">\(1 + t\,f'(x - ut) \neq 0\)</span> there. Then, by the theorem, equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> has a smooth solution near <span class="math inline">\((x, t)\)</span>, as assumed in <a href="#prp-13_2" class="quarto-xref">Proposition&nbsp;<span>4.1</span></a>.</p>
+<p>The expression <span class="math inline">\(1 + t\,f'(x - ut)\)</span> is also the denominator in the proof below. After the proof we look at when it becomes zero.</p>
 </div>
 </div>
 </div>
