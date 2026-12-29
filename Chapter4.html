@@ -947,7 +947,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span id="idx-123"></span> <!-- index: Rankine–Hugoniot condition --></p>
 <section id="the-rankinehugoniot-condition" class="level4" data-number="4.2.2.1">
 <h4 data-number="4.2.2.1" class="anchored" data-anchor-id="the-rankinehugoniot-condition"><span class="header-section-number">4.2.2.1</span> The Rankine–Hugoniot Condition</h4>
-<p>Suppose <span class="math inline">\(u\)</span> is piecewise smooth, solves the PDE where it is smooth, satisfies <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a> on every interval <span class="math inline">\([a, b]\)</span>, and has a discontinuity (shock) at position <span class="math inline">\(x = s(t)\)</span>. The shock separates a left state <span class="math inline">\(u_L = u(s(t)^-, t)\)</span> from a right state <span class="math inline">\(u_R = u(s(t)^+, t)\)</span>. (Here <span class="math inline">\(s(t)\)</span> is the position of the shock, not the parameter along a characteristic as in <a href="#sec-13" class="quarto-xref"><span>Section 4.1</span></a>, and <span class="math inline">\(\dot s = \mathrm{d}s/\mathrm{d}t\)</span> is the speed of the shock.)</p>
+<p>Suppose <span class="math inline">\(u\)</span> is piecewise smooth, solves the PDE where it is smooth, satisfies <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a> on every interval <span class="math inline">\([a, b]\)</span>, and has a discontinuity (shock) at position <span class="math inline">\(x = \gamma(t)\)</span>. The shock separates a left state <span class="math inline">\(u_L = u(\gamma(t)^-, t)\)</span> from a right state <span class="math inline">\(u_R = u(\gamma(t)^+, t)\)</span>. We denote the speed of the shock by <span class="math inline">\(\dot\gamma = \mathrm{d}\gamma/\mathrm{d}t\)</span>.</p>
 <p><span id="ss-14_1"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (differentiating an integral with a moving limit)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
@@ -961,51 +961,51 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The derivation below differentiates <span class="math inline">\(\int_a^{s(t)} u(x,t)\,\mathrm{d}x\)</span> with respect to <span class="math inline">\(t\)</span>, and both the integrand and the upper limit depend on <span class="math inline">\(t\)</span>. The rule for this is the <strong>Leibniz rule</strong></p>
+<p>The derivation below differentiates <span class="math inline">\(\int_a^{\gamma(t)} u(x,t)\,\mathrm{d}x\)</span> with respect to <span class="math inline">\(t\)</span>, and both the integrand and the upper limit depend on <span class="math inline">\(t\)</span>. The rule for this is the <strong>Leibniz rule</strong></p>
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}t}\int_{a}^{g(t)} u(x,t)\,\mathrm{d}x
         = \int_{a}^{g(t)} u_t(x,t)\,\mathrm{d}x + u\bigl(g(t),t\bigr)\,g'(t).
 \]</span></p>
 <p>The first term is the rate of change of the integral when the interval is held fixed. The second term is the rate at which the integral changes because the end of the interval moves. If <span class="math inline">\(u\)</span> has a jump at <span class="math inline">\(x = g(t)\)</span>, then <span class="math inline">\(u(g(t),t)\)</span> means the limit from inside the interval.</p>
-<p>For a moving <em>lower</em> limit the second term has the opposite sign. This gives the term <span class="math inline">\(-u_R\,\dot s\)</span> below.</p>
+<p>For a moving <em>lower</em> limit the second term has the opposite sign. This gives the term <span class="math inline">\(-u_R\,\dot\gamma\)</span> below.</p>
 <p>This is not the Leibniz formula you met in <a href="Chapter3.html#sec-10" class="quarto-xref"><span>Section 3.2</span></a>, which is the alternating series for <span class="math inline">\(\pi/4\)</span>.</p>
 </div>
 </div>
 </div>
-<p><strong>Derivation.</strong> Let us apply the integral law <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a> on an interval <span class="math inline">\([a, b]\)</span> with <span class="math inline">\(a &lt; s(t) &lt; b\)</span> that contains no other shock, and split the integral at the shock</p>
+<p><strong>Derivation.</strong> Let us apply the integral law <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a> on an interval <span class="math inline">\([a, b]\)</span> with <span class="math inline">\(a &lt; \gamma(t) &lt; b\)</span> that contains no other shock, and split the integral at the shock</p>
 <p><span class="math display">\[
-    \frac{\mathrm{d}}{\mathrm{d}t}\!\left[\int_a^{s(t)} u\,\mathrm{d}x + \int_{s(t)}^b u\,\mathrm{d}x\right] = F(u(a,t)) - F(u(b,t)).
+    \frac{\mathrm{d}}{\mathrm{d}t}\!\left[\int_a^{\gamma(t)} u\,\mathrm{d}x + \int_{\gamma(t)}^b u\,\mathrm{d}x\right] = F(u(a,t)) - F(u(b,t)).
 \]</span></p>
-<p>The limit of integration <span class="math inline">\(s(t)\)</span> depends on <span class="math inline">\(t\)</span>, and we differentiate by the Leibniz rule:</p>
+<p>The limit of integration <span class="math inline">\(\gamma(t)\)</span> depends on <span class="math inline">\(t\)</span>, and we differentiate by the Leibniz rule:</p>
 <p><span class="math display">\[
-    \int_a^{s(t)} u_t\,\mathrm{d}x + u_L\,\dot s + \int_{s(t)}^b u_t\,\mathrm{d}x - u_R\,\dot s = F(u(a,t)) - F(u(b,t)).
+    \int_a^{\gamma(t)} u_t\,\mathrm{d}x + u_L\,\dot\gamma + \int_{\gamma(t)}^b u_t\,\mathrm{d}x - u_R\,\dot\gamma = F(u(a,t)) - F(u(b,t)).
 \]</span></p>
 <p>On each side of the shock <span class="math inline">\(u\)</span> is smooth and satisfies the PDE, that is, <span class="math inline">\(u_t = -F(u)_x\)</span>. We integrate this and use the Fundamental Theorem of Calculus:</p>
 <p><span class="math display">\[
-    \int_a^{s(t)} u_t\,\mathrm{d}x = F(u(a,t)) - F(u_L),
+    \int_a^{\gamma(t)} u_t\,\mathrm{d}x = F(u(a,t)) - F(u_L),
     \qquad
-    \int_{s(t)}^b u_t\,\mathrm{d}x = F(u_R) - F(u(b,t)).
+    \int_{\gamma(t)}^b u_t\,\mathrm{d}x = F(u_R) - F(u(b,t)).
 \]</span></p>
 <p>We substitute this into the previous equation</p>
 <p><span class="math display">\[
-    F(u(a,t)) - F(u_L) + u_L\dot s + F(u_R) - F(u(b,t)) - u_R\dot s = F(u(a,t)) - F(u(b,t)).
+    F(u(a,t)) - F(u_L) + u_L\dot\gamma + F(u_R) - F(u(b,t)) - u_R\dot\gamma = F(u(a,t)) - F(u(b,t)).
 \]</span></p>
 <p>The terms <span class="math inline">\(F(u(a,t))\)</span> and <span class="math inline">\(F(u(b,t))\)</span> cancel, and we get</p>
 <p><span class="math display">\[
-    -F(u_L) + u_L\dot s + F(u_R) - u_R\dot s = 0 \quad\Rightarrow\quad (u_L - u_R)\dot s = F(u_L) - F(u_R).
+    -F(u_L) + u_L\dot\gamma + F(u_R) - u_R\dot\gamma = 0 \quad\Rightarrow\quad (u_L - u_R)\dot\gamma = F(u_L) - F(u_R).
 \]</span></p>
 <hr>
 <div id="thm-14_2" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 4.1 (Rankine–Hugoniot condition)</strong></span> <br> Let <span class="math inline">\(u\)</span> be piecewise smooth, solve the PDE where it is smooth and satisfy <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a> on every interval <span class="math inline">\([a, b]\)</span>. A shock of <span class="math inline">\(u\)</span> at position <span class="math inline">\(x = s(t)\)</span> separating left state <span class="math inline">\(u_L\)</span> and right state <span class="math inline">\(u_R\)</span>, with <span class="math inline">\(u_L \neq u_R\)</span> (otherwise there is no discontinuity), propagates at speed</p>
+<p><span class="theorem-title"><strong>Theorem 4.1 (Rankine–Hugoniot condition)</strong></span> <br> Let <span class="math inline">\(u\)</span> be piecewise smooth, solve the PDE where it is smooth and satisfy <a href="#eq-14_2" class="quarto-xref"><span>4.9</span></a> on every interval <span class="math inline">\([a, b]\)</span>. A shock of <span class="math inline">\(u\)</span> at position <span class="math inline">\(x = \gamma(t)\)</span> separating left state <span class="math inline">\(u_L\)</span> and right state <span class="math inline">\(u_R\)</span>, with <span class="math inline">\(u_L \neq u_R\)</span> (otherwise there is no discontinuity), propagates at speed</p>
 <p><span id="eq-14_3"><span class="math display">\[
-    \dot s = \frac{F(u_L) - F(u_R)}{u_L - u_R} = \frac{[F]}{[u]},
+    \dot\gamma = \frac{F(u_L) - F(u_R)}{u_L - u_R} = \frac{[F]}{[u]},
 \tag{4.10}\]</span></span></p>
 <p>where <span class="math inline">\([F] = F(u_L) - F(u_R)\)</span> and <span class="math inline">\([u] = u_L - u_R\)</span> denote the jumps in flux and solution across the shock.</p>
 </div>
 <hr>
 <p><strong>For Burgers’ equation</strong> <span class="math inline">\(F(u) = u^2/2\)</span></p>
 <p><span id="eq-14_4"><span class="math display">\[
-    \dot s = \frac{u_L^2/2 - u_R^2/2}{u_L - u_R} = \frac{(u_L - u_R)(u_L + u_R)/2}{u_L - u_R} = \frac{u_L + u_R}{2}.
+    \dot\gamma = \frac{u_L^2/2 - u_R^2/2}{u_L - u_R} = \frac{(u_L - u_R)(u_L + u_R)/2}{u_L - u_R} = \frac{u_L + u_R}{2}.
 \tag{4.11}\]</span></span></p>
 <p>The shock speed for Burgers’ equation is the <strong>arithmetic mean</strong> of the two states.</p>
 <p>The choice of conservative form matters here. To see this, let us multiply Burgers’ equation by <span class="math inline">\(u\)</span>. We get <span class="math inline">\(uu_t + u^2u_x = 0\)</span>, which can be written as</p>
@@ -1014,12 +1014,12 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 \]</span></p>
 <p>Every smooth solution of Burgers’ equation satisfies this equation too. But now the conserved quantity is <span class="math inline">\(u^2/2\)</span> instead of <span class="math inline">\(u\)</span>, and the flux is <span class="math inline">\(u^3/3\)</span>. The same derivation as above gives the shock speed</p>
 <p><span class="math display">\[
-    \dot s = \frac{u_L^3/3 - u_R^3/3}{u_L^2/2 - u_R^2/2} \qquad \text{if } u_L^2 \neq u_R^2.
+    \dot\gamma = \frac{u_L^3/3 - u_R^3/3}{u_L^2/2 - u_R^2/2} \qquad \text{if } u_L^2 \neq u_R^2.
 \]</span></p>
 <p>For <span class="math inline">\(u_L = 2\)</span> and <span class="math inline">\(u_R = 0\)</span> this speed is <span class="math inline">\(\tfrac43\)</span>, while <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> gives <span class="math inline">\(1\)</span>. The speed of a shock therefore depends on which quantity is conserved, and this has to come from the physics.</p>
-<p>In general the values <span class="math inline">\(u_L\)</span> and <span class="math inline">\(u_R\)</span> at the shock change as the shock moves. Then <a href="#eq-14_3" class="quarto-xref"><span>4.10</span></a> is a differential equation for the position <span class="math inline">\(s(t)\)</span> of the shock.</p>
-<p>If <span class="math inline">\(u_L\)</span> and <span class="math inline">\(u_R\)</span> stay constant, then the speed <span class="math inline">\(\dot s\)</span> is constant too, and the shock moves along the straight line <span class="math inline">\(s(t) = s(0) + \dot s\,t\)</span>. This is the case in <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a> and in the red-light problem below.</p>
-<p>We can now continue the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a> beyond <span class="math inline">\(t = 1\)</span>. At <span class="math inline">\(t = 1\)</span> its profile is a jump from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span> at <span class="math inline">\(x = 1\)</span>. By <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> this jump moves with speed <span class="math inline">\(\tfrac12\)</span>, and for <span class="math inline">\(t \geqslant 1\)</span> it is at <span class="math inline">\(s(t) = 1 + \tfrac12(t - 1) = \tfrac12(1 + t)\)</span>. Therefore the solution for <span class="math inline">\(t \geqslant 1\)</span> is</p>
+<p>In general the values <span class="math inline">\(u_L\)</span> and <span class="math inline">\(u_R\)</span> at the shock change as the shock moves. Then <a href="#eq-14_3" class="quarto-xref"><span>4.10</span></a> is a differential equation for the position <span class="math inline">\(\gamma(t)\)</span> of the shock.</p>
+<p>If <span class="math inline">\(u_L\)</span> and <span class="math inline">\(u_R\)</span> stay constant, then the speed <span class="math inline">\(\dot\gamma\)</span> is constant too, and the shock moves along the straight line <span class="math inline">\(\gamma(t) = \gamma(0) + \dot\gamma\,t\)</span>. This is the case in <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a> and in the red-light problem below.</p>
+<p>We can now continue the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a> beyond <span class="math inline">\(t = 1\)</span>. At <span class="math inline">\(t = 1\)</span> its profile is a jump from <span class="math inline">\(1\)</span> to <span class="math inline">\(0\)</span> at <span class="math inline">\(x = 1\)</span>. By <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> this jump moves with speed <span class="math inline">\(\tfrac12\)</span>, and for <span class="math inline">\(t \geqslant 1\)</span> it is at <span class="math inline">\(\gamma(t) = 1 + \tfrac12(t - 1) = \tfrac12(1 + t)\)</span>. Therefore the solution for <span class="math inline">\(t \geqslant 1\)</span> is</p>
 <p><span class="math display">\[
     u(x,t) = \begin{cases} 1 &amp; x &lt; \tfrac12(1 + t), \\ 0 &amp; x &gt; \tfrac12(1 + t). \end{cases}
 \]</span></p>
@@ -1030,7 +1030,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
     u(x,0) = \begin{cases} 2 &amp; x &lt; 0, \\ 0 &amp; x &gt; 0. \end{cases}
 \]</span></p>
 <p>Since <span class="math inline">\(u_L = 2 &gt; u_R = 0\)</span>, the characteristics from the left (speed <span class="math inline">\(\mathrm{d}x/\mathrm{d}t = 2\)</span>) overtake those from the right (speed <span class="math inline">\(\mathrm{d}x/\mathrm{d}t = 0\)</span>). A shock forms immediately at <span class="math inline">\(t = 0^+\)</span>.</p>
-<p>The Rankine–Hugoniot condition <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> gives <span class="math inline">\(\dot s = (2+0)/2 = 1\)</span>, <em>i.e.</em>, the shock travels at speed 1 and <span class="math inline">\(s(t) = t\)</span>. The solution is</p>
+<p>The Rankine–Hugoniot condition <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a> gives <span class="math inline">\(\dot\gamma = (2+0)/2 = 1\)</span>, <em>i.e.</em>, the shock travels at speed 1 and <span class="math inline">\(\gamma(t) = t\)</span>. The solution is</p>
 <p><span class="math display">\[
     u(x,t) = \begin{cases} 2 &amp; x &lt; t, \\ 0 &amp; x &gt; t. \end{cases}
 \]</span></p>
@@ -1041,7 +1041,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <img src="images/ex14_2.png" class="img-fluid figure-img" width="583">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-14_1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.6: The step <span class="math inline">\(u_L = 2\)</span>, <span class="math inline">\(u_R = 0\)</span> carried by the shock. The initial profile is in red, and the profiles at later times are drawn in blue up to <span class="math inline">\(u(x,2)\)</span>. The left state overtakes the right. The jump is not smoothed out, and at time <span class="math inline">\(t\)</span> it is at <span class="math inline">\(x = \dot s\,t = t\)</span>.
+Figure&nbsp;4.6: The step <span class="math inline">\(u_L = 2\)</span>, <span class="math inline">\(u_R = 0\)</span> carried by the shock. The initial profile is in red, and the profiles at later times are drawn in blue up to <span class="math inline">\(u(x,2)\)</span>. The left state overtakes the right. The jump is not smoothed out, and at time <span class="math inline">\(t\)</span> it is at <span class="math inline">\(x = \dot\gamma\,t = t\)</span>.
 </figcaption>
 </figure>
 </div>
@@ -1057,14 +1057,14 @@ Figure&nbsp;4.6: The step <span class="math inline">\(u_L = 2\)</span>, <span cl
 <p><span class="math display">\[
     u(x,0) = \begin{cases} 0 &amp; x &lt; 0, \\ 2 &amp; x &gt; 0. \end{cases}
 \]</span></p>
-<p>Here <span class="math inline">\(u_L = 0 &lt; u_R = 2\)</span>. The Rankine–Hugoniot condition gives <span class="math inline">\(\dot s = 1\)</span>, and the jump moving with this speed satisfies the integral conservation law. Let us look at the characteristics. Those from the left have speed <span class="math inline">\(0\)</span>, and those from the right have speed <span class="math inline">\(2\)</span>. They move apart, and no characteristic from the data enters the wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The jump at <span class="math inline">\(x = t\)</span> lies inside this wedge. The values of <span class="math inline">\(u\)</span> next to it therefore do not come from the initial data, and we do not accept such a jump as physical. This jump is shown in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>. It looks much like the shock in <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, and both satisfy the Rankine–Hugoniot condition.</p>
+<p>Here <span class="math inline">\(u_L = 0 &lt; u_R = 2\)</span>. The Rankine–Hugoniot condition gives <span class="math inline">\(\dot\gamma = 1\)</span>, and the jump moving with this speed satisfies the integral conservation law. Let us look at the characteristics. Those from the left have speed <span class="math inline">\(0\)</span>, and those from the right have speed <span class="math inline">\(2\)</span>. They move apart, and no characteristic from the data enters the wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The jump at <span class="math inline">\(x = t\)</span> lies inside this wedge. The values of <span class="math inline">\(u\)</span> next to it therefore do not come from the initial data, and we do not accept such a jump as physical. This jump is shown in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>. It looks much like the shock in <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, and both satisfy the Rankine–Hugoniot condition.</p>
 <div id="fig-14_2" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-14_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/ex14_2_inadmissible.png" class="img-fluid figure-img" width="583">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-14_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span> propagated as a jump at the Rankine–Hugoniot speed <span class="math inline">\(\dot s = 1\)</span>. Compare <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>: the two differ only in which state is on which side, and both jumps satisfy the conservation law. This one is inadmissible, because it does not satisfy the entropy condition below.
+Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span> propagated as a jump at the Rankine–Hugoniot speed <span class="math inline">\(\dot\gamma = 1\)</span>. Compare <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>: the two differ only in which state is on which side, and both jumps satisfy the conservation law. This one is inadmissible, because it does not satisfy the entropy condition below.
 </figcaption>
 </figure>
 </div>
@@ -1074,7 +1074,7 @@ Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, 
 <div id="def-14_4" class="definition theorem">
 <p><span class="theorem-title"><strong>Definition 4.2 (Lax entropy condition)</strong></span> A shock connecting left state <span class="math inline">\(u_L\)</span> to right state <span class="math inline">\(u_R\)</span> is <strong>entropy admissible</strong> if</p>
 <p><span id="eq-14_5"><span class="math display">\[
-    F'(u_L) &gt; \dot s &gt; F'(u_R).
+    F'(u_L) &gt; \dot\gamma &gt; F'(u_R).
 \tag{4.12}\]</span></span></p>
 <p>Here <span class="math inline">\(F'(u_L)\)</span> and <span class="math inline">\(F'(u_R)\)</span> are the speeds of the characteristics on the left and on the right of the shock. The condition says that the characteristics on the left are faster than the shock and those on the right are slower. Geometrically, the characteristics run <em>into</em> the shock from both sides, as in <a href="#fig-14_3" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>(a).</p>
 </div>
@@ -1084,14 +1084,14 @@ Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, 
 <img src="images/ex14_characteristics.png" class="img-fluid figure-img" width="940">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-14_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.8: The entropy condition in the <span class="math inline">\((x,t)\)</span> plane. The Rankine–Hugoniot speed is <span class="math inline">\(\dot s = 1\)</span> in both panels. Both jumps satisfy the conservation law, and we have to look at the characteristics to see which jump is physical. <strong>(a)</strong> With <span class="math inline">\(u_L = 2 &gt; u_R = 0\)</span> the characteristics from the left, of speed 2, catch up with the shock, and the shock catches up with the characteristics from the right, of speed 0. Both families end on <span class="math inline">\(x = s(t)\)</span>, and the three speeds <span class="math inline">\(\mathrm{d}x/\mathrm{d}t\)</span> satisfy <span class="math inline">\(2 &gt; 1 &gt; 0\)</span>, which is <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a>. <strong>(b)</strong> With the states the other way round the two families move apart, and no characteristics from the data enter the shaded wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The red line <span class="math inline">\(x = t\)</span> is the Rankine–Hugoniot shock. It lies inside the wedge, so no characteristics from the data run into it, and it is inadmissible. The fan <span class="math inline">\(x = u_0 t\)</span> supplies the missing characteristics, one for each <span class="math inline">\(u_0 \in [0,2]\)</span>, and is the rarefaction of <a href="#exm-14_5" class="quarto-xref">Example&nbsp;<span>4.5</span></a>.
+Figure&nbsp;4.8: The entropy condition in the <span class="math inline">\((x,t)\)</span> plane. The Rankine–Hugoniot speed is <span class="math inline">\(\dot\gamma = 1\)</span> in both panels. Both jumps satisfy the conservation law, and we have to look at the characteristics to see which jump is physical. <strong>(a)</strong> With <span class="math inline">\(u_L = 2 &gt; u_R = 0\)</span> the characteristics from the left, of speed 2, catch up with the shock, and the shock catches up with the characteristics from the right, of speed 0. Both families end on <span class="math inline">\(x = \gamma(t)\)</span>, and the three speeds <span class="math inline">\(\mathrm{d}x/\mathrm{d}t\)</span> satisfy <span class="math inline">\(2 &gt; 1 &gt; 0\)</span>, which is <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a>. <strong>(b)</strong> With the states the other way round the two families move apart, and no characteristics from the data enter the shaded wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The red line <span class="math inline">\(x = t\)</span> is the Rankine–Hugoniot shock. It lies inside the wedge, so no characteristics from the data run into it, and it is inadmissible. The fan <span class="math inline">\(x = u_0 t\)</span> supplies the missing characteristics, one for each <span class="math inline">\(u_0 \in [0,2]\)</span>, and is the rarefaction of <a href="#exm-14_5" class="quarto-xref">Example&nbsp;<span>4.5</span></a>.
 </figcaption>
 </figure>
 </div>
 <hr>
-<p>For Burgers’ equation <span class="math inline">\(F'(u) = u\)</span>, and condition <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> reads <span class="math inline">\(u_L &gt; \dot s &gt; u_R\)</span>. The admissible shock requires <span class="math inline">\(u_L &gt; u_R\)</span>: the left state must be larger than the right state (compression). Conversely, if <span class="math inline">\(u_L &gt; u_R\)</span>, then <span class="math inline">\(\dot s\)</span>, the mean of the two, lies strictly between them, and <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> holds. The reverse configuration <span class="math inline">\(u_L &lt; u_R\)</span> (expansion) does not produce a shock.</p>
-<p><strong>Checking <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a></strong>: <span class="math inline">\(u_L = 2 &gt; \dot s = 1 &gt; u_R = 0\)</span> and therefore the shock is admissible. In the same way, <span class="math inline">\(1 &gt; \tfrac12 &gt; 0\)</span> for the shock which continues the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>.</p>
-<p><strong>The reverse step</strong>: <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span>, <span class="math inline">\(\dot s = 1\)</span>. The Lax entropy condition requires <span class="math inline">\(0 &gt; 1 &gt; 2\)</span>, which fails. The “shock” is inadmissible.</p>
+<p>For Burgers’ equation <span class="math inline">\(F'(u) = u\)</span>, and condition <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> reads <span class="math inline">\(u_L &gt; \dot\gamma &gt; u_R\)</span>. The admissible shock requires <span class="math inline">\(u_L &gt; u_R\)</span>: the left state must be larger than the right state (compression). Conversely, if <span class="math inline">\(u_L &gt; u_R\)</span>, then <span class="math inline">\(\dot\gamma\)</span>, the mean of the two, lies strictly between them, and <a href="#eq-14_5" class="quarto-xref"><span>4.12</span></a> holds. The reverse configuration <span class="math inline">\(u_L &lt; u_R\)</span> (expansion) does not produce a shock.</p>
+<p><strong>Checking <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a></strong>: <span class="math inline">\(u_L = 2 &gt; \dot\gamma = 1 &gt; u_R = 0\)</span> and therefore the shock is admissible. In the same way, <span class="math inline">\(1 &gt; \tfrac12 &gt; 0\)</span> for the shock which continues the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>.</p>
+<p><strong>The reverse step</strong>: <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span>, <span class="math inline">\(\dot\gamma = 1\)</span>. The Lax entropy condition requires <span class="math inline">\(0 &gt; 1 &gt; 2\)</span>, which fails. The “shock” is inadmissible.</p>
 <hr>
 <p><span id="idx-125"></span> <!-- index: Rarefaction wave --></p>
 </section>
@@ -1131,7 +1131,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 </section>
 <section id="traffic-flow-the-lighthillwhithamrichards-model" class="level3" data-number="4.2.5">
 <h3 data-number="4.2.5" class="anchored" data-anchor-id="traffic-flow-the-lighthillwhithamrichards-model"><span class="header-section-number">4.2.5</span> Traffic Flow: the Lighthill–Whitham–Richards Model</h3>
-<p>The traffic model below applies the theory of this section. It is not examinable and will not be covered in lectures in detail.</p>
+<p>The traffic model below applies the theory of this section. It is not examinable and will not be covered in lectures.</p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable example: the LWR traffic model">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1166,11 +1166,11 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <p>Characteristic speed from right: <span class="math inline">\(F'(\rho_{\max}) = -v_{\max} &lt; 0\)</span> (backward).</p>
 <p>The characteristics converge and hence a shock forms immediately. The Rankine–Hugoniot speed is</p>
 <p><span class="math display">\[
-    \dot s = \frac{F(\rho_0) - F(\rho_{\max})}{\rho_0 - \rho_{\max}}
+    \dot\gamma = \frac{F(\rho_0) - F(\rho_{\max})}{\rho_0 - \rho_{\max}}
     = \frac{v_{\max}\rho_0(1-\rho_0/\rho_{\max}) - 0}{\rho_0 - \rho_{\max}}
     = -\frac{v_{\max}\rho_0}{\rho_{\max}} &lt; 0.
 \]</span></p>
-<p>The shock moves <strong>backward</strong> at speed <span class="math inline">\(v_{\max}\rho_0/\rho_{\max}\)</span>: the traffic jam grows upstream into the approaching cars. The Lax condition <span class="math inline">\(F'(\rho_0) &gt; \dot s &gt; F'(\rho_{\max})\)</span>, <em>i.e.</em>, <span class="math inline">\(v_{\max}(1-2\rho_0/\rho_{\max}) &gt; -v_{\max}\rho_0/\rho_{\max} &gt; -v_{\max}\)</span>, holds for every <span class="math inline">\(\rho_0 &lt; \rho_{\max}\)</span>.</p>
+<p>The shock moves <strong>backward</strong> at speed <span class="math inline">\(v_{\max}\rho_0/\rho_{\max}\)</span>: the traffic jam grows upstream into the approaching cars. The Lax condition <span class="math inline">\(F'(\rho_0) &gt; \dot\gamma &gt; F'(\rho_{\max})\)</span>, <em>i.e.</em>, <span class="math inline">\(v_{\max}(1-2\rho_0/\rho_{\max}) &gt; -v_{\max}\rho_0/\rho_{\max} &gt; -v_{\max}\)</span>, holds for every <span class="math inline">\(\rho_0 &lt; \rho_{\max}\)</span>.</p>
 <hr>
 <p><strong>Green-light problem.</strong> Now the jam is upstream and the road is clear ahead:</p>
 <p><span class="math display">\[\rho(x,0) = \begin{cases} \rho_{\max} &amp; x &lt; 0, \\ 0 &amp; x &gt; 0. \end{cases}\]</span></p>
@@ -1192,8 +1192,8 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <ul>
 <li>When <span class="math inline">\(f' &lt; 0\)</span> somewhere, characteristics converge and the classical solution exists only up to the <strong>breaking time</strong> <span class="math inline">\(t^\star = -1/\inf_x f'(x)\)</span> (see <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a>).</li>
 <li>For bounded data, characteristics cross for <span class="math inline">\(t&gt;t^\star\)</span>, producing shocks that satisfy the integral conservation law.</li>
-<li>The <strong>Rankine–Hugoniot condition</strong> <span class="math inline">\(\dot s = [F]/[u]\)</span> (derived from the integral law) determines the shock speed. For Burgers’ equation <span class="math inline">\(\dot s = (u_L+u_R)/2\)</span>.</li>
-<li>The <strong>Lax entropy condition</strong> <span class="math inline">\(F'(u_L) &gt; \dot s &gt; F'(u_R)\)</span> selects the physically admissible shock (characteristics run into the shock from both sides). We need this condition for uniqueness, because the integral conservation law on its own can have more than one solution with the same data.</li>
+<li>The <strong>Rankine–Hugoniot condition</strong> <span class="math inline">\(\dot\gamma = [F]/[u]\)</span> (derived from the integral law) determines the shock speed. For Burgers’ equation <span class="math inline">\(\dot\gamma = (u_L+u_R)/2\)</span>.</li>
+<li>The <strong>Lax entropy condition</strong> <span class="math inline">\(F'(u_L) &gt; \dot\gamma &gt; F'(u_R)\)</span> selects the physically admissible shock (characteristics run into the shock from both sides). We need this condition for uniqueness, because the integral conservation law on its own can have more than one solution with the same data.</li>
 <li>For Burgers’ equation with <span class="math inline">\(u_L &lt; u_R\)</span> (expansion), the correct solution is a <strong>rarefaction wave</strong>, a continuous centred fan, not a shock. For another flux we have to check the Lax condition, not the sign of <span class="math inline">\(u_L - u_R\)</span>. For example, in the green-light problem the solution is a rarefaction wave although <span class="math inline">\(u_L &gt; u_R\)</span>.</li>
 <li>The <strong>LWR traffic model</strong> (non-examinable) illustrates all of this: red-light produces a backward-moving shock (jam grows upstream); green-light produces a rarefaction (jam clears in a fan).</li>
 </ul>
@@ -1267,11 +1267,11 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 \]</span></p>
 <p>A shock immediately forms at <span class="math inline">\((x, t) = (0, 0)\)</span>, as in <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a>. By <a href="#eq-14_3" class="quarto-xref"><span>4.10</span></a> and <a href="#eq-14_4" class="quarto-xref"><span>4.11</span></a>, the speed of the shock is</p>
 <p><span class="math display">\[
-    \dot{s} = \frac{F(u_L) - F(u_R)}{u_L - u_R} = \frac{u_L + u_R}{2} = \frac{3+1}{2} = 2,
+    \dot\gamma = \frac{F(u_L) - F(u_R)}{u_L - u_R} = \frac{u_L + u_R}{2} = \frac{3+1}{2} = 2,
 \]</span></p>
-<p>where for Burgers’ equation <span class="math inline">\(F(u) = u^2/2\)</span>. It follows that <span class="math inline">\(s(t) = 2t\)</span>. Here</p>
+<p>where for Burgers’ equation <span class="math inline">\(F(u) = u^2/2\)</span>. It follows that <span class="math inline">\(\gamma(t) = 2t\)</span>. Here</p>
 <p><span class="math display">\[
-    F'(u_L) = 3 &gt; 2 = \dot{s} &gt; 1 = F'(u_R),
+    F'(u_L) = 3 &gt; 2 = \dot\gamma &gt; 1 = F'(u_R),
 \]</span></p>
 <p>and the Lax entropy condition is met, which makes the shock admissible. Hence, the solution is</p>
 <p><span class="math display">\[
@@ -1283,7 +1283,7 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 \]</span></p>
 <p>gives a shock speed</p>
 <p><span class="math display">\[
-    \dot{s} = \frac{u_L + u_R}{2} = \frac{-1+1}{2} = 0,
+    \dot\gamma = \frac{u_L + u_R}{2} = \frac{-1+1}{2} = 0,
 \]</span></p>
 <p>the Lax entropy condition is not satisfied because</p>
 <p><span class="math display">\[
