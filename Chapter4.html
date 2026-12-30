@@ -1509,7 +1509,22 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <ol type="a">
 <li><p>Show <span class="math inline">\(u = |x|\)</span> does NOT satisfy <span class="math inline">\(-u'' = 0\)</span> at <span class="math inline">\(x = 0\)</span> in the classical sense.</p></li>
 <li><p>Check whether <span class="math inline">\(u\)</span> satisfies the weak form <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C^\infty_c(-1,1)\)</span>, the smooth functions with compact support in <span class="math inline">\((-1,1)\)</span>. Compute <span class="math inline">\(\int_{-1}^1 u\phi''\,\mathrm{d}x\)</span> by parts, and decide.</p></li>
-<li><p>The distributional derivative <span class="math inline">\(u''\)</span> is defined by its action on test functions, <span class="math inline">\(\phi\mapsto\int u\,\phi''\,\mathrm{d}x\)</span>. Write <span class="math inline">\(\delta_0\)</span> for the Dirac delta at <span class="math inline">\(0\)</span>: the rule <span class="math inline">\(\phi \mapsto \phi(0)\)</span>, often written <span class="math inline">\(\int \phi\,\delta_0\,\mathrm{d}x\)</span> although <span class="math inline">\(\delta_0\)</span> is not a function. What is <span class="math inline">\(u''\)</span> in this sense, and which equation does <span class="math inline">\(u = |x|\)</span> solve, if not <span class="math inline">\(-u'' = 0\)</span>?</p></li>
+<li><p>The integral in part (b) assigns a number to each test function <span class="math inline">\(\phi\)</span>, and it is linear in <span class="math inline">\(\phi\)</span>.</p>
+<p><span id="idx-242"></span> <!-- index: Distribution --></p>
+<p>A linear rule that assigns a number to each test function is called a <strong>distribution</strong>. We study distributions in <a href="Chapter8.html#sec-30" class="quarto-xref"><span>Section 8.3</span></a>. Here we need two of them.</p>
+<p><span id="idx-241"></span> <!-- index: Distribution; derivative of --></p>
+<p>The first one replaces the second derivative of <span class="math inline">\(u\)</span>. If <span class="math inline">\(u\)</span> is smooth, integrating by parts twice gives</p>
+<p><span class="math display">\[
+    \int_{-1}^1 u''\phi\,\mathrm{d}x = \int_{-1}^1 u\,\phi''\,\mathrm{d}x
+\]</span></p>
+<p>for every test function <span class="math inline">\(\phi\)</span>. For <span class="math inline">\(u = |x|\)</span> the integral on the left has no meaning, but the integral on the right does. The distribution that assigns to each <span class="math inline">\(\phi\)</span> the number <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x\)</span> is called the second <strong>distributional derivative</strong> of <span class="math inline">\(u\)</span>. We denote it again by <span class="math inline">\(u''\)</span>.</p>
+<p><span id="idx-240"></span> <!-- index: Dirac delta function --></p>
+<p>The second one is the <strong>Dirac delta function</strong> <span class="math inline">\(\delta_0\)</span>, or <strong>Dirac delta</strong> for short. It assigns to each test function <span class="math inline">\(\phi\)</span> the number <span class="math inline">\(\phi(0)\)</span>, its value at <span class="math inline">\(x = 0\)</span>. This is often written as</p>
+<p><span class="math display">\[
+    \int_{-1}^1 \phi\,\delta_0\,\mathrm{d}x = \phi(0),
+\]</span></p>
+<p>although <span class="math inline">\(\delta_0\)</span> is not a function and the left-hand side is only a notation, not an ordinary integral. The Dirac delta describes, for example, a unit mass concentrated at the point <span class="math inline">\(x = 0\)</span>.</p>
+<p>Express the second distributional derivative <span class="math inline">\(u''\)</span> of <span class="math inline">\(u = |x|\)</span> in terms of <span class="math inline">\(\delta_0\)</span>. Which equation does <span class="math inline">\(u\)</span> satisfy instead of <span class="math inline">\(-u'' = 0\)</span>?</p></li>
 </ol>
 <div id="ex-4-3-5">
 <p><strong>4.3.5</strong> (<span class="math inline">\(C^0\)</span> is not complete in the <span class="math inline">\(L^2\)</span> norm, see <a href="Chapter2.html#def-8_2" class="quarto-xref">Definition&nbsp;<span>2.4</span></a>.) For <span class="math inline">\(n \geqslant 2\)</span>, define the continuous, piecewise linear functions on <span class="math inline">\([0,1]\)</span></p>
@@ -1620,7 +1635,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
       \int_0^T\int_a^b F(u)\,\phi_x \,\mathrm{d}x\,\mathrm{d}t = 0,
     \end{align*}
 \]</span></p>
-<p>In the first term we have changed the order of integration, that is, we integrate first in <span class="math inline">\(t\)</span> and then in <span class="math inline">\(x\)</span>. This is allowed because the integrand is continuous on the rectangle <span class="math inline">\([a,b]\times[0,T]\)</span>. The result which allows us to change the order of integration is called <strong>Fubini’s theorem</strong>, and we use it here without proof. Integrating by parts</p>
+<p>In the first term we have changed the order of integration, that is, we integrate first in <span class="math inline">\(t\)</span> and then in <span class="math inline">\(x\)</span>. This is allowed because the integrand is continuous on the rectangle <span class="math inline">\([a,b]\times[0,T]\)</span>. The result which allows us to change the order of integration is called <strong>Fubini’s theorem</strong>, and we use it here without proof. For continuous functions the proof is in <span class="citation" data-cites="rudin1976principles">Rudin (<a href="references.html#ref-rudin1976principles" role="doc-biblioref">1976</a>, ch.&nbsp;10)</span>, and the general theorem is in <span class="citation" data-cites="royden2010real">Royden and Fitzpatrick (<a href="references.html#ref-royden2010real" role="doc-biblioref">2010, sec. 20.1</a>)</span>. Integrating by parts</p>
 <p><span class="math display">\[
 \int_a^b\left\{ \bigl[ u\,\phi\bigr]_0^T - \int_0^T \phi\,u_t \,\mathrm{d}t\right\}\,\mathrm{d}x +
       \int_0^T\left\{\bigl[F(u)\,\phi\bigr]_a^b - \int_a^b \phi\,F(u)_x \,\mathrm{d}x\right\}\,\mathrm{d}t = 0.
@@ -1635,15 +1650,15 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
     -\int_0^T\int_a^b \phi\left\{u_t + F(u)_x\right\}\,\mathrm{d}x\,\mathrm{d}t = 0,
 \]</span></p>
 <p>for all suitable <span class="math inline">\(\phi\)</span>. Hence by the Fundamental Lemma of the Calculus of Variations (<a href="Chapter5.html#lem-17_2" class="quarto-xref">Lemma&nbsp;<span>5.1</span></a>) we have that <span class="math inline">\(u_t + F(u)_x = 0\)</span>.</p>
-<p><strong>4.3.4</strong> If <span class="math inline">\(u\)</span> is such that <span class="math inline">\(\int_{-1}^1 u \phi'' \,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C_c^\infty(-1, 1)\)</span> then <span class="math inline">\(u\)</span> satisfies the weak form of <span class="math inline">\(-u''=0\)</span>.</p>
+<p><strong>4.3.4</strong></p>
 <ol type="a">
-<li><p>We have that</p>
+<li><p>We compute the left and right derivatives of <span class="math inline">\(u(x) = |x|\)</span> at <span class="math inline">\(x = 0\)</span>:</p>
 <p><span class="math display">\[
     \lim_{h \to 0^-} \frac{u(0 + h) - u(0)}{h} = \lim_{h \to 0^-} \frac{-h}{h} = -1,
     \qquad
-    \lim_{h \to 0^+} \frac{u(0 + h) - u(0)}{h} = \lim_{h \to 0^+} \frac{h}{h} = 1,
+    \lim_{h \to 0^+} \frac{u(0 + h) - u(0)}{h} = \lim_{h \to 0^+} \frac{h}{h} = 1.
 \]</span></p>
-<p>hence <span class="math inline">\(u'(0)\)</span> does not exist, and it follows that <span class="math inline">\(u''(0)\)</span> does not exist.</p></li>
+<p>They are different, hence <span class="math inline">\(u'(0)\)</span> does not exist. Therefore <span class="math inline">\(u''(0)\)</span> does not exist either, and <span class="math inline">\(u\)</span> does not satisfy <span class="math inline">\(-u'' = 0\)</span> at <span class="math inline">\(x = 0\)</span> in the classical sense.</p></li>
 <li><p>For <span class="math inline">\(u = |x|\)</span> and <span class="math inline">\(\phi \in C_c^\infty(-1, 1)\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
@@ -1657,12 +1672,16 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
     \end{align*}
 \]</span></p>
 <p>Hence <span class="math inline">\(\int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0)\)</span> which is not zero in general and <span class="math inline">\(u\)</span> does not satisfy the weak form of <span class="math inline">\(-u'' = 0\)</span>.</p></li>
-<li><p>From (b)</p>
+<li><p>By part (b), the second distributional derivative <span class="math inline">\(u''\)</span> of <span class="math inline">\(u = |x|\)</span> assigns to each test function <span class="math inline">\(\phi\)</span> the number</p>
 <p><span class="math display">\[
-    \int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0) = \int_{-1}^1 2\phi\,\delta_0 \,\mathrm{d}x,
+    \int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0).
 \]</span></p>
-<p>where <span class="math inline">\(\delta_0\)</span> is the Dirac delta at <span class="math inline">\(0\)</span>. The distributional second derivative is defined by its action on test functions, and the identity above says that <span class="math inline">\(u'' = 2\delta_0\)</span>, the delta scaled by the jump in <span class="math inline">\(u'\)</span> across <span class="math inline">\(x = 0\)</span>, which goes from <span class="math inline">\(-1\)</span> to <span class="math inline">\(+1\)</span> and has size <span class="math inline">\(2\)</span>. Equivalently <span class="math inline">\(-u'' = -2\delta_0\)</span>, and <span class="math inline">\(u = |x|\)</span> is a distributional solution of <span class="math inline">\(-u'' = -2\delta_0\)</span> on <span class="math inline">\((-1,1)\)</span>, not of <span class="math inline">\(-u'' = 0\)</span>, which is consistent with part (b).</p>
-<p><em>Aside, beyond what the question asks.</em> Multiplying <span class="math inline">\(u\)</span> by <span class="math inline">\(-\tfrac12\)</span> in this computation, we see that <span class="math inline">\(-\tfrac12|x|\)</span> solves <span class="math inline">\(-u'' = \delta_0\)</span>, <em>i.e.</em>, it is a fundamental solution of <span class="math inline">\(-\partial_{xx}\)</span> on the line (see <a href="Chapter8.html#def-30_2" class="quarto-xref">Definition&nbsp;<span>8.3</span></a>).</p></li>
+<p>The Dirac delta <span class="math inline">\(\delta_0\)</span> assigns to <span class="math inline">\(\phi\)</span> the number <span class="math inline">\(\phi(0)\)</span>. Hence</p>
+<p><span class="math display">\[
+    u'' = 2\delta_0.
+\]</span></p>
+<p>The factor <span class="math inline">\(2\)</span> is the size of the jump of <span class="math inline">\(u'\)</span> at <span class="math inline">\(x = 0\)</span>, from <span class="math inline">\(-1\)</span> to <span class="math inline">\(1\)</span>.</p>
+<p>Therefore <span class="math inline">\(u = |x|\)</span> satisfies <span class="math inline">\(-u'' = -2\delta_0\)</span> on <span class="math inline">\((-1,1)\)</span> instead of <span class="math inline">\(-u'' = 0\)</span>. This is an equality of distributions, that is, both sides assign the same number to every test function.</p></li>
 </ol>
 <p><strong>4.3.5</strong></p>
 <ol type="a">
@@ -1736,6 +1755,9 @@ Olver, Peter J. 2014. <em>Introduction to Partial Differential Equations</em>. U
 </div>
 <div id="ref-pinchover2005pde" class="csl-entry" role="listitem">
 Pinchover, Yehuda, and Jacob Rubinstein. 2005. <em>An Introduction to Partial Differential Equations</em>. Cambridge University Press.
+</div>
+<div id="ref-royden2010real" class="csl-entry" role="listitem">
+Royden, H. L., and P. M. Fitzpatrick. 2010. <em>Real Analysis</em>. 4th ed. Prentice Hall.
 </div>
 <div id="ref-rudin1976principles" class="csl-entry" role="listitem">
 Rudin, Walter. 1976. <em>Principles of Mathematical Analysis</em>. 3rd ed. McGraw-Hill.
