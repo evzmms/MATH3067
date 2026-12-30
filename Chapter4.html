@@ -1620,7 +1620,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
       \int_0^T\int_a^b F(u)\,\phi_x \,\mathrm{d}x\,\mathrm{d}t = 0,
     \end{align*}
 \]</span></p>
-<p>(by Fubini’s theorem: the integrand is continuous on the bounded rectangle <span class="math inline">\([a,b]\times[0,T]\)</span>, so the order of integration may be interchanged). Integrating by parts</p>
+<p>In the first term we have changed the order of integration, that is, we integrate first in <span class="math inline">\(t\)</span> and then in <span class="math inline">\(x\)</span>. This is allowed because the integrand is continuous on the rectangle <span class="math inline">\([a,b]\times[0,T]\)</span>. The result which allows us to change the order of integration is called <strong>Fubini’s theorem</strong>, and we use it here without proof. Integrating by parts</p>
 <p><span class="math display">\[
 \int_a^b\left\{ \bigl[ u\,\phi\bigr]_0^T - \int_0^T \phi\,u_t \,\mathrm{d}t\right\}\,\mathrm{d}x +
       \int_0^T\left\{\bigl[F(u)\,\phi\bigr]_a^b - \int_a^b \phi\,F(u)_x \,\mathrm{d}x\right\}\,\mathrm{d}t = 0.
