@@ -1512,7 +1512,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </div>
 <ol type="a">
 <li><p>Show <span class="math inline">\(u = |x|\)</span> does NOT satisfy <span class="math inline">\(-u'' = 0\)</span> at <span class="math inline">\(x = 0\)</span> in the classical sense.</p></li>
-<li><p>Check whether <span class="math inline">\(u\)</span> satisfies the weak form <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C^\infty_c(-1,1)\)</span>, the smooth functions with compact support in <span class="math inline">\((-1,1)\)</span>. Compute <span class="math inline">\(\int_{-1}^1 u\phi''\,\mathrm{d}x\)</span> by parts, and decide.</p></li>
+<li><p>Check whether <span class="math inline">\(u\)</span> satisfies the weak form <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C^\infty_c(-1,1)\)</span>, the smooth functions with compact support in <span class="math inline">\((-1,1)\)</span>. Compute <span class="math inline">\(\int_{-1}^1 u\phi''\,\mathrm{d}x\)</span> by parts, and decide. Explain your answer from the physical point of view, taking <span class="math inline">\(u\)</span> to be the steady temperature in a rod.</p></li>
 </ol>
 <div id="ex-4-3-5">
 <p><strong>4.3.5</strong> (<span class="math inline">\(C^0\)</span> is not complete in the <span class="math inline">\(L^2\)</span> norm, see <a href="Chapter2.html#def-8_2" class="quarto-xref">Definition&nbsp;<span>2.4</span></a>.) For <span class="math inline">\(n \geqslant 2\)</span>, define the continuous, piecewise linear functions on <span class="math inline">\([0,1]\)</span></p>
@@ -1526,7 +1526,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 \]</span></p>
 <ol type="a">
 <li><p>Show that <span class="math inline">\((f_n)\)</span> is a Cauchy sequence in <span class="math inline">\(L^2[0,1]\)</span>: compute <span class="math inline">\(\|f_m - f_n\|_{L^2}^2\)</span> for <span class="math inline">\(m &gt; n\)</span> and show it tends to zero.</p></li>
-<li><p>Show that the <span class="math inline">\(L^2\)</span> limit of <span class="math inline">\((f_n)\)</span> is the step function <span class="math inline">\(H(x-\tfrac12)\)</span>, where <span class="math inline">\(H\)</span> is the Heaviside function (see <a href="#sec-15_2" class="quarto-xref"><span>Section 4.3.2</span></a>), and confirm that <span class="math inline">\(H(x-\tfrac12) \notin C^0[0,1]\)</span>, even after a change on a negligible set.</p></li>
+<li><p>Show that the <span class="math inline">\(L^2\)</span> limit of <span class="math inline">\((f_n)\)</span> is the step function <span class="math inline">\(H(x-\tfrac12)\)</span>, where <span class="math inline">\(H\)</span> is the Heaviside function (see <a href="#sec-15_2" class="quarto-xref"><span>Section 4.3.2</span></a>), and confirm that <span class="math inline">\(H(x-\tfrac12) \notin C^0[0,1]\)</span>. The <span class="math inline">\(L^2\)</span> norm is an integral, and therefore it does not distinguish two functions which differ only on a <a href="./Chapter2.html#idx-258">negligible set</a>, that is, a set which contributes nothing to an integral. Show also that no continuous function is equal to <span class="math inline">\(H(x-\tfrac12)\)</span> everywhere except on a negligible set.</p></li>
 <li><p>Conclude that <span class="math inline">\(C^0[0,1]\)</span> equipped with the <span class="math inline">\(L^2\)</span> norm is not complete. (<em>This is why the theory of <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> is built on <span class="math inline">\(L^2\)</span> and not on <span class="math inline">\(C^0\)</span>.</em>)</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
@@ -1647,7 +1647,11 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
     \lim_{h \to 0^+} \frac{u(0 + h) - u(0)}{h} = \lim_{h \to 0^+} \frac{h}{h} = 1.
 \]</span></p>
 <p>They are different, hence <span class="math inline">\(u'(0)\)</span> does not exist. Therefore <span class="math inline">\(u''(0)\)</span> does not exist either, and <span class="math inline">\(u\)</span> does not satisfy <span class="math inline">\(-u'' = 0\)</span> at <span class="math inline">\(x = 0\)</span> in the classical sense.</p></li>
-<li><p>For <span class="math inline">\(u = |x|\)</span> and <span class="math inline">\(\phi \in C_c^\infty(-1, 1)\)</span></p>
+<li><p>Let <span class="math inline">\(\phi \in C_c^\infty(-1, 1)\)</span>. Since <span class="math inline">\(\phi\)</span> has compact support in <span class="math inline">\((-1,1)\)</span>, it is zero not only at the points <span class="math inline">\(x = -1\)</span> and <span class="math inline">\(x = 1\)</span> but also in a small interval next to each of them. Therefore its derivative is zero there too, and</p>
+<p><span class="math display">\[
+    \phi(-1) = \phi(1) = 0, \qquad \phi'(-1) = \phi'(1) = 0.
+\]</span></p>
+<p>We use this in the boundary terms below. For <span class="math inline">\(u = |x|\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
         \int_{-1}^1 u \phi'' \,\mathrm{d}x
@@ -1659,7 +1663,8 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
         &amp;= 2\phi(0).
     \end{align*}
 \]</span></p>
-<p>Hence <span class="math inline">\(\int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0)\)</span> which is not zero in general and <span class="math inline">\(u\)</span> does not satisfy the weak form of <span class="math inline">\(-u'' = 0\)</span>.</p></li>
+<p>Hence <span class="math inline">\(\int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0)\)</span> which is not zero in general and <span class="math inline">\(u\)</span> does not satisfy the weak form of <span class="math inline">\(-u'' = 0\)</span>.</p>
+<p><strong>Physical interpretation.</strong> Let <span class="math inline">\(u\)</span> be the steady temperature in a rod with thermal conductivity <span class="math inline">\(1\)</span>. By Fourier’s law (<a href="Chapter1.html#sec-1" class="quarto-xref"><span>Section 1.1</span></a>) the heat flux is <span class="math inline">\(-u'\)</span>. The equation <span class="math inline">\(-u'' = 0\)</span> says that there are no heat sources, and that the flux is the same at every point of the rod. For <span class="math inline">\(u = |x|\)</span> the flux is <span class="math inline">\(1\)</span> for <span class="math inline">\(x &lt; 0\)</span> and <span class="math inline">\(-1\)</span> for <span class="math inline">\(x &gt; 0\)</span>. Hence heat flows towards the point <span class="math inline">\(x = 0\)</span> from both sides. The temperature is steady only if this heat is removed at <span class="math inline">\(x = 0\)</span>, that is, if there is a heat sink at this point. Therefore <span class="math inline">\(|x|\)</span> cannot be the steady temperature in a rod without sources and sinks.</p></li>
 </ol>
 <p><strong>4.3.5</strong></p>
 <ol type="a">
@@ -1671,47 +1676,51 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
     1 &amp; \tfrac12 \leqslant x \leqslant 1.
     \end{cases}
 \]</span></p>
-<p>Therefore, assuming <span class="math inline">\(m &gt; n\)</span></p>
+<p>Let <span class="math inline">\(m &gt; n\)</span>, and let <span class="math inline">\(c_m = \tfrac{1}{2} - \tfrac{1}{m}\)</span> and <span class="math inline">\(c_n = \tfrac{1}{2} - \tfrac{1}{n}\)</span>. For <span class="math inline">\(c_m \leqslant x \leqslant \tfrac12\)</span> we have <span class="math inline">\(f_m(x) = m\left(x - \tfrac12\right) + 1\)</span> and <span class="math inline">\(f_n(x) = n\left(x - \tfrac12\right) + 1\)</span>. Therefore</p>
 <p><span class="math display">\[
     f_m(x) - f_n(x) = \begin{cases}
-    0 - 0 &amp; 0 \leqslant x \leqslant \tfrac{1}{2} - \tfrac{1}{n}, \\
-    0 - n\left(x - \tfrac{1}{2} + \tfrac{1}{n}\right) &amp; \tfrac{1}{2} - \tfrac{1}{n} \leqslant x \leqslant \tfrac{1}{2} - \tfrac{1}{m}, \\
-    m\left(x - \tfrac{1}{2} + \tfrac{1}{m}\right) - n\left(x - \tfrac{1}{2} + \tfrac{1}{n}\right)
-        &amp; \tfrac{1}{2} - \tfrac{1}{m} \leqslant x \leqslant \tfrac{1}{2}, \\
-    1 - 1 &amp; \tfrac{1}{2} \leqslant x \leqslant 1.
+    0 &amp; 0 \leqslant x \leqslant c_n, \\
+    -n\left(x - c_n\right) &amp; c_n \leqslant x \leqslant c_m, \\
+    (m-n)\left(x - \tfrac{1}{2}\right) &amp; c_m \leqslant x \leqslant \tfrac{1}{2}, \\
+    0 &amp; \tfrac{1}{2} \leqslant x \leqslant 1.
     \end{cases}
 \]</span></p>
-<p>Hence, defining <span class="math inline">\(c_m = \tfrac{1}{2} - \tfrac{1}{m}\)</span> and <span class="math inline">\(c_n = \tfrac{1}{2} - \tfrac{1}{n}\)</span></p>
+<p>Hence</p>
 <p><span class="math display">\[
     \begin{align*}
-        \|f_m - f_n\|_{L^2}^2 &amp;= \int_{c_n}^{c_m} \left[n\left(x - c_n\right)\right]^2\,\mathrm{d}x
-            + \int_{c_m}^{\tfrac{1}{2}} \left[m\left(x - c_m\right) - n\left(x - c_n\right)\right]^2\,\mathrm{d}x \\[1.5ex]
-            &amp;= \int_{c_n}^{c_m} \left[n\left(x - c_n\right)\right]^2\,\mathrm{d}x
-            + \int_{c_m}^{\tfrac{1}{2}} \left[(m-n)x - (mc_m - nc_n)\right]^2\,\mathrm{d}x \\[1.5ex]
-            &amp;= \int_{c_n}^{c_m} \left[n\left(x - c_n\right)\right]^2\,\mathrm{d}x
-            + \int_{c_m}^{\tfrac{1}{2}} \left[(m-n)x - \frac{(m - n)}{2}\right]^2\,\mathrm{d}x \\[1.5ex]
+        \|f_m - f_n\|_{L^2}^2
             &amp;= n^2 \int_{c_n}^{c_m} \left(x - c_n\right)^2\,\mathrm{d}x + (m-n)^2\int_{c_m}^{\tfrac{1}{2}} \left(x - \tfrac{1}{2}\right)^2\,\mathrm{d}x
             \\[1.5ex]
             &amp;= \frac{n^2}{3}\left[\left(x - c_n\right)^3\right]_{c_n}^{c_m} + \frac{(m-n)^2}{3}\left[\left(x - \tfrac{1}{2}\right)^3\right]_{c_m}^{1/2}
             \\[1.5ex]
             &amp;= \frac{n^2}{3}\left(c_m - c_n\right)^3 - \frac{(m-n)^2}{3}\left(c_m - \tfrac{1}{2}\right)^3 \\[1.5ex]
             &amp;= \frac{n^2}{3}\left(-\frac{1}{m} + \frac{1}{n}\right)^3 + \frac{(m-n)^2}{3m^3} \\[1.5ex]
-            &amp;= \frac{(m - n)^3}{3m^3n} + \frac{(m-n)^2}{3m^3} = \frac{(m - n)^2}{3m^2n} &lt; \frac{m^2}{3m^2n} = \frac{1}{3n}.
-    \end{align*}  
+            &amp;= \frac{(m - n)^3}{3m^3n} + \frac{(m-n)^2}{3m^3} \\[1.5ex]
+            &amp;= \frac{(m - n)^2\left[(m-n) + n\right]}{3m^3n} = \frac{(m - n)^2}{3m^2n}.
+    \end{align*}
+\]</span></p>
+<p>Since <span class="math inline">\(0 &lt; m - n &lt; m\)</span>, we have <span class="math inline">\((m-n)^2 &lt; m^2\)</span>, and therefore</p>
+<p><span class="math display">\[
+    \|f_m - f_n\|_{L^2}^2 &lt; \frac{m^2}{3m^2n} = \frac{1}{3n}.
 \]</span></p>
 <p>Since <span class="math inline">\(\|f_m - f_n\|_{L^2}\to0\)</span> as <span class="math inline">\(m, n \to\infty\)</span>, we have that <span class="math inline">\(f_n\)</span> is a Cauchy sequence.</p></li>
-<li><p>Let <span class="math inline">\(g(x) = H(x - \tfrac12)\)</span>. For <span class="math inline">\(x &lt; c_n\)</span> both <span class="math inline">\(f_n\)</span> and <span class="math inline">\(g\)</span> are <span class="math inline">\(0\)</span>, for <span class="math inline">\(x &gt; \tfrac12\)</span> both are <span class="math inline">\(1\)</span>, and for <span class="math inline">\(c_n &lt; x &lt; \tfrac12\)</span> we have that <span class="math inline">\(g = 0\)</span>. This gives</p>
+<li><p>Let <span class="math inline">\(g(x) = H(x - \tfrac12)\)</span>, that is, <span class="math inline">\(g(x) = 0\)</span> for <span class="math inline">\(x &lt; \tfrac12\)</span> and <span class="math inline">\(g(x) = 1\)</span> for <span class="math inline">\(x &gt; \tfrac12\)</span>. Therefore</p>
 <p><span class="math display">\[
-    \begin{align*}
-        \|f_n - g\|_{L^2}^2 &amp;= \int_{c_n}^{1/2} f_n^2(x)\,\mathrm{d}x \\[1.5ex]
-        &amp;= \int_{c_n}^{1/2} \left[n(x - c_n)\right]^2\,\mathrm{d}x = \frac{n^2}{3}\left[(x - c_n)^3\right]_{c_n}^{1/2}
-            = \frac{n^2}{3}\frac{1}{n^3} = \frac{1}{3n}.
-    \end{align*}
+    f_n(x) - g(x) = \begin{cases}
+    0 &amp; 0 \leqslant x \leqslant c_n, \\
+    n\left(x - c_n\right) &amp; c_n \leqslant x &lt; \tfrac{1}{2}, \\
+    0 &amp; \tfrac{1}{2} &lt; x \leqslant 1.
+    \end{cases}
+\]</span></p>
+<p>Since <span class="math inline">\(\tfrac12 - c_n = \tfrac1n\)</span>, this gives</p>
+<p><span class="math display">\[
+    \|f_n - g\|_{L^2}^2 = n^2\int_{c_n}^{1/2} \left(x - c_n\right)^2\,\mathrm{d}x = \frac{n^2}{3}\left[\left(x - c_n\right)^3\right]_{c_n}^{1/2}
+        = \frac{n^2}{3}\cdot\frac{1}{n^3} = \frac{1}{3n}.
 \]</span></p>
 <p>Hence <span class="math inline">\(\|f_n - g\|_{L^2}\to0\)</span> as <span class="math inline">\(n\to\infty\)</span>, therefore in <span class="math inline">\(L^2\)</span> the limit of <span class="math inline">\(\{f_n\}\)</span> is the Heaviside step function <span class="math inline">\(H(x - \tfrac12)\)</span>.</p>
 <p>For any <span class="math inline">\(0 &lt; \epsilon \leqslant \tfrac12\)</span> we have that <span class="math inline">\(g(\tfrac12 + \epsilon) - g(\tfrac12 - \epsilon) = 1\)</span>, which shows that <span class="math inline">\(g\)</span> is not continuous at <span class="math inline">\(x = \tfrac12\)</span> and therefore <span class="math inline">\(H(x - \tfrac12)\not\in C^0[0, 1]\)</span>.</p>
-<p>Let us also show that no continuous function <span class="math inline">\(h\)</span> is equal to <span class="math inline">\(H(x - \tfrac12)\)</span> off a negligible set. Suppose that there is such an <span class="math inline">\(h\)</span>. If <span class="math inline">\(h\)</span> were non-zero at a point of <span class="math inline">\([0, \tfrac12)\)</span>, then by continuity it would be non-zero on a whole interval, which is not a negligible set. Hence <span class="math inline">\(h = 0\)</span> on <span class="math inline">\([0, \tfrac12)\)</span>. In the same way <span class="math inline">\(h = 1\)</span> on <span class="math inline">\((\tfrac12, 1]\)</span>. Such a function is not continuous at <span class="math inline">\(\tfrac12\)</span>, a contradiction.</p></li>
-<li><p>Every <span class="math inline">\(f_n\)</span> is in <span class="math inline">\(C^0[0, 1]\)</span> by construction, and by (a) <span class="math inline">\(\{f_n\}\)</span> is Cauchy in the <span class="math inline">\(L^2\)</span> norm. If the sequence had a limit <span class="math inline">\(h\in C^0[0,1]\)</span> in this norm, then <span class="math inline">\(\|h - H(x - \tfrac12)\|_{L^2} \leqslant \|h - f_n\|_{L^2} + \|f_n - H(x - \tfrac12)\|_{L^2} \to 0\)</span> by (b), and <span class="math inline">\(h\)</span> would equal <span class="math inline">\(H(x - \tfrac12)\)</span> off a negligible set. By (b) no continuous function does. Therefore <span class="math inline">\(C^0[0, 1]\)</span> is not complete with respect to the <span class="math inline">\(L^2\)</span> norm.</p></li>
+<p>Let us also show that no continuous function <span class="math inline">\(h\)</span> is equal to <span class="math inline">\(H(x - \tfrac12)\)</span> everywhere except on a negligible set. Suppose that there is such an <span class="math inline">\(h\)</span>. If <span class="math inline">\(h\)</span> were non-zero at a point of <span class="math inline">\([0, \tfrac12)\)</span>, then by continuity it would be non-zero on a whole interval, where <span class="math inline">\(H(x - \tfrac12) = 0\)</span>. An interval of positive length is not a negligible set. Hence <span class="math inline">\(h = 0\)</span> on <span class="math inline">\([0, \tfrac12)\)</span>. In the same way <span class="math inline">\(h = 1\)</span> on <span class="math inline">\((\tfrac12, 1]\)</span>. Such a function is not continuous at <span class="math inline">\(\tfrac12\)</span>, a contradiction.</p></li>
+<li><p>Every <span class="math inline">\(f_n\)</span> is in <span class="math inline">\(C^0[0, 1]\)</span> by construction, and by (a) <span class="math inline">\(\{f_n\}\)</span> is Cauchy in the <span class="math inline">\(L^2\)</span> norm. If the sequence had a limit <span class="math inline">\(h\in C^0[0,1]\)</span> in this norm, then <span class="math inline">\(\|h - H(x - \tfrac12)\|_{L^2} \leqslant \|h - f_n\|_{L^2} + \|f_n - H(x - \tfrac12)\|_{L^2} \to 0\)</span> by (b). The left-hand side does not depend on <span class="math inline">\(n\)</span>, hence it is zero, and <span class="math inline">\(h\)</span> would be equal to <span class="math inline">\(H(x - \tfrac12)\)</span> everywhere except on a negligible set. By (b) this is impossible for a continuous function. Therefore <span class="math inline">\(C^0[0, 1]\)</span> is not complete with respect to the <span class="math inline">\(L^2\)</span> norm.</p></li>
 </ol>
 </div>
 </div>
