@@ -1262,23 +1262,7 @@ Figure&nbsp;4.9: The physical solution for the reverse step of <a href="#fig-14_
 \]</span></p>
 <p>where <span class="math inline">\(f\)</span> is not differentiable at the two corners <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span>. Hence <span class="math inline">\(\min\{f'(x)\} = -2\)</span> and by <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a> the breaking time is <span class="math inline">\(t^\star = \frac{-1}{-2} = \frac{1}{2}\)</span>.</p>
 <p>The profile consists of two horizontal parts, <span class="math inline">\(u = 3\)</span> on the left and <span class="math inline">\(u = 1\)</span> on the right, which are joined by a sloping line. The left end of the sloping line moves with speed <span class="math inline">\(3\)</span> and its right end with speed <span class="math inline">\(1\)</span>. The left end therefore catches up with the right end, and the line becomes steeper. At <span class="math inline">\(t = \frac{1}{2}\)</span> the left end is at <span class="math inline">\(x = 0 + 3\times\frac{1}{2} = \frac{3}{2}\)</span> and the right end is at <span class="math inline">\(x = 1 + 1\times\frac{1}{2} = \frac{3}{2}\)</span>. At this time the line is vertical.</p>
-<p><a href="#fig-q14_1b" class="quarto-xref">Figure&nbsp;<span>4.10</span></a> draws the steepening.</p>
-<p>Let us now find the solution for <span class="math inline">\(0 \leqslant t &lt; \tfrac12\)</span>. On the two horizontal parts it is <span class="math inline">\(u = 3\)</span> and <span class="math inline">\(u = 1\)</span>. On the sloping line we proceed as in <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>. The characteristic which starts at <span class="math inline">\(x_0 \in [0, 1]\)</span> carries the value <span class="math inline">\(u = 3 - 2x_0\)</span>, and it is the line</p>
-<p><span class="math display">\[
-    x = x_0 + (3 - 2x_0)t = x_0(1 - 2t) + 3t.
-\]</span></p>
-<p>We solve this equation for <span class="math inline">\(x_0\)</span></p>
-<p><span class="math display">\[
-    x_0 = \frac{x - 3t}{1 - 2t},
-\]</span></p>
-<p>and substitute the result into <span class="math inline">\(u = 3 - 2x_0\)</span></p>
-<p><span class="math display">\[
-    u = 3 - \frac{2(x - 3t)}{1 - 2t} = \frac{3 - 2x}{1 - 2t}.
-\]</span></p>
-<p>The sloping line lies between the characteristics which start at <span class="math inline">\(x_0 = 0\)</span> and at <span class="math inline">\(x_0 = 1\)</span>, that is, between <span class="math inline">\(x = 3t\)</span> and <span class="math inline">\(x = 1 + t\)</span>. Hence the solution is</p>
-<p><span class="math display">\[
-    u(x, t) = \begin{cases} 3 &amp; x &lt; 3t, \\[1.5ex] \dfrac{3 - 2x}{1 - 2t} &amp; 3t \leqslant x \leqslant 1 + t, \\[1.5ex] 1 &amp; x &gt; 1 + t. \end{cases}
-\]</span></p></li>
+<p><a href="#fig-q14_1b" class="quarto-xref">Figure&nbsp;<span>4.10</span></a> draws the steepening.</p></li>
 </ol>
 <div id="fig-q14_1b" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
