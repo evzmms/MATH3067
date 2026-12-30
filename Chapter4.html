@@ -1422,6 +1422,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 \tag{4.18}\]</span></span></p>
 <p>This makes sense whenever <span class="math inline">\(u\)</span> is integrable over <span class="math inline">\([a,b]\)</span> at each time <span class="math inline">\(t\)</span>, <span class="math inline">\(\int_a^b u\,\mathrm{d}x\)</span> is differentiable in <span class="math inline">\(t\)</span> and <span class="math inline">\(F(u)\)</span> is defined at the boundary points. It does not require <span class="math inline">\(u\)</span> to be differentiable.</p>
 <p><span id="idx-134"></span> <!-- index: Test function --></p>
+<p><span id="idx-252"></span> <!-- index: Compact support --></p>
 <p>There is a second form, which is even more useful. Let <span class="math inline">\(T &gt; 0\)</span>, and let <span class="math inline">\(\phi\)</span> be a smooth function which is zero outside some closed rectangle lying strictly inside <span class="math inline">\((a,b)\times(0,T)\)</span>. We say that such a function <span class="math inline">\(\phi\)</span> has <strong>compact support</strong> in <span class="math inline">\((a,b)\times(0,T)\)</span>, and we call it a <em>test function</em>. We multiply the conservation law <a href="#eq-14_1" class="quarto-xref"><span>4.9</span></a> by <span class="math inline">\(\phi\)</span> and integrate:</p>
 <p><span class="math display">\[
     \int_0^T\int_a^b \bigl(u_t\,\phi + F(u)_x\,\phi\bigr)\,\mathrm{d}x\,\mathrm{d}t = 0.
@@ -1442,6 +1443,8 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <p><em>Can we define a notion of “solution” that allows functions in <span class="math inline">\(L^2\)</span> (or <span class="math inline">\(L^2\)</span> with one derivative), that makes sense for rough initial data and irregular coefficients, and agrees with the classical solution whenever there is one?</em></p>
 </blockquote>
 <p><span id="idx-152"></span> <!-- index: Completeness --></p>
+<p><span id="idx-250"></span> <!-- index: Cauchy sequence --></p>
+<p><span id="idx-251"></span> <!-- index: Normed space --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (Cauchy sequences and completeness)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1454,7 +1457,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A sequence <span class="math inline">\((f_n)\)</span> in a normed space is a <strong>Cauchy sequence</strong> if <span class="math inline">\(\|f_m - f_n\| \to 0\)</span> as <span class="math inline">\(m, n \to \infty\)</span>, so that its terms eventually get arbitrarily close to one another. The space is <strong>complete</strong> if every Cauchy sequence in it converges to a limit <em>which lies in the space</em>. This is the definition you should have seen for sequences of real numbers, with a norm in place of the modulus.</p>
+<p>A <strong>normed space</strong> is a vector space with a norm (see <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>). A sequence <span class="math inline">\((f_n)\)</span> in a normed space is a <strong>Cauchy sequence</strong> if <span class="math inline">\(\|f_m - f_n\| \to 0\)</span> as <span class="math inline">\(m, n \to \infty\)</span>, so that its terms eventually get arbitrarily close to one another. The space is <strong>complete</strong> if every Cauchy sequence in it converges to a limit <em>which lies in the space</em>. This is the definition you should have seen for sequences of real numbers, with a norm in place of the modulus.</p>
 <p>For example, the set <span class="math inline">\(\mathbb{Q}\)</span> of rational numbers is not complete. To see this, take the decimal approximations <span class="math inline">\(1,\ 1.4,\ 1.41,\ 1.414,\ \ldots\)</span> of <span class="math inline">\(\sqrt{2}\)</span>. Each of these numbers is rational, and they form a Cauchy sequence. The sequence converges to <span class="math inline">\(\sqrt{2}\)</span>, which is not rational. Hence it has no limit in <span class="math inline">\(\mathbb{Q}\)</span>.</p>
 <p>Note that this is a different use of the word from the one you met in <a href="Chapter3.html#thm-10_5" class="quarto-xref">Theorem&nbsp;<span>3.3</span></a> and in <a href="Chapter3.html#sec-11" class="quarto-xref"><span>Section 3.3</span></a>, where a complete orthogonal system meant that there were enough trigonometric functions, or eigenfunctions, to expand any function in <span class="math inline">\(L^2\)</span>. There completeness is a property of a family inside a space; here it is a property of the space itself.</p>
 </div>
@@ -1499,6 +1502,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <li><p>Impose continuity <span class="math inline">\(u(0^-) = u(0^+)\)</span> and flux continuity <span class="math inline">\(u'(0^-) = 2u'(0^+)\)</span>. Determine the solution on the whole of <span class="math inline">\([-1,1]\)</span>.</p></li>
 <li><p>Verify that the solution has a kink (discontinuous first derivative) at <span class="math inline">\(x = 0\)</span>, so that <span class="math inline">\(u\notin C^1[-1, 1]\)</span> even though both <span class="math inline">\(k_i\)</span> are smooth on their respective intervals.</p></li>
 </ol>
+<p><span id="idx-253"></span> <!-- index: Fubini's theorem --></p>
 <div id="ex-4-3-3">
 <p><strong>4.3.3</strong> For the weak form <a href="#eq-15_3" class="quarto-xref"><span>4.19</span></a> of the conservation law <a href="#eq-14_1" class="quarto-xref"><span>4.9</span></a>, verify formally, that is, assuming <span class="math inline">\(u\)</span> is smooth and without justifying each step, that <a href="#eq-15_3" class="quarto-xref"><span>4.19</span></a> implies the pointwise PDE.</p>
 </div>
@@ -1509,22 +1513,6 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <ol type="a">
 <li><p>Show <span class="math inline">\(u = |x|\)</span> does NOT satisfy <span class="math inline">\(-u'' = 0\)</span> at <span class="math inline">\(x = 0\)</span> in the classical sense.</p></li>
 <li><p>Check whether <span class="math inline">\(u\)</span> satisfies the weak form <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C^\infty_c(-1,1)\)</span>, the smooth functions with compact support in <span class="math inline">\((-1,1)\)</span>. Compute <span class="math inline">\(\int_{-1}^1 u\phi''\,\mathrm{d}x\)</span> by parts, and decide.</p></li>
-<li><p>The integral in part (b) assigns a number to each test function <span class="math inline">\(\phi\)</span>, and it is linear in <span class="math inline">\(\phi\)</span>.</p>
-<p><span id="idx-242"></span> <!-- index: Distribution --></p>
-<p>A linear rule that assigns a number to each test function is called a <strong>distribution</strong>. We study distributions in <a href="Chapter8.html#sec-30" class="quarto-xref"><span>Section 8.3</span></a>. Here we need two of them.</p>
-<p><span id="idx-241"></span> <!-- index: Distribution; derivative of --></p>
-<p>The first one replaces the second derivative of <span class="math inline">\(u\)</span>. If <span class="math inline">\(u\)</span> is smooth, integrating by parts twice gives</p>
-<p><span class="math display">\[
-    \int_{-1}^1 u''\phi\,\mathrm{d}x = \int_{-1}^1 u\,\phi''\,\mathrm{d}x
-\]</span></p>
-<p>for every test function <span class="math inline">\(\phi\)</span>. For <span class="math inline">\(u = |x|\)</span> the integral on the left has no meaning, but the integral on the right does. The distribution that assigns to each <span class="math inline">\(\phi\)</span> the number <span class="math inline">\(\int_{-1}^1 u\,\phi''\,\mathrm{d}x\)</span> is called the second <strong>distributional derivative</strong> of <span class="math inline">\(u\)</span>. We denote it again by <span class="math inline">\(u''\)</span>.</p>
-<p><span id="idx-240"></span> <!-- index: Dirac delta function --></p>
-<p>The second one is the <strong>Dirac delta function</strong> <span class="math inline">\(\delta_0\)</span>, or <strong>Dirac delta</strong> for short. It assigns to each test function <span class="math inline">\(\phi\)</span> the number <span class="math inline">\(\phi(0)\)</span>, its value at <span class="math inline">\(x = 0\)</span>. This is often written as</p>
-<p><span class="math display">\[
-    \int_{-1}^1 \phi\,\delta_0\,\mathrm{d}x = \phi(0),
-\]</span></p>
-<p>although <span class="math inline">\(\delta_0\)</span> is not a function and the left-hand side is only a notation, not an ordinary integral. The Dirac delta describes, for example, a unit mass concentrated at the point <span class="math inline">\(x = 0\)</span>.</p>
-<p>Express the second distributional derivative <span class="math inline">\(u''\)</span> of <span class="math inline">\(u = |x|\)</span> in terms of <span class="math inline">\(\delta_0\)</span>. Which equation does <span class="math inline">\(u\)</span> satisfy instead of <span class="math inline">\(-u'' = 0\)</span>?</p></li>
 </ol>
 <div id="ex-4-3-5">
 <p><strong>4.3.5</strong> (<span class="math inline">\(C^0\)</span> is not complete in the <span class="math inline">\(L^2\)</span> norm, see <a href="Chapter2.html#def-8_2" class="quarto-xref">Definition&nbsp;<span>2.4</span></a>.) For <span class="math inline">\(n \geqslant 2\)</span>, define the continuous, piecewise linear functions on <span class="math inline">\([0,1]\)</span></p>
@@ -1672,16 +1660,6 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
     \end{align*}
 \]</span></p>
 <p>Hence <span class="math inline">\(\int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0)\)</span> which is not zero in general and <span class="math inline">\(u\)</span> does not satisfy the weak form of <span class="math inline">\(-u'' = 0\)</span>.</p></li>
-<li><p>By part (b), the second distributional derivative <span class="math inline">\(u''\)</span> of <span class="math inline">\(u = |x|\)</span> assigns to each test function <span class="math inline">\(\phi\)</span> the number</p>
-<p><span class="math display">\[
-    \int_{-1}^1 u \phi'' \,\mathrm{d}x = 2\phi(0).
-\]</span></p>
-<p>The Dirac delta <span class="math inline">\(\delta_0\)</span> assigns to <span class="math inline">\(\phi\)</span> the number <span class="math inline">\(\phi(0)\)</span>. Hence</p>
-<p><span class="math display">\[
-    u'' = 2\delta_0.
-\]</span></p>
-<p>The factor <span class="math inline">\(2\)</span> is the size of the jump of <span class="math inline">\(u'\)</span> at <span class="math inline">\(x = 0\)</span>, from <span class="math inline">\(-1\)</span> to <span class="math inline">\(1\)</span>.</p>
-<p>Therefore <span class="math inline">\(u = |x|\)</span> satisfies <span class="math inline">\(-u'' = -2\delta_0\)</span> on <span class="math inline">\((-1,1)\)</span> instead of <span class="math inline">\(-u'' = 0\)</span>. This is an equality of distributions, that is, both sides assign the same number to every test function.</p></li>
 </ol>
 <p><strong>4.3.5</strong></p>
 <ol type="a">

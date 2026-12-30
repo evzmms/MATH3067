@@ -451,7 +451,7 @@ window.Quarto = {
 <p><span id="idx-72"></span> <!-- index: Orthogonal family --></p>
 <p><span id="idx-73"></span> <!-- index: Orthogonal family; orthonormal --></p>
 <div id="def-9_1" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 3.1</strong></span> A family <span class="math inline">\(\{\phi_n\}\)</span> of functions in <span class="math inline">\(L^2[a,b]\)</span>, indexed by any countable set and with <span class="math inline">\(\|\phi_n\|_{L^2} &gt; 0\)</span> for each member, is called <strong>orthogonal</strong> if</p>
+<p><span class="theorem-title"><strong>Definition 3.1</strong></span> A finite or infinite family <span class="math inline">\(\{\phi_n\}\)</span> of functions in <span class="math inline">\(L^2[a,b]\)</span> with <span class="math inline">\(\|\phi_n\|_{L^2} &gt; 0\)</span> for each member is called <strong>orthogonal</strong> if</p>
 <p><span class="math display">\[
     \langle\phi_m,\phi_n\rangle = \int_a^b\phi_m(x)\phi_n(x)\,\mathrm{d}x = 0 \qquad \text{for all } m \neq n.
 \]</span></p>
@@ -510,7 +510,7 @@ window.Quarto = {
 <p><strong>Cross terms (cosine <span class="math inline">\(\times\)</span> sine)</strong>: The integrand <span class="math inline">\(\cos\!\left(\frac{m\pi x}{L}\right)\sin\!\left(\frac{n\pi x}{L}\right)\)</span> is an <strong>odd</strong> function (product of even and odd), and its integral over the symmetric interval <span class="math inline">\([-L,L]\)</span> is <span class="math inline">\(0\)</span>.</p>
 <p><strong>Constant <span class="math inline">\(\times\)</span> cosine</strong>: <span class="math inline">\(\int_{-L}^L \cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x = \frac{L}{n\pi}\sin\!\left(\frac{n\pi x}{L}\right)\Big|_{-L}^L
 = \frac{L}{n\pi}[\sin(n\pi)-\sin(-n\pi)] = 0\)</span>.</p>
-<p><strong>Constant <span class="math inline">\(\times\)</span> sine</strong>: the parity argument again, since <span class="math inline">\(1\cdot\sin\!\left(\frac{n\pi x}{L}\right)\)</span> is odd, which gives <span class="math inline">\(\int_{-L}^L \sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x = 0\)</span>.</p>
+<p><strong>Constant <span class="math inline">\(\times\)</span> sine</strong>: the integrand <span class="math inline">\(1\cdot\sin\!\left(\frac{n\pi x}{L}\right)\)</span> is again an odd function, which gives <span class="math inline">\(\int_{-L}^L \sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{d}x = 0\)</span>.</p>
 <p><strong>Norm of constant</strong>: <span class="math inline">\(\int_{-L}^L 1^2\,\mathrm{d}x = 2L\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p><span id="idx-75"></span> <!-- index: Fourier coefficients --></p>
@@ -663,7 +663,7 @@ Figure&nbsp;3.1: The same <span class="math inline">\(f\)</span> on <span class=
 </section>
 <section id="exercises-for-section" class="level3" data-number="3.1.6">
 <h3 data-number="3.1.6" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">3.1.6</span> Exercises for Section</h3>
-<p><span id="ex-3-1-1"></span><strong>3.1.1</strong> Compute the Fourier coefficients <span class="math inline">\(a_0\)</span>, <span class="math inline">\(a_n\)</span>, <span class="math inline">\(b_n\)</span> (with respect to <span class="math inline">\(L^2[-\pi,\pi]\)</span>) for each function. State whether the result is a pure cosine series, a pure sine series, or mixed, and explain why in terms of the parity of <span class="math inline">\(f\)</span>.</p>
+<p><span id="ex-3-1-1"></span><strong>3.1.1</strong> Compute the Fourier coefficients <span class="math inline">\(a_0\)</span>, <span class="math inline">\(a_n\)</span>, <span class="math inline">\(b_n\)</span> (with respect to <span class="math inline">\(L^2[-\pi,\pi]\)</span>) for each function. State whether the result is a pure cosine series, a pure sine series, or mixed, and explain how this follows from <span class="math inline">\(f\)</span> being even, odd or neither.</p>
 <ol type="a">
 <li><span class="math inline">\(f(x) = |x|\)</span></li>
 </ol>
@@ -1308,7 +1308,7 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave. In (a) the partial su
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The self-study box of <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> recalled what an eigenvector is, and noted that for <span class="math inline">\(-y''=\lambda y\)</span> the ‘matrix’ is the operation ‘differentiate twice and change the sign’. Let us continue this analogy, because the main results of this section are theorems which you already know for matrices, now written for functions.</p>
+<p>The self-study box of <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> recalled what an eigenvector is, and noted that for <span class="math inline">\(-y''=\lambda y\)</span> the ‘matrix’ is the operation ‘differentiate twice and change the sign’. Let us continue this analogy, because the main results of this section are theorems which you should have seen for matrices, now written for functions.</p>
 <p>Recall from linear algebra that a real <span class="math inline">\(n\times n\)</span> matrix <span class="math inline">\(M\)</span> is <strong>symmetric</strong> if <span class="math inline">\(M^{\mathsf{T}} = M\)</span>, which is the same as saying</p>
 <p><span class="math display">\[
     \left(M\mathbfit{v}\right)\cdot\mathbfit{w} = \mathbfit{v}\cdot\left(M\mathbfit{w}\right)
@@ -1395,10 +1395,11 @@ Figure&nbsp;3.3: The Gibbs phenomenon for the square wave. In (a) the partial su
 <p>The following is the main result of Sturm–Liouville theory. The usual proof uses the theory of compact operators on Hilbert spaces and is beyond this module; for the functional analysis see <span class="citation" data-cites="kreyszig1978functional">Kreyszig (<a href="references.html#ref-kreyszig1978functional" role="doc-biblioref">1978</a>)</span>, and for a treatment tied directly to Sturm–Liouville problems see <span class="citation" data-cites="coddington1955ode">Coddington and Levinson (<a href="references.html#ref-coddington1955ode" role="doc-biblioref">1955</a>)</span>.</p>
 <hr>
 <p><span id="idx-93"></span> <!-- index: Sturm–Liouville problem; spectral theorem --></p>
+<p><span id="idx-249"></span> <!-- index: Spectrum --></p>
 <div id="thm-11_6" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 3.7 (Sturm–Liouville spectral theorem)</strong></span> <br> The regular Sturm–Liouville problem <a href="#eq-11_1" class="quarto-xref"><span>3.12</span></a>–<a href="#eq-11_3" class="quarto-xref"><span>3.14</span></a> has the following properties:</p>
 <ol type="1">
-<li><p><strong>Discrete spectrum:</strong> There are infinitely many eigenvalues, forming a sequence <span class="math inline">\(\lambda_1 &lt; \lambda_2 &lt; \lambda_3 &lt; \cdots \to +\infty\)</span>.</p></li>
+<li><p><strong>Discrete spectrum:</strong> There are infinitely many eigenvalues, forming a sequence <span class="math inline">\(\lambda_1 &lt; \lambda_2 &lt; \lambda_3 &lt; \cdots \to +\infty\)</span>. The set of all eigenvalues is called the <strong>spectrum</strong>, and <em>discrete</em> means that the eigenvalues are separate points on the real line.</p></li>
 <li><p><strong>Simple eigenvalues:</strong> Each eigenspace is one-dimensional (each eigenvalue has only one eigenfunction, up to a constant factor).</p></li>
 <li><p><strong>Completeness:</strong> The eigenfunctions <span class="math inline">\(\{\phi_n\}\)</span> form a <strong>complete orthogonal system</strong> in <span class="math inline">\(L^2_w[a,b]\)</span>. This means that for every <span class="math inline">\(f\in L^2_w[a,b]\)</span></p>
 <p><span class="math display">\[
@@ -2057,11 +2058,11 @@ Figure&nbsp;3.10: The solution of <a href="#exm-12_4" class="quarto-xref">Exampl
 <p><span class="math display">\[
     \langle \kappa u_{xx},\phi_m\rangle = \kappa\langle u,\phi_m''\rangle = -\kappa\lambda_m\langle u,\phi_m\rangle = -\kappa\lambda_m c_m(t)\|\phi_m\|^2 .
 \]</span></p>
-<p>Equating the two gives the modal ODE. For the wave equation the calculation is the same, except that the left side is <span class="math inline">\(c_m''(t)\|\phi_m\|^2\)</span> and <span class="math inline">\(\kappa\)</span> is replaced by <span class="math inline">\(c^2\)</span>. If the coefficients of the PDE depend on <span class="math inline">\(x\)</span>, we use the weighted inner product <a href="#eq-11_4" class="quarto-xref"><span>3.15</span></a> in the same way. The argument is the one you know from linear algebra: written in an eigenbasis, a coupled linear system splits into scalar equations, one per eigenvector. Here the basis consists of functions, and there are infinitely many scalar equations.</p>
+<p>Equating the two gives the ODE for <span class="math inline">\(c_m(t)\)</span> stated above. For the wave equation the calculation is the same, except that the left side is <span class="math inline">\(c_m''(t)\|\phi_m\|^2\)</span> and <span class="math inline">\(\kappa\)</span> is replaced by <span class="math inline">\(c^2\)</span>. If the coefficients of the PDE depend on <span class="math inline">\(x\)</span>, we use the weighted inner product <a href="#eq-11_4" class="quarto-xref"><span>3.15</span></a> in the same way. You should have seen the same argument in linear algebra: written in a basis of eigenvectors, a coupled linear system splits into scalar equations, one per eigenvector. Here the basis consists of functions, and there are infinitely many scalar equations.</p>
 <p>The initial conditions give the starting values. For the heat equation, <span class="math inline">\(c_n(0)\)</span> is the coefficient of the initial temperature <span class="math inline">\(f\)</span> given by <a href="#eq-12_9a" class="quarto-xref"><span>3.29</span></a>. For the wave equation with <span class="math inline">\(\lambda_n &gt; 0\)</span>, the number <span class="math inline">\(A_n = c_n(0)\)</span> is the coefficient of the initial displacement <span class="math inline">\(f\)</span>. The coefficient of the initial velocity <span class="math inline">\(g\)</span> is <span class="math inline">\(c_n'(0) = \omega_n B_n\)</span>, which gives <span class="math inline">\(B_n = c_n'(0)/\omega_n\)</span>. Different initial conditions give different starting values, but each coefficient <span class="math inline">\(c_n(t)\)</span> always satisfies the same ODE.</p>
 <p><span id="idx-106"></span> <!-- index: Spectral decomposition --></p>
 <p>The expansion <span class="math inline">\(u(x,t) = \sum_n c_n(t)\phi_n(x)\)</span> is called the <strong>spectral decomposition</strong> of the solution, and it is used throughout linear PDE theory.</p>
-<p>The same idea works when there is a source, as we said above. If a source <span class="math inline">\(g(x,t)\)</span> (not the initial velocity <span class="math inline">\(g(x)\)</span> of the wave equation) is added to the right-hand side of the heat equation, then the projection above also contains its coefficient <span class="math inline">\(g_n(t) = \langle g(\cdot,t),\phi_n\rangle/\|\phi_n\|^2\)</span>, and the modal ODE becomes</p>
+<p>The same idea works when there is a source, as we said above. If a source <span class="math inline">\(g(x,t)\)</span> (not the initial velocity <span class="math inline">\(g(x)\)</span> of the wave equation) is added to the right-hand side of the heat equation, then the projection above also contains its coefficient <span class="math inline">\(g_n(t) = \langle g(\cdot,t),\phi_n\rangle/\|\phi_n\|^2\)</span>, and the ODE for <span class="math inline">\(c_n(t)\)</span> becomes</p>
 <p><span class="math display">\[
     c_n'(t) + \kappa\lambda_n c_n(t) = g_n(t),
 \]</span></p>

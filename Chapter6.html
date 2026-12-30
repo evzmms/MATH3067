@@ -541,7 +541,7 @@ Figure&nbsp;6.1: <strong>(a)</strong> The profile <span class="math inline">\(F(
 <li><p><span class="math inline">\(\Phi_t = \kappa\,\Phi_{xx}\)</span> for all <span class="math inline">\(x\in\mathbb{R}\)</span>, <span class="math inline">\(t &gt; 0\)</span> (solves the heat equation).</p></li>
 <li><p><span class="math inline">\(\Phi(x,t) &gt; 0\)</span> for all <span class="math inline">\(x\in\mathbb{R}\)</span>, <span class="math inline">\(t &gt; 0\)</span> (strictly positive).</p></li>
 <li><p><span class="math inline">\(\int_{-\infty}^\infty\Phi(x,t)\,\mathrm{d}x = 1\)</span> for all <span class="math inline">\(t &gt; 0\)</span> (unit mass).</p></li>
-<li><p><span class="math inline">\(\Phi(x,t)\to\delta_0(x)\)</span> as <span class="math inline">\(t\to0^+\)</span> in the sense that <span class="math inline">\(\int_{-\infty}^\infty\Phi(x,t)\phi(x)\,\mathrm{d}x\to\phi(0)\)</span> for every bounded continuous <span class="math inline">\(\phi\)</span>.</p></li>
+<li><p><span class="math inline">\(\Phi(x,t)\to\delta_0(x)\)</span> as <span class="math inline">\(t\to0^+\)</span>, where <span class="math inline">\(\delta_0\)</span> is the Dirac delta (see <a href="./Chapter5.html#rmk-5-1-2">Remark 5.1.2</a>), in the sense that <span class="math inline">\(\int_{-\infty}^\infty\Phi(x,t)\phi(x)\,\mathrm{d}x\to\phi(0)\)</span> for every bounded continuous <span class="math inline">\(\phi\)</span>.</p></li>
 </ol>
 </div>
 <hr>
@@ -1663,7 +1663,9 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
     c_n(t) = \mathrm{e}^{-\kappa\lambda_n t}\int_0^t \mathrm{e}^{\kappa\lambda_n s}g_n(s)\,\mathrm{d}s
     = \int_0^t g_n(s)\,\mathrm{e}^{-\kappa\lambda_n(t-s)}\,\mathrm{d}s,
 \tag{6.24}\]</span></span></p>
-<p>which agrees with <a href="#eq-24_5" class="quarto-xref"><span>6.22</span></a>. For each Fourier mode, Duhamel’s principle is the variation-of-parameters (integrating factor) formula for a first-order linear ODE.</p>
+<p>which agrees with <a href="#eq-24_5" class="quarto-xref"><span>6.22</span></a>.</p>
+<p><span id="idx-254"></span> <!-- index: Variation-of-parameters formula --></p>
+<p>For each Fourier mode, Duhamel’s principle is the integrating-factor formula of <a href="Chapter2.html#thm-5_6" class="quarto-xref">Theorem&nbsp;<span>2.2</span></a> for a first-order linear ODE. This formula is also called the <strong>variation-of-parameters formula</strong>.</p>
 <hr>
 </section>
 <section id="complete-solution-initial-data-plus-forcing" class="level3" data-number="6.4.4">

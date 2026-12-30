@@ -570,7 +570,7 @@ Figure&nbsp;2.1: The number <span class="math inline">\(h\)</span> in <a href="#
     \end{aligned}
 \]</span></p>
 <p>This proves <a href="#eq-eq5_4" class="quarto-xref"><span>2.4</span></a> for all <span class="math inline">\(n\)</span>.</p>
-<p>Now write <span class="math inline">\(y_n(x)\)</span>, for <span class="math inline">\(n \geqslant 1\)</span>, via the telescopic sum <span class="math display">\[
+<p>Now write <span class="math inline">\(y_n(x)\)</span>, for <span class="math inline">\(n \geqslant 1\)</span>, via the telescopic sum, in which all intermediate terms cancel, <span class="math display">\[
 y_n(x) = y_0(x) + \sum_{k=0}^{n-1}\bigl(y_{k+1}(x) - y_k(x)\bigr).
 \]</span> By <a href="#eq-eq5_4" class="quarto-xref"><span>2.4</span></a>, the terms of this series are dominated by <span class="math inline">\(\frac{M}{L}\cdot\frac{(Lh)^{k+1}}{(k+1)!}\)</span>, and <span class="math display">\[
     \sum_{k=0}^\infty \frac{M}{L}\cdot\frac{(Lh)^{k+1}}{(k+1)!} = \frac{M}{L}\bigl(\mathrm{e}^{Lh}-1\bigr) &lt; \infty.
@@ -987,7 +987,7 @@ z' = f(x,z), \quad z(x_0) = z_0,
 <ul>
 <li>Condition 1 requires existence not only for the given <span class="math inline">\(y_0\)</span> but also for every nearby initial value, because in condition 3 we compare solutions with different data.</li>
 <li>All these solutions must exist on the <em>same</em> interval <span class="math inline">\([x_0-h,x_0+h]\)</span>. This is a restriction, since the interval of existence depends on the data (see <a href="#exm-5_4" class="quarto-xref">Example&nbsp;<span>2.2</span></a>), and <span class="math inline">\(h\)</span> has to be small enough for the whole neighbourhood.</li>
-<li>The supremum in condition 3 means that the two solutions must be close <em>uniformly</em> over the interval: the same bound must hold at every <span class="math inline">\(x\)</span>.</li>
+<li>The symbol <span class="math inline">\(\sup\)</span> in condition 3 denotes the supremum (see the <a href="#ss-8_1">self-study reminder</a> in <a href="#sec-8" class="quarto-xref"><span>Section 2.4</span></a>). The condition means that the two solutions must be close <em>uniformly</em> over the interval: the same bound must hold at every <span class="math inline">\(x\)</span>.</li>
 </ul>
 <p>We saw in <a href="#sec-5" class="quarto-xref"><span>Section 2.1</span></a> that the assumptions in the Picard–Lindelöf theorem, <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> (continuity and a Lipschitz condition in <span class="math inline">\(y\)</span>) give existence and uniqueness for each initial value, and <a href="#thm-6_6" class="quarto-xref">Theorem&nbsp;<span>2.5</span></a> below shows that conditions 1 and 2 hold on a common interval. We now show that under the same assumptions condition 3 holds as well, with an explicit bound on the difference between two solutions.</p>
 <hr>
@@ -1361,7 +1361,8 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 <p><strong>Proof.</strong> By <a href="#eq-7_4" class="quarto-xref"><span>2.13</span></a> we have <span class="math inline">\(E(t) \leqslant E(0)\)</span> for every <span class="math inline">\(t \geqslant 0\)</span>. The two bounds follow from this inequality in the same way as they followed from <span class="math inline">\(E(t) = E(0)\)</span> in <a href="#sec-7_2" class="quarto-xref"><span>Section 2.3.2</span></a>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p><span id="idx-54"></span> <!-- index: Phase plane --></p>
-<p>Let us compare the two oscillators in the <span class="math inline">\((x,\dot x)\)</span> plane, called the <strong>phase plane</strong>. There each solution traces out a curve as <span class="math inline">\(t\)</span> increases. Without damping the energy is conserved, and the curve stays on the level set</p>
+<p><span id="idx-248"></span> <!-- index: Trajectory --></p>
+<p>Let us compare the two oscillators in the <span class="math inline">\((x,\dot x)\)</span> plane, called the <strong>phase plane</strong>. There each solution traces out a curve as <span class="math inline">\(t\)</span> increases, and this curve is called a <strong>trajectory</strong>. Without damping the energy is conserved, and the curve stays on the level set</p>
 <p><span class="math display">\[
     \tfrac{1}{2}\dot x^2 + \tfrac{1}{2}\omega^2x^2 = E(0),
 \]</span></p>
@@ -1538,6 +1539,8 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 \tag{2.14}\]</span></span></p>
 </div>
 <hr>
+<p><span id="idx-247"></span> <!-- index: Supremum --></p>
+<p><span id="ss-8_1"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (supremum and infimum)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1559,7 +1562,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <hr>
 <p>The sup norm measures the <strong>worst-case, pointwise</strong> size of <span class="math inline">\(f\)</span>. It has the three properties that define a <strong>norm</strong> on a vector space:</p>
 <ol type="1">
-<li><span class="math inline">\(\|f\|_\infty \geqslant 0\)</span>, with equality iff <span class="math inline">\(f \equiv 0\)</span> (positivity);</li>
+<li><span class="math inline">\(\|f\|_\infty \geqslant 0\)</span>, with equality if and only if <span class="math inline">\(f \equiv 0\)</span> (positivity);</li>
 <li><span class="math inline">\(\|\lambda f\|_\infty = |\lambda|\,\|f\|_\infty\)</span> for scalar <span class="math inline">\(\lambda\)</span> (homogeneity);</li>
 <li><span class="math inline">\(\|f+g\|_\infty \leqslant \|f\|_\infty + \|g\|_\infty\)</span> (triangle inequality).</li>
 </ol>
@@ -1579,9 +1582,9 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p>and the <strong><span class="math inline">\(L^2\)</span> norm</strong> is <span class="math inline">\(\|f\|_{L^2} = \sqrt{\langle f,f\rangle} = \left(\int_a^b f^2(x)\,\mathrm{d}x\right)^{1/2}\)</span>.</p>
 </div>
 <hr>
-<p>The <span class="math inline">\(2\)</span> in the notation <span class="math inline">\(L^2\)</span> stands for the square under the integral, and <span class="math inline">\(L\)</span> stands for Lebesgue. For complex-valued functions we use <span class="math inline">\(\langle f,g\rangle = \int_a^b f(x)\overline{g(x)}\,\mathrm{d}x\)</span>, but for simplicity we shall work with real-valued functions throughout this section.</p>
+<p>The <span class="math inline">\(2\)</span> in the notation <span class="math inline">\(L^2\)</span> stands for the square under the integral, and <span class="math inline">\(L\)</span> stands for the mathematician Henri Lebesgue, who developed the modern theory of integration. For complex-valued functions we use <span class="math inline">\(\langle f,g\rangle = \int_a^b f(x)\overline{g(x)}\,\mathrm{d}x\)</span>, but for simplicity we shall work with real-valued functions throughout this section.</p>
 <p><span id="idx-65"></span> <!-- index: Inner product space --></p>
-<p>An inner product also has to satisfy three axioms. They are the properties of the dot product on <span class="math inline">\(\mathbb{R}^n\)</span> which you already know:</p>
+<p>An inner product also has to satisfy three axioms. They are the properties of the dot product on <span class="math inline">\(\mathbb{R}^n\)</span> which you should have seen:</p>
 <ol type="1">
 <li><span class="math inline">\(\langle f,g\rangle = \langle g,f\rangle\)</span> (<em>symmetry</em>);</li>
 <li><span class="math inline">\(\langle \lambda f + \mu h,\,g\rangle = \lambda\langle f,g\rangle + \mu\langle h,g\rangle\)</span> for all scalars <span class="math inline">\(\lambda, \mu\)</span> (<em>linearity in the first argument</em>);</li>
@@ -1596,7 +1599,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <section id="the-cauchyschwarz-and-triangle-inequalities" class="level4" data-number="2.4.3.1">
 <h4 data-number="2.4.3.1" class="anchored" data-anchor-id="the-cauchyschwarz-and-triangle-inequalities"><span class="header-section-number">2.4.3.1</span> The Cauchy–Schwarz and Triangle Inequalities</h4>
 <p><span id="idx-66"></span> <!-- index: Cauchy–Schwarz inequality --></p>
-<p>In <span class="math inline">\(\mathbb{R}^n\)</span> you already know that <span class="math inline">\(|\mathbfit{v}\cdot\mathbfit{w}| \leqslant |\mathbfit{v}|\,|\mathbfit{w}|\)</span>, with equality exactly when one of the two vectors is a multiple of the other. This is the Cauchy–Schwarz inequality, and it is the reason <span class="math inline">\(\mathbfit{v}\cdot\mathbfit{w}/(|\mathbfit{v}||\mathbfit{w}|)\)</span> can be read as the cosine of an angle. The same inequality holds for the <span class="math inline">\(L^2\)</span> inner product, with essentially the same proof, and we shall use it at once to prove the triangle inequality.</p>
+<p>For vectors in <span class="math inline">\(\mathbb{R}^n\)</span> you should have seen that <span class="math inline">\(|\mathbfit{v}\cdot\mathbfit{w}| \leqslant |\mathbfit{v}|\,|\mathbfit{w}|\)</span>, with equality exactly when one of the two vectors is a multiple of the other. This is the Cauchy–Schwarz inequality, and it is the reason <span class="math inline">\(\mathbfit{v}\cdot\mathbfit{w}/(|\mathbfit{v}||\mathbfit{w}|)\)</span> can be read as the cosine of an angle. The same inequality holds for the <span class="math inline">\(L^2\)</span> inner product, with essentially the same proof, and we shall use it at once to prove the triangle inequality.</p>
 <hr>
 <div id="thm-8_3" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 2.6 (Cauchy–Schwarz inequality)</strong></span> For all continuous <span class="math inline">\(f, g\)</span> on <span class="math inline">\([a, b]\)</span></p>
