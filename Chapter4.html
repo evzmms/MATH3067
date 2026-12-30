@@ -441,7 +441,7 @@ window.Quarto = {
 <section id="quasilinear-first-order-pdes" class="level3" data-number="4.1.2">
 <h3 data-number="4.1.2" class="anchored" data-anchor-id="quasilinear-first-order-pdes"><span class="header-section-number">4.1.2</span> Quasilinear First-Order PDEs</h3>
 <hr>
-<p><span id="idx-114"></span> <!-- index: Partial differential equation; Quasilinear --></p>
+<p><span id="idx-114"></span> <!-- index: Partial differential equation; quasilinear --></p>
 <div id="def-13_1" class="definition theorem">
 <p><span class="theorem-title"><strong>Definition 4.1</strong></span> A <strong>quasilinear first-order PDE</strong> in two variables is an equation of the form</p>
 <p><span id="eq-13_1"><span class="math display">\[
@@ -560,6 +560,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
 <p><span class="theorem-title"><strong>Proposition 4.1</strong></span> If <span class="math inline">\(f \in C^1(\mathbb{R})\)</span> and the implicit equation <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> has a smooth solution <span class="math inline">\(u = u(x, t)\)</span> in a neighbourhood of <span class="math inline">\((x, t)\)</span>, with <span class="math inline">\(1 + t\,f'(x - ut) \neq 0\)</span> there, then <span class="math inline">\(u\)</span> satisfies Burgers’ equation <a href="#eq-13_3" class="quarto-xref"><span>4.3</span></a> there.</p>
 </div>
 <hr>
+<p><span id="idx-285"></span> <!-- index: Implicit function theorem --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (implicit function theorem)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -623,18 +624,18 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
     u_t + u\,u_x = \frac{-u\,f'}{1+t\,f'} + u\cdot\frac{f'}{1+t\,f'} = 0.
 \]</span></p>
 <p><span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
-<p><span id="idx-118"></span> <!-- index: Breaking time --></p>
-<p><span id="idx-119"></span> <!-- index: Blow-up in finite time; of the gradient --></p>
 <p>The formulas for <span class="math inline">\(u_x\)</span> and <span class="math inline">\(u_t\)</span> hold as long as their denominator <span class="math inline">\(1 + t\,f'(x-ut)\)</span> is not zero. To find when it becomes zero, we follow it along a characteristic. The characteristic which starts at the point <span class="math inline">\((x_0, 0)\)</span> is the line <span class="math inline">\(x = x_0 + ut\)</span>, on which <span class="math inline">\(u = f(x_0)\)</span> is constant. At every point of this line <span class="math inline">\(x - ut = x_0\)</span>, and the denominator is</p>
 <p><span class="math display">\[
     1 + t\,f'(x_0).
 \]</span></p>
 <p>At <span class="math inline">\(t = 0\)</span> the denominator equals <span class="math inline">\(1\)</span>. What happens later depends on the sign of <span class="math inline">\(f'(x_0)\)</span>.</p>
+<p><span id="idx-118"></span> <!-- index: Breaking time --></p>
 <p>If <span class="math inline">\(f'(x_0) \geqslant 0\)</span>, the denominator is never zero for <span class="math inline">\(t &gt; 0\)</span>. If <span class="math inline">\(f'(x_0) &lt; 0\)</span>, it decreases with time and reaches zero at <span class="math inline">\(t = -1/f'(x_0)\)</span>. Each such <span class="math inline">\(x_0\)</span> gives its own time. The classical solution exists on the whole line only as long as the denominator is not zero for any <span class="math inline">\(x_0\)</span>. The time up to which this holds is called the <strong>breaking time</strong>. It is the infimum (the greatest lower bound, recalled in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>) of all these times:</p>
 <p><span id="eq-13_8"><span class="math display">\[
     t^\star = \inf_{x_0\,:\,f'(x_0)&lt;0}\frac{-1}{f'(x_0)} = \frac{-1}{\inf_{x_0} f'(x_0)}.
 \tag{4.8}\]</span></span></p>
 <p>If <span class="math inline">\(f' \geqslant 0\)</span> everywhere, there are no such times, and we set <span class="math inline">\(t^\star = +\infty\)</span>. The second form in <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a> is for the case when <span class="math inline">\(f'(x_0) &lt; 0\)</span> for some <span class="math inline">\(x_0\)</span>. It holds because the time <span class="math inline">\(-1/f'(x_0)\)</span> is shorter when <span class="math inline">\(f'(x_0)\)</span> is more negative. This is the form we use in practice.</p>
+<p><span id="idx-119"></span> <!-- index: Blow-up in finite time; of the gradient --></p>
 <p>If there is a point <span class="math inline">\(x_0\)</span> where the initial profile decreases most steeply, then the solution breaks first on the characteristic which starts there, and its gradient <span class="math inline">\(u_x\)</span> blows up at the time <span class="math inline">\(t^\star\)</span>. This happens even if only a small part of the profile has this slope.</p>
 <p>The breaking time <span class="math inline">\(t^\star\)</span> is also the time up to which characteristics do not meet. To see this, we fix a time <span class="math inline">\(t\)</span> and look at the position <span class="math inline">\(x\)</span> at this time of the characteristic which starts at <span class="math inline">\(x_0\)</span>. This position and its derivative with respect to <span class="math inline">\(x_0\)</span> are</p>
 <p><span class="math display">\[
@@ -1056,7 +1057,6 @@ Figure&nbsp;4.6: The step <span class="math inline">\(u_L = 2\)</span>, <span cl
 <p><span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
-<p><span id="idx-124"></span> <!-- index: Lax entropy condition --></p>
 </section>
 </section>
 <section id="the-entropy-condition" class="level3" data-number="4.2.3">
@@ -1087,6 +1087,7 @@ Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, 
 </figure>
 </div>
 <p>The jump in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> satisfies the integral form <a href="#eq-14_2" class="quarto-xref"><span>4.10</span></a> of the conservation law. The continuous solution which we construct in <a href="#exm-14_5" class="quarto-xref">Example&nbsp;<span>4.5</span></a> below satisfies it too, with the same initial data. The solution is therefore not unique, and the problem is not well-posed (<a href="Chapter1.html#def-a2" class="quarto-xref">Definition&nbsp;<span>1.2</span></a>). We need a further condition that selects one of these solutions.</p>
+<p><span id="idx-124"></span> <!-- index: Lax entropy condition --></p>
 <p>For a flux with <span class="math inline">\(F'' &gt; 0\)</span> everywhere, as for Burgers’ equation, or with <span class="math inline">\(F'' &lt; 0\)</span> everywhere, we use the following condition. Its name comes from gas dynamics, where it corresponds to the law that the entropy of a gas does not decrease when the gas passes through a shock.</p>
 <hr>
 <div id="def-14_4" class="definition theorem">

@@ -1135,6 +1135,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <section id="natural-boundary-conditions" class="level3" data-number="5.3.4">
 <h3 data-number="5.3.4" class="anchored" data-anchor-id="natural-boundary-conditions"><span class="header-section-number">5.3.4</span> Natural Boundary Conditions</h3>
 <p>What happens if the value of <span class="math inline">\(u\)</span> at one endpoint is not prescribed? Suppose only <span class="math inline">\(u(a) = \alpha\)</span> is fixed, and consider the larger admissible class <span class="math inline">\(\mathcal{A}' = \{u\in C^1[a,b] : u(a)=\alpha\}\)</span>, with <span class="math inline">\(u(b)\)</span> free.</p>
+<p><span id="idx-286"></span> <!-- index: First variation --></p>
 <p>Suppose that <span class="math inline">\(u\in\mathcal{A}'\cap C^2[a,b]\)</span> minimises <span class="math inline">\(J\)</span> over <span class="math inline">\(\mathcal{A}'\)</span>. We repeat the computation of <span class="math inline">\(j'(0)\)</span> from the proof of <a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> (<span class="math inline">\(j'(0)\)</span> is called the <strong>first variation</strong> of <span class="math inline">\(J\)</span>). Now <span class="math inline">\(u + \varepsilon\eta\)</span> has to satisfy only the condition at <span class="math inline">\(a\)</span>. We can therefore take any <span class="math inline">\(\eta\in C^1[a,b]\)</span> with <span class="math inline">\(\eta(a) = 0\)</span>, and the value <span class="math inline">\(\eta(b)\)</span> is arbitrary. Integrating by parts, we get</p>
 <p><span class="math display">\[
     \begin{align*}
@@ -1157,7 +1158,6 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p>For the Dirichlet functional (<span class="math inline">\(F_p = u'\)</span>), the natural boundary condition <a href="#eq-19_2" class="quarto-xref"><span>5.11</span></a> is <span class="math inline">\(u'(b) = 0\)</span>, a homogeneous <strong>Neumann</strong> condition. You met this condition in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, where it describes an insulated (zero-flux) end. Here it comes from minimising the energy without prescribing <span class="math inline">\(u(b)\)</span>.</p>
 <hr>
 <p><span id="idx-162"></span> <!-- index: Convexity --></p>
-<p><span id="idx-163"></span> <!-- index: Second variation --></p>
 </section>
 <section id="convexity-and-sufficiency" class="level3" data-number="5.3.5">
 <h3 data-number="5.3.5" class="anchored" data-anchor-id="convexity-and-sufficiency"><span class="header-section-number">5.3.5</span> Convexity and Sufficiency</h3>
@@ -1167,6 +1167,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 \]</span></p>
 <p>Let <span class="math inline">\(u\)</span> be a solution of the Euler–Lagrange equation and integrate this inequality over <span class="math inline">\([a, b]\)</span>. The last two terms give the integral of <span class="math inline">\(F_u w + F_p w'\)</span>. It is zero, as we see by integrating by parts and using <span class="math inline">\(w(a) = w(b) = 0\)</span> and the Euler–Lagrange equation. Hence <span class="math inline">\(J[v]\geqslant J[u]\)</span>. Convexity in <span class="math inline">\(p\)</span> alone would not be enough for this argument, because <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span> differ in their values and not only in their derivatives.</p>
 <p>For a general <span class="math inline">\(F\)</span> and fixed values at the endpoints, the Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> only identifies the <strong>critical points</strong> of <span class="math inline">\(J\)</span>, that is, the functions <span class="math inline">\(u\)</span> for which <span class="math inline">\(j'(0) = 0\)</span> for every admissible <span class="math inline">\(\eta\)</span>. If the value at an endpoint is free, a critical point also has to satisfy the natural boundary condition <a href="#eq-19_2" class="quarto-xref"><span>5.11</span></a> there. Critical points may be local minima, local maxima, or saddle points.</p>
+<p><span id="idx-163"></span> <!-- index: Second variation --></p>
 <p>The <strong>second variation</strong> can help us to distinguish between these cases:</p>
 <p><span class="math display">\[
     \delta^2J[u](\eta) = \frac{\mathrm{d}^2}{\mathrm{d}\varepsilon^2}J[u+\varepsilon\eta]\Big|_{\varepsilon=0}.
@@ -1288,7 +1289,6 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p><span id="idx-165"></span> <!-- index: Bilinear form --></p>
 <p><span id="idx-166"></span> <!-- index: Linear functional --></p>
-<p><span id="idx-167"></span> <!-- index: Coercivity --></p>
 </section>
 <section id="sec-20_2" class="level3" data-number="5.4.2">
 <h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-20_2"><span class="header-section-number">5.4.2</span> The Bilinear Form</h3>
@@ -1297,6 +1297,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
     a(u, v) = \int_0^L u'v'\,\mathrm{d}x \qquad \text{and} \qquad \ell(v) = \int_0^L fv\,\mathrm{d}x.
 \]</span></p>
 <p>Here <span class="math inline">\(a\)</span> is a <strong>bilinear form</strong> on <span class="math inline">\(H^1_0(0, L)\)</span>, that is, it is linear in <span class="math inline">\(u\)</span> and linear in <span class="math inline">\(v\)</span>, and <span class="math inline">\(\ell\)</span> is a <strong>linear functional</strong>, that is, a linear map from <span class="math inline">\(H^1_0(0, L)\)</span> to <span class="math inline">\(\mathbb{R}\)</span>. The weak formulation <a href="#eq-20_1" class="quarto-xref"><span>5.13</span></a> now reads: find <span class="math inline">\(u\in H^1_0(0, L)\)</span> with <span class="math inline">\(a(u, v)=\ell(v)\)</span> for all <span class="math inline">\(v\in H^1_0(0, L)\)</span>.</p>
+<p><span id="idx-167"></span> <!-- index: Coercivity --></p>
 <p>We shall use three properties of <span class="math inline">\(a\)</span> and <span class="math inline">\(\ell\)</span>:</p>
 <ul>
 <li><p><strong>Symmetry</strong>: <span class="math inline">\(a(u, v)=a(v, u)\)</span>, immediate from the definition.</p></li>

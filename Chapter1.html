@@ -535,12 +535,12 @@ window.Quarto = {
 </div>
 </div>
 <hr>
-<p><span id="idx-2"></span> <!-- index: Partial differential equation; Order --></p>
+<p><span id="idx-2"></span> <!-- index: Partial differential equation; order --></p>
 <p>The <strong>order</strong> of a PDE is the order of the highest derivative appearing.</p>
-<p><span id="idx-3"></span> <!-- index: Partial differential equation; Linear --></p>
-<p><span id="idx-4"></span> <!-- index: Partial differential equation; Nonlinear --></p>
+<p><span id="idx-3"></span> <!-- index: Partial differential equation; linear --></p>
+<p><span id="idx-4"></span> <!-- index: Partial differential equation; nonlinear --></p>
 <p>A PDE is <strong>linear</strong> if <span class="math inline">\(F\)</span> depends linearly on <span class="math inline">\(u\)</span> and all its derivatives, with coefficients depending only on the independent variables; a term depending only on those variables (the inhomogeneous term below) is still permitted. A PDE is <strong>nonlinear</strong> otherwise.</p>
-<p><span id="idx-5"></span> <!-- index: Partial differential equation; Homogeneous --> <span id="idx-6"></span> <!-- index: Partial differential equation; Inhomogeneous --> <span id="idx-7"></span> <!-- index: Partial differential equation; time-dependent --> <span id="idx-8"></span> <!-- index: Partial differential equation; steady-state --></p>
+<p><span id="idx-5"></span> <!-- index: Partial differential equation; homogeneous --> <span id="idx-6"></span> <!-- index: Partial differential equation; inhomogeneous --> <span id="idx-7"></span> <!-- index: Partial differential equation; time-dependent --> <span id="idx-8"></span> <!-- index: Partial differential equation; steady-state --></p>
 <p>A linear PDE is written <span class="math inline">\(\mathcal{L}u = f\)</span>, where <span class="math inline">\(\mathcal{L}\)</span> is a linear differential operator. It is <strong>homogeneous</strong> if <span class="math inline">\(f = 0\)</span>, <strong>inhomogeneous</strong> if <span class="math inline">\(f \neq 0\)</span>. More generally, for any PDE written in the form <span class="math inline">\(F(x, t, u, \mathrm{D}u, \ldots) = 0\)</span>, linear or not, we call it <strong>homogeneous</strong> when <span class="math inline">\(u \equiv 0\)</span> is a solution and <strong>inhomogeneous</strong> when it is not. For a linear equation the two descriptions agree, since <span class="math inline">\(\mathcal{L}0 = 0\)</span>.</p>
 <hr>
 <p><span id="idx-231"></span> <!-- index: Superposition principle --></p>
@@ -719,6 +719,7 @@ window.Quarto = {
 \tag{1.2}\]</span></span></p>
 <p>The divergence <span class="math inline">\(\nabla\cdot\mathbfit{J} = \partial J_1/\partial x_1 + \partial J_2/\partial x_2 + \partial J_3/\partial x_3\)</span> measures the net outflow of flux per unit volume at a point. If <span class="math inline">\(\nabla\cdot\mathbfit{J} &gt; 0\)</span> at a point, more is leaving that neighbourhood than entering it, so <span class="math inline">\(u\)</span> decreases there (in the absence of sources).</p>
 <hr>
+<p><span id="idx-270"></span> <!-- index: Divergence theorem --></p>
 <p><span id="ss-divergence"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (divergence theorem)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
@@ -865,7 +866,6 @@ Figure&nbsp;1.1: The initial profile is carried downstream at speed <span class=
 <p>Doubling the length <em>quadruples</em> the diffusion time, a consequence of the quadratic dependence. This is typical of diffusive (parabolic) processes. To put numbers to it: copper has <span class="math inline">\(\kappa \approx 1.2 \times 10^{-4}\)</span> m<span class="math inline">\(^2\)</span>/s, and a copper rod of length 10 cm equilibrates on a time scale of <span class="math inline">\(0.1^2/(1.2\times 10^{-4}) \approx 80\)</span> seconds. Granite has <span class="math inline">\(\kappa \approx 10^{-6}\)</span> m<span class="math inline">\(^2\)</span>/s, about 100 times slower, so rock equilibrates on much longer time scales.</p>
 <p><strong>The three-dimensional heat equation.</strong> In <span class="math inline">\(\mathbb{R}^3\)</span>, Fourier’s law generalises to <span class="math inline">\(\mathbfit{J} = -k\nabla u\)</span> (heat flows in the direction of steepest temperature decrease), where <span class="math inline">\(\mathbfit{J}\)</span> is now a flux per unit area and <span class="math inline">\(k\)</span> is the thermal conductivity of the material, again constant. Substituting this into <a href="#eq-1-2" class="quarto-xref"><span>1.2</span></a> written for the energy density <span class="math inline">\(\rho c_p u\)</span>, with no sources and with <span class="math inline">\(\rho\)</span> now the mass per unit volume, gives</p>
 <p><span class="math display">\[u_t = \kappa\,\Delta u, \]</span> where <span class="math inline">\(\Delta u = u_{x_1x_1} + u_{x_2x_2} + u_{x_3x_3}\)</span>.</p>
-<span id="idx-18"></span> <!-- index: Laplacian -->
 <p>
 </p>
 <div style="text-align: center;">
@@ -886,6 +886,7 @@ Figure&nbsp;1.2: A solution of the two-dimensional heat equation with insulated 
 </figcaption>
 </figure>
 </div>
+<p><span id="idx-18"></span> <!-- index: Laplacian --></p>
 <p>The Laplacian <span class="math inline">\(\Delta u\)</span> measures the amount by which the average of <span class="math inline">\(u\)</span> over a small ball around a point exceeds its value at that point: if <span class="math inline">\(\Delta u(x_0) &gt; 0\)</span>, then <span class="math inline">\(u(x_0)\)</span> is less than the average of <span class="math inline">\(u\)</span> over every small enough ball around <span class="math inline">\(x_0\)</span>, and the temperature at <span class="math inline">\(x_0\)</span> increases. In one dimension this link between <span class="math inline">\(\Delta u\)</span> and the local average follows from Taylor’s theorem, as we will see in <a href="#sec-3" class="quarto-xref"><span>Section 1.3</span></a>. Diffusion drives the value at each point towards the local average around it. This interpretation of <span class="math inline">\(\Delta u\)</span> will recur throughout the module.</p>
 <p><strong>Physical meaning of the PDE.</strong> The heat equation says: <em>the rate of change of temperature at a point equals the thermal diffusivity times the curvature of the temperature profile</em>. Where the profile has a local maximum with <span class="math inline">\(u_{xx} &lt; 0\)</span>, it decreases; where it has a local minimum with <span class="math inline">\(u_{xx} &gt; 0\)</span>, it increases. Extrema are therefore flattened out, and with insulated ends the solution tends towards uniformity.</p>
 <hr>
@@ -1120,6 +1121,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 </div>
 </div>
 </div>
+<p><span id="idx-268"></span> <!-- index: Initial condition --></p>
 <p><strong>Initial conditions</strong> specify the initial state. For a first-order equation in time (<em>e.g.</em>, the heat equation), one condition suffices:</p>
 <p><span class="math display">\[
     u(x,0) = f(x).
@@ -1127,8 +1129,11 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <p>For a second-order equation in time (<em>e.g.</em>, the wave equation), two conditions are needed:</p>
 <p><span class="math display">\[u(x,0) = f(x), \qquad u_t(x,0) = g(x).\]</span></p>
 <p>The second condition specifies the initial velocity (rate of change). Physically: specifying only the initial position of a string (not its velocity) does not uniquely determine its subsequent motion.</p>
+<p><span id="idx-264"></span> <!-- index: Boundary conditions --></p>
 <p><strong>Boundary conditions</strong> (BCs) specify behaviour on <span class="math inline">\(\partial\Omega\)</span>. The three standard types are:</p>
 <p><span id="idx-108"></span> <!-- index: Insulated boundary --></p>
+<p><span id="idx-259"></span> <!-- index: Normal derivative --></p>
+<p><span id="idx-265"></span> <!-- index: Boundary conditions; Dirichlet --> <span id="idx-266"></span> <!-- index: Boundary conditions; Neumann --> <span id="idx-267"></span> <!-- index: Boundary conditions; Robin --></p>
 <ul>
 <li><strong>Dirichlet</strong> (<span class="math inline">\(u = g\)</span> on <span class="math inline">\(\partial\Omega\)</span>): the value of <span class="math inline">\(u\)</span> is prescribed. Physically: a boundary held at a fixed temperature, or a string whose endpoints are clamped.</li>
 <li><span id="ss-neumann"></span><strong>Neumann</strong> (<span class="math inline">\(\partial_n u = g\)</span> on <span class="math inline">\(\partial\Omega\)</span>, where <span class="math inline">\(\partial_n u = \nabla u\cdot\mathbfit{n}\)</span> is the derivative along the outward unit normal <span class="math inline">\(\mathbfit{n}\)</span>, for example <span class="math inline">\(-u_x(0,t)\)</span> and <span class="math inline">\(u_x(L,t)\)</span> at the two ends of a rod <span class="math inline">\([0,L]\)</span>): the normal derivative is prescribed. Physically: prescribed heat flux (<span class="math inline">\(\mathbfit{J}\cdot\mathbfit{n} = -k\,\partial_n u\)</span>); insulated boundary (<span class="math inline">\(g = 0\)</span>, no heat flux); free (unconstrained) string endpoint.</li>
@@ -1166,7 +1171,7 @@ Figure&nbsp;1.5: A solution of Laplace’s equation in polar coordinates, <span 
 <li><p><strong>Uniqueness:</strong> There is at most one solution.</p></li>
 <li><p><strong>Continuous dependence:</strong> The solution depends continuously on the data. Small changes in initial conditions, boundary conditions, or source terms produce small changes in the solution.</p></li>
 </ol>
-<p>A problem failing any of these is <strong>ill-posed</strong>.</p>
+<p><span id="idx-269"></span> <!-- index: Ill-posed problem --> A problem failing any of these is <strong>ill-posed</strong>.</p>
 </div>
 <hr>
 <p>The concept of well-posedness was introduced by Jacques Hadamard <span class="citation" data-cites="Hadamard1902 Hadamard1923">(<a href="references.html#ref-Hadamard1902" role="doc-biblioref">1902</a>, <a href="references.html#ref-Hadamard1923" role="doc-biblioref">1923</a>)</span>. The three conditions are stated together, as above, in <span class="citation" data-cites="courant1962methods">Courant and Hilbert (<a href="references.html#ref-courant1962methods" role="doc-biblioref">1962</a>)</span>.</p>
@@ -1558,6 +1563,7 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 <p>The method of characteristics starts a characteristic from each point of <span class="math inline">\(\varGamma\)</span>, using the data there as the initial value. The characteristics then sweep out a region of the plane where <span class="math inline">\(u\)</span> is determined.</p>
 <p>To make sure that this works near <span class="math inline">\(\varGamma\)</span>, we impose one condition: the characteristic through each point of <span class="math inline">\(\varGamma\)</span> must not be tangent to <span class="math inline">\(\varGamma\)</span>.</p>
 <hr>
+<p><span id="idx-271"></span> <!-- index: Transversality condition --></p>
 <div id="def-a6" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.6 (Transversality)</strong></span> The Cauchy problem is <strong>non-characteristic</strong> (or <strong>transversal</strong>) at <span class="math inline">\((x_0, y_0) \in \varGamma\)</span> if the characteristic direction <span class="math inline">\((a(x_0,y_0),\, b(x_0,y_0))\)</span> is non-zero and not tangent to <span class="math inline">\(\varGamma\)</span> at that point.</p>
 </div>
@@ -1823,12 +1829,12 @@ Figure&nbsp;1.9: The grey lines are the characteristics satisfying <a href="#eq-
 \]</span></p>
 <p>The heat equation says that <em>temperature at <span class="math inline">\(x\)</span> changes towards the average of its neighbours</em>. This is why diffusion smooths profiles. A hot spot has temperature above its neighbours and cools, whereas a cold spot has temperature below its neighbours and warms.</p>
 <p>In the three-dimensional heat equation <span class="math inline">\(u_t = \kappa\Delta u\)</span>, the Laplacian, <span class="math inline">\(\Delta u\)</span>, measures the amount by which the average of <span class="math inline">\(u\)</span> over a small sphere around a point exceeds its value at that point: for a sphere of radius <span class="math inline">\(r\)</span> the excess is approximately <span class="math inline">\(\tfrac{r^2}{6}\Delta u\)</span>. The physical concept is the same: the temperature at a point moves towards the local average.</p>
+<p><span id="idx-109"></span> <!-- index: Separation of variables --></p>
 </section>
 </section>
 <section id="sec-3_2" class="level3" data-number="1.3.2">
 <h3 data-number="1.3.2" class="anchored" data-anchor-id="sec-3_2"><span class="header-section-number">1.3.2</span> Separated solutions and their properties</h3>
 <p>In a (very limited) number of cases we can solve the heat equation explicitly. Here we consider the separation of variables method as explained below.</p>
-<p><span id="idx-109"></span> <!-- index: Separation of variables --></p>
 <p><span id="idx-245"></span> <!-- index: Ansatz --></p>
 <p>Within this method (when it works), we seek solutions of the form <span class="math display">\[
 u(x,t) = X(x)T(t), \,\, x\in(0,L), \,\, t &gt; 0,
@@ -1848,6 +1854,7 @@ u_t = \kappa u_{xx},
     X(0) = X(L) = 0 .
 \]</span></p>
 <p>Finding the values of <span class="math inline">\(\lambda\)</span> for which the problem <span class="math inline">\(X'' + \lambda X = 0\)</span>, <span class="math inline">\(X(0) = X(L) = 0\)</span> has a <strong>non-trivial</strong> solution is an <em>eigenvalue problem</em>. We examine the three possible signs of <span class="math inline">\(\lambda\)</span> in turn.</p>
+<p><span id="idx-272"></span> <!-- index: Eigenvalue --> <span id="idx-273"></span> <!-- index: Eigenfunction --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (eigenvalues and eigenvectors)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -2016,6 +2023,7 @@ Figure&nbsp;1.10: Initially <span class="math inline">\(u(x, 0) = f(x) = x(\pi -
 </div>
 </div>
 <hr>
+<p><span id="idx-261"></span> <!-- index: Wave equation --></p>
 </section>
 <section id="the-wave-equation-in-depth" class="level3" data-number="1.3.3">
 <h3 data-number="1.3.3" class="anchored" data-anchor-id="the-wave-equation-in-depth"><span class="header-section-number">1.3.3</span> The Wave Equation in Depth</h3>
@@ -2195,6 +2203,7 @@ T'' = -c^2\lambda T ,
 <p>The amplitudes <span class="math inline">\(A_n\)</span> and <span class="math inline">\(B_n\)</span> are constant, meaning that <strong>energy is conserved in each mode</strong>: with the energy of a string defined as in <a href="Chapter7.html#sec-26" class="quarto-xref"><span>Section 7.2</span></a>, the energy of <span class="math inline">\(u_n\)</span> is <span class="math inline">\(\tfrac{L}{4}\omega_n^2(A_n^2 + B_n^2)\)</span> at every time. Unlike the heat equation, modes do not decay and the string continues to oscillate indefinitely (in the absence of damping).</p>
 <p><strong>Physical interpretation of the frequencies</strong>. For a guitar string of length <span class="math inline">\(L = 0.65\)</span> m, the fundamental frequency is <span class="math inline">\(\nu_1 = c/(2L)\)</span>, where the wave speed <span class="math inline">\(c\)</span> is set by the tension and the linear density as in <a href="#sec-1" class="quarto-xref"><span>Section 1.1</span></a>. The open A string of a guitar is tuned to <span class="math inline">\(110\)</span> Hz, which requires <span class="math inline">\(c = 2 \times 0.65 \times 110 = 143\)</span> m/s. Higher harmonics at <span class="math inline">\(220\)</span>, <span class="math inline">\(330\)</span>, <span class="math inline">\(440\)</span> Hz etc. give the string its timbre.</p>
 <hr>
+<p><span id="idx-263"></span> <!-- index: Laplace's equation --></p>
 </section>
 <section id="laplaces-equation-in-depth" class="level3" data-number="1.3.5">
 <h3 data-number="1.3.5" class="anchored" data-anchor-id="laplaces-equation-in-depth"><span class="header-section-number">1.3.5</span> Laplace’s Equation in Depth</h3>
@@ -2227,6 +2236,7 @@ T'' = -c^2\lambda T ,
 </div>
 </div>
 </div>
+<p><span id="idx-279"></span> <!-- index: Maximum principle --></p>
 <p>An immediate consequence of the Mean Value Property is that <strong>harmonic functions cannot have interior extrema</strong> (unless constant). Suppose <span class="math inline">\(u\)</span> attained its maximum at an interior point <span class="math inline">\(\boldsymbol{x}_0\)</span>, so that in particular <span class="math inline">\(u(\boldsymbol{x}_0) \geqslant u(\boldsymbol{y})\)</span> for every <span class="math inline">\(\boldsymbol{y}\)</span> on a small sphere centred at <span class="math inline">\(\boldsymbol{x}_0\)</span>. By the mean value property, <span class="math inline">\(u(\boldsymbol{x}_0)\)</span> equals the <em>average</em> of <span class="math inline">\(u\)</span> over that sphere. But an average can never exceed the largest value being averaged, and it equals that largest value only when all the values are equal. Hence <span class="math inline">\(u \equiv u(\boldsymbol{x}_0)\)</span> on every such sphere, and <span class="math inline">\(u\)</span> is constant near <span class="math inline">\(\boldsymbol{x}_0\)</span>; a connectedness argument, given in <a href="Chapter8.html#sec-28" class="quarto-xref"><span>Section 8.2</span></a>, then shows that <span class="math inline">\(u\)</span> is constant throughout the (connected) domain. This is the <strong>maximum principle</strong>.</p>
 </section>
 <section id="separated-solutions-in-polar-coordinates" class="level4" data-number="1.3.5.2">
@@ -2653,8 +2663,9 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 <hr>
 <!-- ```{index} Coefficient matrix
 ```
-```htjtlmi Discriminant
+```erhxjwk Discriminant
 ``` -->
+<p><span id="idx-274"></span> <!-- index: Discriminant --></p>
 <div id="def-cf-mx-dsc" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.8 (Coefficient matrix and discriminant)</strong></span> The <strong>coefficient matrix</strong> of <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is</p>
 <p><span class="math display">\[
@@ -2664,6 +2675,7 @@ Figure&nbsp;1.13: Exercise 1.3.1(a) animated with <span class="math inline">\(c 
 </div>
 <p>The factor <span class="math inline">\(1/2\)</span> in <span class="math inline">\(\mathbf{A}\)</span> appears because <span class="math inline">\(u_{xy} = u_{yx}\)</span>. We can write the principal part as <span class="math inline">\(Au_{xx} + \tfrac{B}{2}u_{xy} + \tfrac{B}{2}u_{yx} + Cu_{yy}\)</span>, and the entries of <span class="math inline">\(\mathbf{A}\)</span> are the four coefficients in this sum. In this way the matrix <span class="math inline">\(\mathbf{A}\)</span> is symmetric.</p>
 <hr>
+<p><span id="idx-275"></span> <!-- index: Elliptic equation --> <span id="idx-276"></span> <!-- index: Parabolic equation --> <span id="idx-277"></span> <!-- index: Hyperbolic equation --></p>
 <div id="def-classification" class="theorem definition">
 <p><span class="theorem-title"><strong>Definition 1.9 (Classification)</strong></span> At a point <span class="math inline">\((x_0, y_0)\)</span> where <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are not all zero, the PDE <a href="#eq-4-1" class="quarto-xref"><span>1.20</span></a> is:</p>
 <ul>
@@ -2792,6 +2804,7 @@ To classify the Black–Scholes equation we see that <span class="math inline">\
 <li><strong>Elliptic</strong> (<span class="math inline">\(\mathcal{D} &lt; 0\)</span>): a pair of complex-conjugate roots, meaning that there are no real characteristic curves along which discontinuities could travel. The solution of Laplace’s equation has no discontinuities inside the domain, and its value at each point depends on the data on the whole boundary.</li>
 </ul>
 <hr>
+<p><span id="idx-278"></span> <!-- index: Canonical form --></p>
 </section>
 <section id="reduction-to-canonical-form" class="level3" data-number="1.4.4">
 <h3 data-number="1.4.4" class="anchored" data-anchor-id="reduction-to-canonical-form"><span class="header-section-number">1.4.4</span> Reduction to Canonical Form</h3>

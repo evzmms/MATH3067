@@ -1728,6 +1728,8 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
               &amp;= \frac{y_0}{\pi\bigl[(x - x_0)^2 + y_0^2\bigr]}.
       \end{align*}
   \]</span></p>
+<p><span id="idx-224"></span> <!-- index: Poisson kernel --></p>
+<p><span id="idx-225"></span> <!-- index: Poisson integral formula --></p>
 <p>Hence <span class="math inline">\(-\partial_n G = \partial_{y}G|_{y = 0} = \frac{y_0}{\pi[(x - x_0)^2 + y_0^2]}\)</span>, and <!-- (renaming the field point $\xi=(x,y)$ with $y>0$, and the boundary variable $x_1=t$) --></p>
 <p><span id="eq-31_6"><span class="math display">\[
       \begin{align*}
@@ -1737,8 +1739,6 @@ G(\boldsymbol{x}_0, \boldsymbol{x})\)</span>, that is, the Green’s function is
           \boxed{u(\boldsymbol{x}) = u(x, y) = \frac{y}{\pi}\int_{-\infty}^\infty\frac{g(t)}{(x - t)^2 + y^2}\,\mathrm{d}t,}
       \end{align*}
    \tag{8.22}\]</span></span></p>
-<p><span id="idx-224"></span> <!-- index: Poisson kernel --></p>
-<p><span id="idx-225"></span> <!-- index: Poisson integral formula --></p>
 <p>where the second line only renames the variables, the boundary point <span class="math inline">\((x, 0)\)</span> as <span class="math inline">\((t, 0)\)</span> and then the point <span class="math inline">\((x_0, y_0)\)</span> as <span class="math inline">\((x, y)\)</span>. This is the <strong>Poisson integral formula for the half-plane</strong>.</p>
 <p>The derivation was formal, and we check directly that this function <span class="math inline">\(u\)</span> is a bounded solution of the problem:</p>
 <p><em>The function <span class="math inline">\(u\)</span> is harmonic.</em> For each <span class="math inline">\(t\)</span> the kernel <span class="math inline">\(\frac{y}{\pi[(x-t)^2+y^2]}\)</span> is the <span class="math inline">\(y\)</span>-derivative of the harmonic function <span class="math inline">\(\frac{1}{2\pi}\log[(x-t)^2+y^2]\)</span>, and hence it is harmonic itself. For bounded <span class="math inline">\(g\)</span> we can differentiate under the integral.</p>

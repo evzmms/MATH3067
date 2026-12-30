@@ -534,7 +534,7 @@ Figure&nbsp;2.1: The number <span class="math inline">\(h\)</span> in <a href="#
 </div>
 </div>
 <p><span id="idx-41"></span> <!-- index: Uniform convergence --></p>
-<p><span id="idx-42"></span> <!-- index: Weierstrass M-test --></p>
+<p><span id="idx-42"></span> <!-- index: Weierstrass $M$-test --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Non-examinable existence proof for the Picard–Lindelöf theorem (Steps 1–3)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1269,9 +1269,8 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 </section>
 <section id="sec-7" class="level2" data-number="2.3">
 <h2 data-number="2.3" class="anchored" data-anchor-id="sec-7"><span class="header-section-number">2.3</span> Energy Methods in ODEs</h2>
-<p><span id="idx-51"></span> <!-- index: Harmonic oscillator --></p>
-<p><span id="idx-52"></span> <!-- index: Energy --></p>
 <p>We start with a remark on notation. In Sections <a href="#sec-5" class="quarto-xref"><span>2.1</span></a> and <a href="#sec-6" class="quarto-xref"><span>2.2</span></a> the independent variable was <span class="math inline">\(x\)</span> and the unknown was <span class="math inline">\(y\)</span>, as is usual for a general first-order ODE. The equations in this section are mechanical, so we switch to the convention of mechanics: the independent variable is <span class="math inline">\(t\)</span>, the unknown is <span class="math inline">\(x(t)\)</span>, and a dot denotes the derivative with respect to <span class="math inline">\(t\)</span>, that is, <span class="math inline">\(\dot x = \mathrm{d}x/\mathrm{d}t\)</span>. In this section <span class="math inline">\(x\)</span> is the unknown function and not the independent variable. In <a href="#sec-8" class="quarto-xref"><span>Section 2.4</span></a> it is again a spatial coordinate, as in Chapter 1.</p>
+<p><span id="idx-51"></span> <!-- index: Harmonic oscillator --></p>
 <section id="sec-7_1" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="sec-7_1"><span class="header-section-number">2.3.1</span> Conserved Quantities: the Harmonic Oscillator</h3>
 <p>Many physical systems possess a quantity, the energy, that remains constant as the system evolves. We shall use this to find properties of every solution <strong>without solving the equation explicitly</strong>.</p>
@@ -1288,6 +1287,7 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}t}\left(\tfrac{1}{2}\dot x^2 + \tfrac{1}{2}\omega^2x^2\right) = 0.
 \]</span></p>
+<p><span id="idx-52"></span> <!-- index: Energy --></p>
 <p>The quantity in the brackets does not change in time. We call it the <strong>energy</strong></p>
 <p><span id="eq-7_2"><span class="math display">\[
     E(t) = \tfrac{1}{2}[\dot{x}(t)]^2 + \tfrac{1}{2}\omega^2 x^2(t).
@@ -1621,6 +1621,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p>Hence <span class="math inline">\(\langle f,g\rangle^2 \leqslant \|f\|_{L^2}^2\,\|g\|_{L^2}^2\)</span>.</p>
 <p>Taking square roots gives the result. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
+<p><span id="idx-280"></span> <!-- index: Triangle inequality --></p>
 <div id="cor-8_4" class="corollary theorem">
 <p><span class="theorem-title"><strong>Corollary 2.3 (Triangle inequality for <span class="math inline">\(L^2\)</span>)</strong></span> <br> <span id="eq-8_4"><span class="math display">\[
     \|f+g\|_{L^2} \leqslant \|f\|_{L^2} + \|g\|_{L^2}.
@@ -1662,6 +1663,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <hr>
 <p><strong>Proof.</strong> Expanding as in the proof of <a href="#cor-8_4" class="quarto-xref">Corollary&nbsp;<span>2.3</span></a> gives <span class="math inline">\(\|f+g\|_{L^2}^2 = \|f\|_{L^2}^2 + 2\langle f,g\rangle + \|g\|_{L^2}^2\)</span>, and the middle term vanishes by assumption. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
+<p><span id="idx-112"></span> <!-- index: Separation of variables --></p>
 <p>You have met orthogonality already. In <a href="Chapter1.html#sec-3_2" class="quarto-xref"><span>Section 1.3.2</span></a> we wrote the initial temperature of a rod of length <span class="math inline">\(L\)</span> as a Fourier sine series</p>
 <p><span class="math display">\[
     f(x) = \sum_n b_n \sin\frac{n\pi x}{L},
@@ -1673,7 +1675,6 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
                   L/2,   &amp; m = n,
     \end{cases}
 \tag{2.19}\]</span></span></p>
-<p><span id="idx-112"></span> <!-- index: Separation of variables --></p>
 <p>where the inner product is taken over <span class="math inline">\([0,L]\)</span>. We quoted this identity there without proof, and we shall prove it in <a href="Chapter3.html#sec-9" class="quarto-xref"><span>Section 3.1</span></a>. In the language of this section it says that the functions <span class="math inline">\(\sin(n\pi x/L)\)</span> are mutually orthogonal on <span class="math inline">\([0,L]\)</span> and that each of them has the norm <span class="math inline">\(\sqrt{L/2}\)</span>.</p>
 <p>Let us take the inner product of the series with <span class="math inline">\(\sin(m\pi x/L)\)</span>. All terms except the <span class="math inline">\(m\)</span>-th vanish, and we get</p>
 <p><span class="math display">\[
