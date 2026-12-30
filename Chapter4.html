@@ -374,7 +374,7 @@ window.Quarto = {
   <li><a href="#sec-15" id="toc-sec-15" class="nav-link" data-scroll-target="#sec-15"><span class="header-section-number">4.3</span> Why Classical Solutions Are Not Enough</a>
   <ul class="collapse">
   <li><a href="#what-we-have-been-assuming" id="toc-what-we-have-been-assuming" class="nav-link" data-scroll-target="#what-we-have-been-assuming"><span class="header-section-number">4.3.1</span> What we have been assuming</a></li>
-  <li><a href="#rough-initial-data" id="toc-rough-initial-data" class="nav-link" data-scroll-target="#rough-initial-data"><span class="header-section-number">4.3.2</span> Rough Initial Data</a></li>
+  <li><a href="#sec-15_2" id="toc-sec-15_2" class="nav-link" data-scroll-target="#sec-15_2"><span class="header-section-number">4.3.2</span> Rough Initial Data</a></li>
   <li><a href="#discontinuous-coefficients" id="toc-discontinuous-coefficients" class="nav-link" data-scroll-target="#discontinuous-coefficients"><span class="header-section-number">4.3.3</span> Discontinuous Coefficients</a></li>
   <li><a href="#shocks-in-conservation-laws" id="toc-shocks-in-conservation-laws" class="nav-link" data-scroll-target="#shocks-in-conservation-laws"><span class="header-section-number">4.3.4</span> Shocks in Conservation Laws</a></li>
   <li><a href="#sec-15_5" id="toc-sec-15_5" class="nav-link" data-scroll-target="#sec-15_5"><span class="header-section-number">4.3.5</span> The Integral Form as the Basic Statement</a></li>
@@ -1345,11 +1345,11 @@ Figure&nbsp;4.10: The profile of Exercise 4.2.1(b) becomes steeper. The initial 
 <hr>
 <p><span id="idx-131"></span> <!-- index: Heaviside function --></p>
 </section>
-<section id="rough-initial-data" class="level3" data-number="4.3.2">
-<h3 data-number="4.3.2" class="anchored" data-anchor-id="rough-initial-data"><span class="header-section-number">4.3.2</span> Rough Initial Data</h3>
-<p>Consider the transport equation <span class="math inline">\(u_t + cu_x = 0\)</span>, with constant speed <span class="math inline">\(c &gt; 0\)</span>, and the <strong>Heaviside</strong> initial condition</p>
+<section id="sec-15_2" class="level3" data-number="4.3.2">
+<h3 data-number="4.3.2" class="anchored" data-anchor-id="sec-15_2"><span class="header-section-number">4.3.2</span> Rough Initial Data</h3>
+<p>Consider the transport equation <span class="math inline">\(u_t + cu_x = 0\)</span>, with constant speed <span class="math inline">\(c &gt; 0\)</span>, and the initial condition <span class="math inline">\(u(x, 0) = H(x)\)</span>, where <span class="math inline">\(H\)</span> is the <strong>Heaviside function</strong></p>
 <p><span class="math display">\[
-    u(x, 0) = H(x) = \begin{cases} 0 &amp; x &lt; 0, \\ 1 &amp; x &gt; 0. \end{cases}
+    H(x) = \begin{cases} 0 &amp; x &lt; 0, \\ 1 &amp; x &gt; 0. \end{cases}
 \]</span></p>
 <p>The formula <span class="math inline">\(u(x,t) = f(x - ct)\)</span>, which we proved in <a href="Chapter1.html#sec-2" class="quarto-xref"><span>Section 1.2</span></a> for differentiable <span class="math inline">\(f\)</span>, gives here <span class="math inline">\(u(x,t) = H(x - ct)\)</span>: the step function translates rigidly to the right at speed <span class="math inline">\(c\)</span>. This makes physical sense: the step can be, for example, the front of a concentration carried by a flow.</p>
 <p>But <span class="math inline">\(H(x - ct)\)</span> is <strong>not differentiable</strong> at <span class="math inline">\(x = ct\)</span>. The function <span class="math inline">\(u = H(x - ct)\)</span> satisfies <span class="math inline">\(u_t + cu_x = 0\)</span> everywhere <em>except</em> on the line <span class="math inline">\(x = ct\)</span>, where <span class="math inline">\(u_t\)</span> and <span class="math inline">\(u_x\)</span> do not exist. Hence <span class="math inline">\(u\)</span> is not a classical solution.</p>
@@ -1486,8 +1486,13 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </section>
 <section id="exercises-for-section-2" class="level3" data-number="4.3.8">
 <h3 data-number="4.3.8" class="anchored" data-anchor-id="exercises-for-section-2"><span class="header-section-number">4.3.8</span> Exercises for Section</h3>
-<p><strong>4.3.1</strong> Let <span class="math inline">\(u(x, t) = H(x - ct)\)</span> (a solution of the transport equation with Heaviside initial data). Show that the integral conservation law (<a href="#eq-15_2" class="quarto-xref"><span>4.18</span></a> with <span class="math inline">\(F(u) = cu\)</span>) <span class="math inline">\(\frac{\mathrm{d}}{\mathrm{d}t}\int_a^b u\,\mathrm{d}x = c\cdot u(a,t) - c\cdot u(b,t)\)</span> holds for all <span class="math inline">\([a, b]\)</span> and all <span class="math inline">\(t &gt; 0\)</span> at which <span class="math inline">\(ct \neq a\)</span> and <span class="math inline">\(ct \neq b\)</span>.</p>
-<p>(<strong>Hint</strong>: compute both sides directly, being careful about whether <span class="math inline">\(ct\)</span> lies in <span class="math inline">\([a, b]\)</span>. Consider separately the cases <span class="math inline">\(ct &lt; a\)</span>, <span class="math inline">\(a &lt; ct &lt; b\)</span>, and <span class="math inline">\(ct &gt; b\)</span>.)</p>
+<p><strong>4.3.1</strong> The transport equation <span class="math inline">\(u_t + cu_x = 0\)</span> with <span class="math inline">\(c &gt; 0\)</span> is a conservation law with the flux <span class="math inline">\(F(u) = cu\)</span>. In <a href="#sec-15_2" class="quarto-xref"><span>Section 4.3.2</span></a> we considered it with the initial data <span class="math inline">\(u(x,0) = H(x)\)</span>, where <span class="math inline">\(H\)</span> is the Heaviside function defined there, and found the function <span class="math inline">\(u(x, t) = H(x - ct)\)</span>, which is not a classical solution.</p>
+<p>Show that this function satisfies the integral form <a href="#eq-15_2" class="quarto-xref"><span>4.18</span></a> of the conservation law, that is,</p>
+<p><span class="math display">\[
+    \frac{\mathrm{d}}{\mathrm{d}t}\int_a^b u\,\mathrm{d}x = c\,u(a,t) - c\,u(b,t)
+\]</span></p>
+<p>for every interval <span class="math inline">\([a, b]\)</span> and every <span class="math inline">\(t &gt; 0\)</span> such that <span class="math inline">\(ct \neq a\)</span> and <span class="math inline">\(ct \neq b\)</span>.</p>
+<p>(<strong>Hint</strong>: consider separately the cases <span class="math inline">\(ct &lt; a\)</span>, <span class="math inline">\(a &lt; ct &lt; b\)</span> and <span class="math inline">\(ct &gt; b\)</span>, and compute both sides in each case.)</p>
 <p><strong>4.3.2</strong> Consider the composite rod problem <a href="#eq-15_1" class="quarto-xref"><span>4.17</span></a> with <span class="math inline">\(f = 0\)</span>, <span class="math inline">\(k_1 = 1\)</span>, <span class="math inline">\(k_2 = 2\)</span>, <span class="math inline">\(x_0 = 0\)</span>, boundary conditions <span class="math inline">\(u(-1) = 0\)</span>, <span class="math inline">\(u(1) = 1\)</span>.</p>
 <ol type="a">
 <li><p>On <span class="math inline">\((-1, 0)\)</span> solve <span class="math inline">\(-(1\cdot u')' = 0\)</span> with <span class="math inline">\(u(-1) = 0\)</span>. On <span class="math inline">\((0, 1)\)</span> solve <span class="math inline">\(-(2\cdot u')' = 0\)</span> with <span class="math inline">\(u(1) = 1\)</span>.</p></li>
@@ -1518,7 +1523,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 \]</span></p>
 <ol type="a">
 <li><p>Show that <span class="math inline">\((f_n)\)</span> is a Cauchy sequence in <span class="math inline">\(L^2[0,1]\)</span>: compute <span class="math inline">\(\|f_m - f_n\|_{L^2}^2\)</span> for <span class="math inline">\(m &gt; n\)</span> and show it tends to zero.</p></li>
-<li><p>Show that the <span class="math inline">\(L^2\)</span> limit of <span class="math inline">\((f_n)\)</span> is the Heaviside step <span class="math inline">\(H(x-\tfrac12)\)</span>, and confirm that <span class="math inline">\(H(x-\tfrac12) \notin C^0[0,1]\)</span>, even after a change on a negligible set.</p></li>
+<li><p>Show that the <span class="math inline">\(L^2\)</span> limit of <span class="math inline">\((f_n)\)</span> is the step function <span class="math inline">\(H(x-\tfrac12)\)</span>, where <span class="math inline">\(H\)</span> is the Heaviside function (see <a href="#sec-15_2" class="quarto-xref"><span>Section 4.3.2</span></a>), and confirm that <span class="math inline">\(H(x-\tfrac12) \notin C^0[0,1]\)</span>, even after a change on a negligible set.</p></li>
 <li><p>Conclude that <span class="math inline">\(C^0[0,1]\)</span> equipped with the <span class="math inline">\(L^2\)</span> norm is not complete. (<em>This is why the theory of <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> is built on <span class="math inline">\(L^2\)</span> and not on <span class="math inline">\(C^0\)</span>.</em>)</p></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
@@ -1557,7 +1562,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 \]</span></p>
 <p>Therefore</p>
 <p><span class="math display">\[  
-    cu(a, t) - cu(b, t) = \begin{cases} c - c &amp; ct &lt; a (&lt;b), \\ 0 - c &amp; a &lt; ct &lt; b, \\ 0 - 0 &amp; ct &gt; b \end{cases}
+    cu(a, t) - cu(b, t) = \begin{cases} c - c &amp; ct &lt; a, \\ 0 - c &amp; a &lt; ct &lt; b, \\ 0 - 0 &amp; ct &gt; b \end{cases}
 \]</span></p>
 <p>Hence the integral conservation law</p>
 <p><span class="math display">\[
