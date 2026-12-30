@@ -1456,7 +1456,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>6.3.1</strong></p>
-<p>The Fourier-series solution of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, which satisfies the heat equation on <span class="math inline">\([0, L]\times[0, \infty)\)</span> with homogeneous Dirichlet conditions, is</p>
+<p>The Fourier-series solution of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, which satisfies the heat equation on <span class="math inline">\((0, L)\times(0, \infty)\)</span> with homogeneous Dirichlet conditions, is</p>
 <p><span class="math display">\[
     u(x, t) = \sum_{n = 1}^\infty B_n \sin\!\left(\frac{n\pi x}{L}\right)\,\mathrm{e}^{-\kappa n^2\pi^2 t/L^2},
 \]</span></p>
@@ -1517,7 +1517,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
     \frac{\mathrm{d}}{\mathrm{d}t}\int_0^L u\,\mathrm{d}x = \kappa\left[u_x\right]_0^L = 0.
 \]</span></p>
 <p>Hence, the total heat content <span class="math inline">\(\int_0^L u\,\mathrm{d}x\)</span> is constant and if <span class="math inline">\(u(x, 0) = f(x)\)</span> the constant is equal to <span class="math inline">\(\int_0^L f\,\mathrm{d}x\)</span>.</p></li>
-<li><p>The Fourier-series solution satisfying the heat equation on <span class="math inline">\([0, L]\times[0, \infty)\)</span> with homogeneous Neumann conditions, which we found in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, is</p>
+<li><p>The Fourier-series solution satisfying the heat equation on <span class="math inline">\((0, L)\times(0, \infty)\)</span> with homogeneous Neumann conditions, which we found in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>, is</p>
 <p><span class="math display">\[
     u(x, t) = \frac{A_0}{2} + \sum_{n = 1}^\infty A_n \cos\!\left(\frac{n\pi x}{L}\right)\,\mathrm{e}^{-\kappa n^2\pi^2 t/L^2}.
 \]</span></p>
@@ -1601,7 +1601,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <p><span id="eq-24_2"><span class="math display">\[
     v_t - \kappa v_{xx} = 0, \quad t&gt;s; \qquad v(0,t;\,s) = v(L,t;\,s) = 0, \qquad v(x,s;\,s) = g(x,s).
 \tag{6.19}\]</span></span></p>
-<p>This is the homogeneous problem of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> with the time origin moved to <span class="math inline">\(s\)</span>, so <span class="math inline">\(v\)</span> exists (<a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>) and is unique (<a href="#thm-23_5" class="quarto-xref">Theorem&nbsp;<span>6.8</span></a>).</p>
+<p>This is the homogeneous problem of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a> with the time origin moved to <span class="math inline">\(s\)</span>, so <span class="math inline">\(v\)</span> exists (<a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>) and is unique (<a href="#thm-23_5" class="quarto-xref">Theorem&nbsp;<span>6.8</span></a>). The function <span class="math inline">\(g(\cdot,s)\)</span> need not vanish at <span class="math inline">\(x=0\)</span> and <span class="math inline">\(x=L\)</span>. For this reason the initial data are taken in the <span class="math inline">\(L^2\)</span> sense, as in <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>. For smooth <span class="math inline">\(g\)</span> we also have <span class="math inline">\(v(x,t;\,s)\to g(x,s)\)</span> as <span class="math inline">\(t\to s^+\)</span> at every interior point <span class="math inline">\(x\)</span> (we do not prove this).</p>
 <hr>
 <p><span id="idx-187"></span> <!-- index: Duhamel's principle --></p>
 <div id="thm-24_1" class="theorem">
@@ -1615,7 +1615,7 @@ Figure&nbsp;6.3: <strong>(a)</strong> The full solution <span class="math inline
 <p><strong>Proof</strong>. We verify that <span class="math inline">\(u\)</span> defined by <a href="#eq-24_3" class="quarto-xref"><span>6.20</span></a> satisfies <a href="#eq-24_1" class="quarto-xref"><span>6.18</span></a> and the zero initial condition.</p>
 <p><em>Zero initial data</em>: At <span class="math inline">\(t = 0\)</span>, the integral <span class="math inline">\(\int_0^0 v(x, 0;\,s)\,\mathrm{d}s = 0\)</span>, <em>i.e.</em>, <span class="math inline">\(u(x, 0) = 0\)</span>.</p>
 <p><em>Boundary conditions</em>: Since <span class="math inline">\(v(0, t;\,s) = v(L,t;\,s) = 0\)</span> for all <span class="math inline">\(t &gt; s\)</span> (homogeneous BCs for each <span class="math inline">\(v\)</span>), <span class="math inline">\(u(0, t) = \int_0^t 0\,\mathrm{d}s = 0\)</span> and similarly <span class="math inline">\(u(L, t) = 0\)</span>.</p>
-<p><em>Satisfies the PDE <a href="#eq-24_1" class="quarto-xref"><span>6.18</span></a></em>: Differentiating under the integral and applying the Leibniz rule for differentiating an integral with a variable upper limit (recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>)</p>
+<p><em>Satisfies the PDE <a href="#eq-24_1" class="quarto-xref"><span>6.18</span></a></em>: Let <span class="math inline">\(0&lt;x&lt;L\)</span>. The calculation below is formal, because we do not justify the differentiation under the integral for <span class="math inline">\(s\)</span> close to <span class="math inline">\(t\)</span>. Differentiating under the integral and applying the Leibniz rule for differentiating an integral with a variable upper limit (recalled in the <a href="./Chapter4.html#ss-14_1">self-study reminder</a> of <a href="Chapter4.html#sec-14" class="quarto-xref"><span>Section 4.2</span></a>)</p>
 <p><span class="math display">\[
     u_t = v(x, t;\,t) + \int_0^t v_t(x, t;\,s)\,\mathrm{d}s = g(x, t) + \int_0^t v_t(x, t;\,s)\,\mathrm{d}s,
 \]</span></p>
