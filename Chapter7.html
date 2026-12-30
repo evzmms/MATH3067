@@ -526,7 +526,7 @@ window.Quarto = {
 <p><span class="math display">\[
     u(x,t) = \frac{1}{2c}\int_{x-ct}^{x+ct}\mathrm{e}^{-s^2}\,\mathrm{d}s = \frac{\sqrt\pi}{4c}\bigl[\mathrm{erf}(x+ct)-\mathrm{erf}(x-ct)\bigr].
 \]</span></p>
-<p>For large <span class="math inline">\(t\)</span> and for each fixed <span class="math inline">\(x\)</span>, the interval of integration <span class="math inline">\([x - ct, x + ct]\)</span> contains essentially all the mass of <span class="math inline">\(\mathrm{e}^{-s^2}\)</span>. Hence</p>
+<p>Here <span class="math inline">\(\mathrm{erf}\)</span> is the <a href="./Chapter6.html#idx-177">error function</a>. For large <span class="math inline">\(t\)</span> and for each fixed <span class="math inline">\(x\)</span>, the interval of integration <span class="math inline">\([x - ct, x + ct]\)</span> contains essentially all the mass of <span class="math inline">\(\mathrm{e}^{-s^2}\)</span>. Hence</p>
 <p><span class="math display">\[
     u(x, t) \to \frac{\sqrt{\pi}}{2c} \quad (t \to\infty)
 \]</span></p>
@@ -568,7 +568,7 @@ window.Quarto = {
 \frac{A - B}{2}\right)\)</span>.</p></li>
 <li><p><span class="math inline">\(f(x) = 0\)</span>, <span class="math inline">\(g(x) = 1/(1 + x^2)\)</span>.</p></li>
 <li><p><span class="math inline">\(f(x) = \mathrm{e}^{-|x|}\)</span>, <span class="math inline">\(g(x) = 0\)</span>.</p>
-<p>(<strong>Hint</strong>: <span class="math inline">\(\mathrm{e}^{-|x\pm ct|}\)</span> is piecewise smooth. Track carefully the cases <span class="math inline">\(x + ct &gt; 0\)</span> and <span class="math inline">\(x - ct &gt; 0\)</span>.)</p></li>
+<p>(<strong>Hint</strong>: <span class="math inline">\(\mathrm{e}^{-|x\pm ct|}\)</span> is <a href="./Chapter3.html#idx-82">piecewise smooth</a>. Track carefully the cases <span class="math inline">\(x + ct &gt; 0\)</span> and <span class="math inline">\(x - ct &gt; 0\)</span>.)</p></li>
 </ol>
 <div id="ex-7-1-2">
 <p><strong>7.1.2</strong> Verify that d’Alembert’s formula <a href="#eq-25_7" class="quarto-xref"><span>7.5</span></a> satisfies <span class="math inline">\(u_{tt}=c^2u_{xx}\)</span> by direct computation, showing all steps for general <span class="math inline">\(f\in C^2\)</span> and <span class="math inline">\(g\in C^1\)</span>. (<em>This completes the verification of <a href="#thm-25_2" class="quarto-xref">Theorem&nbsp;<span>7.1</span></a>, whose initial conditions were checked in the text.</em>)</p>
@@ -581,7 +581,7 @@ window.Quarto = {
 <p><span class="math display">\[
     u(x,t) = \frac{f_{\mathrm{odd}}(x + ct) + f_{\mathrm{odd}}(x - ct)}{2},
 \]</span></p>
-<p>where <span class="math inline">\(f_{\mathrm{odd}}\)</span> is the odd extension of <span class="math inline">\(f\)</span> to all of <span class="math inline">\(\mathbb{R}\)</span>. Interpret this physically: why must the reflection at <span class="math inline">\(x = 0\)</span> be odd (sign-flipping)?</p>
+<p>where <span class="math inline">\(f_{\mathrm{odd}}\)</span> is the <a href="./Chapter3.html#ss-9_ext">odd extension</a> of <span class="math inline">\(f\)</span> to all of <span class="math inline">\(\mathbb{R}\)</span>. Interpret this physically: why must the reflection at <span class="math inline">\(x = 0\)</span> be odd (sign-flipping)?</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -732,7 +732,7 @@ It follows that <span class="math inline">\(f(x + ct) = f(x - ct) = 0\)</span> a
   \]</span></p>
 <p>the integrand <span class="math inline">\(g(s)\)</span> is identically zero, because the upper limit is less than or equal to <span class="math inline">\(1\)</span>. Therefore for <span class="math inline">\(x + ct \leqslant 1\)</span> we have <span class="math inline">\(u(x, t) = 0\)</span>.</p></li>
 </ul>
-<p>Thus, for any <span class="math inline">\(t_0 &gt; 0\)</span> it is guaranteed that <span class="math inline">\(u(x_0, t_0) = 0\)</span> if either <span class="math inline">\(x_0 + ct_0 \leqslant 1\)</span> or <span class="math inline">\(x_0 - ct_0 \geqslant 2\)</span>. Conversely, if <span class="math inline">\(x_0 + ct_0 &gt; 1\)</span> and <span class="math inline">\(x_0 - ct_0 &lt; 2\)</span>, the interval <span class="math inline">\((x_0 - ct_0,\,x_0 + ct_0)\)</span> meets <span class="math inline">\((1, 2)\)</span>, and <span class="math inline">\(f = 0\)</span> with a bump function <span class="math inline">\(g\geqslant0\)</span> supported where they meet gives <span class="math inline">\(u(x_0, t_0) &gt; 0\)</span>. The value <span class="math inline">\(u(x_0, t_0) = 0\)</span> is guaranteed exactly at the points with <span class="math inline">\(x_0 + ct_0 \leqslant 1\)</span> or <span class="math inline">\(x_0 - ct_0 \geqslant 2\)</span>.</p>
+<p>Thus, for any <span class="math inline">\(t_0 &gt; 0\)</span> it is guaranteed that <span class="math inline">\(u(x_0, t_0) = 0\)</span> if either <span class="math inline">\(x_0 + ct_0 \leqslant 1\)</span> or <span class="math inline">\(x_0 - ct_0 \geqslant 2\)</span>. Conversely, if <span class="math inline">\(x_0 + ct_0 &gt; 1\)</span> and <span class="math inline">\(x_0 - ct_0 &lt; 2\)</span>, the interval <span class="math inline">\((x_0 - ct_0,\,x_0 + ct_0)\)</span> meets <span class="math inline">\((1, 2)\)</span>, and <span class="math inline">\(f = 0\)</span> with a <a href="./Chapter5.html#idx-138">bump function</a> <span class="math inline">\(g\geqslant0\)</span> supported where they meet gives <span class="math inline">\(u(x_0, t_0) &gt; 0\)</span>. The value <span class="math inline">\(u(x_0, t_0) = 0\)</span> is guaranteed exactly at the points with <span class="math inline">\(x_0 + ct_0 \leqslant 1\)</span> or <span class="math inline">\(x_0 - ct_0 \geqslant 2\)</span>.</p>
 <div id="fig-q25_3" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-q25_3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
