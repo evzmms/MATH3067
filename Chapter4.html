@@ -1020,7 +1020,7 @@ Figure&nbsp;4.5: <strong>(a)</strong> The characteristics <span class="math inli
 <p><span class="math display">\[
     \left(\frac{u^2}{2}\right)_t + \left(\frac{u^3}{3}\right)_x = 0.
 \]</span></p>
-<p>Every smooth solution of Burgers’ equation satisfies this equation too. But now the conserved quantity is <span class="math inline">\(u^2/2\)</span> instead of <span class="math inline">\(u\)</span>, and the flux is <span class="math inline">\(u^3/3\)</span>. The same derivation as above gives the shock speed</p>
+<p>Every smooth solution of Burgers’ equation satisfies this equation too. But now the conserved quantity is <span class="math inline">\(u^2/2\)</span> instead of <span class="math inline">\(u\)</span>, and the flux is <span class="math inline">\(u^3/3\)</span>. The derivation of <a href="#eq-14_3" class="quarto-xref"><span>4.11</span></a>, applied to this equation, gives the shock speed</p>
 <p><span class="math display">\[
     \dot\gamma = \frac{u_L^3/3 - u_R^3/3}{u_L^2/2 - u_R^2/2} \qquad \text{if } u_L^2 \neq u_R^2.
 \]</span></p>
@@ -1061,18 +1061,28 @@ Figure&nbsp;4.6: The step <span class="math inline">\(u_L = 2\)</span>, <span cl
 </section>
 <section id="the-entropy-condition" class="level3" data-number="4.2.3">
 <h3 data-number="4.2.3" class="anchored" data-anchor-id="the-entropy-condition"><span class="header-section-number">4.2.3</span> The Entropy Condition</h3>
-<p>Let us stress that not every discontinuity satisfying the Rankine–Hugoniot condition represents a physically valid shock. Consider the <strong>reverse step</strong>:</p>
+<p>Let us stress that not every discontinuity satisfying the Rankine–Hugoniot condition <a href="#eq-14_3" class="quarto-xref"><span>4.11</span></a> represents a physically valid shock. Consider the <strong>reverse step</strong>:</p>
 <p><span class="math display">\[
     u(x,0) = \begin{cases} 0 &amp; x &lt; 0, \\ 2 &amp; x &gt; 0. \end{cases}
 \]</span></p>
-<p>Here <span class="math inline">\(u_L = 0 &lt; u_R = 2\)</span>. The Rankine–Hugoniot condition gives <span class="math inline">\(\dot\gamma = 1\)</span>, and the jump moving with this speed satisfies the integral conservation law. Let us look at the characteristics. Those from the left have speed <span class="math inline">\(0\)</span>, and those from the right have speed <span class="math inline">\(2\)</span>. They move apart, and no characteristic from the data enters the wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The jump at <span class="math inline">\(x = t\)</span> lies inside this wedge. The values of <span class="math inline">\(u\)</span> next to it therefore do not come from the initial data, and we do not accept such a jump as physical. This jump is shown in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>. It looks much like the shock in <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, and both satisfy the Rankine–Hugoniot condition.</p>
+<p>Here <span class="math inline">\(u_L = 0 &lt; u_R = 2\)</span>. By the Rankine–Hugoniot condition <a href="#eq-14_4" class="quarto-xref"><span>4.12</span></a> a jump between these two values moves with speed <span class="math inline">\(\dot\gamma = 1\)</span>. This gives the function</p>
+<p><span class="math display">\[
+    u(x,t) = \begin{cases} 0 &amp; x &lt; t, \\ 2 &amp; x &gt; t, \end{cases}
+\]</span></p>
+<p>which satisfies the integral form <a href="#eq-14_2" class="quarto-xref"><span>4.10</span></a> of the conservation law. It is shown in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a>. This jump looks much like the shock in <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>, and both satisfy the Rankine–Hugoniot condition.</p>
+<p>Is this function a physical solution? Let us look at the characteristics.</p>
+<ul>
+<li>The characteristics which start at <span class="math inline">\(x_0 &lt; 0\)</span> carry the value <span class="math inline">\(u = 0\)</span>. Their speed is <span class="math inline">\(0\)</span>, and they are the lines <span class="math inline">\(x = x_0\)</span>.</li>
+<li>The characteristics which start at <span class="math inline">\(x_0 &gt; 0\)</span> carry the value <span class="math inline">\(u = 2\)</span>. Their speed is <span class="math inline">\(2\)</span>, and they are the lines <span class="math inline">\(x = x_0 + 2t\)</span>.</li>
+</ul>
+<p>None of these lines enters the wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span> (see <a href="#fig-14_3" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>(b) below). But the jump <span class="math inline">\(x = t\)</span> lies inside this wedge. Next to the jump the function above is equal to <span class="math inline">\(0\)</span> on the left and to <span class="math inline">\(2\)</span> on the right, and no characteristic has brought these values there from the initial data. At the shock of <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a> this is different: the characteristics bring the values <span class="math inline">\(2\)</span> and <span class="math inline">\(0\)</span> to the shock from its two sides. For this reason we do not accept the jump in <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> as physical.</p>
 <div id="fig-14_2" class="figure quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-14_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="images/ex14_2_inadmissible.png" class="img-fluid figure-img" width="583">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-14_2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span> propagated as a jump at the Rankine–Hugoniot speed <span class="math inline">\(\dot\gamma = 1\)</span>. Compare <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>: the two differ only in which state is on which side, and both jumps satisfy the conservation law. This one is inadmissible, because it does not satisfy the entropy condition below.
+Figure&nbsp;4.7: The reverse step <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span> propagated as a jump at the Rankine–Hugoniot speed <span class="math inline">\(\dot\gamma = 1\)</span>. Compare <a href="#fig-14_1" class="quarto-xref">Figure&nbsp;<span>4.6</span></a>: the two differ only in which state is on which side, and both jumps satisfy the conservation law. This one is inadmissible, because it does not satisfy the entropy condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> below.
 </figcaption>
 </figure>
 </div>
@@ -1099,20 +1109,20 @@ Figure&nbsp;4.8: The entropy condition in the <span class="math inline">\((x,t)\
 <hr>
 <p>For Burgers’ equation <span class="math inline">\(F'(u) = u\)</span>, and condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> reads <span class="math inline">\(u_L &gt; \dot\gamma &gt; u_R\)</span>. The admissible shock requires <span class="math inline">\(u_L &gt; u_R\)</span>: the left state must be larger than the right state (compression). Conversely, if <span class="math inline">\(u_L &gt; u_R\)</span>, then <span class="math inline">\(\dot\gamma\)</span>, the mean of the two, lies strictly between them, and <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> holds. The reverse configuration <span class="math inline">\(u_L &lt; u_R\)</span> (expansion) does not produce a shock.</p>
 <p><strong>Checking <a href="#exm-14_3" class="quarto-xref">Example&nbsp;<span>4.4</span></a></strong>: <span class="math inline">\(u_L = 2 &gt; \dot\gamma = 1 &gt; u_R = 0\)</span> and therefore the shock is admissible. In the same way, <span class="math inline">\(1 &gt; \tfrac12 &gt; 0\)</span> for the shock which continues the solution of <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>.</p>
-<p><strong>The reverse step</strong>: <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span>, <span class="math inline">\(\dot\gamma = 1\)</span>. The Lax entropy condition requires <span class="math inline">\(0 &gt; 1 &gt; 2\)</span>, which fails. The “shock” is inadmissible.</p>
+<p><strong>The reverse step</strong>: <span class="math inline">\(u_L = 0\)</span>, <span class="math inline">\(u_R = 2\)</span>, <span class="math inline">\(\dot\gamma = 1\)</span>. The Lax entropy condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> requires <span class="math inline">\(0 &gt; 1 &gt; 2\)</span>, which fails. The “shock” is inadmissible.</p>
 <hr>
 <p><span id="idx-125"></span> <!-- index: Rarefaction wave --></p>
 </section>
 <section id="rarefaction-waves" class="level3" data-number="4.2.4">
 <h3 data-number="4.2.4" class="anchored" data-anchor-id="rarefaction-waves"><span class="header-section-number">4.2.4</span> Rarefaction Waves</h3>
-<p>When the entropy condition fails (expansion case, <span class="math inline">\(u_L &lt; u_R\)</span> for Burgers’ equation), the correct physical solution is a <strong>rarefaction wave</strong>, a continuous fan of characteristics emanating from the initial discontinuity.</p>
+<p>When the entropy condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> fails (expansion case, <span class="math inline">\(u_L &lt; u_R\)</span> for Burgers’ equation), the correct physical solution is a <strong>rarefaction wave</strong>, a continuous fan of characteristics emanating from the initial discontinuity.</p>
 <hr>
 <div id="exm-14_5" class="example theorem">
 <p><span class="theorem-title"><strong>Example 4.5 (Step data: rarefaction)</strong></span> Let us return to the reverse step of <a href="#fig-14_2" class="quarto-xref">Figure&nbsp;<span>4.7</span></a> and solve <span class="math inline">\(u_t + uu_x = 0\)</span> with</p>
 <p><span class="math display">\[
     u(x,0) = \begin{cases} 0 &amp; x &lt; 0, \\ 2 &amp; x &gt; 0. \end{cases}
 \]</span></p>
-<p>We saw above that no characteristic from the data enters the wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The data do not tell us what <span class="math inline">\(u\)</span> should be there, and we add the missing characteristics ourselves. For every intermediate value <span class="math inline">\(u_0 \in [0,2]\)</span> we take a line through the origin on which <span class="math inline">\(u = u_0\)</span>. Its speed has to be <span class="math inline">\(u_0\)</span>, that is, it is the line <span class="math inline">\(x = u_0 t\)</span>. Exactly one of these lines passes through each point <span class="math inline">\((x,t)\)</span> of the wedge, the one with <span class="math inline">\(u_0 = x/t\)</span>, and <span class="math inline">\(u(x,t) = x/t\)</span> there. The result is a <strong>centred fan</strong></p>
+<p>As <a href="#fig-14_3" class="quarto-xref">Figure&nbsp;<span>4.8</span></a>(b) shows, no characteristic from the data enters the wedge <span class="math inline">\(0 &lt; x &lt; 2t\)</span>. The data do not tell us what <span class="math inline">\(u\)</span> should be there, and we add the missing characteristics ourselves. For every intermediate value <span class="math inline">\(u_0 \in [0,2]\)</span> we take a line through the origin on which <span class="math inline">\(u = u_0\)</span>. Its speed has to be <span class="math inline">\(u_0\)</span>, that is, it is the line <span class="math inline">\(x = u_0 t\)</span>. Exactly one of these lines passes through each point <span class="math inline">\((x,t)\)</span> of the wedge, the one with <span class="math inline">\(u_0 = x/t\)</span>, and <span class="math inline">\(u(x,t) = x/t\)</span> there. The result is a <strong>centred fan</strong></p>
 <p><span class="math display">\[
     u(x,t) = \begin{cases} 0 &amp; x \leqslant 0, \\ x/t &amp; 0 &lt; x &lt; 2t, \\ 2 &amp; x \geqslant 2t. \end{cases}
 \]</span></p>
@@ -1172,13 +1182,13 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 \]</span></p>
 <p>Characteristic speed from left: <span class="math inline">\(F'(\rho_0) = v_{\max}(1-2\rho_0/\rho_{\max}) &gt; 0\)</span> (forward).</p>
 <p>Characteristic speed from right: <span class="math inline">\(F'(\rho_{\max}) = -v_{\max} &lt; 0\)</span> (backward).</p>
-<p>The characteristics converge and hence a shock forms immediately. The Rankine–Hugoniot speed is</p>
+<p>The characteristics converge and hence a shock forms immediately. Its speed by the Rankine–Hugoniot condition <a href="#eq-14_3" class="quarto-xref"><span>4.11</span></a> is</p>
 <p><span class="math display">\[
     \dot\gamma = \frac{F(\rho_0) - F(\rho_{\max})}{\rho_0 - \rho_{\max}}
     = \frac{v_{\max}\rho_0(1-\rho_0/\rho_{\max}) - 0}{\rho_0 - \rho_{\max}}
     = -\frac{v_{\max}\rho_0}{\rho_{\max}} &lt; 0.
 \]</span></p>
-<p>The shock moves <strong>backward</strong> at speed <span class="math inline">\(v_{\max}\rho_0/\rho_{\max}\)</span>: the traffic jam grows upstream into the approaching cars. The Lax condition <span class="math inline">\(F'(\rho_0) &gt; \dot\gamma &gt; F'(\rho_{\max})\)</span>, <em>i.e.</em>, <span class="math inline">\(v_{\max}(1-2\rho_0/\rho_{\max}) &gt; -v_{\max}\rho_0/\rho_{\max} &gt; -v_{\max}\)</span>, holds for every <span class="math inline">\(\rho_0 &lt; \rho_{\max}\)</span>.</p>
+<p>The shock moves <strong>backward</strong> at speed <span class="math inline">\(v_{\max}\rho_0/\rho_{\max}\)</span>: the traffic jam grows upstream into the approaching cars. The Lax condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a>, that is, <span class="math inline">\(F'(\rho_0) &gt; \dot\gamma &gt; F'(\rho_{\max})\)</span>, <em>i.e.</em>, <span class="math inline">\(v_{\max}(1-2\rho_0/\rho_{\max}) &gt; -v_{\max}\rho_0/\rho_{\max} &gt; -v_{\max}\)</span>, holds for every <span class="math inline">\(\rho_0 &lt; \rho_{\max}\)</span>.</p>
 <hr>
 <p><strong>Green-light problem.</strong> Now the jam is upstream and the road is clear ahead:</p>
 <p><span class="math display">\[\rho(x,0) = \begin{cases} \rho_{\max} &amp; x &lt; 0, \\ 0 &amp; x &gt; 0. \end{cases}\]</span></p>
@@ -1214,7 +1224,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <li><p><span class="math inline">\(u(x,0) = -x\)</span> (for <span class="math inline">\(x \in \mathbb{R}\)</span>)</p></li>
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 3 &amp; x &lt; 0, \\ 3-2x &amp; 0 \leqslant x \leqslant 1, \\ 1 &amp; x &gt; 1 \end{cases}\)</span></p></li>
 </ol>
-<p><strong>4.2.2</strong> Apply the Rankine–Hugoniot condition (<a href="#thm-14_2" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a>) to find the shock speed for Burgers’ equation <span class="math inline">\(u_t + uu_x = 0\)</span> with each step initial condition, and check the Lax entropy condition (<a href="#def-14_4" class="quarto-xref">Definition&nbsp;<span>4.2</span></a>). For cases where the entropy condition fails, give instead the correct rarefaction solution.</p>
+<p><strong>4.2.2</strong> Apply the Rankine–Hugoniot condition (<a href="#thm-14_2" class="quarto-xref">Theorem&nbsp;<span>4.1</span></a>) to find the shock speed for Burgers’ equation <span class="math inline">\(u_t + uu_x = 0\)</span> with each step initial condition, and check the Lax entropy condition (<a href="#def-14_4" class="quarto-xref">Definition&nbsp;<span>4.2</span></a>). For cases where the entropy condition fails, give instead the correct rarefaction solution (see <a href="#exm-14_5" class="quarto-xref">Example&nbsp;<span>4.5</span></a>).</p>
 <ol type="a">
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} 3 &amp; x &lt; 0, \\ 1 &amp; x &gt; 0 \end{cases}\)</span></p></li>
 <li><p><span class="math inline">\(u(x,0) = \begin{cases} -1 &amp; x &lt; 0, \\ 1 &amp; x &gt; 0 \end{cases}\)</span></p></li>
@@ -1233,7 +1243,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
 <div class="callout-body-container callout-body">
 <p><strong>4.2.1</strong></p>
 <ol type="a">
-<li><p>Here <span class="math inline">\(f(x) = -x\)</span>, hence <span class="math inline">\(\min\{f'(x)\}=-1\)</span> and the breaking time is <span class="math inline">\(t^\star = \frac{-1}{-1} = 1\)</span>.</p>
+<li><p>Here <span class="math inline">\(f(x) = -x\)</span>, hence <span class="math inline">\(\min\{f'(x)\}=-1\)</span> and by <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a> the breaking time is <span class="math inline">\(t^\star = \frac{-1}{-1} = 1\)</span>.</p>
 <p>We can see what is happening from the solution. By <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a>, the implicit solution of Burgers’ equation is</p>
 <p><span class="math display">\[
     u = f(x - ut)
@@ -1250,7 +1260,7 @@ Figure&nbsp;4.9: The same reverse step as <a href="#fig-14_2" class="quarto-xref
     \quad\text{it follows}\quad
     f'(x) = \begin{cases} 0 &amp; x &lt; 0, \\[1.5ex] -2 &amp; 0 &lt; x &lt; 1, \\[1.5ex] 0 &amp; x &gt; 1, \end{cases}
 \]</span></p>
-<p>where <span class="math inline">\(f\)</span> is not differentiable at the two corners <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span>. Hence <span class="math inline">\(\min\{f'(x)\} = -2\)</span> and the breaking time is <span class="math inline">\(t^\star = \frac{-1}{-2} = \frac{1}{2}\)</span>. The profile is a ramp that moves in the positive <span class="math inline">\(x\)</span>-direction. The top of the ramp moves with velocity 3, and the bottom with velocity 1, so the top of the ramp is catching the bottom and the ramp becomes steeper in the process. At <span class="math inline">\(t = \frac{1}{2}\)</span> the top of the ramp has moved to a horizontal position <span class="math inline">\(x = 0 + 3\times\frac{1}{2} = \frac{3}{2}\)</span> and the bottom of the ramp has moved to a horizontal position <span class="math inline">\(x = 1 + 1\times\frac{1}{2} = \frac{3}{2}\)</span>, <em>i.e.</em>, the ramp is vertical.</p>
+<p>where <span class="math inline">\(f\)</span> is not differentiable at the two corners <span class="math inline">\(x = 0\)</span> and <span class="math inline">\(x = 1\)</span>. Hence <span class="math inline">\(\min\{f'(x)\} = -2\)</span> and by <a href="#eq-13_8" class="quarto-xref"><span>4.8</span></a> the breaking time is <span class="math inline">\(t^\star = \frac{-1}{-2} = \frac{1}{2}\)</span>. The profile is a ramp that moves in the positive <span class="math inline">\(x\)</span>-direction. The top of the ramp moves with velocity 3, and the bottom with velocity 1, so the top of the ramp is catching the bottom and the ramp becomes steeper in the process. At <span class="math inline">\(t = \frac{1}{2}\)</span> the top of the ramp has moved to a horizontal position <span class="math inline">\(x = 0 + 3\times\frac{1}{2} = \frac{3}{2}\)</span> and the bottom of the ramp has moved to a horizontal position <span class="math inline">\(x = 1 + 1\times\frac{1}{2} = \frac{3}{2}\)</span>, <em>i.e.</em>, the ramp is vertical.</p>
 <p><a href="#fig-q14_1b" class="quarto-xref">Figure&nbsp;<span>4.10</span></a> draws the steepening.</p>
 <p>To find the solution on the ramp, we invert the characteristics as in <a href="#exm-13_4" class="quarto-xref">Example&nbsp;<span>4.2</span></a>. They are <span class="math inline">\(x = x_0 + (3 - 2x_0)t = x_0(1 - 2t) + 3t\)</span>, which gives <span class="math inline">\(x_0 = (x - 3t)/(1 - 2t)\)</span> and <span class="math inline">\(u = 3 - 2x_0 = (3 - 2x)/(1 - 2t)\)</span>. Hence, for <span class="math inline">\(0 \leqslant t &lt; \tfrac12\)</span> the solution is</p>
 <p><span class="math display">\[
@@ -1281,7 +1291,7 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 <p><span class="math display">\[
     F'(u_L) = 3 &gt; 2 = \dot\gamma &gt; 1 = F'(u_R),
 \]</span></p>
-<p>and the Lax entropy condition is met, which makes the shock admissible. Hence, the solution is</p>
+<p>and the Lax entropy condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> is met, which makes the shock admissible. Hence, the solution is</p>
 <p><span class="math display">\[
     u(x, t) = \begin{cases} 3 &amp; x &lt; 2t, \\ 1 &amp; x &gt; 2t. \end{cases}
 \]</span></p></li>
@@ -1293,7 +1303,7 @@ Figure&nbsp;4.10: The ramp of Exercise 4.2.1(b) steepening. The initial profile 
 <p><span class="math display">\[
     \dot\gamma = \frac{u_L + u_R}{2} = \frac{-1+1}{2} = 0,
 \]</span></p>
-<p>the Lax entropy condition is not satisfied because</p>
+<p>the Lax entropy condition <a href="#eq-14_5" class="quarto-xref"><span>4.13</span></a> is not satisfied because</p>
 <p><span class="math display">\[
     -1 \not&gt; 0 \not&gt; 1,
 \]</span></p>
@@ -1463,7 +1473,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <li><p>A <strong>weak formulation</strong> of elliptic equations in which the derivatives are transferred to test functions (<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a>).</p></li>
 </ul>
 <p>The weak form <a href="#eq-15_3" class="quarto-xref"><span>4.19</span></a> already shows the idea. It replaces “the PDE holds pointwise” with “the PDE holds after we multiply it by any smooth test function and integrate by parts”.</p>
-<p>The theory in <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> covers a source <span class="math inline">\(f\)</span> that is not continuous. The composite rod can be treated by the same method, but we shall not do it. Solutions that jump, such as the transported step and the shock above, are not covered. They satisfy the weak form <a href="#eq-15_3" class="quarto-xref"><span>4.19</span></a>, but we do not develop their theory further in this module.</p>
+<p>The theory in <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> covers a source <span class="math inline">\(f\)</span> that is not continuous. The composite rod can be treated by the same method, but we shall not do it. Solutions that jump, such as the transported step in this section and the shocks of <a href="#sec-14" class="quarto-xref"><span>Section 4.2</span></a>, are not covered. They satisfy the weak form <a href="#eq-15_3" class="quarto-xref"><span>4.19</span></a>, but we do not develop their theory further in this module.</p>
 <hr>
 </section>
 <section id="summary-of-section-2" class="level3" data-number="4.3.7">
@@ -1621,7 +1631,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <p><span class="math display">\[
     -\int_0^T\int_a^b \phi\left\{u_t + F(u)_x\right\}\,\mathrm{d}x\,\mathrm{d}t = 0,
 \]</span></p>
-<p>for all suitable <span class="math inline">\(\phi\)</span>. Hence by the Fundamental Lemma of the Calculus of Variations we have that <span class="math inline">\(u_t + F(u)_x = 0\)</span>.</p>
+<p>for all suitable <span class="math inline">\(\phi\)</span>. Hence by the Fundamental Lemma of the Calculus of Variations (<a href="Chapter5.html#lem-17_2" class="quarto-xref">Lemma&nbsp;<span>5.1</span></a>) we have that <span class="math inline">\(u_t + F(u)_x = 0\)</span>.</p>
 <p><strong>4.3.4</strong> If <span class="math inline">\(u\)</span> is such that <span class="math inline">\(\int_{-1}^1 u \phi'' \,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C_c^\infty(-1, 1)\)</span> then <span class="math inline">\(u\)</span> satisfies the weak form of <span class="math inline">\(-u''=0\)</span>.</p>
 <ol type="a">
 <li><p>We have that</p>
