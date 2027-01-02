@@ -359,9 +359,8 @@ window.Quarto = {
   <li><a href="#sec-17_2" id="toc-sec-17_2" class="nav-link" data-scroll-target="#sec-17_2"><span class="header-section-number">5.1.2</span> Test Functions and the Fundamental Lemma of the Calculus of Variations</a></li>
   <li><a href="#the-definition-of-weak-derivative" id="toc-the-definition-of-weak-derivative" class="nav-link" data-scroll-target="#the-definition-of-weak-derivative"><span class="header-section-number">5.1.3</span> The Definition of Weak Derivative</a></li>
   <li><a href="#worked-examples" id="toc-worked-examples" class="nav-link" data-scroll-target="#worked-examples"><span class="header-section-number">5.1.4</span> Worked Examples</a></li>
-  <li><a href="#a-function-with-no-weak-derivative" id="toc-a-function-with-no-weak-derivative" class="nav-link" data-scroll-target="#a-function-with-no-weak-derivative"><span class="header-section-number">5.1.5</span> A Function With No Weak Derivative</a></li>
-  <li><a href="#summary-of-section" id="toc-summary-of-section" class="nav-link" data-scroll-target="#summary-of-section"><span class="header-section-number">5.1.6</span> Summary of Section</a></li>
-  <li><a href="#exercises-for-section" id="toc-exercises-for-section" class="nav-link" data-scroll-target="#exercises-for-section"><span class="header-section-number">5.1.7</span> Exercises for Section</a></li>
+  <li><a href="#summary-of-section" id="toc-summary-of-section" class="nav-link" data-scroll-target="#summary-of-section"><span class="header-section-number">5.1.5</span> Summary of Section</a></li>
+  <li><a href="#exercises-for-section" id="toc-exercises-for-section" class="nav-link" data-scroll-target="#exercises-for-section"><span class="header-section-number">5.1.6</span> Exercises for Section</a></li>
   </ul></li>
   <li><a href="#sec-18" id="toc-sec-18" class="nav-link" data-scroll-target="#sec-18"><span class="header-section-number">5.2</span> The Sobolev Space <span class="math inline">\(H^1\)</span></a>
   <ul class="collapse">
@@ -614,15 +613,9 @@ window.Quarto = {
 <p>where the integral over <span class="math inline">\((0, 1)\)</span> is the second piece in <a href="#exm-17_7" class="quarto-xref">Example&nbsp;<span>5.1</span></a>. Therefore <span class="math inline">\(H(x)\)</span> is the weak derivative of <span class="math inline">\(x_+\)</span>. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 </div>
 <hr>
-</section>
-<section id="a-function-with-no-weak-derivative" class="level3" data-number="5.1.5">
-<h3 data-number="5.1.5" class="anchored" data-anchor-id="a-function-with-no-weak-derivative"><span class="header-section-number">5.1.5</span> A Function With No Weak Derivative</h3>
-<hr>
-<div id="prp-17_10" class="proposition theorem">
-<p><span class="theorem-title"><strong>Proposition 5.3</strong></span> The Heaviside function <span class="math inline">\(H(x)\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1,1)\)</span>.</p>
-</div>
-<hr>
-<p><strong>Proof.</strong> Suppose, for contradiction, that <span class="math inline">\(v\in L^1_{\text{loc}}(-1,1)\)</span> satisfies <a href="#eq-17_3" class="quarto-xref"><span>5.4</span></a> for <span class="math inline">\(u=H\)</span>. For <span class="math inline">\(\phi\in C_c^\infty(-1,1)\)</span></p>
+<div id="exm-17_10" class="example theorem">
+<p><span class="theorem-title"><strong>Example 5.3 (a function with no weak derivative)</strong></span> Consider the Heaviside function <span class="math inline">\(H(x)\)</span> on <span class="math inline">\((-1,1)\)</span>, which is the weak derivative of <span class="math inline">\(x_+\)</span> by <a href="#exm-17_8" class="quarto-xref">Example&nbsp;<span>5.2</span></a>. We claim that <span class="math inline">\(H(x)\)</span> itself has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1,1)\)</span>.</p>
+<p>Suppose, for contradiction, that <span class="math inline">\(v\in L^1_{\text{loc}}(-1,1)\)</span> satisfies <a href="#eq-17_3" class="quarto-xref"><span>5.4</span></a> for <span class="math inline">\(u=H\)</span>. For <span class="math inline">\(\phi\in C_c^\infty(-1,1)\)</span></p>
 <p><span class="math display">\[
     \int_{-1}^1 H\phi'\,\mathrm{d}x = \int_0^1\phi'(x)\,\mathrm{d}x = \phi(1)-\phi(0) = -\phi(0),
 \]</span></p>
@@ -631,7 +624,8 @@ window.Quarto = {
     \int_{-1}^1 v(x)\phi(x)\,\mathrm{d}x = \phi(0) \qquad \text{for all }\phi\in C_c^\infty(-1,1).
 \tag{5.5}\]</span></span></p>
 <p>Now restrict to <span class="math inline">\(\phi\)</span> with support contained in <span class="math inline">\((0,1)\)</span> (so <span class="math inline">\(\phi(0)=0\)</span> automatically). Then <a href="#eq-17_4" class="quarto-xref"><span>5.5</span></a> gives <span class="math inline">\(\int_0^1 v\phi\,\mathrm{d}x=0\)</span> for all such <span class="math inline">\(\phi\)</span>, and by the Fundamental Lemma (<a href="#lem-17_2" class="quarto-xref">Lemma&nbsp;<span>5.1</span></a>), in its <span class="math inline">\(L^1_{\text{loc}}\)</span> form (<a href="#rmk-5-1-1">Remark 5.1.1</a>), <span class="math inline">\(v=0\)</span> a.e. on <span class="math inline">\((0,1)\)</span>. The same argument with <span class="math inline">\(\phi\)</span> supported in <span class="math inline">\((-1,0)\)</span> gives <span class="math inline">\(v=0\)</span> a.e. on <span class="math inline">\((-1,0)\)</span>. Hence <span class="math inline">\(v=0\)</span> a.e. on <span class="math inline">\((-1,1)\)</span> (a single point has no effect on an a.e. statement).</p>
-<p>But then the left side of <a href="#eq-17_4" class="quarto-xref"><span>5.5</span></a> is <span class="math inline">\(\int v\phi\,\mathrm{d}x = 0\)</span> for <em>every</em> <span class="math inline">\(\phi\in C_c^\infty(-1,1)\)</span>, while the right side is <span class="math inline">\(\phi(0)\)</span>, which you can make non-zero by a suitable choice of <span class="math inline">\(\phi\)</span> (<em>e.g.</em>, <span class="math inline">\(\phi(x)=\psi(2x)\)</span>, which vanishes outside <span class="math inline">\((-\tfrac12,\tfrac12)\)</span> and has <span class="math inline">\(\phi(0)=\mathrm{e}^{-1}\)</span>). This is a contradiction. Hence no such <span class="math inline">\(v\)</span> exists. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+<p>But then the left side of <a href="#eq-17_4" class="quarto-xref"><span>5.5</span></a> is <span class="math inline">\(\int v\phi\,\mathrm{d}x = 0\)</span> for <em>every</em> <span class="math inline">\(\phi\in C_c^\infty(-1,1)\)</span>, while the right side is <span class="math inline">\(\phi(0)\)</span>, which you can make non-zero by a suitable choice of <span class="math inline">\(\phi\)</span> (<em>e.g.</em>, <span class="math inline">\(\phi(x)=\psi(2x)\)</span> with the function <span class="math inline">\(\psi\)</span> of <a href="#eq-17_bump" class="quarto-xref"><span>5.2</span></a>, which vanishes outside <span class="math inline">\((-\tfrac12,\tfrac12)\)</span> and has <span class="math inline">\(\phi(0)=\mathrm{e}^{-1}\)</span>). This is a contradiction. Hence no such <span class="math inline">\(v\)</span> exists. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
+</div>
 <hr>
 <p><span id="idx-142"></span> <!-- index: Distribution --></p>
 <p><span id="idx-143"></span> <!-- index: Dirac delta function --></p>
@@ -647,13 +641,13 @@ window.Quarto = {
 <p>Let us sum up which functions have a weak derivative.</p>
 <ul>
 <li>Many continuous functions with corners, such as <span class="math inline">\(|x|\)</span>, have one. Such functions can belong to the Sobolev space <span class="math inline">\(H^1\)</span>, which we define in <a href="#sec-18" class="quarto-xref"><span>Section 5.2</span></a>.</li>
-<li>No function with a jump discontinuity has one. We proved this for the Heaviside function, and we state it without proof for the others.</li>
-<li>A continuous function need not have one. We state this without proof too.</li>
+<li>No function with a jump discontinuity has one. We proved this for the Heaviside function (<a href="#exm-17_10" class="quarto-xref">Example&nbsp;<span>5.3</span></a>), and we state it without proof for the others <span class="citation" data-cites="brezis2011functional">(see <a href="references.html#ref-brezis2011functional" role="doc-biblioref">Brezis 2011</a>, Theorem 8.2)</span>.</li>
+<li>A continuous function need not have one. We state this without proof too <span class="citation" data-cites="brezis2011functional">(see <a href="references.html#ref-brezis2011functional" role="doc-biblioref">Brezis 2011, sec. 8.2</a>, Remark 8)</span>.</li>
 </ul>
 <hr>
 </section>
-<section id="summary-of-section" class="level3" data-number="5.1.6">
-<h3 data-number="5.1.6" class="anchored" data-anchor-id="summary-of-section"><span class="header-section-number">5.1.6</span> Summary of Section</h3>
+<section id="summary-of-section" class="level3" data-number="5.1.5">
+<h3 data-number="5.1.5" class="anchored" data-anchor-id="summary-of-section"><span class="header-section-number">5.1.5</span> Summary of Section</h3>
 <ul>
 <li><strong>Locally integrable functions</strong> <span class="math inline">\(L^1_{\text{loc}}(a,b)\)</span> (<a href="#def-17_loc" class="quarto-xref">Definition&nbsp;<span>5.1</span></a>): the integral of <span class="math inline">\(|u|\)</span> over every interval <span class="math inline">\([c,d]\)</span> with <span class="math inline">\(a&lt;c&lt;d&lt;b\)</span> is finite.</li>
 <li><strong>Test functions</strong> <span class="math inline">\(C_c^\infty(a,b)\)</span>: smooth, compactly supported in <span class="math inline">\((a,b)\)</span>.</li>
@@ -664,12 +658,12 @@ window.Quarto = {
 </ul>
 <hr>
 </section>
-<section id="exercises-for-section" class="level3" data-number="5.1.7">
-<h3 data-number="5.1.7" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">5.1.7</span> Exercises for Section</h3>
+<section id="exercises-for-section" class="level3" data-number="5.1.6">
+<h3 data-number="5.1.6" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">5.1.6</span> Exercises for Section</h3>
 <p><strong>5.1.1</strong> Compute the weak derivative of <span class="math inline">\(u(x) = x|x|\)</span> on <span class="math inline">\((-1,1)\)</span> directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>, and verify your answer agrees with the classical derivative computed by differentiating <span class="math inline">\(u(x) = x^2\)</span> for <span class="math inline">\(x \geqslant 0\)</span> and <span class="math inline">\(u(x) = -x^2\)</span> for <span class="math inline">\(x&lt;0\)</span> separately.</p>
 <p><strong>5.1.2</strong> Let <span class="math inline">\(u(x) = \max\{1-|x|,0\}\)</span> (the ‘tent function’ of <a href="Chapter1.html#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>) on <span class="math inline">\((-2,2)\)</span>. Compute the weak derivative directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a> (split the integral into the appropriate pieces).</p>
 <p><strong>5.1.3</strong> Show that <span class="math inline">\(u(x)=\mathrm{sgn}(x)\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1,1)\)</span>.</p>
-<p>(<strong>Hint</strong>: write <span class="math inline">\(\mathrm{sgn}(x)=2H(x)-1\)</span> and use <a href="#prp-17_10" class="quarto-xref">Proposition&nbsp;<span>5.3</span></a>.)</p>
+<p>(<strong>Hint</strong>: write <span class="math inline">\(\mathrm{sgn}(x)=2H(x)-1\)</span> and use <a href="#exm-17_10" class="quarto-xref">Example&nbsp;<span>5.3</span></a>.)</p>
 <!-- **5.1.6** ★ Generalise @prp-17_10: show that if $u:(a,b)\to\mathbb{R}$ is monotonic and has a jump discontinuity at some interior point $c\in(a,b)$ 
 (*i.e.*, $u(c^-)\neq u(c^+)$, both one-sided limits existing), then $u$ has no weak derivative in $L^1_{\text{loc}}(a,b)$. 
 
@@ -738,7 +732,7 @@ window.Quarto = {
 </figure>
 </div>
 </center>
-<p><strong>5.1.3</strong> Suppose, for a contradiction, that <span class="math inline">\(\mathrm{sgn}(x)\)</span> has a weak derivative <span class="math inline">\(v\in L^1_{\text{loc}}(-1, 1)\)</span>. We have <span class="math inline">\(H(x) = \tfrac12\mathrm{sgn}(x) + \tfrac12\)</span> for <span class="math inline">\(x\neq0\)</span>, and a constant has weak derivative zero. The relation <a href="#eq-17_3" class="quarto-xref"><span>5.4</span></a> is linear in the function and its weak derivative. Therefore <span class="math inline">\(\tfrac12v\)</span> would be a weak derivative of <span class="math inline">\(H\)</span>. By <a href="#prp-17_10" class="quarto-xref">Proposition&nbsp;<span>5.3</span></a>, <span class="math inline">\(H\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1, 1)\)</span>, and we have a contradiction.</p>
+<p><strong>5.1.3</strong> Suppose, for a contradiction, that <span class="math inline">\(\mathrm{sgn}(x)\)</span> has a weak derivative <span class="math inline">\(v\in L^1_{\text{loc}}(-1, 1)\)</span>. We have <span class="math inline">\(H(x) = \tfrac12\mathrm{sgn}(x) + \tfrac12\)</span> for <span class="math inline">\(x\neq0\)</span>, and a constant has weak derivative zero. The relation <a href="#eq-17_3" class="quarto-xref"><span>5.4</span></a> is linear in the function and its weak derivative. Therefore <span class="math inline">\(\tfrac12v\)</span> would be a weak derivative of <span class="math inline">\(H\)</span>. By <a href="#exm-17_10" class="quarto-xref">Example&nbsp;<span>5.3</span></a>, <span class="math inline">\(H\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1, 1)\)</span>, and we have a contradiction.</p>
 <!-- **5.1.6** ★ Consider an interval $(c - \varepsilon, c + \varepsilon)$ for $c \in (a, b)$ and $\varepsilon > 0$ such that $(c - \varepsilon, c + \varepsilon)
 \subset (a, b)$.  We have that $u$ is monotonic, but at $x = c$ $\lambda = u(c^+) - u(c^-) \ne 0$.  Define $w\in C^1(c - \varepsilon, c + \varepsilon)$
 such that
@@ -774,7 +768,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <ul>
 <li>A function in <span class="math inline">\(C^1(a,b)\)</span> is in <span class="math inline">\(H^1(a,b)\)</span> if the function and its derivative are both in <span class="math inline">\(L^2(a,b)\)</span>. This follows from <a href="#prp-17_6" class="quarto-xref">Proposition&nbsp;<span>5.2</span></a>.</li>
 <li>A function with a corner can be in <span class="math inline">\(H^1(a,b)\)</span>. For example, <span class="math inline">\(|x|\)</span> is, because its weak derivative is bounded (see <a href="#exm-17_7" class="quarto-xref">Example&nbsp;<span>5.1</span></a>).</li>
-<li>Functions with a jump discontinuity are not in <span class="math inline">\(H^1(a,b)\)</span>, by <a href="#thm-18_4" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a> below. For the Heaviside function <span class="math inline">\(H(x)\)</span> with <span class="math inline">\(0\in(a,b)\)</span> we know this already from <a href="#prp-17_10" class="quarto-xref">Proposition&nbsp;<span>5.3</span></a>.</li>
+<li>Functions with a jump discontinuity are not in <span class="math inline">\(H^1(a,b)\)</span>, by <a href="#thm-18_4" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a> below. For the Heaviside function <span class="math inline">\(H(x)\)</span> with <span class="math inline">\(0\in(a,b)\)</span> we know this already from <a href="#exm-17_10" class="quarto-xref">Example&nbsp;<span>5.3</span></a>.</li>
 </ul>
 <hr>
 <p><span id="idx-145"></span> <!-- index: Sobolev space; $H^1$ inner product and norm --></p>
@@ -1074,7 +1068,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <h3 data-number="5.3.3" class="anchored" data-anchor-id="worked-examples-1"><span class="header-section-number">5.3.3</span> Worked Examples</h3>
 <hr>
 <div id="exm-19_2" class="example theorem">
-<p><span class="theorem-title"><strong>Example 5.3 (Shortest path)</strong></span> Let <span class="math inline">\(F(x, u, p) = \sqrt{1 + p^2}\)</span>, so that <span class="math inline">\(J[u]=\int_a^b\sqrt{1+(u')^2}\,\mathrm{d}x\)</span> is the length of the graph of <span class="math inline">\(u\)</span>. Here <span class="math inline">\(F_u=0\)</span> and <span class="math inline">\(F_p = p/\sqrt{1+p^2}\)</span>. The Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> gives</p>
+<p><span class="theorem-title"><strong>Example 5.4 (Shortest path)</strong></span> Let <span class="math inline">\(F(x, u, p) = \sqrt{1 + p^2}\)</span>, so that <span class="math inline">\(J[u]=\int_a^b\sqrt{1+(u')^2}\,\mathrm{d}x\)</span> is the length of the graph of <span class="math inline">\(u\)</span>. Here <span class="math inline">\(F_u=0\)</span> and <span class="math inline">\(F_p = p/\sqrt{1+p^2}\)</span>. The Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> gives</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}x}\!\left[\frac{u'}{\sqrt{1+(u')^2}}\right] = 0
     \quad\Rightarrow\quad
@@ -1092,7 +1086,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </div>
 <hr>
 <div id="exm-19_3" class="example theorem">
-<p><span class="theorem-title"><strong>Example 5.4 (Dirichlet’s principle)</strong></span> Let <span class="math inline">\(f\in C[a, b]\)</span> and <span class="math inline">\(F(x, u, p) = \tfrac12p^2 - f(x)u\)</span>, so that <span class="math inline">\(J[u]=\int_a^b\bigl[\tfrac12(u')^2-fu\bigr]\mathrm{d}x\)</span>. This <span class="math inline">\(J\)</span> is called the <strong>Dirichlet functional</strong> or the <strong>energy functional</strong>. Here <span class="math inline">\(F_u = -f\)</span> and <span class="math inline">\(F_p = p = u'\)</span>. The Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> reads</p>
+<p><span class="theorem-title"><strong>Example 5.5 (Dirichlet’s principle)</strong></span> Let <span class="math inline">\(f\in C[a, b]\)</span> and <span class="math inline">\(F(x, u, p) = \tfrac12p^2 - f(x)u\)</span>, so that <span class="math inline">\(J[u]=\int_a^b\bigl[\tfrac12(u')^2-fu\bigr]\mathrm{d}x\)</span>. This <span class="math inline">\(J\)</span> is called the <strong>Dirichlet functional</strong> or the <strong>energy functional</strong>. Here <span class="math inline">\(F_u = -f\)</span> and <span class="math inline">\(F_p = p = u'\)</span>. The Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> reads</p>
 <p><span class="math display">\[
     \frac{\mathrm{d}}{\mathrm{d}x}(u') = -f
     \quad\Rightarrow\quad u'' = -f
@@ -1113,7 +1107,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </ol>
 </div>
 <hr>
-<p>Part (i) was shown in <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.4</span></a>, where we also explained why the argument of <a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> works when <span class="math inline">\(f\)</span> is only continuous.</p>
+<p>Part (i) was shown in <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.5</span></a>, where we also explained why the argument of <a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a> works when <span class="math inline">\(f\)</span> is only continuous.</p>
 <p><strong>Proof of (ii).</strong> Let <span class="math inline">\(v\in\mathcal{A}\)</span> be arbitrary and write <span class="math inline">\(w = v - u\)</span>. Then <span class="math inline">\(w(a) = w(b) = 0\)</span> (since <span class="math inline">\(u, v\)</span> share the same boundary values). Compute, using <span class="math inline">\(v = u + w\)</span>, <span class="math inline">\(v' = u' + w'\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
@@ -1191,7 +1185,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p><span class="math display">\[
     \Delta u = -f, \qquad \text{i.e.}, \qquad -\Delta u = f,
 \]</span></p>
-<p>exactly the <span class="math inline">\(n\)</span>-dimensional Poisson equation. This is the higher-dimensional analogue of Dirichlet’s principle, <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.4</span></a>. We return to this equation, in its weak form, in <a href="#sec-20" class="quarto-xref"><span>Section 5.4</span></a>.</p>
+<p>exactly the <span class="math inline">\(n\)</span>-dimensional Poisson equation. This is the higher-dimensional analogue of Dirichlet’s principle, <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.5</span></a>. We return to this equation, in its weak form, in <a href="#sec-20" class="quarto-xref"><span>Section 5.4</span></a>.</p>
 <hr>
 </section>
 <section id="summary-of-section-2" class="level3" data-number="5.3.7">
@@ -1243,7 +1237,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 \]</span></p>
 <p>using <span class="math inline">\(w(0) = w(1) = 0\)</span>.</p>
 <p>Every <span class="math inline">\(v\in C^1[0, 1]\)</span> with <span class="math inline">\(v(0) = 0\)</span> and <span class="math inline">\(v(1) = 1\)</span> can be written as <span class="math inline">\(v = u + w\)</span> with such a <span class="math inline">\(w\)</span>, which gives <span class="math inline">\(J[v] = J[u] + \int_0^1 (w')^2\,\mathrm{d}x \geqslant J[u]\)</span>. Equality holds only if <span class="math inline">\(w'\equiv0\)</span>, because <span class="math inline">\((w')^2\)</span> is continuous and non-negative. Then <span class="math inline">\(w\)</span> is constant, and since <span class="math inline">\(w(0) = 0\)</span> we have that <span class="math inline">\(w \equiv 0\)</span> and <span class="math inline">\(v = u\)</span>. Hence <span class="math inline">\(u(x)=x\)</span> is the unique minimiser.</p>
-<p><strong>5.3.3</strong> Given <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span>, which is the functional of <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.4</span></a> with <span class="math inline">\(f = 1\)</span>, the Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> is</p>
+<p><strong>5.3.3</strong> Given <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span>, which is the functional of <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.5</span></a> with <span class="math inline">\(f = 1\)</span>, the Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> is</p>
 <p><span class="math display">\[
     \frac{\partial F}{\partial u} = \frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{\partial F}{\partial u'}\right)
     \quad\Rightarrow\quad
@@ -1277,7 +1271,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p><span class="math display">\[
     \int_0^L u'\phi'\,\mathrm{d}x = \int_0^L f\phi\,\mathrm{d}x.
 \]</span></p>
-<p>We have met this identity before. For the Dirichlet functional of <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.4</span></a> it is the condition <span class="math inline">\(j'(0) = 0\)</span> from the proof of <a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>, before the integration by parts, with <span class="math inline">\(\phi\)</span> in place of <span class="math inline">\(\eta\)</span>.</p>
+<p>We have met this identity before. For the Dirichlet functional of <a href="#exm-19_3" class="quarto-xref">Example&nbsp;<span>5.5</span></a> it is the condition <span class="math inline">\(j'(0) = 0\)</span> from the proof of <a href="#thm-19_1" class="quarto-xref">Theorem&nbsp;<span>5.4</span></a>, before the integration by parts, with <span class="math inline">\(\phi\)</span> in place of <span class="math inline">\(\eta\)</span>.</p>
 <p>The identity contains only the first derivative of <span class="math inline">\(u\)</span>. It makes sense for every <span class="math inline">\(u\in H^1(0, L)\)</span>, which is much weaker than <span class="math inline">\(u\in C^2[0, L]\)</span>.</p>
 <p>The identity also holds for more functions <span class="math inline">\(\phi\)</span> than the test functions. Let <span class="math inline">\(\phi\in H^1_0(0, L)\)</span>. The extended integration by parts (<a href="#cor-18_6" class="quarto-xref">Corollary&nbsp;<span>5.1</span></a>), applied to <span class="math inline">\(\phi\)</span> and the <span class="math inline">\(C^1\)</span> function <span class="math inline">\(u'\)</span>, gives</p>
 <p><span class="math display">\[
