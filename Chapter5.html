@@ -667,7 +667,6 @@ window.Quarto = {
 <p><strong>5.1.1</strong> Compute the weak derivative of <span class="math inline">\(u(x) = x|x|\)</span> on <span class="math inline">\((-1,1)\)</span> directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>, and verify your answer agrees with the classical derivative computed by differentiating <span class="math inline">\(u(x) = x^2\)</span> for <span class="math inline">\(x \geqslant 0\)</span> and <span class="math inline">\(u(x) = -x^2\)</span> for <span class="math inline">\(x&lt;0\)</span> separately.</p>
 <p><strong>5.1.2</strong> Let <span class="math inline">\(u(x) = \max\{1-|x|,0\}\)</span> (the ‘tent function’ of <a href="Chapter1.html#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>) on <span class="math inline">\((-2,2)\)</span>. Compute the weak derivative directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a> (split the integral into the appropriate pieces).</p>
 <p><strong>5.1.3</strong> Show that <span class="math inline">\(u(x)=\mathrm{sgn}(x)\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1,1)\)</span>.</p>
-<p>(<strong>Hint</strong>: write <span class="math inline">\(\mathrm{sgn}(x)=2H(x)-1\)</span> and use <a href="#exm-17_10" class="quarto-xref">Example&nbsp;<span>5.3</span></a>.)</p>
 <!-- **5.1.6** ★ Generalise @prp-17_10: show that if $u:(a,b)\to\mathbb{R}$ is monotonic and has a jump discontinuity at some interior point $c\in(a,b)$ 
 (*i.e.*, $u(c^-)\neq u(c^+)$, both one-sided limits existing), then $u$ has no weak derivative in $L^1_{\text{loc}}(a,b)$. 
 
@@ -717,7 +716,9 @@ window.Quarto = {
         \int_{-2}^2 u\phi'\,\mathrm{d}x &amp;= \int_{-2}^{-1} 0\cdot \phi'\,\mathrm{d}x +  \int_{-1}^0 (1+x) \phi'\,\mathrm{d}x
                 +  \int_0^1 (1-x) \phi'\,\mathrm{d}x +  \int_{1}^{2} 0\cdot \phi'\,\mathrm{d}x \\[1.5ex]
             &amp;= \bigl[(1+x)\phi\bigr]_{-1}^0 - \int_{-1}^0 1\cdot\phi\,\mathrm{d}x + \bigl[(1-x)\phi\bigr]_0^1 - \int_0^1 (-1)\cdot\phi\,\mathrm{d}x \\[1.5ex]
-            &amp;= \phi(0) - \phi(0) - \int_{-1}^0 1\cdot\phi\,\mathrm{d}x - \int_0^1 (-1)\cdot\phi\,\mathrm{d}x.
+            &amp;= \phi(0) - \phi(0) - \int_{-1}^0 1\cdot\phi\,\mathrm{d}x - \int_0^1 (-1)\cdot\phi\,\mathrm{d}x
+            \\[1.5ex]
+            &amp;=  - \int_{-1}^0 1\cdot\phi\,\mathrm{d}x - \int_0^1 (-1)\cdot\phi\,\mathrm{d}x.
     \end{align*}
 \]</span></p>
 <p>Hence <span class="math inline">\(\displaystyle \int_{-2}^2 u\phi'\,\mathrm{d}x = -\int_{-2}^2 v\phi\,\mathrm{d}x\)</span> where <span class="math inline">\(v\)</span> is the weak derivative of <span class="math inline">\(u\)</span> defined by</p>
@@ -757,9 +758,14 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </section>
 <section id="sec-18" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="sec-18"><span class="header-section-number">5.2</span> The Sobolev Space <span class="math inline">\(H^1\)</span></h2>
+<p>A weak solution <span class="math inline">\(u\)</span> of the model problem in the introduction to this chapter satisfies</p>
+<p><span class="math display">\[
+    \int_0^L u'v'\,\mathrm{d}x = \int_0^L fv\,\mathrm{d}x
+\]</span></p>
+<p>for all functions <span class="math inline">\(v\)</span> with <span class="math inline">\(v(0) = v(L) = 0\)</span>. By the Cauchy–Schwarz inequality (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>), both integrals are finite if <span class="math inline">\(f\)</span>, <span class="math inline">\(v\)</span>, <span class="math inline">\(u'\)</span> and <span class="math inline">\(v'\)</span> are in <span class="math inline">\(L^2(0, L)\)</span>. Therefore we need functions which are in <span class="math inline">\(L^2\)</span> together with their weak derivative.</p>
 <section id="definition" class="level3" data-number="5.2.1">
 <h3 data-number="5.2.1" class="anchored" data-anchor-id="definition"><span class="header-section-number">5.2.1</span> Definition</h3>
-<p>We now define the space of functions in which we can use weak derivatives together with the <span class="math inline">\(L^2\)</span> theory of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>–<a href="Chapter3.html#sec-10" class="quarto-xref"><span>Section 3.2</span></a>.</p>
+<p>We now define the space of these functions. In this space we can use weak derivatives together with the <span class="math inline">\(L^2\)</span> theory of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>–<a href="Chapter3.html#sec-10" class="quarto-xref"><span>Section 3.2</span></a>.</p>
 <hr>
 <p><span id="idx-144"></span> <!-- index: Sobolev space --></p>
 <p><span id="idx-297"></span> <!-- index: Function spaces; $H^1$, Sobolev space --></p>
@@ -924,6 +930,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </section>
 <section id="the-space-h1_0" class="level3" data-number="5.2.5">
 <h3 data-number="5.2.5" class="anchored" data-anchor-id="the-space-h1_0"><span class="header-section-number">5.2.5</span> The Space <span class="math inline">\(H^1_0\)</span></h3>
+<p>In the model problem the solution is zero at both ends of the interval. We now define the space of all functions in <span class="math inline">\(H^1\)</span> with this property.</p>
 <hr>
 <p><span id="idx-150"></span> <!-- index: Sobolev space; $H^1_0$ --></p>
 <p><span id="idx-298"></span> <!-- index: Function spaces; $H^1_0$, functions in $H^1$ which are zero at the endpoints --></p>
