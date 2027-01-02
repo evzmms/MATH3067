@@ -608,7 +608,7 @@ Figure&nbsp;4.1: The geometry behind the characteristic equations. The solution 
         u_x = \frac{f'(x-ut)}{1+t\,f'(x-ut)}.
     \end{align*}
 \]</span></p>
-<p>In the last step we divide by <span class="math inline">\(1 + t\,f'(x-ut)\)</span>, which is not zero by assumption. This is the condition of the implicit function theorem, under which the smooth solution <span class="math inline">\(u(x, t)\)</span> exists.</p>
+<p>In the last step we divide by <span class="math inline">\(1 + t\,f'(x-ut)\)</span>, which is not zero by assumption. This is the condition of the <a href="#idx-285">implicit function theorem</a>, under which the smooth solution <span class="math inline">\(u(x, t)\)</span> exists.</p>
 <p>Differentiating <a href="#eq-13_7" class="quarto-xref"><span>4.7</span></a> with respect to <span class="math inline">\(t\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
@@ -1333,6 +1333,7 @@ Figure&nbsp;4.10: The profile of Exercise 4.2.1(b) becomes steeper. The initial 
 </div>
 <hr>
 <p><span id="idx-136"></span> <!-- index: $C^{1,2}$ space --></p>
+<p><span id="idx-292"></span> <!-- index: Function spaces; $C^{1,2}$, one continuous derivative in $t$ and two in $x$ --></p>
 <p>For example, for the transport equation the derivatives <span class="math inline">\(u_t\)</span> and <span class="math inline">\(u_x\)</span> have to be continuous. For the heat equation <span class="math inline">\(u_t = \kappa u_{xx}\)</span>, with diffusivity <span class="math inline">\(\kappa &gt; 0\)</span>, we need one continuous derivative in <span class="math inline">\(t\)</span> and two in <span class="math inline">\(x\)</span>. We write this as <span class="math inline">\(u \in C^{1,2}\)</span>, where the first index counts the derivatives in <span class="math inline">\(t\)</span> and the second those in <span class="math inline">\(x\)</span>. The derivative <span class="math inline">\(u_{tt}\)</span> does not appear in the equation and is not required.</p>
 <p>When the equation has a time variable, <span class="math inline">\(\Omega\)</span> is a region in space and time. The initial line <span class="math inline">\(t = 0\)</span> is then part of its boundary, and the initial data are boundary data. The derivatives in the equation are needed only inside <span class="math inline">\(\Omega\)</span>, that is, at positive times.</p>
 <p>By property 3 the initial data have to be continuous. Whether this is enough for a classical solution to exist depends on the equation:</p>
@@ -1446,6 +1447,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 <p><span id="idx-152"></span> <!-- index: Completeness --></p>
 <p><span id="idx-250"></span> <!-- index: Cauchy sequence --></p>
 <p><span id="idx-251"></span> <!-- index: Normed space --></p>
+<p><span id="idx-307"></span> <!-- index: Function spaces; normed space --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (Cauchy sequences and completeness)">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1465,6 +1467,7 @@ Figure&nbsp;4.11: A composite rod with <span class="math inline">\(k_2 = 3k_1\)<
 </div>
 </div>
 <p>Before answering this question, we have to choose the space of functions in which we look for a solution. We would like to construct the solution as a limit of smooth approximations, and this limit has to lie in the same space. The space therefore has to be complete.</p>
+<p><span id="idx-289"></span> <!-- index: Function spaces; $C[a,b]$ or $C^0[a,b]$, continuous functions --></p>
 <p>Continuous functions are the obvious candidates, but the space <span class="math inline">\(C^0[a,b]\)</span> of continuous functions on <span class="math inline">\([a,b]\)</span> is not complete with respect to the <span class="math inline">\(L^2\)</span> norm. In <a href="#ex-4-3-5">Exercise 4.3.5</a> we will see a sequence of continuous functions which is a Cauchy sequence in this norm, but whose limit is a step function.</p>
 <p>The space <span class="math inline">\(L^2\)</span> contains functions with jumps and corners, and it <em>is</em> complete. We state the completeness of <span class="math inline">\(L^2\)</span> in <a href="Chapter5.html#sec-18" class="quarto-xref"><span>Section 5.2</span></a>, where we first need it.</p>
 <p>The answer, which <a href="Chapter5.html#sec-17" class="quarto-xref"><span>Section 5.1</span></a>–<a href="Chapter5.html#sec-20" class="quarto-xref"><span>Section 5.4</span></a> work out for a model elliptic problem with rough data, is <strong>yes</strong>, and it requires</p>

@@ -1315,7 +1315,7 @@ Figure&nbsp;2.8: Solutions <span class="math inline">\(y\)</span> and <span clas
 </section>
 <section id="uniqueness-via-energy" class="level3" data-number="2.3.3">
 <h3 data-number="2.3.3" class="anchored" data-anchor-id="uniqueness-via-energy"><span class="header-section-number">2.3.3</span> Uniqueness via Energy</h3>
-<p>Energy conservation also gives a short proof of uniqueness for the linear equation <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a>. Note that <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> was stated and proved for a <em>first-order scalar</em> equation <span class="math inline">\(y' = f(x,y)\)</span>, and it does not apply to the second-order equation <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a> as it stands. We could rewrite <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a> as a first-order system and appeal to a version of the Picard–Lindelöf theorem for systems, but we have not proved one. The energy argument needs none of this, and it also works for PDEs.</p>
+<p>Energy conservation (<a href="#prp-7_1" class="quarto-xref">Proposition&nbsp;<span>2.1</span></a>) also gives a short proof of uniqueness for the linear equation <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a>. Note that <a href="#thm-5_1" class="quarto-xref">Theorem&nbsp;<span>2.1</span></a> was stated and proved for a <em>first-order scalar</em> equation <span class="math inline">\(y' = f(x,y)\)</span>, and it does not apply to the second-order equation <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a> as it stands. We could rewrite <a href="#eq-7_1" class="quarto-xref"><span>2.10</span></a> as a first-order system and appeal to a version of the Picard–Lindelöf theorem for systems, but we have not proved one. The energy argument needs none of this, and it also works for PDEs.</p>
 <hr>
 <div id="prp-7_2" class="proposition theorem">
 <p><span class="theorem-title"><strong>Proposition 2.2 (Uniqueness for the harmonic oscillator)</strong></span> The IVP <span class="math inline">\(\ddot x + \omega^2 x = 0\)</span>, <span class="math inline">\(x(0)=x_0\)</span>, <span class="math inline">\(\dot x(0) = v_0\)</span> has at most one solution.</p>
@@ -1524,7 +1524,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <p><span id="idx-60"></span> <!-- index: Norm --></p>
 <p>The energy methods of <a href="#sec-7" class="quarto-xref"><span>Section 2.3</span></a> measured the ‘size’ of a solution using a single number, <span class="math inline">\(E(t)\)</span>, built from <span class="math inline">\(x(t)\)</span> and <span class="math inline">\(\dot x(t)\)</span>. When we move from ODEs (where the solution at a given time is a number, or a finite list of numbers) to PDEs (where the solution at a given time is itself a function, of the space variables), we need a more systematic way to measure the ‘size’ of a function. For this we introduce <strong>norms on function spaces</strong>.</p>
 <p>Let us start with <span class="math inline">\(\mathbb{R}^n\)</span>. A vector <span class="math inline">\(\mathbfit{v} = (v_1,\ldots,v_n) \in \mathbb{R}^n\)</span> has a natural notion of size, the <strong>Euclidean norm</strong> <span class="math inline">\(|\mathbfit{v}| = \sqrt{v_1^2 + \cdots + v_n^2} = \sqrt{\mathbfit{v}\cdot\mathbfit{v}}\)</span>, built from the <strong>inner product</strong> <span class="math inline">\(\mathbfit{v}\cdot\mathbfit{w} = \sum_i v_iw_i\)</span>.</p>
-<p><span id="idx-61"></span> <!-- index: Function space --></p>
+<p><span id="idx-61"></span> <!-- index: Function spaces --></p>
 <p>The (suitably regular, <em>e.g.</em>, continuous) functions <span class="math inline">\(f : [a,b] \to \mathbb{R}\)</span> also form a vector space, with pointwise addition and scalar multiplication: <span class="math inline">\((f+g)(x) = f(x)+g(x)\)</span>, <span class="math inline">\((\lambda f)(x) = \lambda f(x)\)</span>. This space is <strong>infinite-dimensional</strong>: unlike in <span class="math inline">\(\mathbb{R}^n\)</span>, there is no finite list of ‘coordinates’ that determines a general function. We now define two norms and an inner product for such functions.</p>
 <hr>
 </section>
@@ -1584,6 +1584,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
 <hr>
 <p>The <span class="math inline">\(2\)</span> in the notation <span class="math inline">\(L^2\)</span> stands for the square under the integral, and <span class="math inline">\(L\)</span> stands for the mathematician Henri Lebesgue, who developed the modern theory of integration. For complex-valued functions we use <span class="math inline">\(\langle f,g\rangle = \int_a^b f(x)\overline{g(x)}\,\mathrm{d}x\)</span>, but for simplicity we shall work with real-valued functions throughout this section.</p>
 <p><span id="idx-65"></span> <!-- index: Inner product space --></p>
+<p><span id="idx-306"></span> <!-- index: Function spaces; inner product space --></p>
 <p>An inner product also has to satisfy three axioms. They are the properties of the dot product on <span class="math inline">\(\mathbb{R}^n\)</span> which you should have seen:</p>
 <ol type="1">
 <li><span class="math inline">\(\langle f,g\rangle = \langle g,f\rangle\)</span> (<em>symmetry</em>);</li>
@@ -1635,7 +1636,7 @@ Figure&nbsp;2.9: Phase-plane trajectories of the oscillator with <span class="ma
     \\ &amp;= \bigl(\|f\|_{L^2}+\|g\|_{L^2}\bigr)^2,
     \end{align*}
 \]</span></p>
-<p>using the Cauchy–Schwarz inequality in the middle step.</p>
+<p>using the Cauchy–Schwarz inequality (<a href="#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>) in the middle step.</p>
 <p>Taking square roots (both sides non-negative) gives the result. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
 <hr>
 <p>This shows that <span class="math inline">\(\|\cdot\|_{L^2}\)</span> is indeed a norm: positivity is the positive definiteness shown above, homogeneity is immediate from the definition, and the triangle inequality is <a href="#cor-8_4" class="quarto-xref">Corollary&nbsp;<span>2.3</span></a>. The continuous functions on <span class="math inline">\([a, b]\)</span> with this inner product are an infinite-dimensional analogue of <span class="math inline">\(\mathbb{R}^n\)</span> with the dot product.</p>
