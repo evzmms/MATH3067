@@ -449,12 +449,29 @@ window.Quarto = {
 <section id="recap-and-motivation" class="level3" data-number="5.1.1">
 <h3 data-number="5.1.1" class="anchored" data-anchor-id="recap-and-motivation"><span class="header-section-number">5.1.1</span> Recap and Motivation</h3>
 <p>Throughout this chapter <span class="math inline">\((a, b)\)</span> is a bounded interval, so that <span class="math inline">\(-\infty &lt; a &lt; b &lt; \infty\)</span>.</p>
-<p>Let us recall the main idea of <a href="Chapter4.html#sec-15_5" class="quarto-xref"><span>Section 4.3.5</span></a>. Let <span class="math inline">\(\phi \in C_c^\infty(a,b)\)</span>, that is, <span class="math inline">\(\phi\)</span> is a smooth function which is zero near <span class="math inline">\(a\)</span> and near <span class="math inline">\(b\)</span>. If <span class="math inline">\(u\)</span> is smooth, then integration by parts gives</p>
+<p>Let us recall the main idea of <a href="Chapter4.html#sec-15_5" class="quarto-xref"><span>Section 4.3.5</span></a>. Let <span class="math inline">\(\phi \in C_c^\infty(a,b)\)</span> be a test function, that is, a smooth function which is zero near <span class="math inline">\(a\)</span> and near <span class="math inline">\(b\)</span> (see <a href="#def-17_1" class="quarto-xref">Definition&nbsp;<span>5.2</span></a> below for the precise definition). If <span class="math inline">\(u\)</span> is smooth, then integration by parts gives</p>
 <p><span id="eq-17_1"><span class="math display">\[
     \int_a^b u'(x)\,\phi(x)\,\mathrm{d}x = -\int_a^b u(x)\,\phi'(x)\,\mathrm{d}x.
 \tag{5.1}\]</span></span></p>
-<p>The right-hand side contains no derivative of <span class="math inline">\(u\)</span>. It makes sense for every <span class="math inline">\(u \in L^2(a,b)\)</span>. It even makes sense for every <span class="math inline">\(u \in L^1_{\text{loc}}(a,b)\)</span>, which means that <span class="math inline">\(u\)</span> is integrable over every interval <span class="math inline">\([c,d]\)</span> with <span class="math inline">\(a &lt; c &lt; d &lt; b\)</span>.</p>
-<p>In this section we use <a href="#eq-17_1" class="quarto-xref"><span>5.1</span></a> to <em>define</em> the derivative of <span class="math inline">\(u\)</span>, even when <span class="math inline">\(u\)</span> is not classically differentiable.</p>
+<p>The right-hand side contains no derivative of <span class="math inline">\(u\)</span>. For which functions <span class="math inline">\(u\)</span> does the integral on the right-hand side exist? The function <span class="math inline">\(\phi'\)</span> is bounded, and it is zero outside some interval <span class="math inline">\([c,d]\)</span> with <span class="math inline">\(a &lt; c &lt; d &lt; b\)</span>. Therefore it is enough that the integral of <span class="math inline">\(|u|\)</span> over every such interval is finite. Functions with this property have a name.</p>
+<hr>
+<p><span id="idx-140"></span> <!-- index: Locally integrable function --></p>
+<div id="def-17_loc" class="definition theorem">
+<p><span class="theorem-title"><strong>Definition 5.1 (Locally integrable functions)</strong></span> A function <span class="math inline">\(u:(a,b)\to\mathbb{R}\)</span> is called <strong>locally integrable</strong> on <span class="math inline">\((a,b)\)</span> if</p>
+<p><span class="math display">\[
+    \int_c^d |u(x)|\,\mathrm{d}x &lt; \infty \qquad \text{for all } c \text{ and } d \text{ with } a &lt; c &lt; d &lt; b.
+\]</span></p>
+<p>The set of all locally integrable functions on <span class="math inline">\((a,b)\)</span> is denoted by <span class="math inline">\(L^1_{\text{loc}}(a,b)\)</span>.</p>
+</div>
+<hr>
+<p>The number <span class="math inline">\(1\)</span> in this notation means that we integrate the first power of <span class="math inline">\(|u|\)</span>. The letters ‘loc’ stand for <em>local</em>, because we integrate only over intervals <span class="math inline">\([c,d]\)</span> inside <span class="math inline">\((a,b)\)</span>.</p>
+<p>For the space <span class="math inline">\(L^2[a,b]\)</span> of <a href="Chapter3.html#sec-9" class="quarto-xref"><span>Section 3.1</span></a> we integrate the second power <span class="math inline">\(|u|^2\)</span> over the whole interval. From now on we denote it by <span class="math inline">\(L^2(a,b)\)</span>. This is the same space, because the values of a function at <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> do not change the integral.</p>
+<p>Every continuous function on <span class="math inline">\((a,b)\)</span> is locally integrable, because it is bounded on <span class="math inline">\([c,d]\)</span>. Its integral over the whole interval <span class="math inline">\((a,b)\)</span> may diverge. For example, let <span class="math inline">\(u(x) = 1/x\)</span> on the interval <span class="math inline">\((0,1)\)</span>. For <span class="math inline">\(0 &lt; c &lt; d &lt; 1\)</span> we have</p>
+<p><span class="math display">\[
+    \int_c^d \frac{1}{x}\,\mathrm{d}x = \log\frac{d}{c} &lt; \infty,
+\]</span></p>
+<p>and therefore <span class="math inline">\(u \in L^1_{\text{loc}}(0,1)\)</span>. When <span class="math inline">\(c \to 0^+\)</span>, this integral tends to infinity. Hence <span class="math inline">\(\int_0^1 \frac{1}{x}\,\mathrm{d}x\)</span> diverges.</p>
+<p>In this section we use <a href="#eq-17_1" class="quarto-xref"><span>5.1</span></a> to <em>define</em> the derivative of a locally integrable function <span class="math inline">\(u\)</span>, even when <span class="math inline">\(u\)</span> is not classically differentiable.</p>
 <p>For this definition to be useful, a function must not have two different derivatives. To prove this (<a href="#prp-17_5" class="quarto-xref">Proposition&nbsp;<span>5.1</span></a>), we need to know that if <span class="math inline">\(\int_a^b g\,\phi\,\mathrm{d}x = 0\)</span> for every test function <span class="math inline">\(\phi\)</span>, then <span class="math inline">\(g = 0\)</span> <a href="#idx-154">almost everywhere</a>. In <a href="#lem-17_2" class="quarto-xref">Lemma&nbsp;<span>5.1</span></a> below we prove this for continuous functions <span class="math inline">\(g\)</span>, which are then zero at every point. The general version is stated in <a href="#rmk-5-1-1">Remark 5.1.1</a>. The lemma has its name from the calculus of variations, where we use it again (<a href="#sec-19" class="quarto-xref"><span>Section 5.3</span></a>).</p>
 <hr>
 </section>
@@ -463,7 +480,7 @@ window.Quarto = {
 <hr>
 <p><span id="idx-137"></span> <!-- index: Test function --></p>
 <div id="def-17_1" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 5.1 (Test functions)</strong></span> The symbol <span class="math inline">\(C_c^\infty(a,b)\)</span> denotes the set of infinitely differentiable functions <span class="math inline">\(\phi:(a,b)\to\mathbb{R}\)</span> whose support is a compact (closed and bounded) subset of <span class="math inline">\((a,b)\)</span>. Here the <strong>support</strong> of <span class="math inline">\(\phi\)</span> is the smallest closed set outside which <span class="math inline">\(\phi\)</span> is zero. Equivalently, <span class="math inline">\(\phi\)</span> and all its derivatives vanish identically near <span class="math inline">\(a\)</span> and near <span class="math inline">\(b\)</span>. Elements of <span class="math inline">\(C_c^\infty(a,b)\)</span> are called <strong>test functions</strong>.</p>
+<p><span class="theorem-title"><strong>Definition 5.2 (Test functions)</strong></span> The symbol <span class="math inline">\(C_c^\infty(a,b)\)</span> denotes the set of infinitely differentiable functions <span class="math inline">\(\phi:(a,b)\to\mathbb{R}\)</span> whose support is a compact (closed and bounded) subset of <span class="math inline">\((a,b)\)</span>. Here the <strong>support</strong> of <span class="math inline">\(\phi\)</span> is the smallest closed set outside which <span class="math inline">\(\phi\)</span> is zero. Equivalently, <span class="math inline">\(\phi\)</span> and all its derivatives vanish identically near <span class="math inline">\(a\)</span> and near <span class="math inline">\(b\)</span>. Elements of <span class="math inline">\(C_c^\infty(a,b)\)</span> are called <strong>test functions</strong>.</p>
 </div>
 <hr>
 <p><span id="idx-138"></span> <!-- index: Bump function --></p>
@@ -500,33 +517,11 @@ window.Quarto = {
 <!-- I make int_{-\infty}^\infty psi(s) ds = (K_1(1/2) - K_0(1/2))/sqrt(e), but we probably don't care... -->
 <hr>
 <blockquote class="blockquote">
-<p><span id="rmk-5-1-1"></span><strong>Remark 5.1.1.</strong> <a href="#lem-17_2" class="quarto-xref">Lemma&nbsp;<span>5.1</span></a> extends to <span class="math inline">\(g\in L^1_{\text{loc}}(a,b)\)</span> (locally integrable, not necessarily continuous), with the conclusion <span class="math inline">\(g = 0\)</span> almost everywhere. The proof approximates <span class="math inline">\(g\)</span> by continuous functions and uses results from measure theory. We use this extended version freely below but do not prove it, as with other facts from real analysis (<em>e.g.</em>, the completeness of <span class="math inline">\(L^2\)</span>, stated in <a href="#sec-18_2" class="quarto-xref"><span>Section 5.2.2</span></a>).</p>
+<p><span id="rmk-5-1-1"></span><strong>Remark 5.1.1.</strong> <a href="#lem-17_2" class="quarto-xref">Lemma&nbsp;<span>5.1</span></a> extends to every locally integrable function <span class="math inline">\(g\in L^1_{\text{loc}}(a,b)\)</span>, which need not be continuous, with the conclusion <span class="math inline">\(g = 0\)</span> almost everywhere. The proof approximates <span class="math inline">\(g\)</span> by continuous functions and uses results from measure theory. We use this extended version freely below but do not prove it, as with other facts from real analysis (<em>e.g.</em>, the completeness of <span class="math inline">\(L^2\)</span>, stated in <a href="#sec-18_2" class="quarto-xref"><span>Section 5.2.2</span></a>).</p>
 </blockquote>
-<p><span id="idx-140"></span> <!-- index: Locally integrable function --></p>
-<div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (definition of $L^1_{\text{loc}}(a, b)$)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Self-study reminder (definition of <span class="math inline">\(L^1_{\text{loc}}(a, b)\)</span>)
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Let <span class="math inline">\(f:(a, b) \to \mathbb{R}\)</span> (or <span class="math inline">\(\mathbb{C}\)</span>). Then <span class="math inline">\(f\in L^1_{\text{loc}}(a, b)\)</span> if and only if</p>
-<p><span class="math display">\[
-    \int_c^d |f(x)|\,\mathrm{d}x &lt; \infty,
-\]</span></p>
-<p>for every <span class="math inline">\(a &lt; c &lt; d &lt; b\)</span>.</p>
-<p><strong>Example</strong>: For <span class="math inline">\(f(x) = 1/x\)</span> we do not have <span class="math inline">\(f\in L^1(0,1)\)</span> because <span class="math inline">\(\int_0^1 \tfrac{1}{x}\,\mathrm{d}x = [\log x]_0^1\)</span> which does not converge. However, <span class="math inline">\(f\in L^1_{\text{loc}}(0, 1)\)</span> because for every <span class="math inline">\(c\)</span> and <span class="math inline">\(d\)</span> that satisfy <span class="math inline">\(0&lt;c&lt;d&lt;1\)</span> we have <span class="math inline">\(\int_c^d |\tfrac{1}{x}|\,\mathrm{d}x = \log(d/c)\)</span> where <span class="math inline">\(0&lt;\log(d/c)&lt;\infty\)</span>. In other words, <span class="math inline">\(f(x) = \tfrac{1}{x}\)</span> is <em>locally</em> <span class="math inline">\(L^1\)</span>, because every interval <span class="math inline">\([c, d]\)</span> with <span class="math inline">\(c&gt;0\)</span> stays away from <span class="math inline">\(x = 0\)</span>, where the integral diverges.</p>
-</div>
-</div>
-</div>
 <p><span id="idx-154"></span> <!-- index: Almost everywhere --></p>
 <div class="callout callout-style-default callout-tip callout-titled" title="Self-study reminder (almost everywhere)">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -535,7 +530,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>A property holds <strong>almost everywhere</strong> on <span class="math inline">\((a, b)\)</span>, written <strong>a.e.</strong>, if the set of points where it fails can be covered by a sequence of intervals of arbitrarily small total length. A finite set of points is such a set, and so is any set <span class="math inline">\(\{x_1, x_2, x_3, \ldots\}\)</span> whose points form a sequence.</p>
 <p>These are the <a href="./Chapter2.html#idx-258">negligible sets</a> of <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>. In this chapter we work with integrals, and an integral does not change if we change the function on such a set. We therefore treat two functions <span class="math inline">\(f\)</span> and <span class="math inline">\(g\)</span> as ‘the same’ if <span class="math inline">\(f = g\)</span> a.e., which is equivalent to <span class="math inline">\(\int_a^b |f-g|\,\mathrm{d}x = 0\)</span>.</p>
@@ -549,7 +544,7 @@ window.Quarto = {
 <hr>
 <p><span id="idx-141"></span> <!-- index: Weak derivative --></p>
 <div id="def-17_4" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 5.2 (Weak derivative)</strong></span> Let <span class="math inline">\(u\in L^1_{\text{loc}}(a,b)\)</span>. A function <span class="math inline">\(v\in L^1_{\text{loc}}(a,b)\)</span> is a <strong>weak derivative</strong> of <span class="math inline">\(u\)</span>, written <span class="math inline">\(v = u'\)</span>, if</p>
+<p><span class="theorem-title"><strong>Definition 5.3 (Weak derivative)</strong></span> Let <span class="math inline">\(u\in L^1_{\text{loc}}(a,b)\)</span>. A function <span class="math inline">\(v\in L^1_{\text{loc}}(a,b)\)</span> is a <strong>weak derivative</strong> of <span class="math inline">\(u\)</span>, written <span class="math inline">\(v = u'\)</span>, if</p>
 <p><span id="eq-17_3"><span class="math display">\[
     \int_a^b u(x)\,\phi'(x)\,\mathrm{d}x = -\int_a^b v(x)\,\phi(x)\,\mathrm{d}x \qquad \text{for all } \phi\in C_c^\infty(a,b).
 \tag{5.4}\]</span></span></p>
@@ -562,7 +557,7 @@ window.Quarto = {
 </div>
 <hr>
 <p><strong>Proof.</strong> Subtracting the defining relation for <span class="math inline">\(v_1\)</span> from that for <span class="math inline">\(v_2\)</span>: <span class="math inline">\(\int_a^b(v_1-v_2)\phi\,\mathrm{d}x = 0\)</span> for all <span class="math inline">\(\phi\in C_c^\infty(a,b)\)</span>. By the Fundamental Lemma (in its <span class="math inline">\(L^1_{\text{loc}}\)</span> form, <a href="#rmk-5-1-1">Remark 5.1.1</a>), <span class="math inline">\(v_1 - v_2 = 0\)</span> a.e. <span style="float:right;"><span class="math inline">\(\blacksquare\)</span></span><br></p>
-<p>The proposition says only that <span class="math inline">\(v_1 = v_2\)</span> almost everywhere, and we cannot expect more. If we change <span class="math inline">\(v\)</span> at a single point, the integrals in <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a> do not change. For example, the weak derivative of <span class="math inline">\(|x|\)</span> is <span class="math inline">\(\mathrm{sgn}(x)\)</span>, as we show in <a href="#exm-17_7" class="quarto-xref">Example&nbsp;<span>5.1</span></a> below, and we can choose any value for it at <span class="math inline">\(x = 0\)</span>.</p>
+<p>The proposition says only that <span class="math inline">\(v_1 = v_2\)</span> almost everywhere, and we cannot expect more. If we change <span class="math inline">\(v\)</span> at a single point, the integrals in <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a> do not change. For example, the weak derivative of <span class="math inline">\(|x|\)</span> is <span class="math inline">\(\mathrm{sgn}(x)\)</span>, as we show in <a href="#exm-17_7" class="quarto-xref">Example&nbsp;<span>5.1</span></a> below, and we can choose any value for it at <span class="math inline">\(x = 0\)</span>.</p>
 <hr>
 <div id="prp-17_6" class="proposition theorem">
 <p><span class="theorem-title"><strong>Proposition 5.2 (Consistency with the classical derivative)</strong></span> If <span class="math inline">\(u\in C^1(a,b)\)</span>, then <span class="math inline">\(u\)</span> has a weak derivative, equal to its classical derivative <span class="math inline">\(u'_{\text{cl}}\)</span> (which is continuous, hence in <span class="math inline">\(L^1_{\text{loc}}(a,b)\)</span>).</p>
@@ -658,9 +653,10 @@ window.Quarto = {
 <section id="summary-of-section" class="level3" data-number="5.1.6">
 <h3 data-number="5.1.6" class="anchored" data-anchor-id="summary-of-section"><span class="header-section-number">5.1.6</span> Summary of Section</h3>
 <ul>
+<li><strong>Locally integrable functions</strong> <span class="math inline">\(L^1_{\text{loc}}(a,b)\)</span> (<a href="#def-17_loc" class="quarto-xref">Definition&nbsp;<span>5.1</span></a>): the integral of <span class="math inline">\(|u|\)</span> over every interval <span class="math inline">\([c,d]\)</span> with <span class="math inline">\(a&lt;c&lt;d&lt;b\)</span> is finite.</li>
 <li><strong>Test functions</strong> <span class="math inline">\(C_c^\infty(a,b)\)</span>: smooth, compactly supported in <span class="math inline">\((a,b)\)</span>.</li>
 <li><strong>Fundamental Lemma of the Calculus of Variations</strong> (proved for continuous <span class="math inline">\(g\)</span>): if <span class="math inline">\(\int g\phi=0\)</span> for all test functions <span class="math inline">\(\phi\)</span>, then <span class="math inline">\(g\equiv0\)</span>. Extends to <span class="math inline">\(g\in L^1_{\text{loc}}\)</span> (a.e.).</li>
-<li><strong>Weak derivative</strong> (<a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>): <span class="math inline">\(v=u'\)</span> if <span class="math inline">\(\int u\phi' = -\int v\phi\)</span> for all test functions <span class="math inline">\(\phi\)</span>. <strong>Unique</strong> almost everywhere (proved, via the <span class="math inline">\(L^1_{\text{loc}}\)</span> form of the Fundamental Lemma) and <strong>consistent</strong> with the classical derivative for <span class="math inline">\(u\in C^1(a,b)\)</span> (proved, via ordinary integration by parts).</li>
+<li><strong>Weak derivative</strong> (<a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>): <span class="math inline">\(v=u'\)</span> if <span class="math inline">\(\int u\phi' = -\int v\phi\)</span> for all test functions <span class="math inline">\(\phi\)</span>. <strong>Unique</strong> almost everywhere (proved, via the <span class="math inline">\(L^1_{\text{loc}}\)</span> form of the Fundamental Lemma) and <strong>consistent</strong> with the classical derivative for <span class="math inline">\(u\in C^1(a,b)\)</span> (proved, via ordinary integration by parts).</li>
 <li>The function <span class="math inline">\(|x|\)</span> has weak derivative <span class="math inline">\(\mathrm{sgn}(x)\)</span>; <span class="math inline">\(x_+=\max(x,0)\)</span> has weak derivative <span class="math inline">\(H(x)\)</span> (both proved by direct computation).</li>
 <li>The function <span class="math inline">\(H(x)\)</span> has <strong>no</strong> weak derivative in <span class="math inline">\(L^1_{\text{loc}}\)</span> (proved by contradiction), and the same is true of every function with a jump discontinuity (stated). A function with a corner can have one.</li>
 </ul>
@@ -668,8 +664,8 @@ window.Quarto = {
 </section>
 <section id="exercises-for-section" class="level3" data-number="5.1.7">
 <h3 data-number="5.1.7" class="anchored" data-anchor-id="exercises-for-section"><span class="header-section-number">5.1.7</span> Exercises for Section</h3>
-<p><strong>5.1.1</strong> Compute the weak derivative of <span class="math inline">\(u(x) = x|x|\)</span> on <span class="math inline">\((-1,1)\)</span> directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>, and verify your answer agrees with the classical derivative computed by differentiating <span class="math inline">\(u(x) = x^2\)</span> for <span class="math inline">\(x \geqslant 0\)</span> and <span class="math inline">\(u(x) = -x^2\)</span> for <span class="math inline">\(x&lt;0\)</span> separately.</p>
-<p><strong>5.1.2</strong> Let <span class="math inline">\(u(x) = \max\{1-|x|,0\}\)</span> (the ‘tent function’ of <a href="Chapter1.html#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>) on <span class="math inline">\((-2,2)\)</span>. Compute the weak derivative directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a> (split the integral into the appropriate pieces).</p>
+<p><strong>5.1.1</strong> Compute the weak derivative of <span class="math inline">\(u(x) = x|x|\)</span> on <span class="math inline">\((-1,1)\)</span> directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>, and verify your answer agrees with the classical derivative computed by differentiating <span class="math inline">\(u(x) = x^2\)</span> for <span class="math inline">\(x \geqslant 0\)</span> and <span class="math inline">\(u(x) = -x^2\)</span> for <span class="math inline">\(x&lt;0\)</span> separately.</p>
+<p><strong>5.1.2</strong> Let <span class="math inline">\(u(x) = \max\{1-|x|,0\}\)</span> (the ‘tent function’ of <a href="Chapter1.html#exm-l32" class="quarto-xref">Example&nbsp;<span>1.13</span></a>) on <span class="math inline">\((-2,2)\)</span>. Compute the weak derivative directly from <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a> (split the integral into the appropriate pieces).</p>
 <p><strong>5.1.3</strong> Show that <span class="math inline">\(u(x)=\mathrm{sgn}(x)\)</span> has no weak derivative in <span class="math inline">\(L^1_{\text{loc}}(-1,1)\)</span>.</p>
 <p>(<strong>Hint</strong>: write <span class="math inline">\(\mathrm{sgn}(x)=2H(x)-1\)</span> and use <a href="#prp-17_10" class="quarto-xref">Proposition&nbsp;<span>5.3</span></a>.)</p>
 <!-- **5.1.6** ★ Generalise @prp-17_10: show that if $u:(a,b)\to\mathbb{R}$ is monotonic and has a jump discontinuity at some interior point $c\in(a,b)$ 
@@ -677,7 +673,7 @@ window.Quarto = {
 
 (**Hint**: localise the argument of @prp-17_10 to a small interval around $c$, using monotonicity to control $u$ away from $c$.) -->
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -686,7 +682,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>5.1.1</strong> For <span class="math inline">\(u(x) = x|x|\)</span> on <span class="math inline">\((-1, 1)\)</span></p>
 <p><span class="math display">\[
@@ -767,10 +763,10 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p><span id="idx-144"></span> <!-- index: Sobolev space --></p>
 <div id="def-18_1" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 5.3 (Sobolev space)</strong></span> The <strong>Sobolev space</strong> <span class="math inline">\(H^1(a,b)\)</span> consists of all <span class="math inline">\(u\in L^2(a,b)\)</span> whose weak derivative <span class="math inline">\(u'\)</span> (<a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>) exists and also belongs to <span class="math inline">\(L^2(a,b)\)</span>.</p>
+<p><span class="theorem-title"><strong>Definition 5.4 (Sobolev space)</strong></span> The <strong>Sobolev space</strong> <span class="math inline">\(H^1(a,b)\)</span> consists of all <span class="math inline">\(u\in L^2(a,b)\)</span> whose weak derivative <span class="math inline">\(u'\)</span> (<a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>) exists and also belongs to <span class="math inline">\(L^2(a,b)\)</span>.</p>
 </div>
 <hr>
-<p>In <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a> we defined the weak derivative for functions in <span class="math inline">\(L^1_{\text{loc}}(a,b)\)</span>. Every function in <span class="math inline">\(L^2(a,b)\)</span> is of this kind, because on a bounded interval a function in <span class="math inline">\(L^2\)</span> is integrable by the Cauchy–Schwarz inequality (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>). We proved this inequality for continuous functions, but it holds for all functions in <span class="math inline">\(L^2(a,b)\)</span>, with the same proof.</p>
+<p>In <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a> we defined the weak derivative for functions in <span class="math inline">\(L^1_{\text{loc}}(a,b)\)</span> (<a href="#def-17_loc" class="quarto-xref">Definition&nbsp;<span>5.1</span></a>). Every function in <span class="math inline">\(L^2(a,b)\)</span> is of this kind, because on a bounded interval a function in <span class="math inline">\(L^2\)</span> is integrable by the Cauchy–Schwarz inequality (<a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>). We proved this inequality for continuous functions, but it holds for all functions in <span class="math inline">\(L^2(a,b)\)</span>, with the same proof.</p>
 <p>Let us see which functions are in <span class="math inline">\(H^1(a,b)\)</span>.</p>
 <ul>
 <li>A function in <span class="math inline">\(C^1(a,b)\)</span> is in <span class="math inline">\(H^1(a,b)\)</span> if the function and its derivative are both in <span class="math inline">\(L^2(a,b)\)</span>. This follows from <a href="#prp-17_6" class="quarto-xref">Proposition&nbsp;<span>5.2</span></a>.</li>
@@ -780,7 +776,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p><span id="idx-145"></span> <!-- index: Sobolev space; $H^1$ inner product and norm --></p>
 <div id="def-18_2" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 5.4 (<span class="math inline">\(H^1\)</span> inner product and norm)</strong></span> For <span class="math inline">\(u,v\in H^1(a,b)\)</span></p>
+<p><span class="theorem-title"><strong>Definition 5.5 (<span class="math inline">\(H^1\)</span> inner product and norm)</strong></span> For <span class="math inline">\(u,v\in H^1(a,b)\)</span></p>
 <p><span class="math display">\[
     \begin{align*}
         \langle u,v\rangle_{H^1} &amp;= \int_a^b uv\,\mathrm{d}x + \int_a^b u'v'\,\mathrm{d}x
@@ -808,7 +804,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p>You may picture completeness like this: the space has no holes, and a Cauchy sequence always has a limit inside the space. By contrast <span class="math inline">\(C^0[a, b]\)</span> is <em>not</em> complete in the <span class="math inline">\(L^2\)</span> norm, as <a href="./Chapter4.html#ex-4-3-5">Exercise 4.3.5</a> shows. This is why in this chapter we work with <span class="math inline">\(L^2\)</span> and not with continuous functions.</p>
 <hr>
 <div id="thm-18_3" class="theorem">
-<p><span class="theorem-title"><strong>Theorem 5.1</strong></span> The space <span class="math inline">\(H^1(a,b)\)</span>, with the inner product of <a href="#def-18_2" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>, is complete. It is therefore a Hilbert space.</p>
+<p><span class="theorem-title"><strong>Theorem 5.1</strong></span> The space <span class="math inline">\(H^1(a,b)\)</span>, with the inner product of <a href="#def-18_2" class="quarto-xref">Definition&nbsp;<span>5.5</span></a>, is complete. It is therefore a Hilbert space.</p>
 </div>
 <hr>
 <p><strong>Proof</strong>. Let <span class="math inline">\((u_n)\)</span> be Cauchy in <span class="math inline">\(H^1\)</span>. Since <span class="math inline">\(\|u_n-u_m\|_{H^1}^2 = \|u_n-u_m\|_{L^2}^2 + \|u_n'-u_m'\|_{L^2}^2 \to 0\)</span>, both <span class="math inline">\((u_n)\)</span> and <span class="math inline">\((u_n')\)</span> are Cauchy in <span class="math inline">\(L^2(a,b)\)</span>. By the <a href="#l2-complete">completeness of <span class="math inline">\(L^2\)</span></a> there exist <span class="math inline">\(u, v \in L^2(a,b)\)</span> with <span class="math inline">\(u_n\to u\)</span> and <span class="math inline">\(u_n'\to v\)</span> in <span class="math inline">\(L^2\)</span>.</p>
@@ -846,7 +842,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p>Here <span class="math inline">\(C[a,b]\)</span> is the space of continuous functions on <span class="math inline">\([a,b]\)</span>, which we have also written as <span class="math inline">\(C^0[a,b]\)</span>.</p>
 <p>Let us explain the word <em>representative</em>. In <span class="math inline">\(L^2\)</span> we do not distinguish between functions that agree a.e. For example, if we change a function at a single point, it is still the same element of <span class="math inline">\(L^2\)</span>. One element of <span class="math inline">\(L^2\)</span> is therefore represented by many functions, and most of them are not continuous. The theorem says that for <span class="math inline">\(u\in H^1\)</span> one of them is continuous. There is only one, because two continuous functions that agree a.e. agree everywhere (by the argument for positive definiteness in <a href="Chapter2.html#sec-8" class="quarto-xref"><span>Section 2.4</span></a>).</p>
-<p>When we speak of the values of <span class="math inline">\(u\in H^1\)</span> at the endpoints, as in <a href="#def-18_9" class="quarto-xref">Definition&nbsp;<span>5.5</span></a> below, we mean the values of this continuous representative.</p>
+<p>When we speak of the values of <span class="math inline">\(u\in H^1\)</span> at the endpoints, as in <a href="#def-18_9" class="quarto-xref">Definition&nbsp;<span>5.6</span></a> below, we mean the values of this continuous representative.</p>
 <hr>
 <p><strong>Proof for <span class="math inline">\(u\in C^1[a,b]\)</span></strong>. By the Fundamental Theorem of Calculus, <span class="math inline">\(u(x)-u(y) = \int_y^x u'(t)\,\mathrm{d}t\)</span> for <span class="math inline">\(x\geqslant y\)</span> (and symmetrically for <span class="math inline">\(x&lt;y\)</span>). By the Cauchy–Schwarz inequality you proved in <a href="Chapter2.html#thm-8_3" class="quarto-xref">Theorem&nbsp;<span>2.6</span></a>, applied to the constant function <span class="math inline">\(1\)</span> and <span class="math inline">\(u'\)</span> on <span class="math inline">\([y, x]\)</span></p>
 <p><span class="math display">\[
@@ -891,7 +887,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p>with equality if and only if <span class="math inline">\(u(x) = c\sin(\pi x/L)\)</span> for some constant <span class="math inline">\(c\in\mathbb{R}\)</span>.</p>
 </div>
 <hr>
-<p>The boundary condition is needed. Take <span class="math inline">\(u\equiv 1\)</span> on <span class="math inline">\((0,L)\)</span>: then <span class="math inline">\(\|u\|_{L^2(0,L)} = \sqrt{L} &gt; 0\)</span> while <span class="math inline">\(\|u'\|_{L^2(0,L)} = 0\)</span>, so no inequality of this shape can hold on all of <span class="math inline">\(H^1(0,L)\)</span>. Vanishing at the endpoints rules such functions out, and the estimate is stated only for functions that vanish at both endpoints. The space of these functions is denoted by <span class="math inline">\(H^1_0\)</span> (<a href="#def-18_9" class="quarto-xref">Definition&nbsp;<span>5.5</span></a> below).</p>
+<p>The boundary condition is needed. Take <span class="math inline">\(u\equiv 1\)</span> on <span class="math inline">\((0,L)\)</span>: then <span class="math inline">\(\|u\|_{L^2(0,L)} = \sqrt{L} &gt; 0\)</span> while <span class="math inline">\(\|u'\|_{L^2(0,L)} = 0\)</span>, so no inequality of this shape can hold on all of <span class="math inline">\(H^1(0,L)\)</span>. Vanishing at the endpoints rules such functions out, and the estimate is stated only for functions that vanish at both endpoints. The space of these functions is denoted by <span class="math inline">\(H^1_0\)</span> (<a href="#def-18_9" class="quarto-xref">Definition&nbsp;<span>5.6</span></a> below).</p>
 <hr>
 <p><strong>Proof.</strong> Let us expand <span class="math inline">\(u\)</span> in the Fourier sine series you computed in <a href="Chapter3.html#sec-9" class="quarto-xref"><span>Section 3.1</span></a>: <span class="math inline">\(u(x) = \sum_{n=1}^\infty B_n \sin(n\pi x/L)\)</span>, with <span class="math inline">\(B_n = \frac{2}{L}\int_0^L u\sin(n\pi x/L)\,\mathrm{d}x\)</span>. The equality means that the partial sums of the series converge to <span class="math inline">\(u\)</span> in the <span class="math inline">\(L^2\)</span> norm (see <a href="Chapter3.html#def-10_3" class="quarto-xref">Definition&nbsp;<span>3.3</span></a>). By Parseval’s identity for the half-range sine series (proved as for the cosine series in <a href="./Chapter3.html#ex-3-2-4">Exercise 3.2.4</a>, with the squared norms <span class="math inline">\(L/2\)</span> of <a href="Chapter3.html#eq-9_7" class="quarto-xref"><span>3.7</span></a>):</p>
 <p><span id="eq-18_3"><span class="math display">\[
@@ -927,16 +923,16 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p><span id="idx-150"></span> <!-- index: Sobolev space; $H^1_0$ --></p>
 <div id="def-18_9" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 5.5</strong></span> We define <span class="math inline">\(H^1_0(a,b) = \{u\in H^1(a,b) : u(a) = u(b) = 0\}\)</span>, where the boundary values are understood via the continuous representative of <a href="#thm-18_4" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a>.</p>
+<p><span class="theorem-title"><strong>Definition 5.6</strong></span> We define <span class="math inline">\(H^1_0(a,b) = \{u\in H^1(a,b) : u(a) = u(b) = 0\}\)</span>, where the boundary values are understood via the continuous representative of <a href="#thm-18_4" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a>.</p>
 </div>
 <hr>
-<p>The Poincaré inequality (<a href="#thm-18_7" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>) holds on the space <span class="math inline">\(H^1_0(a,b)\)</span>, with <span class="math inline">\(L = b - a\)</span> the length of the interval. As <a href="#sec-20" class="quarto-xref"><span>Section 5.4</span></a> will show, this is also the space for the weak formulation of Dirichlet boundary value problems. One can show (we state without proof) that <span class="math inline">\(H^1_0(a,b)\)</span> coincides with the closure of <span class="math inline">\(C_c^\infty(a,b)\)</span> in the <span class="math inline">\(H^1\)</span> norm, that is, with the set of all limits in this norm of sequences of test functions. We use <a href="#def-18_9" class="quarto-xref">Definition&nbsp;<span>5.5</span></a> as the definition.</p>
+<p>The Poincaré inequality (<a href="#thm-18_7" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>) holds on the space <span class="math inline">\(H^1_0(a,b)\)</span>, with <span class="math inline">\(L = b - a\)</span> the length of the interval. As <a href="#sec-20" class="quarto-xref"><span>Section 5.4</span></a> will show, this is also the space for the weak formulation of Dirichlet boundary value problems. One can show (we state without proof) that <span class="math inline">\(H^1_0(a,b)\)</span> coincides with the closure of <span class="math inline">\(C_c^\infty(a,b)\)</span> in the <span class="math inline">\(H^1\)</span> norm, that is, with the set of all limits in this norm of sequences of test functions. We use <a href="#def-18_9" class="quarto-xref">Definition&nbsp;<span>5.6</span></a> as the definition.</p>
 <hr>
 </section>
 <section id="towards-higher-dimensions" class="level3" data-number="5.2.6">
 <h3 data-number="5.2.6" class="anchored" data-anchor-id="towards-higher-dimensions"><span class="header-section-number">5.2.6</span> Towards Higher Dimensions</h3>
 <p><span id="idx-151"></span> <!-- index: Weak gradient --></p>
-<p>For a bounded domain <span class="math inline">\(\Omega\subset\mathbb{R}^n\)</span>, the <strong>weak gradient</strong> <span class="math inline">\(\nabla u = (\partial_1u,\ldots,\partial_nu)\)</span> is defined component-by-component exactly as in <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>, with each <span class="math inline">\(\partial_i u\)</span> a weak derivative in the <span class="math inline">\(i\)</span>-th coordinate direction against test functions <span class="math inline">\(\phi\in C_c^\infty(\Omega)\)</span>, that is, smooth functions on <span class="math inline">\(\Omega\)</span> which are zero outside some compact subset of <span class="math inline">\(\Omega\)</span>. The Sobolev space</p>
+<p>For a bounded domain <span class="math inline">\(\Omega\subset\mathbb{R}^n\)</span>, the <strong>weak gradient</strong> <span class="math inline">\(\nabla u = (\partial_1u,\ldots,\partial_nu)\)</span> is defined component-by-component exactly as in <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>, with each <span class="math inline">\(\partial_i u\)</span> a weak derivative in the <span class="math inline">\(i\)</span>-th coordinate direction against test functions <span class="math inline">\(\phi\in C_c^\infty(\Omega)\)</span>, that is, smooth functions on <span class="math inline">\(\Omega\)</span> which are zero outside some compact subset of <span class="math inline">\(\Omega\)</span>. The Sobolev space</p>
 <p><span class="math display">\[
     H^1(\Omega) = \{u\in L^2(\Omega) : \nabla u \in L^2(\Omega;\mathbb{R}^n)\}, \qquad \|u\|_{H^1(\Omega)}^2
     = \|u\|_{L^2(\Omega)}^2 + \|\nabla u\|_{L^2(\Omega)}^2,
@@ -961,13 +957,13 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </section>
 <section id="exercises-for-section-1" class="level3" data-number="5.2.8">
 <h3 data-number="5.2.8" class="anchored" data-anchor-id="exercises-for-section-1"><span class="header-section-number">5.2.8</span> Exercises for Section</h3>
-<p><strong>5.2.1</strong> For which <span class="math inline">\(\alpha&gt;0\)</span> is <span class="math inline">\(u(x)=x^\alpha\)</span> in <span class="math inline">\(H^1(0,1)\)</span> (<a href="#def-18_1" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>)?</p>
+<p><strong>5.2.1</strong> For which <span class="math inline">\(\alpha&gt;0\)</span> is <span class="math inline">\(u(x)=x^\alpha\)</span> in <span class="math inline">\(H^1(0,1)\)</span> (<a href="#def-18_1" class="quarto-xref">Definition&nbsp;<span>5.4</span></a>)?</p>
 <p>(<strong>Hint</strong>: compute <span class="math inline">\(u'=\alpha x^{\alpha-1}\)</span> and determine for which <span class="math inline">\(\alpha\)</span> the integral <span class="math inline">\(\int_0^1(u')^2\,\mathrm{d}x\)</span> converges.)</p>
 <p><strong>5.2.2</strong> Verify directly (by computing both norms explicitly) that equality holds in the Poincaré inequality <a href="#eq-18_2" class="quarto-xref"><span>5.8</span></a> for <span class="math inline">\(u(x) = \sin(\pi x/L)\)</span>.</p>
 <p><strong>5.2.3</strong> Let <span class="math inline">\(u\in C^1[a,b]\)</span> with <span class="math inline">\(\|u'\|_{L^2(a,b)}\leqslant M\)</span>. Show that <span class="math inline">\(\|u\|_\infty \leqslant |u(a)| + (b-a)^{1/2}M\)</span>.</p>
 <p>(<strong>Hint</strong>: apply <a href="#eq-18_1" class="quarto-xref"><span>5.6</span></a> with <span class="math inline">\(y=a\)</span> fixed.)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -976,7 +972,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>5.2.1</strong> First note that <span class="math inline">\(u = x^\alpha\)</span> lies in <span class="math inline">\(L^2(0, 1)\)</span> for every <span class="math inline">\(\alpha&gt;0\)</span>, since <span class="math inline">\(\int_0^1 x^{2\alpha}\,\mathrm{d}x = 1/(2\alpha+1)\)</span> is finite. Whether <span class="math inline">\(u\)</span> is in <span class="math inline">\(H^1(0, 1)\)</span> depends only on its derivative. Following the hint, <span class="math inline">\(u' = \alpha x^{\alpha-1}\)</span> (the weak derivative, by <a href="#prp-17_6" class="quarto-xref">Proposition&nbsp;<span>5.2</span></a>, since <span class="math inline">\(u\in C^1(0,1)\)</span>)</p>
 <p><span class="math display">\[
@@ -1209,7 +1205,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p><span id="ex-5-3-3"></span><strong>5.3.3</strong> Using Dirichlet’s principle (<a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>), find the explicit minimiser of <span class="math inline">\(J[u]=\int_0^1[\tfrac12(u')^2-u]\,\mathrm{d}x\)</span> over <span class="math inline">\(u(0)=u(1)=0\)</span>, by solving the corresponding boundary value problem <span class="math inline">\(-u'' = 1\)</span>.</p>
 <p><strong>5.3.4</strong> Find the natural boundary condition (see <a href="#eq-19_2" class="quarto-xref"><span>5.11</span></a>) at <span class="math inline">\(x = 1\)</span> for the functional <span class="math inline">\(J[u]=\int_0^1\bigl[\tfrac12(u')^2 + hu^2\bigr]\,\mathrm{d}x\)</span> (<span class="math inline">\(h&gt;0\)</span> constant), with <span class="math inline">\(u(0)=0\)</span> fixed and <span class="math inline">\(u(1)\)</span> free. Explain why the extra term <span class="math inline">\(hu^2\)</span> does not affect the natural boundary condition.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1218,7 +1214,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>5.3.1</strong> Given <span class="math inline">\(F(x, u, u') = \tfrac12(u')^2 + \tfrac12\omega^2u^2 - fu\)</span> the Euler–Lagrange equation <a href="#eq-19_1" class="quarto-xref"><span>5.10</span></a> is</p>
 <p><span class="math display">\[
@@ -1281,7 +1277,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <hr>
 <p><span id="idx-164"></span> <!-- index: Weak solution --></p>
 <div id="def-20_1" class="definition theorem">
-<p><span class="theorem-title"><strong>Definition 5.6 (Weak solution)</strong></span> Let <span class="math inline">\(L&gt;0\)</span>. Then <span class="math inline">\(u\in H^1_0(0,L)\)</span> is a <strong>weak solution</strong> of the boundary value problem <a href="#eq-20_0" class="quarto-xref"><span>5.12</span></a> with <span class="math inline">\(f\in L^2(0,L)\)</span> if</p>
+<p><span class="theorem-title"><strong>Definition 5.7 (Weak solution)</strong></span> Let <span class="math inline">\(L&gt;0\)</span>. Then <span class="math inline">\(u\in H^1_0(0,L)\)</span> is a <strong>weak solution</strong> of the boundary value problem <a href="#eq-20_0" class="quarto-xref"><span>5.12</span></a> with <span class="math inline">\(f\in L^2(0,L)\)</span> if</p>
 <p><span id="eq-20_1"><span class="math display">\[
     \int_0^L u'v'\,\mathrm{d}x = \int_0^L fv\,\mathrm{d}x \qquad \text{for all } v\in H^1_0(0,L).
 \tag{5.13}\]</span></span></p>
@@ -1391,6 +1387,8 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <section id="elliptic-regularity" class="level3" data-number="5.4.6">
 <h3 data-number="5.4.6" class="anchored" data-anchor-id="elliptic-regularity"><span class="header-section-number">5.4.6</span> Elliptic Regularity</h3>
 <p>By <a href="#thm-20_4" class="quarto-xref">Theorem&nbsp;<span>5.7</span></a> there is a weak solution <span class="math inline">\(u\in H^1_0(0, L)\)</span>, which by definition has one weak derivative in <span class="math inline">\(L^2\)</span>. We now show that <span class="math inline">\(u\)</span> always has a second weak derivative in <span class="math inline">\(L^2\)</span>. The solution is therefore smoother than the definition requires. This property is called <strong>elliptic regularity</strong>.</p>
+<p><span id="idx-288"></span> <!-- index: Sobolev space; $H^2$ --></p>
+<p>We write <span class="math inline">\(H^2(0,L)\)</span> for the space of all functions <span class="math inline">\(u\in H^1(0,L)\)</span> whose weak derivative <span class="math inline">\(u'\)</span> is also in <span class="math inline">\(H^1(0,L)\)</span>. Such a function has two weak derivatives <span class="math inline">\(u'\)</span> and <span class="math inline">\(u''\)</span>, and both are in <span class="math inline">\(L^2(0,L)\)</span>. This is the space <span class="math inline">\(H^k(\Omega)\)</span> of <a href="#sec-18" class="quarto-xref"><span>Section 5.2</span></a> with <span class="math inline">\(k=2\)</span> and <span class="math inline">\(\Omega=(0,L)\)</span>.</p>
 <hr>
 <div id="thm-20_6" class="theorem">
 <p><span class="theorem-title"><strong>Theorem 5.8 (Elliptic regularity, one dimension)</strong></span> If <span class="math inline">\(u\in H^1_0(0, L)\)</span> is a weak solution of <span class="math inline">\(-u'' = f\)</span> with <span class="math inline">\(f\in L^2(0,L)\)</span>, then <span class="math inline">\(u\)</span> has a second weak derivative <span class="math inline">\(u'' = -f\)</span> in <span class="math inline">\(L^2(0, L)\)</span>, that is, <span class="math inline">\(u\in H^2(0,L)\)</span>. Consequently <span class="math inline">\(u\in C^1[0, L]\)</span>. If in addition <span class="math inline">\(f\in C[0, L]\)</span>, then <span class="math inline">\(u\in C^2[0, L]\)</span>, and <span class="math inline">\(u\)</span> is a classical solution.</p>
@@ -1400,7 +1398,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p><span class="math display">\[
     \int_0^L u'\phi'\,\mathrm{d}x = \int_0^L f\phi\,\mathrm{d}x = -\int_0^L(-f)\phi\,\mathrm{d}x.
 \]</span></p>
-<p>By <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.2</span></a>, applied to <span class="math inline">\(u'\)</span>, this means that <span class="math inline">\(-f\)</span> is the weak derivative of <span class="math inline">\(u'\)</span>. Since <span class="math inline">\(f\in L^2(0, L)\)</span>, we have <span class="math inline">\(u'\in H^1(0, L)\)</span> and <span class="math inline">\(u'' = -f\)</span>. Hence <span class="math inline">\(u\in H^2(0, L)\)</span>.</p>
+<p>By <a href="#def-17_4" class="quarto-xref">Definition&nbsp;<span>5.3</span></a>, applied to <span class="math inline">\(u'\)</span>, this means that <span class="math inline">\(-f\)</span> is the weak derivative of <span class="math inline">\(u'\)</span>. Since <span class="math inline">\(f\in L^2(0, L)\)</span>, we have <span class="math inline">\(u'\in H^1(0, L)\)</span> and <span class="math inline">\(u'' = -f\)</span>. Hence <span class="math inline">\(u\in H^2(0, L)\)</span>.</p>
 <p>We now apply the Sobolev embedding (<a href="#thm-18_4" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a>) to <span class="math inline">\(u'\in H^1(0, L)\)</span>. It shows that <span class="math inline">\(u'\)</span> has a continuous representative. By the same theorem, <span class="math inline">\(u(x) = u(0) + \int_0^x u'(t)\,\mathrm{d}t\)</span>. The Fundamental Theorem of Calculus then gives <span class="math inline">\(u\in C^1[0, L]\)</span>.</p>
 <p>Let in addition <span class="math inline">\(f\in C[0,L]\)</span>. The integral identity of <a href="#thm-18_4" class="quarto-xref">Theorem&nbsp;<span>5.2</span></a>, applied to <span class="math inline">\(u'\)</span>, is</p>
 <p><span class="math display">\[
@@ -1452,7 +1450,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <section id="summary-of-section-3" class="level3" data-number="5.4.8">
 <h3 data-number="5.4.8" class="anchored" data-anchor-id="summary-of-section-3"><span class="header-section-number">5.4.8</span> Summary of Section</h3>
 <ul>
-<li><strong>Weak solution</strong> (<a href="#def-20_1" class="quarto-xref">Definition&nbsp;<span>5.6</span></a>): <span class="math inline">\(u\in H^1_0(0,L)\)</span> with <span class="math inline">\(\int u'v'=\int fv\)</span> for all <span class="math inline">\(v\in H^1_0(0,L)\)</span>, requiring only <span class="math inline">\(f\in L^2\)</span>.</li>
+<li><strong>Weak solution</strong> (<a href="#def-20_1" class="quarto-xref">Definition&nbsp;<span>5.7</span></a>): <span class="math inline">\(u\in H^1_0(0,L)\)</span> with <span class="math inline">\(\int u'v'=\int fv\)</span> for all <span class="math inline">\(v\in H^1_0(0,L)\)</span>, requiring only <span class="math inline">\(f\in L^2\)</span>.</li>
 <li><strong>Bilinear form</strong> <span class="math inline">\(a(u,v)=\int u'v'\)</span>: symmetric, bounded (Cauchy–Schwarz), and coercive (Poincaré, <a href="#thm-18_7" class="quarto-xref">Theorem&nbsp;<span>5.3</span></a>) on <span class="math inline">\(H^1_0\)</span>.</li>
 <li><strong>Uniqueness</strong> (<a href="#thm-20_2" class="quarto-xref">Theorem&nbsp;<span>5.6</span></a>, proved): the energy method, using <span class="math inline">\(a(w, w) = \|w'\|_{L^2}^2\)</span> and the Sobolev embedding.</li>
 <li><strong>Existence</strong> (<a href="#thm-20_4" class="quarto-xref">Theorem&nbsp;<span>5.7</span></a>, proved constructively): explicit Fourier sine series solution <span class="math inline">\(B_n=(L/(n\pi))^2f_n\)</span>, directly generalising the separation-of-variables eigenfunction expansions of <a href="Chapter3.html#sec-12" class="quarto-xref"><span>Section 3.4</span></a>.</li>
@@ -1470,7 +1468,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 <p><strong>5.4.3</strong> Show that the weak formulation <a href="#eq-20_1" class="quarto-xref"><span>5.13</span></a> is equivalent to <span class="math inline">\(u\)</span> being the minimiser of <span class="math inline">\(J[u]=\tfrac12\int_0^L(u')^2\,\mathrm{d}x - \int_0^Lfu\,\mathrm{d}x\)</span> over <span class="math inline">\(H^1_0(0, L)\)</span>.</p>
 <p>(<strong>Hint</strong>: adapt the proof of <a href="#thm-19_4" class="quarto-xref">Theorem&nbsp;<span>5.5</span></a>(ii) to the <span class="math inline">\(H^1_0\)</span> setting. Where that proof integrates by parts, use <a href="#eq-20_1" class="quarto-xref"><span>5.13</span></a> with <span class="math inline">\(v = w\)</span> instead.)</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Solutions">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1479,7 +1477,7 @@ derivative of $u$ in $L^1_{\text{loc}}(a, b)$. **I've assumed too much about $w$
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><strong>5.4.1</strong> Since <span class="math inline">\(f = 1\)</span> is continuous, the weak solution is a classical solution by <a href="#thm-20_6" class="quarto-xref">Theorem&nbsp;<span>5.8</span></a>. We solved the same equation on <span class="math inline">\((0, 1)\)</span> in <a href="#ex-5-3-3">Exercise 5.3.3</a>. Integrating <span class="math inline">\(-u'' = 1\)</span> twice and using <span class="math inline">\(u(0) = u(\pi) = 0\)</span>, we have that the only classical solution is <span class="math inline">\(u = \tfrac12x(\pi - x)\)</span>, so this must be the sum of the series that we now calculate. Let us check it directly: <span class="math inline">\(u'' = -1\)</span>, <em>i.e.</em>, <span class="math inline">\(-u'' = 1\)</span>, and <span class="math inline">\(u(0) = u(\pi) = 0\)</span>.</p>
 <p>Using <a href="#eq-20_2" class="quarto-xref"><span>5.14</span></a></p>
